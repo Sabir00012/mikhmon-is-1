@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	$idhr = $_GET['idhr'];
@@ -80,40 +80,40 @@ if (!isset($_SESSION["mikhmon"])) {
 	}
 	if (strlen($idhr) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?source" => "$idhr",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idhr;
 		$shf = "hidden";
 		$shd = "inline-block";
 	} elseif (strlen($idbl) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?owner" => "$idbl",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idbl;
 		$shf = "hidden";
 		$shd = "inline-block";
 	} elseif ($idhr == "" || $idbl == "") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?comment" => "mikhmon",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = "all";
 		$shf = "text";
 		$shd = "none";
 	} elseif (strlen($idbl) > "0" ) {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?owner" => "$idbl",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idbl;
 		$shf = "hidden";
@@ -124,18 +124,18 @@ if (!isset($_SESSION["mikhmon"])) {
 ?>
 		<script>
 			function downloadCSV(csv, filename) {
-			  var csvFile;
+			  var csvfile;
 			  var downloadLink;
 			  // CSV file
-			  csvFile = new Blob([csv], {type: "text/csv"});
+			  csvfile = new Blob([csv], {type: "text/csv"});
 			  // Download link
 			  downloadLink = document.createElement("a");
-			  // File name
+			  // file name
 			  downloadLink.download = filename;
 			  // Create a link to the file
-			  downloadLink.href = window.URL.createObjectURL(csvFile);
+			  downloadLink.href = window.URL.createObjectURL(csvfile);
 			  // Hide download link
-			  downloadLink.style.display = "none";
+			  downloadLink.style.insplay = "none";
 			  // Add the link to DOM
 			  document.body.appendChild(downloadLink);
 			  // Click download link
@@ -196,7 +196,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           sum+=parseFloat(cells[i].firstChild.data);
           
           var th = document.getElementById('total');
-    <?php if ($currency == in_array($currency, $cekindo['indo'])) {
+    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';
@@ -221,33 +221,33 @@ $(document).ready(function(){
   });
 });
 </script>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-	<h3><i class=" fa fa-money"></i> <?= $_selling_report ?> <?= ucfirst($idhr) . ucfirst(substr($idbl,0,3).' '.substr($idbl,3,5));	if ($prefix != "") {echo " prefix [" . $prefix . "]";} ?> <small id="loader" style="display: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3>
-</div>
-<div class="card-body">
-<div class="row">
-	<div class="row">
-	<div class="col-12">
-		<div style="padding-bottom: 5px; padding-top: 5px;">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+	<h3><i class=" fa fa-money"></i> <?= $_selling_report ?> <?= ucfirst($idhr) . ucfirst(substr($idbl,0,3).' '.substr($idbl,3,5));	if ($prefix != "") {echo " prefix [" . $prefix . "]";} ?> <small id="loader" style="insplay: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3>
+</inv>
+<inv class="card-body">
+<inv class="row">
+	<inv class="row">
+	<inv class="col-12">
+		<inv style="padinng-bottom: 5px; padinng-top: 5px;">
 		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="<?= $_search ?>">&nbsp;
 		  <button name="help" class="btn bg-primary" onclick="location.href='#help';" title="Help"><i class="fa fa-question"></i> <?= $_help ?></button>
 		  <button class="btn bg-primary" onclick="exportTableToCSV('report-mikhmon-<?= $filedownload . $fprefix; ?>.csv')" title="Download selling report"><i class="fa fa-download"></i> CSV</button>
-			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= $session; ?>';" title="Reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
-			<?php if(!empty($idbl)){echo '<button name="resume" id="openResume" class="btn bg-primary"title="Resume Report"><i class="fa fa-area-chart"></i> '.$_resume.'</button>';}else{
+			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= $session; ?>';" title="reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
+			<?pPhone if(!empty($idbl)){echo '<button name="resume" id="openResume" class="btn bg-primary"title="Resume Report"><i class="fa fa-area-chart"></i> '.$_resume.'</button>';}else{
 				echo '<a class="btn bg-primary" href="./?report=selling&idbl='.$idbl2.'&session='.$session.'" title="Show '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'"><i class="fa fa-search"></i> '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'</a>';}?>
-		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.php?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="Print"><i class="fa fa-print"></i> <?= $_print ?></button>
-		  <button style="display: <?= $shd; ?>;" name="remdata" class="btn bg-danger" onclick="location.href='#remdata';" title="Delete Data <?= $filedownload; ?>"><i class="fa fa-trash"></i> <?= $_delete_data.' '. $filedownload; ?></button>
-		  <button  id="remSelected" style="display: none;" class="btn bg-red" onclick="MikhmonRemoveReportSelected()"><i class="fa fa-trash"></i> <span id="selected"></span> <?= $_selected ?></button>
-		</div>
-	</div>
-	</div>
-		<div class="input-group mr-b-10">
-			<div class="input-group-1 col-box-2">
-			<select style="padding:5px;" class="group-item group-item-l" title="<?= $_days ?>" id="D">
-        			<?php
+		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.pPhone?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="Print"><i class="fa fa-print"></i> <?= $_print ?></button>
+		  <button style="insplay: <?= $shd; ?>;" name="remdata" class="btn bg-andger" onclick="location.href='#remdata';" title="Delete data <?= $filedownload; ?>"><i class="fa fa-trash"></i> <?= $_delete_data.' '. $filedownload; ?></button>
+		  <button  id="remSelected" style="insplay: none;" class="btn bg-red" onclick="MikhmonRemoveReportSelected()"><i class="fa fa-trash"></i> <span id="selected"></span> <?= $_selected ?></button>
+		</inv>
+	</inv>
+	</inv>
+		<inv class="input-group mr-b-10">
+			<inv class="input-group-1 col-box-2">
+			<select style="padinng:5px;" class="group-item group-item-l" title="<?= $_days ?>" id="D">
+        			<?pPhone
 										$day = explode("/", $idhr)[1];
 										if ($day != "") {
 											echo "<option value='" . $day . "'>" . $day . "</option>";
@@ -264,10 +264,10 @@ $(document).ready(function(){
 										}
 										?>
     		</select>
-			</div>
-			<div class="input-group-2 col-box-4">
-			<select style="padding:5px;" class="group-item group-item-md" title="Month" id="M">
-        			<?php
+			</inv>
+			<inv class="input-group-2 col-box-4">
+			<select style="padinng:5px;" class="group-item group-item-md" title="Month" id="M">
+        			<?pPhone
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
 										$month = explode("/", $idhr)[0];
@@ -287,10 +287,10 @@ $(document).ready(function(){
 										}
 										?>
     		</select>
-			</div>
-			<div class="input-group-2 col-box-3">
-			<select style="padding:5px;" class="group-item group-item-md" title="Year" id="Y">
-        			<?php
+			</inv>
+			<inv class="input-group-2 col-box-3">
+			<select style="padinng:5px;" class="group-item group-item-md" title="Year" id="Y">
+        			<?pPhone
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
 
@@ -309,10 +309,10 @@ $(document).ready(function(){
 										}
 										?>
     		</select>
-			</div>
-            <div class="input-group-2 col-box-3">
-				<div style="padding:3.5px;"  class="group-item group-item-r text-center pointer" onclick="filterR(); loader();"><i class="fa fa-search"></i> Filter</div>
-			</div>
+			</inv>
+            <inv class="input-group-2 col-box-3">
+				<inv style="padinng:3.5px;"  class="group-item group-item-r text-center pointer" onclick="filterR(); loader();"><i class="fa fa-search"></i> filter</inv>
+			</inv>
 			<script type="text/javascript">
 				
 				function filterR(){
@@ -329,8 +329,8 @@ $(document).ready(function(){
 					
 				}
 			</script>
-		</div>
-		  <div class="overflow box-bordered" style="max-height: 70vh">
+		</inv>
+		  <inv class="overflow box-bordered" style="max-height: 70vh">
 			<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 				<thead class="thead-light">
 				<tr>
@@ -343,21 +343,21 @@ $(document).ready(function(){
 					<th ><?= $_date ?></th>
 					<th ><?= $_time ?></th>
 					<th ><?= $_user_name ?></th>
-					<th ><?= $_profile ?></th>
+					<th ><?= $_profileee ?></th>
 					<th ><?= $_comment ?></th>
 					<th style="text-align:right;"> <?= $_price ?></th>
 				</tr>
 				</thead>
 				<tbody>
-				<?php
+				<?pPhone
 			if ($prefix != "") {
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					if (substr($getname[2], 0, strlen($prefix)) == $prefix) {
 						echo "<tr>";
 						echo "<td>";
-						$tgl = $getname[0];
-						echo $tgl;
+						$Date = $getname[0];
+						echo $Date;
 						echo "</td>";
 						echo "<td>";
 						$ltime = $getname[1];
@@ -368,8 +368,8 @@ $(document).ready(function(){
 						echo $username;
 						echo "</td>";
 						echo "<td>";
-						$profile = $getname[7];
-						echo $profile;
+						$profileee = $getname[7];
+						echo $profileee;
 						echo "</td>";
 						echo "<td>";
 						$comment = $getname[8];
@@ -383,12 +383,12 @@ $(document).ready(function(){
 					}
 				}
 			} else {
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					echo "<tr>";
 					echo "<td>";
-					$tgl = $getname[0];
-					echo $tgl;
+					$Date = $getname[0];
+					echo $Date;
 					echo "</td>";
 					echo "<td>";
 					$ltime = $getname[1];
@@ -399,8 +399,8 @@ $(document).ready(function(){
 					echo $username;
 					echo "</td>";
 					echo "<td>";
-					$profile = $getname[7];
-					echo $profile;
+					$profileee = $getname[7];
+					echo $profileee;
 					echo "</td>";
 					echo "<td>";
 					$comment = $getname[8];
@@ -415,7 +415,7 @@ $(document).ready(function(){
 				$dataresume .= $getname[0].$getname[3];
 				$totalresume += $getname[3];
 				$_SESSION['dataresume'] = $dataresume;
-				$_SESSION['totalresume'] = $TotalReg.'/'.$totalresume;
+				$_SESSION['totalresume'] = $totalReg.'/'.$totalresume;
 				}
 					
 			}
@@ -423,14 +423,14 @@ $(document).ready(function(){
 			?>
 			</tbody>
 			</table>
-		</div>
-</div>
-</div>
-</div>
+		</inv>
+</inv>
+</inv>
+</inv>
 
 <!-- Modal -->
-<div class="modal-window" id="remdata" aria-hidden="true">
-  <div>
+<inv class="modal-window" id="remdata" aria-hidden="true">
+  <inv>
   	<header><h1><?= $_confirm ?></h1></header>
   	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
 	<p>
@@ -442,15 +442,15 @@ $(document).ready(function(){
 	<a class="btn bg-secondary" href="#" title="Close" class="modal-close">No</a>
 	</center>
 	</form>
-  </div>
-</div>
-<div class="modal-window" id="help" aria-hidden="true">
-  <div>
+  </inv>
+</inv>
+<inv class="modal-window" id="help" aria-hidden="true">
+  <inv>
   	<header><h1><?= $_help ?></h1></header>
   	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
 	<p>
 			<?= $_help_report ?>
 	</p>
-  </div>
-</div>
-</div>
+  </inv>
+</inv>
+</inv>

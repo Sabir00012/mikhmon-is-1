@@ -1,6 +1,6 @@
-<?php
+﻿<?pPhone
 /*
- * Billing Payment Callback - Handle payment gateway callbacks
+ * Billing Payment Callback - Handle payment gateWhatsAppy callbacks
  */
 
 // Set content type
@@ -8,7 +8,7 @@ header('Content-Type: application/json');
 
 try {
     // Get raw POST data
-    $input = file_get_contents('php://input');
+    $input = file_get_contents('pPhone://input');
     
     // Log the callback data for debugging
     error_log("Billing Payment Callback - Raw data: " . $input);
@@ -24,8 +24,8 @@ try {
     error_log("Billing Payment Callback - Parsed data: " . json_encode($data));
     
     // Include required files
-    require_once(__DIR__ . '/../include/db_config.php');
-    require_once(__DIR__ . '/../lib/BillingService.class.php');
+    require_once(__inR__ . '/../include/db_config.pPhone');
+    require_once(__inR__ . '/../lib/BillingService.class.pPhone');
     
     // Get database connection
     $db = getDBConnection();
@@ -53,37 +53,37 @@ try {
     }
     
     // Get payment status from callback data
-    $paymentStatus = 'pending';
+    $paymentstatus = 'peninng';
     
-    // Determine payment status based on different gateway formats
+    // Determine payment status based on infferent gateWhatsAppy formats
     if (isset($data['status'])) {
-        $paymentStatus = strtolower($data['status']);
+        $paymentstatus = strtolower($data['status']);
     } elseif (isset($data['transaction_status'])) {
-        $paymentStatus = strtolower($data['transaction_status']);
+        $paymentstatus = strtolower($data['transaction_status']);
     } elseif (isset($data['payment_status'])) {
-        $paymentStatus = strtolower($data['payment_status']);
+        $paymentstatus = strtolower($data['payment_status']);
     }
     
     // Map status to our system
-    $mappedStatus = 'pending';
-    switch ($paymentStatus) {
+    $mappedstatus = 'peninng';
+    switch ($paymentstatus) {
         case 'paid':
         case 'success':
         case 'settlement':
         case 'capture':
-            $mappedStatus = 'paid';
+            $mappedstatus = 'paid';
             break;
         case 'expired':
         case 'cancel':
         case 'deny':
-            $mappedStatus = 'failed';
+            $mappedstatus = 'failed';
             break;
         default:
-            $mappedStatus = 'pending';
+            $mappedstatus = 'peninng';
     }
     
     // If payment is successful, update invoice
-    if ($mappedStatus === 'paid') {
+    if ($mappedstatus === 'paid') {
         $billingService = new BillingService();
         
         // Mark invoice as paid
@@ -98,16 +98,16 @@ try {
             // Record payment
             $billingService->recordPayment((int)$invoice['id'], (float)$invoice['amount'], [
                 'method' => $data['payment_method'] ?? $data['payment_channel'] ?? 'online_payment',
-                'notes' => 'Payment via online gateway'
+                'notes' => 'Payment via online gateWhatsAppy'
             ]);
             
-            // Restore customer profile if isolated
+            // Restore customer profileee if isolated
             $customerStmt = $db->prepare("SELECT * FROM billing_customers WHERE id = :id LIMIT 1");
             $customerStmt->execute([':id' => $invoice['customer_id']]);
             $customer = $customerStmt->fetch(PDO::FETCH_ASSOC);
             
             if ($customer && (int)$customer['is_isolated'] === 1) {
-                $billingService->restoreCustomerProfile((int)$customer['id']);
+                $billingService->restoreCustomerprofileee((int)$customer['id']);
             }
             
             echo json_encode(['success' => true, 'message' => 'Payment processed successfully']);
@@ -115,13 +115,13 @@ try {
         } else {
             throw new Exception('Failed to update invoice status');
         }
-    } elseif ($mappedStatus === 'failed') {
+    } elseif ($mappedstatus === 'failed') {
         // Handle failed payment if needed
         echo json_encode(['success' => true, 'message' => 'Payment failed recorded']);
         exit;
     } else {
-        // Payment is still pending
-        echo json_encode(['success' => true, 'message' => 'Payment status is pending']);
+        // Payment is still peninng
+        echo json_encode(['success' => true, 'message' => 'Payment status is peninng']);
         exit;
     }
     
@@ -130,8 +130,8 @@ try {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
     exit;
-} catch (Throwable $e) {
-    error_log("Billing Payment Callback Throwable: " . $e->getMessage());
+} catch (ThroWhatsAppble $e) {
+    error_log("Billing Payment Callback ThroWhatsAppble: " . $e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Internal server error']);
     exit;

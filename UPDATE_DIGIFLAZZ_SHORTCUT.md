@@ -1,14 +1,14 @@
-# Update: Format Command Digiflazz Lebih Praktis
+# Update: Digiflazz Command Format Made More Practical
 
-## 🎉 Fitur Baru: Langsung Ketik SKU!
+## 🎉 New Feature: Type SKU Directly!
 
-Sekarang user **tidak perlu** mengetik kata "PULSA" lagi. Cukup ketik **SKU + Nomor** langsung!
+Now users **do not need** to type the word "PULSA" anymore. Just type **SKU + Number** directly!
 
 ---
 
-## 📱 Format Command Baru
+## 📱 New Command Format
 
-### ✅ Format Praktis (BARU - Tanpa kata PULSA):
+### ✅ Practical Format (NEW - Without PULSA word):
 ```
 as10 081234567890
 xl5 087828060222
@@ -19,83 +19,83 @@ dana_10k 081234567890
 ml_50k 081234567890
 ```
 
-### ✅ Format Lengkap (LAMA - Masih bisa dipakai):
+### ✅ Full Format (OLD - Still works):
 ```
 PULSA as10 081234567890
 PULSA xl5 087828060222
 PULSA telkom_50k 081234567890
 ```
 
-**Kedua format tetap berfungsi!** User bebas pilih mana yang lebih nyaman.
+**Both formats still work!** Users can choose whichever is more convenient.
 
 ---
 
-## 🔧 Cara Kerja Teknis
+## 🔧 Technical How It Works
 
-### Alur Deteksi Command:
+### Command Detection Flow:
 
 ```
-User mengirim: "as10 081234567890"
+User sends: "as10 081234567890"
     ↓
-1. Cek apakah ada command khusus (VOUCHER, HELP, dll) → TIDAK
+1. Check if special command exists (VOUCHER, HELP, etc) → NO
     ↓
-2. Split message menjadi 2 bagian: ["as10", "081234567890"]
+2. Split message into 2 parts: ["as10", "081234567890"]
     ↓
-3. Validasi format:
-   - Part 1 (as10): Apakah alphanumeric 2-20 karakter? → YA
-   - Part 2 (081234567890): Apakah nomor telepon valid? → YA
+3. Format validation:
+   - Part 1 (as10): Is it alphanumeric 2-20 characters? → YES
+   - Part 2 (081234567890): Is it valid phone number? → YES
     ↓
-4. Cari di database: SELECT * FROM digiflazz_products WHERE buyer_sku_code = 'as10'
+4. Search in database: SELECT * FROM digiflazz_products WHERE buyer_sku_code = 'as10'
     ↓
-5. Produk ditemukan? → YA
+5. Product found? → YES
     ↓
-6. Proses transaksi Digiflazz
+6. Process Digiflazz transaction
     ↓
-7. Kirim notifikasi hasil
+7. Send result notification
 ```
 
 ---
 
-## 💡 Keuntungan Format Baru
+## 💡 New Format Advantages
 
-### 1. **Lebih Cepat**
+### 1. **Faster**
 ```
-Sebelum: PULSA as10 081234567890 (26 karakter)
-Sesudah: as10 081234567890 (18 karakter)
-Hemat: 8 karakter (30% lebih pendek!)
+Before: PULSA as10 081234567890 (26 characters)
+After: as10 081234567890 (18 characters)
+Saved: 8 characters (30% shorter!)
 ```
 
-### 2. **Lebih Mudah Diingat**
-User cukup ingat SKU + Nomor, tanpa perlu ingat kata "PULSA"
+### 2. **Easier to Remember**
+Users just need to remember SKU + Number, without needing to remember the word "PULSA"
 
-### 3. **Lebih Natural**
-Seperti chat biasa, tidak terasa seperti command
+### 3. **More Natural**
+Like regular chat, doesn't feel like a command
 
 ### 4. **Backward Compatible**
-Format lama (dengan PULSA) tetap berfungsi
+Old format (with PULSA) still works
 
 ---
 
-## 🛡️ Validasi Keamanan
+## 🛡️ Security Validation
 
-Sistem akan memvalidasi:
+System will validate:
 
-### 1. **Format SKU**
+### 1. **SKU Format**
 ```php
 preg_match('/^[a-z0-9_-]{2,20}$/i', $sku)
 ```
-- Hanya huruf, angka, underscore, dan dash
-- Panjang 2-20 karakter
+- Only letters, numbers, underscore, and dash
+- Length 2-20 characters
 - Case insensitive
 
-### 2. **Format Nomor Telepon**
+### 2. **Phone Number Format**
 ```php
 preg_match('/^[0-9]{10,15}$/', $cleanNumber)
 ```
-- Hanya angka
-- Panjang 10-15 digit
+- Numbers only
+- Length 10-15 digits
 
-### 3. **Produk Harus Ada di Database**
+### 3. **Product Must Exist in Database**
 ```sql
 SELECT * FROM digiflazz_products 
 WHERE LOWER(buyer_sku_code) = LOWER('as10') 
@@ -104,9 +104,9 @@ AND status = 'active'
 
 ---
 
-## 📊 Contoh Penggunaan
+## 📊 Usage Examples
 
-### Pulsa:
+### Mobile Credit:
 ```
 as10 081234567890          → Axis 10K
 xl5 087828060222           → XL 5K
@@ -116,14 +116,14 @@ three_10k 081234567890     → Tri 10K
 smart_5k 081234567890      → Smartfren 5K
 ```
 
-### Paket Data:
+### Data Packages:
 ```
 axis_data_1gb 081234567890
 xl_data_2gb 087828060222
 telkom_data_5gb 081234567890
 ```
 
-### E-Money:
+### E-Wallet:
 ```
 gopay_10k 081234567890
 ovo_20k 087828060222
@@ -132,7 +132,7 @@ shopeepay_10k 081234567890
 linkaja_25k 081234567890
 ```
 
-### Voucher Game:
+### Game Vouchers:
 ```
 ff_50k 081234567890        → Free Fire 50K
 ml_100k 087828060222       → Mobile Legends 100K
@@ -140,25 +140,25 @@ pubg_60k 081234567890      → PUBG 60K
 codm_50k 081234567890      → Call of Duty Mobile 50K
 ```
 
-### Token Listrik:
+### Electricity Tokens:
 ```
-pln_20k 12345678901        → Token PLN 20K
-pln_50k 12345678901        → Token PLN 50K
-pln_100k 12345678901       → Token PLN 100K
+pln_20k 12345678901        → PLN Token 20K
+pln_50k 12345678901        → PLN Token 50K
+pln_100k 12345678901       → PLN Token 100K
 ```
 
 ---
 
-## ⚠️ Catatan Penting
+## ⚠️ Important Notes
 
-### 1. **SKU Harus Valid**
-Jika SKU tidak ditemukan di database, sistem akan mengabaikan command (tidak ada response).
+### 1. **SKU Must Be Valid**
+If SKU is not found in database, system will ignore the command (no response).
 
-### 2. **Nomor Harus Valid**
-Nomor telepon harus 10-15 digit. Jika kurang atau lebih, akan ditolak.
+### 2. **Number Must Be Valid**
+Phone number must be 10-15 digits. If less or more, it will be rejected.
 
-### 3. **Tidak Bentrok dengan Command Lain**
-Sistem akan cek command khusus (VOUCHER, HELP, dll) terlebih dahulu sebelum cek SKU.
+### 3. **No Conflict with Other Commands**
+System will check special commands (VOUCHER, HELP, etc) first before checking SKU.
 
 ### 4. **Case Insensitive**
 ```
@@ -169,35 +169,35 @@ As10 081234567890  → OK
 
 ---
 
-## 🔄 Prioritas Command
+## 🔄 Command Priority
 
-Urutan pengecekan command:
+Command checking order:
 
-1. **Command Khusus** (VOUCHER, HELP, HARGA, dll)
-2. **Command WiFi** (GANTI WIFI, GANTI SANDI)
-3. **Command Billing** (TAGIHAN, BAYAR)
-4. **Command Admin** (TAMBAH, EDIT, HAPUS, dll)
-5. **Command PULSA** (PULSA as10 081234567890)
-6. **Fallback SKU** (as10 081234567890) ← **BARU!**
-7. **Invalid Command** (diabaikan)
+1. **Special Commands** (VOUCHER, HELP, PRICE, etc)
+2. **WiFi Commands** (CHANGE WIFI, CHANGE PASSWORD)
+3. **Billing Commands** (BILL, PAY)
+4. **Admin Commands** (ADD, EDIT, DELETE, etc)
+5. **PULSA Command** (PULSA as10 081234567890)
+6. **Fallback SKU** (as10 081234567890) ← **NEW!**
+7. **Invalid Command** (ignored)
 
 ---
 
-## 📝 Update Menu HELP
+## 📝 Updated HELP Menu
 
-Menu HELP sekarang menampilkan:
+HELP menu now displays:
 
 ```
-📱 *<SKU> <NOMOR>* atau *PULSA <SKU> <NOMOR>*
-Beli pulsa/data/e-money/games via Digiflazz
+📱 *<SKU> <NUMBER>* or *PULSA <SKU> <NUMBER>*
+Buy credit/data/e-wallet/games via Digiflazz
 
-Format Praktis (tanpa kata PULSA):
+Practical Format (Without PULSA word):
 • as10 081234567890
 • xl5 087828060222
 • gopay_10k 081234567890
 • ff_50k 081234567890
 
-Format Lengkap (dengan kata PULSA):
+Full Format (with PULSA word):
 • PULSA as10 081234567890
 • PULSA xl5 087828060222
 ```
@@ -206,73 +206,73 @@ Format Lengkap (dengan kata PULSA):
 
 ## 🧪 Testing
 
-### Test Case 1: Format Baru (Tanpa PULSA)
+### Test Case 1: New Format (Without PULSA)
 ```
 Input: as10 081234567890
-Expected: Transaksi berhasil
-Actual: ✅ Berhasil
+Expected: Transaction successful
+Actual: ✅ Success
 ```
 
-### Test Case 2: Format Lama (Dengan PULSA)
+### Test Case 2: Old Format (With PULSA)
 ```
 Input: PULSA as10 081234567890
-Expected: Transaksi berhasil
-Actual: ✅ Berhasil
+Expected: Transaction successful
+Actual: ✅ Success
 ```
 
-### Test Case 3: SKU Tidak Valid
+### Test Case 3: Invalid SKU
 ```
 Input: xyz123 081234567890
-Expected: Diabaikan (tidak ada response)
-Actual: ✅ Diabaikan
+Expected: Ignored (no response)
+Actual: ✅ Ignored
 ```
 
-### Test Case 4: Nomor Tidak Valid
+### Test Case 4: Invalid Number
 ```
 Input: as10 123
-Expected: Diabaikan (nomor terlalu pendek)
-Actual: ✅ Diabaikan
+Expected: Ignored (number too short)
+Actual: ✅ Ignored
 ```
 
 ### Test Case 5: Case Insensitive
 ```
 Input: AS10 081234567890
-Expected: Transaksi berhasil
-Actual: ✅ Berhasil
+Expected: Transaction successful
+Actual: ✅ Success
 ```
 
 ---
 
-## 📚 File yang Dimodifikasi
+## 📚 Modified Files
 
 ### 1. `api/whatsapp_webhook.php`
-**Fungsi:** `processCommand()`
+**Function:** `processCommand()`
 
-**Perubahan:**
-- Ditambahkan fallback detection untuk SKU Digiflazz
-- Validasi format SKU dan nomor telepon
-- Query ke database untuk cek produk
-- Jika valid, panggil `purchaseDigiflazz()`
+**Changes:**
+- Added fallback detection for Digiflazz SKU
+- SKU and phone number format validation
+- Database query to check product
+- If valid, call `purchaseDigiflazz()`
 
-**Lokasi:** Baris ~656-678
+**Location:** Lines ~656-678
 
 ---
 
-## 🎯 Kesimpulan
+## 🎯 Conclusion
 
-### ✅ Keuntungan:
-1. User lebih cepat transaksi
-2. Lebih mudah diingat
-3. Lebih natural
+### ✅ Advantages:
+1. Faster transactions for users
+2. Easier to remember
+3. More natural
 4. Backward compatible
 
-### ⚠️ Perhatian:
-1. SKU harus valid (ada di database)
-2. Nomor harus valid (10-15 digit)
-3. Tidak bentrok dengan command lain
+### ⚠️ Notes:
+1. SKU must be valid (exists in database)
+2. Number must be valid (10-15 digits)
+3. No conflict with other commands
 
 ---
 
-**Update:** 2025-12-14  
-**Versi:** 2.0  
-**Status:** ✅ Aktif dan Berfungsi
+**Updated:** 2025-12-14  
+**Version:** 2.0  
+**Status:** ✅ Active and Working

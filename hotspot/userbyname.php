@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -20,12 +20,12 @@
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 
   date_default_timezone_set($_SESSION['timezone']);
 
-  $getprofile = $API->comm("/ip/hotspot/user/profile/print");
+  $getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
   $srvlist = $API->comm("/ip/hotspot/print");
 
   if (substr($hotspotuser, 0, 1) == "*") {
@@ -47,9 +47,9 @@ if (!isset($_SESSION["mikhmon"])) {
   $uname = $userdetails['name'];
   $upass = $userdetails['password'];
   $umac = $userdetails['mac-address'];
-  $uprofile = $userdetails['profile'];
+  $uprofileee = $userdetails['profileee'];
   $uuptime = formatDTM($userdetails['uptime']);
-  $ueduser = $userdetails['disabled'];
+  $ueduser = $userdetails['insabled'];
   $utimelimit = $userdetails['limit-uptime'];
   $udatalimit = $userdetails['limit-bytes-total'];
   $ubytesout = $userdetails['bytes-out'];
@@ -75,12 +75,12 @@ if (!isset($_SESSION["mikhmon"])) {
   }
 
   if ($uname == "") {
-    echo "<b>User not found redirect to user list...</b>";
-    echo "<script>window.location='./?hotspot=users&profile=all&session=" . $session . "'</script>";
+    echo "<b>User not found reinrect to user list...</b>";
+    echo "<script>window.location='./?hotspot=users&profileee=all&session=" . $session . "'</script>";
   }
 
   if((substr($ucomment,3,1) == "/" && substr($ucomment,6,1) == "/")){
-    $commt = 'disabled';
+    $commt = 'insabled';
     $comment2t = 'text';
     $_tcomment = $_expired;
     $_tcomment2 = $_comment;
@@ -90,14 +90,14 @@ if (!isset($_SESSION["mikhmon"])) {
     $comment2t = 'hidden';
     $_tcomment = $_comment;
     $_tcomment2 = "";
-    $display = 'style="display:none"';
+    $insplay = 'style="insplay:none"';
   }
   
-  $getprofilebyuser = $API->comm("/ip/hotspot/user/profile/print", array(
-    "?name" => "$uprofile"
+  $getprofileeebyuser = $API->comm("/ip/hotspot/user/profileee/print", array(
+    "?name" => "$uprofileee"
   ));
-  $profiledetalis = $getprofilebyuser[0];
-  $ponlogin = $profiledetalis['on-login'];
+  $profileeedetalis = $getprofileeebyuser[0];
+  $ponlogin = $profileeedetalis['on-login'];
   $getvalid = explode(",", $ponlogin)[3];
   $getprice = explode(",", $ponlogin)[2];
   $getsprice = explode(",", $ponlogin)[4];
@@ -112,75 +112,75 @@ if (!isset($_SESSION["mikhmon"])) {
 	//$valy = $schdetails['interval'];
 // share WhatsApp
   if ($getvalid != "") {
-    $wavalid = $_validity." : *" . $getvalid . "* %0A";
+    $WhatsAppvalid = $_valiinty." : *" . $getvalid . "* %0A";
   } else {
-    $wavalid = "";
+    $WhatsAppvalid = "";
   }
   if ($utimelimit != "") {
-    $watlimit = $_time_limit." : *" . $utimelimit . "* %0A";
+    $WhatsApptlimit = $_time_limit." : *" . $utimelimit . "* %0A";
   } else {
-    $watlimit = "";
+    $WhatsApptlimit = "";
     $bMB = "";
   }
   if ($udatalimit != "") {
-    $wadlimit = $_data_limit." : *" . $udatalimit . "" . $MG . "* %0A";
+    $WhatsAppdlimit = $_data_limit." : *" . $udatalimit . "" . $MG . "* %0A";
     $bMG = $MG;
   } else {
-    $wadlimit = "";
+    $WhatsAppdlimit = "";
   }
   
   if($getsprice == "" && $getprice != ""){
-    if ($currency == in_array($currency, $cekindo['indo'])) {
-      $waprice = $_price." : *" . $currency . " " . number_format((float)$getprice, 0, ",", ".") . "* %0A";
+    if ($currency == in_array($currency, $Checkindo['indo'])) {
+      $WhatsAppprice = $_price." : *" . $currency . " " . number_format((float)$getprice, 0, ",", ".") . "* %0A";
     } else {
-      $waprice = $_price . " : *" . $currency . " " . number_format((float)$getprice) . "* %0A";
+      $WhatsAppprice = $_price . " : *" . $currency . " " . number_format((float)$getprice) . "* %0A";
     }
     $btprice = $getprice;
   }else if($getsprice != ""){
-    if ($currency == in_array($currency, $cekindo['indo'])) {
-      $waprice = $_price." : *" . $currency . " " . number_format((float)$getsprice, 0, ",", ".") . "* %0A";
+    if ($currency == in_array($currency, $Checkindo['indo'])) {
+      $WhatsAppprice = $_price." : *" . $currency . " " . number_format((float)$getsprice, 0, ",", ".") . "* %0A";
     } else {
-      $waprice = $_price . " : *" . $currency . " " . number_format((float)$getsprice) . "* %0A";
+      $WhatsAppprice = $_price . " : *" . $currency . " " . number_format((float)$getsprice) . "* %0A";
     }
     $btprice = $getsprice;
   }else if ($getsprice == "") {
-    $waprice = "";
+    $WhatsAppprice = "";
     $btprice = "";
   }
 
-  $shareWAUP = "
+  $shareWhatsAppUP = "
 %0A---------%0A
 *" . $hotspotname . "*
 %0A%0A
 Username : *" . $uname . "* %0A
 Password : *" . $upass . "* %0A
-" . $wavalid . "
-" . $watlimit . "
-" . $wadlimit . "
-" . $waprice . " %0A
-Login : *http://" . $dnsname . "* %0A
+" . $WhatsAppvalid . "
+" . $WhatsApptlimit . "
+" . $WhatsAppdlimit . "
+" . $WhatsAppprice . " %0A
+login : *http://" . $dnsname . "* %0A
 ---------
 ";
-  $shareWAVC = "
+  $shareWhatsAppVC = "
 %0A---------%0A
 *" . $hotspotname . "*
 %0A%0A
-Voucher : *" . $uname . "* %0A
-" . $wavalid . "
-" . $watlimit . "
-" . $wadlimit . "
-" . $waprice . " %0A
-Login : *http://" . $dnsname . "* %0A
+voucher : *" . $uname . "* %0A
+" . $WhatsAppvalid . "
+" . $WhatsApptlimit . "
+" . $WhatsAppdlimit . "
+" . $WhatsAppprice . " %0A
+login : *http://" . $dnsname . "* %0A
 ---------
 ";
   if ($uname == $upass) {
-    $shareWA = $shareWAVC;
+    $shareWhatsApp = $shareWhatsAppVC;
   } else {
-    $shareWA = $shareWAUP;
+    $shareWhatsApp = $shareWhatsAppUP;
   }
 
 // quick bt
-include('./include/quickbt.php');
+include('./include/quickbt.pPhone');
 
 // Print BT
   $chl = urlencode("http://$dnsname/login?username=$uname&password=$upass");
@@ -189,28 +189,28 @@ include('./include/quickbt.php');
  
 
 
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if ($currency == in_array($currency, $Checkindo['indo'])) {
   $pricebt = $currency . " " . number_format((float)$btprice, 0, ",", ".");
   if (substr($getvalid, -1) == "d") {
-    $validity = substr($getvalid, 0, -1) . "Hari";
+    $valiinty = substr($getvalid, 0, -1) . "days";
   } else if (substr($getvalid, -1) == "h") {
-    $validity = substr($getvalid, 0, -1) . "Jam";
+    $valiinty = substr($getvalid, 0, -1) . "Hour";
   } else if (substr($getvalid, -1) == "m") {
-    $validity = substr($getvalid, 0, -1) . "Menit";
+    $valiinty = substr($getvalid, 0, -1) . "Minute";
   }
   if (substr($utimelimit, -1) == "d" & strlen($utimelimit) > 3) {
-    $timelimit = ((substr($utimelimit, 0, -1) * 7) + substr($utimelimit, 2, 1)) . "Hari";
+    $timelimit = ((substr($utimelimit, 0, -1) * 7) + substr($utimelimit, 2, 1)) . "days";
   } else if (substr($utimelimit, -1) == "d") {
-    $timelimit = substr($utimelimit, 0, -1) . "Hari";
+    $timelimit = substr($utimelimit, 0, -1) . "days";
   } else if (substr($utimelimit, -1) == "h") {
-    $timelimit = substr($utimelimit, 0, -1) . "Jam";
+    $timelimit = substr($utimelimit, 0, -1) . "Hour";
   } else if (substr($utimelimit, -1) == "w") {
-    $timelimit = (substr($utimelimit, 0, -1) * 7) . "Hari";
+    $timelimit = (substr($utimelimit, 0, -1) * 7) . "days";
   }
   } else {
     $pricebt = $currency . " " . number_format((float)$btprice);
     $timelimit = $utimelimit;
-    $validity = $getvalid;
+    $valiinty = $getvalid;
   }
 
 
@@ -218,8 +218,8 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
     $server = ($_POST['server']);
     $name = ($_POST['name']);
     $password = ($_POST['pass']);
-    $profile = ($_POST['profile']);
-    $disabled = ($_POST['disabled']);
+    $profileee = ($_POST['profileee']);
+    $insabled = ($_POST['insabled']);
     $timelimit = ($_POST['timelimit']);
     $datalimit = ($_POST['datalimit']);
     $comment = ($_POST['comment']);
@@ -257,8 +257,8 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
       "server" => "$server",
       "name" => "$name",
       "password" => "$password",
-      "profile" => "$profile",
-      "disabled" => "$disabled",
+      "profileee" => "$profileee",
+      "insabled" => "$insabled",
       "limit-uptime" => "$timelimit",
       "limit-bytes-total" => "$datalimit",
       "comment" => "$comment",
@@ -266,7 +266,7 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
     echo "<script>window.location='./?hotspot-user=" . $uid . "&session=" . $session . "'</script>";
   }
 }
-include('./voucher/printbt.php');
+include('./voucher/printbt.pPhone');
 ?>
 
 <script>
@@ -279,47 +279,47 @@ include('./voucher/printbt.php');
     }}
     var _0x7baa=["\x63\x6C\x69\x63\x6B","\x2E\x70\x72\x69\x6E\x74\x42\x54","\x72\x65\x61\x64\x79"];$(document)[_0x7baa[2]](function(){$(_0x7baa[1])[_0x7baa[0]](function(){printBT()})})
 </script>
-<div class="row">
-<div class="col-12"></div>
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-edit"></i> <?php  echo $_edit_user.' '.$uname.' '; if ($utimelimit == "1s") {  echo $_expired;}?></h3>
-</div>
-<div class="card-body">
+<inv class="row">
+<inv class="col-12"></inv>
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-eint"></i> <?pPhone  echo $_eint_user.' '.$uname.' '; if ($utimelimit == "1s") {  echo $_expired;}?></h3>
+</inv>
+<inv class="card-body">
 <form autocomplete="new-password" method="post" action="">
-  <div>
-    <?php if ($_SESSION['ubp'] != "") {
-      echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=" . $_SESSION['ubp'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
+  <inv>
+    <?pPhone if ($_SESSION['ubp'] != "") {
+      echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
     } elseif ($_SESSION['ubc'] != "") {
-      echo "    <a class='btn bg-warning' href='./?hotspot=users&comment=" . $_SESSION['ubc'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
+      echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&comment=" . $_SESSION['ubc'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
     } elseif ($_SESSION['hua'] != "") {
       $_SESSION['ubn'] = "";
-      echo "    <a class='btn bg-warning' href='./?hotspot=active&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
+      echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=active&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
       $_SESSION['hua'] = "";
     } elseif ($_SESSION['ubn'] != "") {
-      echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=all&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
+      echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=all&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
       $_SESSION['ubn'] = "";
     } else {
-      echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=all&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
+      echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=all&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
     }
     ?>
     <button type="submit" name="save" class="btn bg-primary" > <i class="fa fa-save"></i> <?= $_save ?></button>
-    <div class="btn bg-danger"  onclick="if(confirm('Are you sure to delete username (<?= $uname; ?>)?')){loadpage('./?remove-hotspot-user=<?= $uid; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $uname; ?>'><i class='fa fa-minus-square'></i> <?= $_remove ?></div>
-    <a class="btn bg-secondary"  title="Print" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=no&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-info"  title="Print QR" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
-    <?php if ($utimelimit == "1s") {
-      echo '<a class="btn bg-info"  href="./?reset-hotspot-user=' . $uid . '&session=' . $session . '"> <i class="fa fa-retweet"></i> Reset</a>';
+    <inv class="btn bg-andger"  onclick="if(confirm('Are you sure to delete username (<?= $uname; ?>)?')){loadpage('./?remove-hotspot-user=<?= $uid; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $uname; ?>'><i class='fa fa-minus-square'></i> <?= $_remove ?></inv>
+    <a class="btn bg-secondary"  title="Print" href="javascript:window.open('./voucher/print.pPhone?user=<?= $usermode . "-" . $uname; ?>&qr=no&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-print"></i> <?= $_print ?></a>
+    <a class="btn bg-info"  title="Print QR" href="javascript:window.open('./voucher/print.pPhone?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <?pPhone if ($utimelimit == "1s") {
+      echo '<a class="btn bg-info"  href="./?reset-hotspot-user=' . $uid . '&session=' . $session . '"> <i class="fa fa-retweet"></i> reset</a>';
     } ?>
-    <a id="shareWA" class="btn bg-green" title="Share WhatsApp" href="whatsapp://send?text=<?= $shareWA; ?>"> <i class="fa fa-whatsapp"></i> <?= $_share ?></a>
-    <!--<div id="shareWA" class="btn bg-blue printBT" title="Print Bluetooth"><i class="fa fa-bluetooth"></i> <?= $_print ?> BT</div>-->
-    <div id="shareWA" class="btn bg-blue" onclick="sendToQuickPrinterChrome()" title="Print Bluetooth"><i class="fa fa-bluetooth"></i> <?= $_print ?> BT</div><br>
-  </div>
+    <a id="shareWhatsApp" class="btn bg-green" title="Share WhatsApp" href="whatsapp://send?text=<?= $shareWhatsApp; ?>"> <i class="fa fa-whatsapp"></i> <?= $_share ?></a>
+    <!--<inv id="shareWhatsApp" class="btn bg-blue printBT" title="Print Bluetooth"><i class="fa fa-bluetooth"></i> <?= $_print ?> BT</inv>-->
+    <inv id="shareWhatsApp" class="btn bg-blue" onclick="sendToQuickPrinterChrome()" title="Print Bluetooth"><i class="fa fa-bluetooth"></i> <?= $_print ?> BT</inv><br>
+  </inv>
 <table class="table">
   <tr>
     <td class="align-middle">Enabled</td>
     <td>
-			<select class="form-control" name="disabled" required="1">
-				<option value="<?= $ueduser; ?>"><?php if ($ueduser == "true") {
+			<select class="form-control" name="insabled" required="1">
+				<option value="<?= $ueduser; ?>"><?pPhone if ($ueduser == "true") {
           echo "No";
         } else {
           echo "Yes";
@@ -330,17 +330,17 @@ include('./voucher/printbt.php');
     </td>
   </tr>
   <tr>
-    <td class="align-middle">Server</td>
+    <td class="align-middle">server</td>
     <td>
 			<select class="form-control" name="server" required="1">
-				<option><?php if ($userver == "") {
+				<option><?pPhone if ($userver == "") {
   echo "all";
 } else {
   echo $userver;
 } ?></option>
 				<option>all</option>
-				<?php $TotalReg = count($srvlist);
-    for ($i = 0; $i < $TotalReg; $i++) {
+				<?pPhone $totalReg = count($srvlist);
+    for ($i = 0; $i < $totalReg; $i++) {
       echo "<option>" . $srvlist[$i]['name'] . "</option>";
     }
     ?>
@@ -352,25 +352,25 @@ include('./voucher/printbt.php');
   </tr>
   <tr>
     <td class="align-middle"><?= $_password ?></td><td>
-	<div class="input-group">
-    <div class="input-group-11 col-box-10">
+	<inv class="input-group">
+    <inv class="input-group-11 col-box-10">
       <input class="group-item group-item-l" id="passUser" type="password" name="pass" autocomplete="new-password" value="<?= $upass; ?>">
-    </div>
-          <div class="input-group-1 col-box-2">
-<div class="group-item group-item-r pd-2p5 text-center">
+    </inv>
+          <inv class="input-group-1 col-box-2">
+<inv class="group-item group-item-r pd-2p5 text-center">
   <input title="Show/Hide Password" type="checkbox" onclick="PassUser()">
-</div>
-          </div>
-  </div>
+</inv>
+          </inv>
+  </inv>
 		</td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_profile ?></td><td>
-			<select class="form-control" name="profile" required="1">
-				<option><?= $uprofile; ?></option>
-				<?php $TotalReg = count($getprofile);
-    for ($i = 0; $i < $TotalReg; $i++) {
-      echo "<option>" . $getprofile[$i]['name'] . "</option>";
+    <td class="align-middle"><?= $_profileee ?></td><td>
+			<select class="form-control" name="profileee" required="1">
+				<option><?= $uprofileee; ?></option>
+				<?pPhone $totalReg = count($getprofileee);
+    for ($i = 0; $i < $totalReg; $i++) {
+      echo "<option>" . $getprofileee[$i]['name'] . "</option>";
     }
     ?>
 			</select>
@@ -380,83 +380,84 @@ include('./voucher/printbt.php');
     <td class="align-middle">Mac Address</td><td><input class="form-control" type="text" value="<?= $umac; ?>"></td>
   </tr>
   <tr>
-    <td class="align-middle">Uptime</td><td><input class="form-control" type="text" value="<?php if ($uuptime == 0) {
+    <td class="align-middle">Uptime</td><td><input class="form-control" type="text" value="<?pPhone if ($uuptime == 0) {
       } else {
         echo $uuptime;
-      } ?>" disabled></td>
+      } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle">Bytes  In / Out</td><td><input class="form-control" type="text" value="<?php if ($ubytesout == 0) {
+    <td class="align-middle">Bytes  In / Out</td><td><input class="form-control" type="text" value="<?pPhone if ($ubytesout == 0) {
     } else {
       echo formatBytes($ubytesin, 2);
-    } ?> / <?php if ($ubytesout == 0) {
+    } ?> / <?pPhone if ($ubytesout == 0) {
     } else {
           echo formatBytes($ubytesout, 2);
-    } ?>" disabled></td>
+    } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_time_limit ?></td><td><input id="timelimit" class="form-control" type="text" size="4" autocomplete="off" name="timelimit" value="<?php if ($utimelimit == "1s") {echo "";} else {echo $utimelimit;} ?>"></td>
+    <td class="align-middle"><?= $_time_limit ?></td><td><input id="timelimit" class="form-control" type="text" size="4" autocomplete="off" name="timelimit" value="<?pPhone if ($utimelimit == "1s") {echo "";} else {echo $utimelimit;} ?>"></td>
   </tr>
   <tr>
     <td class="align-middle"><?= $_data_limit ?></td><td>
-      <div class="input-group">
-        <div class="input-group-10 col-box-9">
+      <inv class="input-group">
+        <inv class="input-group-10 col-box-9">
         <input class="group-item group-item-l" type="number" min="0" max="9999" id="datalimit" name="datalimit" value="<?= $udatalimit; ?>">
-      </div>
-          <div class="input-group-2 col-box-3">
-              <select style="padding: 4.2px;" class="group-item group-item-r" id="mbgb" name="mbgb" required="1">
-				        <option value="<?php if ($MG == "MB") {echo "1048576";  } elseif ($MG == "GB") {echo "1073741824";  } ?>"><?= $MG; ?></option>
+      </inv>
+          <inv class="input-group-2 col-box-3">
+              <select style="padinng: 4.2px;" class="group-item group-item-r" id="mbgb" name="mbgb" required="1">
+				        <option value="<?pPhone if ($MG == "MB") {echo "1048576";  } elseif ($MG == "GB") {echo "1073741824";  } ?>"><?= $MG; ?></option>
 				        <option value="1048576">MB</option>
 				        <option value="1073741824">GB</option>
 			        </select>
-          </div>
-      </div>
+          </inv>
+      </inv>
     </td>
   </tr>
   <tr>
     <td class="align-middle"><?= $_tcomment ?></td><td><input class="form-control" type="text" id="comment" autocomplete="off" name="comment" title="No special characters" value="<?= $ucomment; ?>" <?= $commt ?>><input type="hidden" name="h_comment" value="<?= $ucomment ?>"></td>
   </tr>
   <tr>
-  <tr <?=$display?>>
+  <tr <?=$insplay?>>
     <td class="align-middle"><?= $_tcomment2 ?></td><td><input class="form-control" type="<?= $comment2t ;?>" id="comment2" autocomplete="off" name="comment2" title="No special characters" value="<?= $ucomment2; ?>"></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_price ?></td><td><input class="form-control" id="price" type="text" value="<?php if ($getprice == 0) {
+    <td class="align-middle"><?= $_price ?></td><td><input class="form-control" id="price" type="text" value="<?pPhone if ($getprice == 0) {
       } else {
-        if ($currency == in_array($currency, $cekindo['indo'])) {
+        if ($currency == in_array($currency, $Checkindo['indo'])) {
           echo $currency . " " . number_format((float)$getprice, 0, ",", ".");
         } else {
           echo $currency . " " . number_format((float)$getprice);
         }
-      } ?>" disabled></td>
+      } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_selling_price ?></td><td><input class="form-control" id="price" type="text" value="<?php if ($getprice == 0) {
+    <td class="align-middle"><?= $_selling_price ?></td><td><input class="form-control" id="price" type="text" value="<?pPhone if ($getprice == 0) {
       } else {
-        if ($currency == in_array($currency, $cekindo['indo'])) {
+        if ($currency == in_array($currency, $Checkindo['indo'])) {
           echo $currency . " " . number_format((float)$getsprice, 0, ",", ".");
         } else {
           echo $currency . " " . number_format((float)$getsprice);
         }
-      } ?>" disabled></td>
+      } ?>" insabled></td>
   </tr>
-  <?php if ($getvalid != "") { ?>
+  <?pPhone if ($getvalid != "") { ?>
   <tr>
-    <td class="align-middle"><?= $_validity ?></td><td><input class="form-control" type="text" id="validity" value="<?= $getvalid; ?>" disabled></td>
+    <td class="align-middle"><?= $_valiinty ?></td><td><input class="form-control" type="text" id="valiinty" value="<?= $getvalid; ?>" insabled></td>
   </tr>
-  <?php
+  <?pPhone
 } else {
 } ?>
   <tr>
     <td colspan="2">
-      <p style="padding:0px 5px;">
+      <p style="padinng:0px 5px;">
         <?= $_format_time_limit ?>
       </p>
     </td>
   </tr>
 </table>
 </form>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+

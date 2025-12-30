@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 
 
@@ -28,33 +28,33 @@ if (!isset($_SESSION["mikhmon"])) {
 <script>
    var _0x381f=["\x63\x68\x61\x6E\x67\x65","\x76\x61\x6C","\x49\x6E\x74\x65\x72\x66\x61\x63\x65\x5F","\x76\x61\x6C\x75\x65","\x4D\x69\x6B\x68\x6D\x6F\x6E\x53\x65\x73\x73\x69\x6F\x6E","\x67\x65\x74\x45\x6C\x65\x6D\x65\x6E\x74\x42\x79\x49\x64","\x75\x6E\x64\x65\x66\x69\x6E\x65\x64","\x73\x65\x74\x49\x74\x65\x6D","\x50\x6C\x65\x61\x73\x65\x20\x75\x73\x65\x20\x47\x6F\x6F\x67\x6C\x65\x20\x43\x68\x72\x6F\x6D\x65","\x72\x65\x6C\x6F\x61\x64","\x6C\x6F\x63\x61\x74\x69\x6F\x6E","\x6F\x6E","\x23\x64\x5F\x69\x6E\x74\x65\x72\x66\x61\x63\x65"];$(function(){$(_0x381f[12])[_0x381f[11]](_0x381f[0],function(){var _0xd273x1=$(this)[_0x381f[1]]();var _0xd273x2=_0x381f[2]+ document[_0x381f[5]](_0x381f[4])[_0x381f[3]];if(_0xd273x1){if( typeof (Storage)!== _0x381f[6]){sessionStorage[_0x381f[7]](_0xd273x2,_0xd273x1)}else {alert(_0x381f[8])};window[_0x381f[10]][_0x381f[9]]()};return false})})
 </script>
-          <div class="card">
-            <div class="card-header"><h3><i class="fa fa-area-chart"></i> <?= $_traffic_monitor ?> </h3></div>
+          <inv class="card">
+            <inv class="card-header"><h3><i class="fa fa-area-chart"></i> <?= $_traffic_monitor ?> </h3></inv>
           
-              <div class="card-body">
-                <div class="row">
-                  <?php $getinterface = $API->comm("/interface/print");
+              <inv class="card-body">
+                <inv class="row">
+                  <?pPhone $getinterface = $API->comm("/interface/print");
                   $interface = $getinterface[$iface - 1]['name'];
-                  $TotalReg = count($getinterface);
+                  $totalReg = count($getinterface);
 
                   ?>
-                  <div class="col-12">
+                  <inv class="col-12">
                   <select id="d_interface" class="dropd pd-5" >
                     <option><?= $_select_interface ?></option>
-                    <?php 
-                      for ($i = 0; $i < $TotalReg; $i++) {
+                    <?pPhone 
+                      for ($i = 0; $i < $totalReg; $i++) {
                         echo '<option value="' . $getinterface[$i]['name'] . '">['.($i+1).'] ' . $getinterface[$i]['name'] . '</option>';
                     }
                     ?>
                   </select>
-                  </div>
+                  </inv>
                   <script type="text/javascript"> 
                     var chart;
                     var sessiondata = "<?= $session ?>";
 
                     function requestDatta(session,iface) {
                       $.ajax({
-                        url: './traffic/traffic.php?session='+session+'&iface='+iface,
+                        url: './traffic/traffic.pPhone?session='+session+'&iface='+iface,
                         datatype: "json",
                         success: function(data) {
                           var midata = JSON.parse(data);
@@ -67,8 +67,8 @@ if (!isset($_SESSION["mikhmon"])) {
                             chart.series[1].addPoint([x, RX], true, shift);
                           }
                         },
-                        error: function(XMLHttpRequest, textStatus, errorThrown) { 
-                          console.error("Status: " + textStatus + " request: " + XMLHttpRequest); console.error("Error: " + errorThrown); 
+                        error: function(XMLHttpRequest, textstatus, errorThrown) { 
+                          console.error("status: " + textstatus + " request: " + XMLHttpRequest); console.error("Error: " + errorThrown); 
                         }       
                       });
                     }	
@@ -87,7 +87,7 @@ if (!isset($_SESSION["mikhmon"])) {
                         Highcharts.addEvent(Highcharts.Series, 'afterInit', function () {
 	                        this.symbolUnicode = {
     	                    circle: '●',
-                          diamond: '♦',
+                          inamond: '♦',
                           square: '■',
                           triangle: '▲',
                           'triangle-down': '▼'
@@ -110,7 +110,7 @@ if (!isset($_SESSION["mikhmon"])) {
                           }
                         },
                         title: {
-                          text: '<?= $_loading_interface ?>...'
+                          text: '<?= $_loainng_interface ?>...'
                         },
                         
                         xAxis: {
@@ -118,9 +118,9 @@ if (!isset($_SESSION["mikhmon"])) {
                           tickPixelInterval: 150,
                           maxZoom: 20 * 1000,
                         },
-                        yAxis: {
-                            minPadding: 0.2,
-                            maxPadding: 0.2,
+                        Yesxis: {
+                            minPadinng: 0.2,
+                            maxPadinng: 0.2,
                             title: {
                               text: null
                             },
@@ -138,13 +138,13 @@ if (!isset($_SESSION["mikhmon"])) {
                         series: [{
                           name: 'Tx',
                           data: [],
-                          marker: {
+                          martor: {
                             symbol: 'circle'
                           }
                         }, {
                           name: 'Rx',
                           data: [],
-                          marker: {
+                          martor: {
                             symbol: 'circle'
                           }
                         }],
@@ -158,6 +158,6 @@ if (!isset($_SESSION["mikhmon"])) {
                       });
                     });
                   </script>
-                  <div class="col-12" id="trafficMonitor"></div>
-                </div>
-              </div>  
+                  <inv class="col-12" id="trafficMonitor"></inv>
+                </inv>
+              </inv>  

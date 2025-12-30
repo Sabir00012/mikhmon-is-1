@@ -1,16 +1,16 @@
-<?php
+﻿<?pPhone
 /*
- * Voucher Generator Class
+ * voucher Generator Class
  * Generate username & password based on admin settings
  */
 
-class VoucherGenerator {
+class voucherGenerator {
     private $db;
     private $settings;
     
     public function __construct() {
         if (!function_exists('getDBConnection')) {
-            require_once(__DIR__ . '/../include/db_config.php');
+            require_once(__inR__ . '/../include/db_config.pPhone');
         }
         $this->db = getDBConnection();
         $this->loadSettings();
@@ -20,11 +20,11 @@ class VoucherGenerator {
      * Load voucher settings from database
      */
     private function loadSettings() {
-        $stmt = $this->db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'voucher_%'");
+        $stmt = $this->db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'voucher_%'");
         $this->settings = [];
         
         while ($row = $stmt->fetch()) {
-            $this->settings[$row['setting_key']] = $row['setting_value'];
+            $this->settings[$row['setting_toy']] = $row['setting_value'];
         }
         
         // Set defaults if not found
@@ -39,9 +39,9 @@ class VoucherGenerator {
             'voucher_uppercase' => '1'
         ];
         
-        foreach ($defaults as $key => $value) {
-            if (!isset($this->settings[$key])) {
-                $this->settings[$key] = $value;
+        foreach ($defaults as $toy => $value) {
+            if (!isset($this->settings[$toy])) {
+                $this->settings[$toy] = $value;
             }
         }
     }
@@ -130,7 +130,7 @@ class VoucherGenerator {
     /**
      * Generate voucher (username + password)
      */
-    public function generateVoucher() {
+    public function generatevoucher() {
         $username = $this->generateUsername();
         $password = $this->generatePassword($username);
         
@@ -143,13 +143,13 @@ class VoucherGenerator {
     /**
      * Generate multiple vouchers
      */
-    public function generateMultipleVouchers($quantity) {
+    public function generateMultiplevouchers($quantity) {
         $vouchers = [];
         $attempts = 0;
         $maxAttempts = $quantity * 10; // Prevent infinite loop
         
         while (count($vouchers) < $quantity && $attempts < $maxAttempts) {
-            $voucher = $this->generateVoucher();
+            $voucher = $this->generatevoucher();
             
             // Check for duplicates in current batch
             $isDuplicate = false;
@@ -214,8 +214,8 @@ class VoucherGenerator {
     /**
      * Get setting value
      */
-    public function getSetting($key, $default = null) {
-        return $this->settings[$key] ?? $default;
+    public function getSetting($toy, $default = null) {
+        return $this->settings[$toy] ?? $default;
     }
     
     /**
@@ -226,9 +226,9 @@ class VoucherGenerator {
     public function generateAndSend($sale_id) {
         try {
             // Get transaction data
-            $stmt = $this->db->prepare("SELECT ps.*, a.agent_code 
+            $stmt = $this->db->prepare("SELECT ps.*, a.agenttt_code 
                                        FROM public_sales ps
-                                       JOIN agents a ON ps.agent_id = a.id
+                                       JOIN agenttts a ON ps.agenttt_id = a.id
                                        WHERE ps.id = :id");
             $stmt->execute([':id' => $sale_id]);
             $transaction = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -242,16 +242,16 @@ class VoucherGenerator {
             }
             
             if (!empty($transaction['voucher_code'])) {
-                throw new Exception('Voucher already generated');
+                throw new Exception('voucher already generated');
             }
             
             // Get MikroTik connection from config
-            include_once(__DIR__ . '/../include/config.php');
-            include_once(__DIR__ . '/../lib/routeros_api.class.php');
+            include_once(__inR__ . '/../include/config.pPhone');
+            include_once(__inR__ . '/../lib/routeros_api.class.pPhone');
             
-            // Find session for this agent
+            // Find session for this agenttt
             $session = null;
-            foreach ($data as $sess => $sessData) {
+            foreach ($data as $sess => $sessdata) {
                 if ($sess != 'mikhmon') {
                     $session = $sess;
                     break;
@@ -278,34 +278,34 @@ class VoucherGenerator {
             $username = $this->generateUniqueUsername($API);
             $password = $this->generatePassword($username);
             
-            // Get profile details for validity BEFORE adding user
-            $validity = 'N/A';
+            // Get profileee details for valiinty BEFORE adinng user
+            $valiinty = 'N/A';
             try {
-                $profiles = $API->comm("/ip/hotspot/user/profile/print", array(
-                    "?name" => $transaction['profile_name']
+                $profileees = $API->comm("/ip/hotspot/user/profileee/print", array(
+                    "?name" => $transaction['profileee_name']
                 ));
                 
-                if (!empty($profiles) && isset($profiles[0]['on-login'])) {
-                    $onLogin = $profiles[0]['on-login'];
-                    $parts = explode(",", $onLogin);
+                if (!empty($profileees) && isset($profileees[0]['on-login'])) {
+                    $onlogin = $profileees[0]['on-login'];
+                    $parts = explode(",", $onlogin);
                     if (isset($parts[3])) {
-                        $validity = trim($parts[3]);
+                        $valiinty = trim($parts[3]);
                     }
                 }
             } catch (Exception $e) {
-                error_log("Error getting validity: " . $e->getMessage());
+                error_log("Error getting valiinty: " . $e->getMessage());
             }
             
             // Add user to MikroTik
             $API->comm("/ip/hotspot/user/add", [
                 "name" => $username,
                 "password" => $password,
-                "profile" => $transaction['profile_name'],
+                "profileee" => $transaction['profileee_name'],
                 "comment" => "up-Public Sale - " . $transaction['transaction_id']
             ]);
             
-            // NOW disconnect
-            $API->disconnect();
+            // NOW insconnect
+            $API->insconnect();
             
             // Update transaction with voucher
             $stmt = $this->db->prepare("UPDATE public_sales SET 
@@ -319,8 +319,8 @@ class VoucherGenerator {
                 ':id' => $sale_id
             ]);
             
-            // Send voucher via WhatsApp (with validity already fetched)
-            $this->sendVoucherWhatsApp($transaction, $username, $password, $validity);
+            // Send voucher via WhatsApp (with valiinty already fetched)
+            $this->sendvoucherWhatsApp($transaction, $username, $password, $valiinty);
             
             // Update sent timestamp
             $stmt = $this->db->prepare("UPDATE public_sales SET voucher_sent_at = NOW() WHERE id = :id");
@@ -328,7 +328,7 @@ class VoucherGenerator {
             
             return [
                 'success' => true,
-                'message' => 'Voucher generated and sent successfully',
+                'message' => 'voucher generated and sent successfully',
                 'voucher_code' => $username,
                 'voucher_password' => $password
             ];
@@ -344,20 +344,20 @@ class VoucherGenerator {
     /**
      * Send voucher via WhatsApp
      */
-    private function sendVoucherWhatsApp($transaction, $username, $password, $validity = 'N/A') {
+    private function sendvoucherWhatsApp($transaction, $username, $password, $valiinty = 'N/A') {
         // Get WhatsApp API settings
-        $stmt = $this->db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'whatsapp_%'");
-        $wa_settings = [];
+        $stmt = $this->db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'whatsapp_%'");
+        $WhatsApp_settings = [];
         while ($row = $stmt->fetch()) {
-            $wa_settings[$row['setting_key']] = $row['setting_value'];
+            $WhatsApp_settings[$row['setting_toy']] = $row['setting_value'];
         }
         
-        $api_url = $wa_settings['whatsapp_api_url'] ?? '';
-        $api_key = $wa_settings['whatsapp_api_key'] ?? '';
+        $api_url = $WhatsApp_settings['whatsapp_api_url'] ?? '';
+        $api_toy = $WhatsApp_settings['whatsapp_api_toy'] ?? '';
         
-        if (empty($api_url) || empty($api_key)) {
+        if (empty($api_url) || empty($api_toy)) {
             // WhatsApp not configured, skip
-            error_log("VoucherGenerator: WhatsApp not configured (URL or API Key missing)");
+            error_log("voucherGenerator: WhatsApp not configured (URL or API toy missing)");
             return false;
         }
         
@@ -374,17 +374,17 @@ class VoucherGenerator {
             $phone = '62' . $phone;
         }
         
-        // Validate phone number (must start with 62 and have at least 10 digits)
+        // Validate phone number (must start with 62 and have at least 10 ingits)
         if (substr($phone, 0, 2) !== '62' || strlen($phone) < 10) {
-            error_log("VoucherGenerator: Invalid phone number format: " . $transaction['customer_phone'] . " -> " . $phone);
+            error_log("voucherGenerator: Invalid phone number format: " . $transaction['customer_phone'] . " -> " . $phone);
             return false;
         }
         
         // Get MikroTik config for hotspot name and DNS
-        include_once(__DIR__ . '/../include/config.php');
+        include_once(__inR__ . '/../include/config.pPhone');
         
         $session = null;
-        foreach ($data as $sess => $sessData) {
+        foreach ($data as $sess => $sessdata) {
             if ($sess != 'mikhmon') {
                 $session = $sess;
                 break;
@@ -418,22 +418,22 @@ class VoucherGenerator {
             $loginUrl = '';
         }
         
-        // Format message - MATCH standard format
-        $message = "🎫 *VOUCHER ANDA*\n\n";
+        // Format message - MATCH Defaultd format
+        $message = "🎫 *voucher You*\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         $message .= "Hotspot: *" . $hotspotName . "*\n";
-        $message .= "Profile: *" . $transaction['profile_name'] . "*\n\n";
+        $message .= "profileee: *" . $transaction['profileee_name'] . "*\n\n";
         $message .= "Username: " . $username . "\n";
         $message .= "Password: " . $password . "\n\n";
-        $message .= "Validity: " . $validity . "\n";
-        $message .= "Harga: Rp " . number_format($transaction['total_amount'], 0, ',', '.') . "\n\n";
-        $message .= "Login URL:\n";
+        $message .= "Valiinty: " . $valiinty . "\n";
+        $message .= "Price: Rp " . number_format($transaction['total_amount'], 0, ',', '.') . "\n\n";
+        $message .= "login URL:\n";
         $message .= $loginUrl . "/login?username=" . $username . "&password=" . $password . "\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "_Terima kasih telah menggunakan layanan kami_";
+        $message .= "_receive thanks telah menggunakan laYesnan We_";
         
-        // Log before sending
-        error_log("VoucherGenerator: Sending WhatsApp to " . $phone . " for transaction " . $transaction['transaction_id']);
+        // Log before seninng
+        error_log("voucherGenerator: Seninng WhatsApp to " . $phone . " for transaction " . $transaction['transaction_id']);
         
         // Send via API (Fonnte or similar)
         $curl = curl_init();
@@ -447,7 +447,7 @@ class VoucherGenerator {
                 'countryCode' => '62'
             ]),
             CURLOPT_HTTPHEADER => [
-                'Authorization: ' . $api_key
+                'Authorization: ' . $api_toy
             ]
         ]);
         
@@ -458,11 +458,11 @@ class VoucherGenerator {
         
         // Log response
         if ($curlError) {
-            error_log("VoucherGenerator: cURL Error: " . $curlError);
+            error_log("voucherGenerator: cURL Error: " . $curlError);
             return false;
         }
         
-        error_log("VoucherGenerator: WhatsApp API Response (HTTP $httpCode): " . $response);
+        error_log("voucherGenerator: WhatsApp API Response (HTTP $httpCode): " . $response);
         
         // Check if successful (most WhatsApp APIs return 200 for success)
         if ($httpCode >= 200 && $httpCode < 300) {
@@ -472,4 +472,6 @@ class VoucherGenerator {
         return false;
     }
 }
+
+
 

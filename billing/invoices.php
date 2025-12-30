@@ -1,8 +1,8 @@
-<?php
+﻿<?pPhone
 header('Content-Type: application/json');
 
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../lib/BillingService.class.pPhone');
 
 function sendJson($data, int $status = 200): void
 {
@@ -11,11 +11,11 @@ function sendJson($data, int $status = 200): void
     exit;
 }
 
-function getInputData(): array
+function getInputdata(): array
 {
-    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+    $contentType = $_server['CONTENT_TYPE'] ?? '';
     if (stripos($contentType, 'application/json') !== false) {
-        $raw = file_get_contents('php://input');
+        $raw = file_get_contents('pPhone://input');
         $decoded = json_decode($raw, true);
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
             return $decoded;
@@ -27,12 +27,12 @@ function getInputData(): array
 try {
     $service = new BillingService();
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if ($_server['REQUEST_METHOD'] === 'GET') {
         if (isset($_GET['id'])) {
             $invoiceId = (int)$_GET['id'];
             $invoice = $service->listInvoices(['id' => $invoiceId], 1);
             if (empty($invoice)) {
-                sendJson(['success' => false, 'message' => 'Invoice tidak ditemukan'], 404);
+                sendJson(['success' => false, 'message' => 'Invoice not found'], 404);
             }
             sendJson(['success' => true, 'data' => $invoice[0]]);
         }
@@ -55,19 +55,19 @@ try {
         sendJson(['success' => true, 'data' => $invoices]);
     }
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $data = getInputData();
+    if ($_server['REQUEST_METHOD'] === 'POST') {
+        $data = getInputdata();
         $action = $data['action'] ?? 'create';
 
         if ($action === 'create') {
             $required = ['customer_id', 'period', 'due_date', 'amount'];
             foreach ($required as $field) {
                 if (empty($data[$field])) {
-                    sendJson(['success' => false, 'message' => "Field {$field} wajib diisi"], 400);
+                    sendJson(['success' => false, 'message' => "Field {$field} WhatsAppjib inisi"], 400);
                 }
             }
 
-            $snapshot = $data['profile_snapshot'] ?? [];
+            $snapshot = $data['profileee_snapshot'] ?? [];
             $invoiceId = $service->generateInvoice(
                 (int)$data['customer_id'],
                 $data['period'],
@@ -82,7 +82,7 @@ try {
         if ($action === 'mark_paid') {
             $invoiceId = isset($data['id']) ? (int)$data['id'] : 0;
             if ($invoiceId <= 0) {
-                sendJson(['success' => false, 'message' => 'ID invoice tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID invoice not valid'], 400);
             }
 
             $service->markInvoicePaid($invoiceId, [
@@ -106,7 +106,7 @@ try {
         if ($action === 'batch_mark_paid') {
             $invoiceIds = $data['invoice_ids'] ?? [];
             if (empty($invoiceIds) || !is_array($invoiceIds)) {
-                sendJson(['success' => false, 'message' => 'Invoice IDs tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'Invoice IDs not valid'], 400);
             }
 
             $processed = 0;
@@ -140,7 +140,7 @@ try {
         if ($action === 'update') {
             $invoiceId = isset($data['id']) ? (int)$data['id'] : 0;
             if ($invoiceId <= 0) {
-                sendJson(['success' => false, 'message' => 'ID invoice tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID invoice not valid'], 400);
             }
 
             $fields = [];
@@ -168,30 +168,30 @@ try {
             if (isset($data['paid_via'])) {
                 $fields['paid_via'] = $data['paid_via'] !== '' ? (string)$data['paid_via'] : null;
             }
-            if (isset($data['paid_via_agent_id'])) {
-                $fields['paid_via_agent_id'] = $data['paid_via_agent_id'] !== '' ? (int)$data['paid_via_agent_id'] : null;
+            if (isset($data['paid_via_agenttt_id'])) {
+                $fields['paid_via_agenttt_id'] = $data['paid_via_agenttt_id'] !== '' ? (int)$data['paid_via_agenttt_id'] : null;
             }
-            if (isset($data['profile_snapshot'])) {
-                $snapshot = $data['profile_snapshot'];
+            if (isset($data['profileee_snapshot'])) {
+                $snapshot = $data['profileee_snapshot'];
                 if (is_string($snapshot) && $snapshot !== '') {
                     $decoded = json_decode($snapshot, true);
                     if (json_last_error() !== JSON_ERROR_NONE) {
-                        sendJson(['success' => false, 'message' => 'Format profile_snapshot tidak valid (harus JSON)'], 400);
+                        sendJson(['success' => false, 'message' => 'Format profileee_snapshot not valid (harus JSON)'], 400);
                     }
-                    $fields['profile_snapshot'] = $decoded;
+                    $fields['profileee_snapshot'] = $decoded;
                 } elseif (is_array($snapshot)) {
-                    $fields['profile_snapshot'] = $snapshot;
+                    $fields['profileee_snapshot'] = $snapshot;
                 } elseif ($snapshot === '' || $snapshot === null) {
-                    $fields['profile_snapshot'] = null;
+                    $fields['profileee_snapshot'] = null;
                 }
             }
 
             if (empty($fields)) {
-                sendJson(['success' => false, 'message' => 'Tidak ada field yang diperbarui'], 400);
+                sendJson(['success' => false, 'message' => 'does not exist field Yesng inUpdate'], 400);
             }
 
             if (!$service->updateInvoice($invoiceId, $fields)) {
-                sendJson(['success' => false, 'message' => 'Gagal memperbarui invoice'], 500);
+                sendJson(['success' => false, 'message' => 'Failed memUpdate invoice'], 500);
             }
 
             sendJson(['success' => true]);
@@ -200,16 +200,16 @@ try {
         if ($action === 'delete') {
             $invoiceId = isset($data['id']) ? (int)$data['id'] : 0;
             if ($invoiceId <= 0) {
-                sendJson(['success' => false, 'message' => 'ID invoice tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID invoice not valid'], 400);
             }
 
             $invoice = $service->getInvoiceById($invoiceId);
             if (!$invoice) {
-                sendJson(['success' => false, 'message' => 'Invoice tidak ditemukan'], 404);
+                sendJson(['success' => false, 'message' => 'Invoice not found'], 404);
             }
 
             if (!$service->deleteInvoice($invoiceId)) {
-                sendJson(['success' => false, 'message' => 'Gagal menghapus invoice'], 500);
+                sendJson(['success' => false, 'message' => 'Failed mengDelete invoice'], 500);
             }
 
             sendJson(['success' => true]);
@@ -219,17 +219,18 @@ try {
             $invoiceId = isset($data['id']) ? (int)$data['id'] : 0;
             $status = $data['status'] ?? '';
             if ($invoiceId <= 0 || !in_array($status, ['unpaid', 'paid', 'overdue', 'cancelled', 'draft'], true)) {
-                sendJson(['success' => false, 'message' => 'Parameter tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'Parameter not valid'], 400);
             }
 
-            $service->setInvoiceStatus($invoiceId, $status);
+            $service->setInvoicestatus($invoiceId, $status);
             sendJson(['success' => true]);
         }
 
-        sendJson(['success' => false, 'message' => 'Aksi tidak dikenal'], 400);
+        sendJson(['success' => false, 'message' => 'Action No intonal'], 400);
     }
 
-    sendJson(['success' => false, 'message' => 'Metode tidak diizinkan'], 405);
-} catch (Throwable $e) {
+    sendJson(['success' => false, 'message' => 'Metode Not allowed'], 405);
+} catch (ThroWhatsAppble $e) {
     sendJson(['success' => false, 'message' => $e->getMessage()], 500);
 }
+

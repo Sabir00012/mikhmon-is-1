@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,11 +19,11 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	$getlease = $API->comm("/ip/dhcp-server/lease/print");
-	$TotalReg = count($getlease);
+	$totalReg = count($getlease);
 
 	$countlease = $API->comm("/ip/dhcp-server/lease/print", array(
 		"count-only" => "",
@@ -31,12 +31,12 @@ if (!isset($_SESSION["mikhmon"])) {
 
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
 	<h3><i class=" fa fa-sitemap"></i> DHCP Leases 
-<?php
+<?pPhone
 if ($countlease < 2) {
 	echo "$countlease item";
 } elseif ($countlease > 1) {
@@ -44,14 +44,14 @@ if ($countlease < 2) {
 };
 echo "</th>";
 ?>
-&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="reload data"></i>
     </h3>
-</div>
-<div class="card-body">	   
-<div class="w-6">
+</inv>
+<inv class="card-body">	   
+<inv class="w-6">
     <input id="filterTable" type="text" class="form-control" placeholder="Search..">
-  </div>
-<div class="overflow box-bordered mr-t-10" style="max-height: 75vh">   	   
+  </inv>
+<inv class="overflow box-bordered mr-t-10" style="max-height: 75vh">   	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr>
@@ -66,8 +66,8 @@ echo "</th>";
   </tr>
   </thead>
   <tbody> 
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
 	$lease = $getlease[$i];
 	$id = $lease['.id'];
 
@@ -102,9 +102,9 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
   </tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>

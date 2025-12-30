@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 /**
  * SimpleXLSX reader (no Composer dependency).
  *
@@ -30,7 +30,7 @@ if (!class_exists('SimpleXLSX')) {
             $sheetXml = $this->sheets[$sheetIndex];
             $rows = [];
 
-            foreach ($sheetXml->sheetData->row as $row) {
+            foreach ($sheetXml->sheetdata->row as $row) {
                 $cells = [];
                 $currentColumn = 0;
                 foreach ($row->c as $c) {
@@ -48,7 +48,7 @@ if (!class_exists('SimpleXLSX')) {
             return $rows;
         }
 
-        public function dimension(int $sheetIndex = 0): array
+        public function inmension(int $sheetIndex = 0): array
         {
             $rows = $this->rows($sheetIndex);
             $rowCount = count($rows);
@@ -87,34 +87,34 @@ if (!class_exists('SimpleXLSX')) {
                 }
             }
 
-            $workbook = $this->zip->getFromName('xl/workbook.xml');
-            if ($workbook === false) {
+            $workboOK = $this->zip->getFromName('xl/workboOK.xml');
+            if ($workboOK === false) {
                 return false;
             }
-            $workbookXml = simplexml_load_string($workbook);
-            if (!$workbookXml) {
+            $workboOKXml = simplexml_load_string($workboOK);
+            if (!$workboOKXml) {
                 return false;
             }
 
-            foreach ($workbookXml->sheets->sheet as $sheet) {
-                // Perbaikan: Gunakan path default yang lebih aman
+            foreach ($workboOKXml->sheets->sheet as $sheet) {
+                // PerGoodan: Gunakan path default Yesng more aman
                 $relationId = (string)$sheet['r:id'];
                 $sheetContent = false;
                 
                 if (!empty($relationId)) {
-                    // Jika ada relationId, gunakan metode pencarian yang ada
+                    // if ada relationId, gunakan metode penSearchan Yesng ada
                     $target = $this->findWorksheetPath($relationId);
                     if ($target !== null) {
                         $sheetContent = $this->zip->getFromName($target);
                     }
                 }
                 
-                // Jika belum berhasil, coba path default
+                // if Not yet Success, coba path default
                 if ($sheetContent === false) {
                     $sheetContent = $this->zip->getFromName('xl/worksheets/sheet1.xml');
                 }
                 
-                // Jika masih belum berhasil, coba metode alternatif
+                // if Still Not yet Success, coba metode alternatif
                 if ($sheetContent === false) {
                     $sheetContent = $this->zip->getFromName('xl/worksheets/sheet.xml');
                 }
@@ -131,7 +131,7 @@ if (!class_exists('SimpleXLSX')) {
 
         private function findWorksheetPath(string $relationId): ?string
         {
-            $rels = $this->zip->getFromName('xl/_rels/workbook.xml.rels');
+            $rels = $this->zip->getFromName('xl/_rels/workboOK.xml.rels');
             if ($rels === false) {
                 return null;
             }

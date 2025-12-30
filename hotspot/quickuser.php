@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -20,7 +20,7 @@ session_start();
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 // time zone
@@ -32,17 +32,17 @@ $session = $_GET['session'];
 $quickprint = $_GET['quickprint'];
 $qty = 1;
 // lang
-include('../include/lang.php');
-include('../lang/'.$langid.'.php');
+include('../include/lang.pPhone');
+include('../lang/'.$langid.'.pPhone');
 // quick bt
-include('../include/quickbt.php');
+include('../include/quickbt.pPhone');
 // load config
-include('../include/config.php');
-include('../include/readcfg.php');
+include('../include/config.pPhone');
+include('../include/readcfg.pPhone');
 
 // routeros api
-include_once('../lib/routeros_api.class.php');
-include_once('../lib/formatbytesbites.php');
+include_once('../lib/routeros_api.class.pPhone');
+include_once('../lib/formatbytesbites.pPhone');
 $API = new RouterosAPI();
 $API->debug = false;
 $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -58,7 +58,7 @@ $getquickprint = $API->comm("/system/script/print", array("?name" => "$quickprin
   $userl = $quickprintsource[4];
   $prefix = $quickprintsource[5];
   $char = $quickprintsource[6];
-  $profile = $quickprintsource[7];
+  $profileee = $quickprintsource[7];
   $timelimit = $quickprintsource[8];
   $datalimit = $quickprintsource[9];
   $comment = $quickprintsource[10];
@@ -116,7 +116,7 @@ $getquickprint = $API->comm("/system/script/print", array("?name" => "$quickprin
 					"server" => "$server",
 					"name" => "$u[$i]",
 					"password" => "$p[$i]",
-					"profile" => "$profile",
+					"profileee" => "$profileee",
 					"limit-uptime" => "$timelimit",
 					"limit-bytes-total" => "$datalimit",
 					"comment" => "$commt",
@@ -188,7 +188,7 @@ $getquickprint = $API->comm("/system/script/print", array("?name" => "$quickprin
 					"server" => "$server",
 					"name" => "$u[$i]",
 					"password" => "$u[$i]",
-					"profile" => "$profile",
+					"profileee" => "$profileee",
 					"limit-uptime" => "$timelimit",
 					"limit-bytes-total" => "$datalimit",
 					"comment" => "$commt",
@@ -203,7 +203,7 @@ $getquickprint = $API->comm("/system/script/print", array("?name" => "$quickprin
           $uid = $userdetails['.id'];
           $uname = $userdetails['name'];
           $upass = $userdetails['password'];
-          $uprofile = $userdetails['profile'];
+          $uprofileee = $userdetails['profileee'];
 					$uuptime = formatDTM($userdetails['uptime']);
 					$utimelimit = $userdetails['limit-uptime'];
           $udatalimit = $userdetails['limit-bytes-total'];
@@ -226,30 +226,30 @@ $getquickprint = $API->comm("/system/script/print", array("?name" => "$quickprin
 	$qrcode = 'https://chart.googleapis.com/chart?cht=qr&chs=100x100&chld=L|0&chl=' . $chl . '&choe=utf-8';
 	//$qrcode = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='.$chl;
 
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if ($currency == in_array($currency, $Checkindo['indo'])) {
   $pricebt = $currency . " " . number_format($price, 0, ",", ".");
   if (substr($getvalid, -1) == "d") {
-    $validity = substr($getvalid, 0, -1) . "Hari";
+    $valiinty = substr($getvalid, 0, -1) . "days";
   } else if (substr($getvalid, -1) == "h") {
-    $validity = substr($getvalid, 0, -1) . "Jam";
+    $valiinty = substr($getvalid, 0, -1) . "Hour";
   }
   if (substr($utimelimit, -1) == "d" & strlen($utimelimit) > 3) {
-    $timelimit = ((substr($utimelimit, 0, -1) * 7) + substr($utimelimit, 2, 1)) . "Hari";
+    $timelimit = ((substr($utimelimit, 0, -1) * 7) + substr($utimelimit, 2, 1)) . "days";
   } else if (substr($utimelimit, -1) == "d") {
-    $timelimit = substr($utimelimit, 0, -1) . "Hari";
+    $timelimit = substr($utimelimit, 0, -1) . "days";
   } else if (substr($utimelimit, -1) == "h") {
-    $timelimit = substr($utimelimit, 0, -1) . "Jam";
+    $timelimit = substr($utimelimit, 0, -1) . "Hour";
   } else if (substr($utimelimit, -1) == "w") {
-    $timelimit = (substr($utimelimit, 0, -1) * 7) . "Hari";
+    $timelimit = (substr($utimelimit, 0, -1) * 7) . "days";
   }
 
   } else {
     $pricebt = $currency . " " . number_format($price);
     $timelimit = $utimelimit;
-    $validity = $getvalid;
+    $valiinty = $getvalid;
   }
 	if($qrbt == "enable"){$qr = "yes";}	
-	include('../voucher/printbt.php');
+	include('../voucher/printbt.pPhone');
 ?>
 
 <script>
@@ -259,10 +259,11 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
 					sendToQuickPrinterChrome();
   			} else if (w > 800) {
 
-					window.open('./voucher/print.php?user=<?= $usermode ?>-<?= $uname ?>&qr=<?= $qr ?>&session=<?= $session ?>','_blank','width=310,height=450').print();
+					window.open('./voucher/print.pPhone?user=<?= $usermode ?>-<?= $uname ?>&qr=<?= $qr ?>&session=<?= $session ?>','_blank','width=310,height=450').print();
 					//window.location.href="./?hotspot-user=<?= $u[1] ?>&session=<?= $session ?>";
   			}
     //sendToQuickPrinterChrome();
 });
 </script>
-<?php } ?>
+<?pPhone } ?>
+

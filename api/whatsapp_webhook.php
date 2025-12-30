@@ -1,70 +1,70 @@
-<?php
+﻿<?pPhone
 /*
- * WhatsApp Webhook Handler for MikhMon
+ * WhatsApp WebhoOK Handler for MikhMon
  * Handle incoming WhatsApp messages for voucher purchase
  */
 
 session_start();
 error_reporting(E_ALL);
-ini_set('display_errors', 0);
+ini_set('insplay_errors', 0);
 ini_set('log_errors', 1);
 
 // Load required files
-include('../include/config.php');
-include('../include/whatsapp_config.php');
-include('../lib/routeros_api.class.php');
-include('../lib/formatbytesbites.php');
+include('../include/config.pPhone');
+include('../include/whatsapp_config.pPhone');
+include('../lib/routeros_api.class.pPhone');
+include('../lib/formatbytesbites.pPhone');
 
 // Load database config if available (for admin check)
-if (file_exists('../include/db_config.php')) {
-    include('../include/db_config.php');
+if (file_exists('../include/db_config.pPhone')) {
+    include('../include/db_config.pPhone');
 }
 
 // Load WiFi commands module
-if (file_exists(__DIR__ . '/whatsapp_wifi_commands.php')) {
-    include_once(__DIR__ . '/whatsapp_wifi_commands.php');
+if (file_exists(__inR__ . '/whatsapp_wifi_commands.pPhone')) {
+    include_once(__inR__ . '/whatsapp_wifi_commands.pPhone');
 }
 
-// IMPORTANT: Save session config before overwriting $data
-// $data from config.php contains MikroTik session configuration
+// importtTANT: Save session config before overwriting $data
+// $data from config.pPhone contains MikroTik session configuration
 if (!isset($data) || !is_array($data)) {
     // Log error if config not loaded
-    error_log("WhatsApp Webhook: config.php tidak ter-load dengan benar");
+    error_log("WhatsApp WebhoOK: config.pPhone No ter-load with benar");
 }
 $sessionConfig = isset($data) ? $data : array(); // Save session config to separate variable
 
-// Get webhook data
-$input = file_get_contents('php://input');
-$webhookData = json_decode($input, true);
+// Get webhoOK data
+$input = file_get_contents('pPhone://input');
+$webhoOKdata = json_decode($input, true);
 
-// Log incoming webhook
-logWebhook($input);
+// Log incoming webhoOK
+logWebhoOK($input);
 
-// Process webhook based on gateway
-$gateway = WHATSAPP_GATEWAY;
+// Process webhoOK based on gateWhatsAppy
+$gateWhatsAppy = WHATSAPP_GATEWhatsAppY;
 
-switch ($gateway) {
+switch ($gateWhatsAppy) {
     case 'fonnte':
-        processWebhookFonnte($webhookData);
+        processWebhoOKFonnte($webhoOKdata);
         break;
-    case 'wablas':
-        processWebhookWablas($webhookData);
+    case 'WhatsAppblas':
+        processWebhoOKWhatsAppblas($webhoOKdata);
         break;
-    case 'woowa':
-        processWebhookWoowa($webhookData);
+    case 'wooWhatsApp':
+        processWebhoOKWooWhatsApp($webhoOKdata);
         break;
-    case 'mpwa':
-        processWebhookMPWA($webhookData);
+    case 'mpWhatsApp':
+        processWebhoOKMPWhatsApp($webhoOKdata);
         break;
     default:
-        processWebhookCustom($webhookData);
+        processWebhoOKCustom($webhoOKdata);
         break;
 }
 
 /**
- * Process Fonnte webhook
+ * Process Fonnte webhoOK
  */
-function processWebhookFonnte($data) {
+function processWebhoOKFonnte($data) {
     if (!isset($data['message']) || !isset($data['sender'])) {
         return;
     }
@@ -76,9 +76,9 @@ function processWebhookFonnte($data) {
 }
 
 /**
- * Process Wablas webhook
+ * Process WhatsAppblas webhoOK
  */
-function processWebhookWablas($data) {
+function processWebhoOKWhatsAppblas($data) {
     if (!isset($data['message']) || !isset($data['phone'])) {
         return;
     }
@@ -90,9 +90,9 @@ function processWebhookWablas($data) {
 }
 
 /**
- * Process WooWA webhook
+ * Process WooWhatsApp webhoOK
  */
-function processWebhookWoowa($data) {
+function processWebhoOKWooWhatsApp($data) {
     if (!isset($data['message']) || !isset($data['from'])) {
         return;
     }
@@ -104,10 +104,10 @@ function processWebhookWoowa($data) {
 }
 
 /**
- * Process MPWA webhook
+ * Process MPWhatsApp webhoOK
  */
-function processWebhookMPWA($data) {
-    // MPWA webhook format: sender, message, device
+function processWebhoOKMPWhatsApp($data) {
+    // MPWhatsApp webhoOK format: sender, message, device
     if (!isset($data['message']) || !isset($data['sender'])) {
         return;
     }
@@ -119,10 +119,10 @@ function processWebhookMPWA($data) {
 }
 
 /**
- * Process Custom webhook
+ * Process Custom webhoOK
  */
-function processWebhookCustom($data) {
-    // Sesuaikan dengan format webhook gateway Anda
+function processWebhoOKCustom($data) {
+    // Sesuaikan with format webhoOK gateWhatsAppy You
     if (!isset($data['message']) || !isset($data['phone'])) {
         return;
     }
@@ -146,18 +146,18 @@ function loadPaymentSettings() {
     $paymentSettings = [
         'bank_name' => 'BCA',
         'account_number' => '1234567890',
-        'account_name' => 'Nama Pemilik',
-        'wa_confirm' => '08123456789'
+        'account_name' => 'Name Pemilik',
+        'WhatsApp_confirm' => '08123456789'
     ];
     
     if (function_exists('getDBConnection')) {
         try {
             $db = getDBConnection();
             if ($db) {
-                $stmt = $db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'payment_%'");
+                $stmt = $db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'payment_%'");
                 while ($row = $stmt->fetch()) {
-                    $key = str_replace('payment_', '', $row['setting_key']);
-                    switch ($key) {
+                    $toy = str_replace('payment_', '', $row['setting_toy']);
+                    switch ($toy) {
                         case 'bank_name':
                             $paymentSettings['bank_name'] = $row['setting_value'];
                             break;
@@ -167,25 +167,25 @@ function loadPaymentSettings() {
                         case 'account_name':
                             $paymentSettings['account_name'] = $row['setting_value'];
                             break;
-                        case 'wa_confirm':
-                            $paymentSettings['wa_confirm'] = $row['setting_value'];
+                        case 'WhatsApp_confirm':
+                            $paymentSettings['WhatsApp_confirm'] = $row['setting_value'];
                             break;
                     }
                     
-                    // Also handle full key names (backward compatibility)
-                    if ($row['setting_key'] == 'payment_bank_name') {
+                    // Also handle full toy names (backWhatsApprd compatibility)
+                    if ($row['setting_toy'] == 'payment_bank_name') {
                         $paymentSettings['bank_name'] = $row['setting_value'];
-                    } elseif ($row['setting_key'] == 'payment_account_number') {
+                    } elseif ($row['setting_toy'] == 'payment_account_number') {
                         $paymentSettings['account_number'] = $row['setting_value'];
-                    } elseif ($row['setting_key'] == 'payment_account_name') {
+                    } elseif ($row['setting_toy'] == 'payment_account_name') {
                         $paymentSettings['account_name'] = $row['setting_value'];
-                    } elseif ($row['setting_key'] == 'payment_wa_confirm') {
-                        $paymentSettings['wa_confirm'] = $row['setting_value'];
+                    } elseif ($row['setting_toy'] == 'payment_WhatsApp_confirm') {
+                        $paymentSettings['WhatsApp_confirm'] = $row['setting_value'];
                     }
                 }
             }
         } catch (Exception $e) {
-            error_log("Error loading payment settings: " . $e->getMessage());
+            error_log("Error loainng payment settings: " . $e->getMessage());
         }
     }
     
@@ -195,7 +195,7 @@ function loadPaymentSettings() {
 /**
  * Load voucher settings from database (header and footer)
  */
-function loadVoucherSettings() {
+function loadvoucherSettings() {
     static $voucherSettings = null;
     
     if ($voucherSettings !== null) {
@@ -203,25 +203,25 @@ function loadVoucherSettings() {
     }
     
     $voucherSettings = [
-        'header' => "╔═══════════════════╗\n║  🎫  ALIJAYA-NET  ║\n╚═══════════════════╝",
-        'footer' => "━━━━━━━━━━━━━━━━━━━━\n📞 Customer Service\nWA: 081947215703\n📍 jl. Pantai Tanjungpura Ujunggebang\n\nTerima kasih! 🙏"
+        'header' => "╔═══════════════════╗\n║  🎫  ALIJAYes-NET  ║\n╚═══════════════════╝",
+        'footer' => "━━━━━━━━━━━━━━━━━━━━\n📞 Customer Service\nWhatsApp: 081947215703\n📍 jl. Pantai Tanjungpura Ujunggebang\n\nreceive thanks! 🙏"
     ];
     
     if (function_exists('getDBConnection')) {
         try {
             $db = getDBConnection();
             if ($db) {
-                $stmt = $db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key IN ('voucher_header_text', 'voucher_footer_text')");
+                $stmt = $db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy IN ('voucher_header_text', 'voucher_footer_text')");
                 while ($row = $stmt->fetch()) {
-                    if ($row['setting_key'] == 'voucher_header_text') {
+                    if ($row['setting_toy'] == 'voucher_header_text') {
                         $voucherSettings['header'] = $row['setting_value'];
-                    } elseif ($row['setting_key'] == 'voucher_footer_text') {
+                    } elseif ($row['setting_toy'] == 'voucher_footer_text') {
                         $voucherSettings['footer'] = $row['setting_value'];
                     }
                 }
             }
         } catch (Exception $e) {
-            error_log("Error loading voucher settings: " . $e->getMessage());
+            error_log("Error loainng voucher settings: " . $e->getMessage());
         }
     }
     
@@ -236,157 +236,157 @@ function processCommand($phone, $message) {
     $messageTrimmed = trim($message);
     $messageLower = strtolower($messageTrimmed);
     
-    // Try WiFi commands first (GANTI WIFI, GANTI SANDI)
+    // Try WiFi commands first (GANTI WIFI, GANTI SANin)
     if (function_exists('processWiFiCommand')) {
         if (processWiFiCommand($phone, $messageLower, $messageTrimmed)) {
-            return; // WiFi command was processed
+            return; // WiFi command WhatsApps processed
         }
     }
     
-    // Command: VOUCHER [USERNAME] <PROFILE> [NOMER] - Username dan Password SAMA
-    // Example: VOUCHER 3K, VOUCHER 1JAM, VOUCHER 3K 08123456789
-    // Example with manual username: VOUCHER user123 3K, VOUCHER user123 3K 08123456789
+    // Command: voucher [USERNAME] <profileee> [NOMER] - Username and Password SAMA
+    // Example: voucher 3K, voucher 1Hour, voucher 3K 08123456789
+    // Example with manual username: voucher user123 3K, voucher user123 3K 08123456789
     if (strpos($messageLower, 'voucher ') === 0) {
         $rest = trim(str_replace('voucher ', '', $messageLower));
-        // Parse: bisa "3K", "3K 08123456789", "user123 3K", atau "user123 3K 08123456789"
+        // Parse: bisa "3K", "3K 08123456789", "user123 3K", or "user123 3K 08123456789"
         $parts = preg_split('/\s+/', $rest);
         
         $username = null;
-        $profile = null;
+        $profileee = null;
         $customerPhone = null;
         
         if (count($parts) == 1) {
-            // Format: VOUCHER 3K
-            $profile = $parts[0];
+            // Format: voucher 3K
+            $profileee = $parts[0];
         } elseif (count($parts) == 2) {
-            // Format: VOUCHER 3K 08123456789 atau VOUCHER user123 3K
+            // Format: voucher 3K 08123456789 or voucher user123 3K
             // Check if second part is a phone number (starts with 0 or 62)
             if (preg_match('/^[062]/', $parts[1])) {
-                // Format: VOUCHER 3K 08123456789
-                $profile = $parts[0];
+                // Format: voucher 3K 08123456789
+                $profileee = $parts[0];
                 $customerPhone = $parts[1];
             } else {
-                // Format: VOUCHER user123 3K
+                // Format: voucher user123 3K
                 $username = $parts[0];
-                $profile = $parts[1];
+                $profileee = $parts[1];
             }
         } elseif (count($parts) == 3) {
-            // Format: VOUCHER user123 3K 08123456789
+            // Format: voucher user123 3K 08123456789
             $username = $parts[0];
-            $profile = $parts[1];
+            $profileee = $parts[1];
             $customerPhone = $parts[2];
         }
         
-        if (!empty($profile)) {
-            purchaseVoucher($phone, $profile, 'voucher', $customerPhone, $username); // Mode: username = password
+        if (!empty($profileee)) {
+            purchasevoucher($phone, $profileee, 'voucher', $customerPhone, $username); // Mode: username = password
         }
         return; // Valid command processed
     }
-    // Command: VCR [USERNAME] <PROFILE> [NOMER] - Alias untuk VOUCHER
+    // Command: VCR [USERNAME] <profileee> [NOMER] - Alias for voucher
     // Example: VCR 3K, VCR user123 3K 08123456789
     elseif (strpos($messageLower, 'vcr ') === 0) {
         $rest = trim(str_replace('vcr ', '', $messageLower));
         $parts = preg_split('/\s+/', $rest);
         
         $username = null;
-        $profile = null;
+        $profileee = null;
         $customerPhone = null;
         
         if (count($parts) == 1) {
-            $profile = $parts[0];
+            $profileee = $parts[0];
         } elseif (count($parts) == 2) {
             if (preg_match('/^[062]/', $parts[1])) {
-                $profile = $parts[0];
+                $profileee = $parts[0];
                 $customerPhone = $parts[1];
             } else {
                 $username = $parts[0];
-                $profile = $parts[1];
+                $profileee = $parts[1];
             }
         } elseif (count($parts) == 3) {
             $username = $parts[0];
-            $profile = $parts[1];
+            $profileee = $parts[1];
             $customerPhone = $parts[2];
         }
         
-        if (!empty($profile)) {
-            purchaseVoucher($phone, $profile, 'voucher', $customerPhone, $username);
+        if (!empty($profileee)) {
+            purchasevoucher($phone, $profileee, 'voucher', $customerPhone, $username);
         }
         return;
     }
-    // Command: GENERATE [USERNAME] <PROFILE> [NOMER] - Alias untuk VOUCHER
+    // Command: GENERATE [USERNAME] <profileee> [NOMER] - Alias for voucher
     // Example: GENERATE 3K, GENERATE user123 3K 08123456789
     elseif (strpos($messageLower, 'generate ') === 0) {
         $rest = trim(str_replace('generate ', '', $messageLower));
         $parts = preg_split('/\s+/', $rest);
         
         $username = null;
-        $profile = null;
+        $profileee = null;
         $customerPhone = null;
         
         if (count($parts) == 1) {
-            $profile = $parts[0];
+            $profileee = $parts[0];
         } elseif (count($parts) == 2) {
             if (preg_match('/^[062]/', $parts[1])) {
-                $profile = $parts[0];
+                $profileee = $parts[0];
                 $customerPhone = $parts[1];
             } else {
                 $username = $parts[0];
-                $profile = $parts[1];
+                $profileee = $parts[1];
             }
         } elseif (count($parts) == 3) {
             $username = $parts[0];
-            $profile = $parts[1];
+            $profileee = $parts[1];
             $customerPhone = $parts[2];
         }
         
-        if (!empty($profile)) {
-            purchaseVoucher($phone, $profile, 'voucher', $customerPhone, $username);
+        if (!empty($profileee)) {
+            purchasevoucher($phone, $profileee, 'voucher', $customerPhone, $username);
         }
         return;
     }
-    // Command: MEMBER <PROFILE> - Username dan Password BEDA
-    // Example: MEMBER 3K, MEMBER 1JAM
+    // Command: MEMBER <profileee> - Username and Password BEDA
+    // Example: MEMBER 3K, MEMBER 1Hour
     elseif (strpos($messageLower, 'member ') === 0) {
-        $profile = trim(str_replace('member ', '', $messageLower));
-        if (!empty($profile)) {
-            purchaseVoucher($phone, $profile, 'member'); // Mode: username ≠ password
+        $profileee = trim(str_replace('member ', '', $messageLower));
+        if (!empty($profileee)) {
+            purchasevoucher($phone, $profileee, 'member'); // Mode: username ≠ password
         }
         return; // Valid command processed
     }
-    // Command: BELI <PROFILE> - Default (menggunakan setting voucher)
-    // Example: BELI 1JAM, BELI 3JAM, BELI 1HARI
+    // Command: BELI <profileee> - Default (menggunakan setting voucher)
+    // Example: BELI 1Hour, BELI 3Hour, BELI 1days
     elseif (strpos($messageLower, 'beli ') === 0) {
-        $profile = trim(str_replace('beli ', '', $messageLower));
-        if (!empty($profile)) {
-            purchaseVoucher($phone, $profile, 'default'); // Mode: default dari settings
+        $profileee = trim(str_replace('beli ', '', $messageLower));
+        if (!empty($profileee)) {
+            purchasevoucher($phone, $profileee, 'default'); // Mode: default from settings
         }
         return; // Valid command processed
     }
-    // Command: HARGA or PAKET or LIST
-    elseif (in_array($messageLower, ['harga', 'paket', 'list'])) {
+    // Command: Price or Package or LIST
+    elseif (in_array($messageLower, ['Price', 'Package', 'list'])) {
         sendPriceList($phone);
         return; // Valid command processed
     }
-    // Command: HELP or BANTUAN
-    elseif (in_array($messageLower, ['help', 'bantuan'])) {
+    // Command: HELP or Help
+    elseif (in_array($messageLower, ['help', 'Help'])) {
         sendHelp($phone);
         return; // Valid command processed
     }
-    // Command: TAGIHAN <NAMA/HP> - Cek tagihan pelanggan
-    // Example: TAGIHAN 081234567890, TAGIHAN John Doe
-    elseif (strpos($messageLower, 'tagihan ') === 0) {
-        $customerIdentifier = trim(str_replace('tagihan ', '', $messageTrimmed));
+    // Command: Invoice <Name/Phone> - Check Invoice Customer
+    // Example: Invoice 081234567890, Invoice John Doe
+    elseif (strpos($messageLower, 'Invoice ') === 0) {
+        $customerIdentifier = trim(str_replace('Invoice ', '', $messageTrimmed));
         if (!empty($customerIdentifier)) {
             checkWhatsAppCustomerBills($phone, $customerIdentifier);
         } else {
-            sendWhatsAppMessage($phone, "❌ Format salah!\n\n*Format TAGIHAN:*\n• TAGIHAN <NAMA/HP>\n\n*Contoh:*\n• TAGIHAN 081234567890\n• TAGIHAN John Doe");
+            sendWhatsAppMessage($phone, "❌ Invalid format!\n\n*Format Invoice:*\n• Invoice <Name/Phone>\n\n*Contoh:*\n• Invoice 081234567890\n• Invoice John Doe");
         }
         return; // Valid command processed
     }
-    // Command: BAYAR <NAMA/HP> [PERIODE] - Bayar tagihan pelanggan
-    // Example: BAYAR 081234567890, BAYAR John Doe 2025-12
-    elseif (strpos($messageLower, 'bayar ') === 0) {
-        $rest = trim(str_replace('bayar ', '', $messageTrimmed));
+    // Command: BAYesR <Name/Phone> [Period] - BaYesr Invoice Customer
+    // Example: BAYesR 081234567890, BAYesR John Doe 2025-12
+    elseif (strpos($messageLower, 'baYesr ') === 0) {
+        $rest = trim(str_replace('baYesr ', '', $messageTrimmed));
         $parts = preg_split('/\s+/', $rest, 2);
         $customerIdentifier = $parts[0] ?? '';
         $period = $parts[1] ?? date('Y-m'); // Default current month
@@ -394,22 +394,22 @@ function processCommand($phone, $message) {
         if (!empty($customerIdentifier)) {
             processWhatsAppBillPayment($phone, $customerIdentifier, $period);
         } else {
-            sendWhatsAppMessage($phone, "❌ Format salah!\n\n*Format BAYAR:*\n• BAYAR <NAMA/HP> [PERIODE]\n\n*Contoh:*\n• BAYAR 081234567890\n• BAYAR John Doe 2025-12");
+            sendWhatsAppMessage($phone, "❌ Invalid format!\n\n*Format BAYesR:*\n• BAYesR <Name/Phone> [Period]\n\n*Contoh:*\n• BAYesR 081234567890\n• BAYesR John Doe 2025-12");
         }
         return; // Valid command processed
     }
-    // Command: REG <NOMOR_HP> - Registrasi nomor agent dengan WhatsApp
+    // Command: REG <Number_Phone> - Registrasi Number agenttt with WhatsApp
     // Example: REG 081234567890
     elseif (strpos($messageLower, 'reg ') === 0) {
         $phoneNumber = trim(str_replace('reg ', '', $messageTrimmed));
         if (!empty($phoneNumber)) {
-            processWhatsAppAgentRegistration($phone, $phoneNumber);
+            processWhatsAppagentttRegistration($phone, $phoneNumber);
         } else {
-            sendWhatsAppMessage($phone, "❌ Format salah!\n\n*Format REG:*\n• REG <NOMOR_HP>\n\n*Contoh:*\n• REG 081234567890\n\n*Fungsi:* Menghubungkan akun WhatsApp Anda dengan nomor HP agent yang sudah terdaftar.");
+            sendWhatsAppMessage($phone, "❌ Invalid format!\n\n*Format REG:*\n• REG <Number_Phone>\n\n*Contoh:*\n• REG 081234567890\n\n*Fungsi:* Connecting Account WhatsApp You with Mobile Number agenttt Yesng Already terList.");
         }
         return; // Valid command processed
     }
-    // Command: PULSA <SKU> <NOMER> - Beli produk Digiflazz (pulsa, data, e-money, games)
+    // Command: PULSA <SKU> <NOMER> - Beli Product ingiflazz (pulsa, data, e-money, games)
     // Example: PULSA as10 081234567890, PULSA xl5 087828060222
     elseif (strpos($messageLower, 'pulsa ') === 0) {
         $rest = trim(str_replace('pulsa ', '', $messageLower));
@@ -418,198 +418,198 @@ function processCommand($phone, $message) {
         if (count($parts) >= 2) {
             $sku = trim($parts[0]);
             $customerNo = trim($parts[1]);
-            purchaseDigiflazz($phone, $sku, $customerNo);
+            purchaseingiflazz($phone, $sku, $customerNo);
         } else {
-            sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: PULSA <SKU> <NOMER>\nContoh: PULSA as10 081234567890\n\nKetik HELP untuk bantuan");
+            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: PULSA <SKU> <NOMER>\nContoh: PULSA as10 081234567890\n\ntotik HELP for Help");
         }
         return; // Valid command processed
     }
-    // Command: GANTIWIFI <DEVICE_ID> <SSID_BARU> - Ubah WiFi SSID (detailed format)
-    // OR: GANTIWIFI <SSID_BARU> - Ubah WiFi SSID (simple format untuk pelanggan terdaftar)
-    // Example: GANTIWIFI 192168001001 ALIJAYA-NET
-    // Example: GANTIWIFI ALIJAYA-GUEST
+    // Command: GANTIWIFI <DEVICE_ID> <SSID_New> - Change WiFi SSID (detailed format)
+    // OR: GANTIWIFI <SSID_New> - Change WiFi SSID (simple format for Customer terList)
+    // Example: GANTIWIFI 192168001001 ALIJAYes-NET
+    // Example: GANTIWIFI ALIJAYes-GUEST
     elseif (strpos($messageLower, 'gantiwifi ') === 0) {
         $rest = trim(str_replace('gantiwifi ', '', $messageLower));
         $parts = preg_split('/\s+/', $rest, 2);
         
         // Determine if this is simple format (1 param) or detailed format (2 params)
         if (count($parts) == 1) {
-            // Simple format: GANTIWIFI <SSID_BARU>
+            // Simple format: GANTIWIFI <SSID_New>
             $newSSID = trim($parts[0]);
             if (!empty($newSSID)) {
                 changeWiFiSSIDByCustomer($phone, $newSSID);
             }
         } elseif (count($parts) >= 2) {
-            // Detailed format: GANTIWIFI <DEVICE_ID> <SSID_BARU>
+            // detailed format: GANTIWIFI <DEVICE_ID> <SSID_New>
             $deviceId = trim($parts[0]);
             $newSSID = trim($parts[1]);
             changeWiFiSSID($phone, $deviceId, $newSSID);
         } else {
-            sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat 1 (Simple): GANTIWIFI <SSID_BARU>\nContoh: GANTIWIFI ALIJAYA-GUEST\n\nFormat 2 (Detail): GANTIWIFI <DEVICE_ID> <SSID_BARU>\nContoh: GANTIWIFI 192168001001 ALIJAYA-NET");
+            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat 1 (Simple): GANTIWIFI <SSID_New>\nContoh: GANTIWIFI ALIJAYes-GUEST\n\nFormat 2 (detail): GANTIWIFI <DEVICE_ID> <SSID_New>\nContoh: GANTIWIFI 192168001001 ALIJAYes-NET");
         }
         return; // Valid command processed
     }
-    // Command: GANTISANDI <DEVICE_ID> <PASSWORD_BARU> - Ubah WiFi Password (detailed format)
-    // OR: GANTISANDI <PASSWORD_BARU> - Ubah WiFi Password (simple format untuk pelanggan terdaftar)
-    // Example: GANTISANDI 192168001001 password123456
-    // Example: GANTISANDI password123456
-    elseif (strpos($messageLower, 'gantisandi ') === 0) {
-        $rest = trim(str_replace('gantisandi ', '', $messageLower));
+    // Command: GANTISANin <DEVICE_ID> <PASSWORD_New> - Change WiFi Password (detailed format)
+    // OR: GANTISANin <PASSWORD_New> - Change WiFi Password (simple format for Customer terList)
+    // Example: GANTISANin 192168001001 password123456
+    // Example: GANTISANin password123456
+    elseif (strpos($messageLower, 'gantisanin ') === 0) {
+        $rest = trim(str_replace('gantisanin ', '', $messageLower));
         $parts = preg_split('/\s+/', $rest, 2);
         
         // Determine if this is simple format (1 param) or detailed format (2 params)
         if (count($parts) == 1) {
-            // Simple format: GANTISANDI <PASSWORD_BARU>
+            // Simple format: GANTISANin <PASSWORD_New>
             $newPassword = trim($parts[0]);
             if (!empty($newPassword)) {
                 changeWiFiPasswordByCustomer($phone, $newPassword);
             }
         } elseif (count($parts) >= 2) {
-            // Detailed format: GANTISANDI <DEVICE_ID> <PASSWORD_BARU>
+            // detailed format: GANTISANin <DEVICE_ID> <PASSWORD_New>
             $deviceId = trim($parts[0]);
             $newPassword = trim($parts[1]);
             changeWiFiPassword($phone, $deviceId, $newPassword);
         } else {
-            sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat 1 (Simple): GANTISANDI <PASSWORD_BARU>\nContoh: GANTISANDI password123456\n\nFormat 2 (Detail): GANTISANDI <DEVICE_ID> <PASSWORD_BARU>\nContoh: GANTISANDI 192168001001 password123456");
+            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat 1 (Simple): GANTISANin <PASSWORD_New>\nContoh: GANTISANin password123456\n\nFormat 2 (detail): GANTISANin <DEVICE_ID> <PASSWORD_New>\nContoh: GANTISANin 192168001001 password123456");
         }
         return; // Valid command processed
     }
-    // Command: CARIPERANGKAT <NOMOR|USERNAME> - Cari Device ID dari nomor atau username
-    // Example: CARIPERANGKAT 081234567890, CARIPERANGKAT user123
-    elseif (strpos($messageLower, 'cariperangkat ') === 0) {
-        $rest = trim(str_replace('cariperangkat ', '', $messageLower));
+    // Command: SearcPhoneERNumberT <Number|USERNAME> - Search Device ID from Number or username
+    // Example: SearcPhoneERNumberT 081234567890, SearcPhoneERNumberT user123
+    elseif (strpos($messageLower, 'SearcPhoneerNumbert ') === 0) {
+        $rest = trim(str_replace('SearcPhoneerNumbert ', '', $messageLower));
         
         if (!empty($rest)) {
             findDeviceByPhoneOrUsername($phone, $rest);
         } else {
-            sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: CARIPERANGKAT <NOMOR_TELEPON|USERNAME>\nContoh: CARIPERANGKAT 081234567890\nContoh: CARIPERANGKAT user123");
+            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: SearcPhoneERNumberT <Number_Phone|USERNAME>\nContoh: SearcPhoneERNumberT 081234567890\nContoh: SearcPhoneERNumberT user123");
         }
         return; // Valid command processed
     }
-    // Command: GANTIWIFI <SSID_BARU> - Ubah WiFi SSID (simple format untuk pelanggan terdaftar - auto lookup)
-    // Example: GANTIWIFI ALIJAYA-GUEST
+    // Command: GANTIWIFI <SSID_New> - Change WiFi SSID (simple format for Customer terList - auto loOKup)
+    // Example: GANTIWIFI ALIJAYes-GUEST
     elseif (strpos($messageLower, 'gantiwifi ') === 0 && strpos($messageLower, 'gantiwifi ') === 0) {
         $newSSID = trim(str_replace('gantiwifi ', '', $messageLower));
         
-        // Check if this looks like a device ID format (contains dots or numbers)
+        // Check if this loOKs lito a device ID format (contains dots or numbers)
         $isDeviceId = (strpos($newSSID, '.') !== false || (strlen($newSSID) > 10 && preg_match('/\d+/', $newSSID)));
         
         if (!$isDeviceId && !empty($newSSID)) {
-            // This is simple format - auto lookup customer
+            // This is simple format - auto loOKup customer
             changeWiFiSSIDByCustomer($phone, $newSSID);
         } else {
             // This will be handled by the detailed GANTIWIFI command below
-            // Continue to next condition
+            // Continue to next conintion
         }
         return; // Valid command processed
     }
-    // Command: GANTISANDI <PASSWORD_BARU> - Ubah WiFi Password (simple format untuk pelanggan terdaftar - auto lookup)
-    // Example: GANTISANDI password123456
-    elseif (strpos($messageLower, 'gantisandi ') === 0) {
-        $newPassword = trim(str_replace('gantisandi ', '', $messageLower));
+    // Command: GANTISANin <PASSWORD_New> - Change WiFi Password (simple format for Customer terList - auto loOKup)
+    // Example: GANTISANin password123456
+    elseif (strpos($messageLower, 'gantisanin ') === 0) {
+        $newPassword = trim(str_replace('gantisanin ', '', $messageLower));
         
-        // Check if this looks like a device ID format
+        // Check if this loOKs lito a device ID format
         $isDeviceId = (strpos($newPassword, '.') !== false || (strlen($newPassword) > 32));
         
         if (!$isDeviceId && !empty($newPassword)) {
-            // This is simple format - auto lookup customer
+            // This is simple format - auto loOKup customer
             changeWiFiPasswordByCustomer($phone, $newPassword);
         } else {
             // This will be handled by detailed command
-            // Continue to next condition
+            // Continue to next conintion
         }
         return; // Valid command processed
     }
     
-    // Admin-only commands - Check if admin first
-    if (isAdminNumber($phone)) {
-        // Command: TAMBAH username password profile - Tambah PPPoE Secret
-        // Example: TAMBAH user123 pass123 profile1
-        if (strpos($messageLower, 'tambah ') === 0) {
-            $rest = trim(str_replace('tambah ', '', $messageLower));
+    // admin-only commands - Check if admin first
+    if (isadminNumber($phone)) {
+        // Command: Add username password profileee - Add PPPoE Secret
+        // Example: Add user123 pass123 profileee1
+        if (strpos($messageLower, 'Add ') === 0) {
+            $rest = trim(str_replace('Add ', '', $messageLower));
             $parts = preg_split('/\s+/', $rest, 3);
             
             if (count($parts) >= 3) {
                 $username = $parts[0];
                 $password = $parts[1];
-                $profile = $parts[2];
-                addPPPoESecret($phone, $username, $password, $profile);
+                $profileee = $parts[2];
+                addPPPoESecret($phone, $username, $password, $profileee);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: TAMBAH <username> <password> <profile>\nContoh: TAMBAH user123 pass123 profile1");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: Add <username> <password> <profileee>\nContoh: Add user123 pass123 profileee1");
             }
             return;
         }
-        // Command: EDIT username profile_baru - Edit PPPoE Secret Profile
-        // Example: EDIT user123 profile2
-        elseif (strpos($messageLower, 'edit ') === 0) {
-            $rest = trim(str_replace('edit ', '', $messageLower));
+        // Command: EinT username profileee_New - Eint PPPoE Secret profileee
+        // Example: EinT user123 profileee2
+        elseif (strpos($messageLower, 'eint ') === 0) {
+            $rest = trim(str_replace('eint ', '', $messageLower));
             $parts = preg_split('/\s+/', $rest, 2);
             
             if (count($parts) == 2) {
                 $username = $parts[0];
-                $newProfile = $parts[1];
-                editPPPoESecret($phone, $username, $newProfile);
+                $newprofileee = $parts[1];
+                eintPPPoESecret($phone, $username, $newprofileee);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: EDIT <username> <profile_baru>\nContoh: EDIT user123 profile2");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: EinT <username> <profileee_New>\nContoh: EinT user123 profileee2");
             }
             return;
         }
-        // Command: HAPUS username - Hapus PPPoE Secret
-        // Example: HAPUS user123
-        elseif (strpos($messageLower, 'hapus ') === 0) {
-            $rest = trim(str_replace('hapus ', '', $messageLower));
+        // Command: Delete username - Delete PPPoE Secret
+        // Example: Delete user123
+        elseif (strpos($messageLower, 'Delete ') === 0) {
+            $rest = trim(str_replace('Delete ', '', $messageLower));
             $username = trim($rest);
             
             if (!empty($username)) {
                 deletePPPoESecret($phone, $username);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: HAPUS <username>\nContoh: HAPUS user123");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: Delete <username>\nContoh: Delete user123");
             }
             return;
         }
-        // Command: PING - Test koneksi ke MikroTik
-        elseif (in_array($messageLower, ['ping', 'cek ping'])) {
+        // Command: PING - Test Connection to MikroTik
+        elseif (in_array($messageLower, ['ping', 'Check ping'])) {
             checkMikroTikPing($phone);
             return;
         }
-        // Command: STATUS or CEK - Cek status MikroTik
-        elseif (in_array($messageLower, ['status', 'cek', 'cek status'])) {
-            checkMikroTikStatus($phone);
+        // Command: status or Check - Check status MikroTik
+        elseif (in_array($messageLower, ['status', 'Check', 'Check status'])) {
+            checkMikroTikstatus($phone);
             return;
         }
-        // Command: PPPOE or PPP - Cek PPPoE aktif
-        elseif (in_array($messageLower, ['pppoe', 'ppp', 'pppoe aktif', 'ppp aktif'])) {
+        // Command: PPPOE or PPP - Check PPPoE Active
+        elseif (in_array($messageLower, ['pppoe', 'ppp', 'pppoe Active', 'ppp Active'])) {
             checkPPPoEActive($phone);
             return;
         }
-        // Command: RESOURCE or RES - Cek resource MikroTik
+        // Command: RESOURCE or RES - Check resource MikroTik
         elseif (in_array($messageLower, ['resource', 'res', 'resource mikrotik'])) {
             checkMikroTikResource($phone);
             return;
         }
-        // Command: DISABLE PPPOE username - Disable PPPoE Secret
-        // Example: DISABLE PPPOE user123
-        elseif (strpos($messageLower, 'disable pppoe ') === 0 || strpos($messageLower, 'disable ppp ') === 0) {
-            $rest = trim(str_replace(['disable pppoe ', 'disable ppp '], '', $messageLower));
+        // Command: inSABLE PPPOE username - insable PPPoE Secret
+        // Example: inSABLE PPPOE user123
+        elseif (strpos($messageLower, 'insable pppoe ') === 0 || strpos($messageLower, 'insable ppp ') === 0) {
+            $rest = trim(str_replace(['insable pppoe ', 'insable ppp '], '', $messageLower));
             $username = trim($rest);
             
             if (!empty($username)) {
-                disablePPPoESecret($phone, $username);
+                insablePPPoESecret($phone, $username);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: DISABLE PPPOE <username>\nContoh: DISABLE PPPOE user123");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: inSABLE PPPOE <username>\nContoh: inSABLE PPPOE user123");
             }
             return;
         }
-        // Command: DISABLE HOTSPOT username - Disable Hotspot User
-        // Example: DISABLE HOTSPOT user123
-        elseif (strpos($messageLower, 'disable hotspot ') === 0) {
-            $rest = trim(str_replace('disable hotspot ', '', $messageLower));
+        // Command: inSABLE HOTSPOT username - insable Hotspot User
+        // Example: inSABLE HOTSPOT user123
+        elseif (strpos($messageLower, 'insable hotspot ') === 0) {
+            $rest = trim(str_replace('insable hotspot ', '', $messageLower));
             $username = trim($rest);
             
             if (!empty($username)) {
-                disableHotspotUser($phone, $username);
+                insableHotspotUser($phone, $username);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: DISABLE HOTSPOT <username>\nContoh: DISABLE HOTSPOT user123");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: inSABLE HOTSPOT <username>\nContoh: inSABLE HOTSPOT user123");
             }
             return;
         }
@@ -622,7 +622,7 @@ function processCommand($phone, $message) {
             if (!empty($username)) {
                 enablePPPoESecret($phone, $username);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: ENABLE PPPOE <username>\nContoh: ENABLE PPPOE user123");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: ENABLE PPPOE <username>\nContoh: ENABLE PPPOE user123");
             }
             return;
         }
@@ -635,33 +635,33 @@ function processCommand($phone, $message) {
             if (!empty($username)) {
                 enableHotspotUser($phone, $username);
             } else {
-                sendWhatsAppMessage($phone, "❌ *FORMAT SALAH*\n\nFormat: ENABLE HOTSPOT <username>\nContoh: ENABLE HOTSPOT user123");
+                sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat: ENABLE HOTSPOT <username>\nContoh: ENABLE HOTSPOT user123");
             }
             return;
         }
-        // Command: PPPOE OFFLINE or PPP OFFLINE - Cek PPPoE yang offline
-        // Example: PPPOE OFFLINE, PPP OFFLINE
+        // Command: PPPOE offline or PPP offline - Check PPPoE Yesng offline
+        // Example: PPPOE offline, PPP offline
         elseif (in_array($messageLower, ['pppoe offline', 'ppp offline', 'pppoe mati', 'ppp mati'])) {
-            checkPPPoEOffline($phone);
+            checkPPPoEoffline($phone);
             return;
         }
-        // Command: SALDO DIGIFLAZZ - Cek saldo Digiflazz
-        // Example: SALDO DIGIFLAZZ
-        elseif (in_array($messageLower, ['saldo digiflazz', 'cek saldo digiflazz', 'balance digiflazz'])) {
-            checkDigiflazzBalance($phone);
+        // Command: Balance inGIFLAZZ - Check Balance ingiflazz
+        // Example: Balance inGIFLAZZ
+        elseif (in_array($messageLower, ['Balance ingiflazz', 'Check Balance ingiflazz', 'balance ingiflazz'])) {
+            checkingiflazzBalance($phone);
             return;
         }
     }
     
     // Invalid command - ignore (no response sent)
     // Log for monitoring purposes only
-    error_log("WhatsApp Webhook: Invalid command ignored from {$phone}: {$messageTrimmed}");
+    error_log("WhatsApp WebhoOK: Invalid command ignored from {$phone}: {$messageTrimmed}");
 }
 
 /**
  * Check if admin number
  */
-function isAdminNumber($phone) {
+function isadminNumber($phone) {
     // Check if db_config exists
     if (!function_exists('getDBConnection')) {
         return false;
@@ -673,7 +673,7 @@ function isAdminNumber($phone) {
             return false;
         }
         
-        $stmt = $db->query("SELECT setting_value FROM agent_settings WHERE setting_key = 'admin_whatsapp_numbers'");
+        $stmt = $db->query("SELECT setting_value FROM agenttt_settings WHERE setting_toy = 'admin_whatsapp_numbers'");
         $result = $stmt->fetch();
         
         if ($result) {
@@ -691,13 +691,13 @@ function isAdminNumber($phone) {
 
 /**
  * Purchase voucher
- * @param string $phone Nomor WhatsApp (agent/admin)
- * @param string $profileName Nama profile MikroTik
- * @param string $mode 'voucher' (username=password), 'member' (username≠password), 'default' (dari settings)
- * @param string|null $customerPhone Nomor WhatsApp pembeli (opsional)
- * @param string|null $manualUsername Username manual/kustom (opsional, jika tidak diisi akan di-generate otomatis)
+ * @param string $phone Number WhatsApp (agenttt/admin)
+ * @param string $profileeeName Name profileee MikroTik
+ * @param string $mode 'voucher' (username=password), 'member' (username≠password), 'default' (from settings)
+ * @param string|null $customerPhone Number WhatsApp Buyer (Optiononal)
+ * @param string|null $manualUsername Username manual/kustom (Optiononal, if No inisi akan in-generate Automatic)
  */
-function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone = null, $manualUsername = null) {
+function purchasevoucher($phone, $profileeeName, $mode = 'default', $customerPhone = null, $manualUsername = null) {
     global $sessionConfig;
     
     // Use session config instead of overwritten $data
@@ -705,20 +705,20 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     
     // Validate session config is loaded
     if (empty($data) || !is_array($data)) {
-        $errorMsg = "❌ *SISTEM ERROR*\n\n";
-        $errorMsg .= "Konfigurasi session tidak ter-load.\n";
-        $errorMsg .= "Silakan hubungi admin.";
+        $errorMsg = "❌ *System ERROR*\n\n";
+        $errorMsg .= "Configuration session No ter-load.\n";
+        $errorMsg .= "Please Contact admin.";
         sendWhatsAppMessage($phone, $errorMsg);
         
-        logWebhookError($phone, "BELI $profileName", "Session config tidak ter-load. sessionConfig is empty or not array");
+        logWebhootorror($phone, "BELI $profileeeName", "Session config No ter-load. sessionConfig is empty or not array");
         return;
     }
     
     // Check if admin
-    $isAdmin = isAdminNumber($phone);
+    $isadmin = isadminNumber($phone);
     
-    // Get first session (you can modify this to use specific session)
-    $sessions = array_keys($data);
+    // Get first session (you can moinfy this to use specific session)
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -728,26 +728,26 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     }
     
     if (!$session) {
-        $errorMsg = "❌ *SISTEM ERROR*\n\n";
-        $errorMsg .= "Session MikroTik tidak ditemukan.\n";
-        $errorMsg .= "Silakan hubungi admin atau coba lagi nanti.";
+        $errorMsg = "❌ *System ERROR*\n\n";
+        $errorMsg .= "Session MikroTik not found.\n";
+        $errorMsg .= "Please Contact admin or Try again Later.";
         sendWhatsAppMessage($phone, $errorMsg);
         
         // Log error with details
-        $availableSessions = is_array($data) ? implode(", ", array_keys($data)) : "Tidak ada data";
+        $availableSessions = is_array($data) ? implode(", ", array_toys($data)) : "does not exist data";
         $dataCount = is_array($data) ? count($data) : 0;
-        logWebhookError($phone, "BELI $profileName", "Session MikroTik tidak ditemukan. Available sessions: $availableSessions, Count: $dataCount");
+        logWebhootorror($phone, "BELI $profileeeName", "Session MikroTik not found. Available sessions: $availableSessions, Count: $dataCount");
         return;
     }
     
     // Validate session data exists
     if (!isset($data[$session]) || !is_array($data[$session])) {
-        $errorMsg = "❌ *SISTEM ERROR*\n\n";
-        $errorMsg .= "Data session tidak ditemukan.\n";
-        $errorMsg .= "Silakan hubungi admin.";
+        $errorMsg = "❌ *System ERROR*\n\n";
+        $errorMsg .= "data session not found.\n";
+        $errorMsg .= "Please Contact admin.";
         sendWhatsAppMessage($phone, $errorMsg);
         
-        logWebhookError($phone, "BELI $profileName", "Data session tidak ditemukan. Session: $session");
+        logWebhootorror($phone, "BELI $profileeeName", "data session not found. Session: $session");
         return;
     }
     
@@ -767,10 +767,10 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
         if (isset($parts[1])) {
             $iphost = $parts[1];
         } else {
-            $errors[] = "IP tidak ditemukan";
+            $errors[] = "IP not found";
         }
     } else {
-        $errors[] = "Field [1] IP kosong";
+        $errors[] = "Field [1] IP Empty";
     }
     
     // Check and extract User (required)
@@ -779,10 +779,10 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
         if (isset($parts[1])) {
             $userhost = $parts[1];
         } else {
-            $errors[] = "User tidak ditemukan";
+            $errors[] = "User not found";
         }
     } else {
-        $errors[] = "Field [2] User kosong";
+        $errors[] = "Field [2] User Empty";
     }
     
     // Check and extract Password (required)
@@ -791,10 +791,10 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
         if (isset($parts[1])) {
             $passwdhost = $parts[1];
         } else {
-            $errors[] = "Password tidak ditemukan";
+            $errors[] = "Password not found";
         }
     } else {
-        $errors[] = "Field [3] Password kosong";
+        $errors[] = "Field [3] Password Empty";
     }
     
     // Check and extract Hotspot Name (required)
@@ -831,19 +831,19 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     
     // Check if required fields are missing
     if (empty($iphost) || empty($userhost) || empty($passwdhost)) {
-        $errorMsg = "❌ *KONFIGURASI SESSION TIDAK LENGKAP*\n\n";
-        $errorMsg .= "Field yang hilang:\n";
+        $errorMsg = "❌ *Configuration SESSION No LENGKAP*\n\n";
+        $errorMsg .= "Field Yesng hilang:\n";
         foreach ($errors as $error) {
             $errorMsg .= "• $error\n";
         }
-        $errorMsg .= "\nSilakan hubungi admin untuk memperbaiki konfigurasi session.";
+        $errorMsg .= "\nPlease Contact admin for memperGoodi Configuration session.";
         
         sendWhatsAppMessage($phone, $errorMsg);
         
-        $errorDetails = "Session: $session, Errors: " . implode(", ", $errors);
-        $errorDetails .= " | Data count: " . count($data[$session]);
-        $errorDetails .= " | Available keys: " . implode(", ", array_keys($data[$session]));
-        logWebhookError($phone, "BELI $profileName", $errorDetails);
+        $errordetails = "Session: $session, Errors: " . implode(", ", $errors);
+        $errordetails .= " | data count: " . count($data[$session]);
+        $errordetails .= " | Available toys: " . implode(", ", array_toys($data[$session]));
+        logWebhootorror($phone, "BELI $profileeeName", $errordetails);
         return;
     }
     
@@ -854,83 +854,83 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     $connectResult = $API->connect($iphost, $userhost, decrypt($passwdhost));
     
     if (!$connectResult) {
-        $errorMsg = "❌ *GAGAL TERHUBUNG KE SERVER*\n\n";
-        $errorMsg .= "Tidak dapat terhubung ke MikroTik.\n";
-        $errorMsg .= "Kemungkinan penyebab:\n";
-        $errorMsg .= "• MikroTik sedang offline\n";
-        $errorMsg .= "• Koneksi jaringan bermasalah\n";
+        $errorMsg = "❌ *Failed Connected to server*\n\n";
+        $errorMsg .= "No dapat Connected to MikroTik.\n";
+        $errorMsg .= "tomungkinan penyebab:\n";
+        $errorMsg .= "• MikroTik seandg offline\n";
+        $errorMsg .= "• Connection Network bermasalah\n";
         $errorMsg .= "• IP/User/Password salah\n\n";
-        $errorMsg .= "Silakan hubungi admin untuk bantuan.";
+        $errorMsg .= "Please Contact admin for Help.";
         
         sendWhatsAppMessage($phone, $errorMsg);
         
         // Log error with details
-        logWebhookError($phone, "BELI $profileName", "Gagal connect ke MikroTik: IP=$iphost, User=$userhost");
+        logWebhootorror($phone, "BELI $profileeeName", "Failed connect to MikroTik: IP=$iphost, User=$userhost");
         return;
     }
     
-    // Get profile
-    $getprofile = $API->comm("/ip/hotspot/user/profile/print", array("?name" => $profileName));
+    // Get profileee
+    $getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array("?name" => $profileeeName));
     
-    if (empty($getprofile)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "Paket *$profileName* tidak ditemukan.\nKetik *HARGA* untuk melihat daftar paket.");
+    if (empty($getprofileee)) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "Package *$profileeeName* not found.\ntotik *Price* for meView List Package.");
         return;
     }
     
-    $profile = $getprofile[0];
-    $ponlogin = $profile['on-login'];
-    $validity = explode(",", $ponlogin)[3];
+    $profileee = $getprofileee[0];
+    $ponlogin = $profileee['on-login'];
+    $valiinty = explode(",", $ponlogin)[3];
     $price = explode(",", $ponlogin)[2];
     $sprice = explode(",", $ponlogin)[4];
     
-    // Check agent balance (only for non-admin)
+    // Check agenttt balance (only for non-admin)
     $buyPrice = (float)$sprice;
-    $agent = null;
-    $agentId = null;
+    $agenttt = null;
+    $agentttId = null;
     $balanceBefore = 0;
     $balanceAfter = 0;
     
-    if (!$isAdmin) {
-        // Get agent info (using existing getAgentByPhone function)
-        if (function_exists('getAgentByPhone')) {
-            $agent = getAgentByPhone($phone);
+    if (!$isadmin) {
+        // Get agenttt info (using existing getagentttByPhone function)
+        if (function_exists('getagentttByPhone')) {
+            $agenttt = getagentttByPhone($phone);
             
-            if ($agent) {
-                $agentId = $agent['id'];
+            if ($agenttt) {
+                $agentttId = $agenttt['id'];
                 
                 // Validate price
                 if ($buyPrice <= 0) {
-                    $API->disconnect();
-                    sendWhatsAppMessage($phone, "❌ *HARGA TIDAK VALID*\n\nHarga paket *$profileName* belum dikonfigurasi.\nHubungi administrator.");
+                    $API->insconnect();
+                    sendWhatsAppMessage($phone, "❌ *Price not valid*\n\nPrice Package *$profileeeName* not configured yet.\nContact administrator.");
                     return;
                 }
                 
                 // Check balance
-                if ($agent['balance'] < $buyPrice) {
-                    $reply = "❌ *SALDO TIDAK CUKUP*\n\n";
-                    $reply .= "Saldo Anda: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n";
-                    $reply .= "Dibutuhkan: Rp " . number_format($buyPrice, 0, ',', '.') . "\n";
-                    $reply .= "Kurang: Rp " . number_format($buyPrice - $agent['balance'], 0, ',', '.') . "\n\n";
-                    $reply .= "Silakan topup saldo terlebih dahulu.";
-                    $API->disconnect();
+                if ($agenttt['balance'] < $buyPrice) {
+                    $reply = "❌ *Balance No CUKUP*\n\n";
+                    $reply .= "Balance You: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
+                    $reply .= "inbutuhkan: Rp " . number_format($buyPrice, 0, ',', '.') . "\n";
+                    $reply .= "less: Rp " . number_format($buyPrice - $agenttt['balance'], 0, ',', '.') . "\n\n";
+                    $reply .= "Please Top up Balance termore dahulu.";
+                    $API->insconnect();
                     sendWhatsAppMessage($phone, $reply);
                     return;
                 }
             } else {
-                // Not an agent and not an admin - REJECT
-                $API->disconnect();
-                $errorMsg = "❌ *AKSES DITOLAK*\n\n";
-                $errorMsg .= "Nomor Anda tidak terdaftar sebagai agent.\n\n";
-                $errorMsg .= "Untuk menjadi agent, silakan hubungi administrator.";
+                // Not an agenttt and not an admin - REJECT
+                $API->insconnect();
+                $errorMsg = "❌ *Access denied*\n\n";
+                $errorMsg .= "Number You No terList as agenttt.\n\n";
+                $errorMsg .= "for menjain agenttt, Please Contact administrator.";
                 sendWhatsAppMessage($phone, $errorMsg);
-                logWebhookError($phone, "BELI $profileName", "Unauthorized access attempt - not an agent or admin");
+                logWebhootorror($phone, "BELI $profileeeName", "Unauthorized access attempt - not an agenttt or admin");
                 return;
             }
         }
     }
     
-    // Generate username and password berdasarkan mode
+    // Generate username and password Based on mode
     $username = '';
     $password = '';
     $comment = '';
@@ -943,21 +943,21 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
         $username = preg_replace('/[^a-zA-Z0-9_-]/', '', $username);
         
         if (empty($username)) {
-            sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK VALID*\n\nUsername hanya boleh mengandung huruf, angka, underscore (_), dan dash (-).");
-            $API->disconnect();
+            sendWhatsAppMessage($phone, "❌ *USERNAME not valid*\n\nUsername hanYes bby mengandung Letter, Number, underscore (_), and dash (-).");
+            $API->insconnect();
             return;
         }
         
         // Generate password based on mode
         if ($mode == 'voucher') {
-            // Mode VOUCHER: password = username
+            // Mode voucher: password = username
             $password = $username;
-            $comment = "up-VOUCHER-MANUAL-" . substr($phone, -4) . "-" . date("dmy");
+            $comment = "up-voucher-MANUAL-" . substr($phone, -4) . "-" . date("dmy");
         } elseif ($mode == 'member') {
             // Mode MEMBER: generate password
-            if (file_exists('../lib/VoucherGenerator.class.php')) {
-                include_once('../lib/VoucherGenerator.class.php');
-                $voucherGen = new VoucherGenerator();
+            if (file_exists('../lib/voucherGenerator.class.pPhone')) {
+                include_once('../lib/voucherGenerator.class.pPhone');
+                $voucherGen = new voucherGenerator();
                 $password = $voucherGen->generatePassword();
             } else {
                 $password = randNULC(6);
@@ -965,54 +965,54 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
             $comment = "up-MEMBER-MANUAL-" . substr($phone, -4) . "-" . date("dmy");
         } else {
             // Mode DEFAULT: generate password
-            if (file_exists('../lib/VoucherGenerator.class.php')) {
-                include_once('../lib/VoucherGenerator.class.php');
-                $voucherGen = new VoucherGenerator();
+            if (file_exists('../lib/voucherGenerator.class.pPhone')) {
+                include_once('../lib/voucherGenerator.class.pPhone');
+                $voucherGen = new voucherGenerator();
                 $password = $voucherGen->generatePassword();
             } else {
                 $password = randNULC(6);
             }
-            $comment = "up-WA-MANUAL-" . substr($phone, -4) . "-" . date("dmy");
+            $comment = "up-WhatsApp-MANUAL-" . substr($phone, -4) . "-" . date("dmy");
         }
     } else {
         // Auto-generate username and password
-        // Load VoucherGenerator if available
-        if (file_exists('../lib/VoucherGenerator.class.php')) {
-            include_once('../lib/VoucherGenerator.class.php');
-            $voucherGen = new VoucherGenerator();
+        // Load voucherGenerator if available
+        if (file_exists('../lib/voucherGenerator.class.pPhone')) {
+            include_once('../lib/voucherGenerator.class.pPhone');
+            $voucherGen = new voucherGenerator();
             
-            // Override settings berdasarkan mode
+            // Override settings Based on mode
             if ($mode == 'voucher') {
-                // Mode VOUCHER: username = password
+                // Mode voucher: username = password
                 $username = $voucherGen->generateUsername();
-                $password = $username; // Password sama dengan username
-                $comment = "up-VOUCHER-" . substr($phone, -4) . "-" . date("dmy");
+                $password = $username; // Password sama with username
+                $comment = "up-voucher-" . substr($phone, -4) . "-" . date("dmy");
             } elseif ($mode == 'member') {
                 // Mode MEMBER: username ≠ password
                 $username = $voucherGen->generateUsername();
                 $password = $voucherGen->generatePassword(); // Password berbeda
                 $comment = "up-MEMBER-" . substr($phone, -4) . "-" . date("dmy");
             } else {
-                // Mode DEFAULT: gunakan settings dari database
-                $voucher = $voucherGen->generateVoucher();
+                // Mode DEFAULT: gunakan settings from database
+                $voucher = $voucherGen->generatevoucher();
                 $username = $voucher['username'];
                 $password = $voucher['password'];
-                $comment = "up-WA-" . substr($phone, -4) . "-" . date("dmy");
+                $comment = "up-WhatsApp-" . substr($phone, -4) . "-" . date("dmy");
             }
         } else {
-            // Fallback jika VoucherGenerator tidak ada
+            // Fallback if voucherGenerator does not exist
             if ($mode == 'voucher') {
-                $username = strtolower($profileName) . randNULC(6);
-                $password = $username; // Password sama dengan username
-                $comment = "up-VOUCHER-" . substr($phone, -4) . "-" . date("dmy");
+                $username = strtolower($profileeeName) . randNULC(6);
+                $password = $username; // Password sama with username
+                $comment = "up-voucher-" . substr($phone, -4) . "-" . date("dmy");
             } elseif ($mode == 'member') {
-                $username = strtolower($profileName) . randNULC(6);
+                $username = strtolower($profileeeName) . randNULC(6);
                 $password = randNULC(6); // Password berbeda
                 $comment = "up-MEMBER-" . substr($phone, -4) . "-" . date("dmy");
             } else {
-                $username = strtolower($profileName) . randNULC(6);
+                $username = strtolower($profileeeName) . randNULC(6);
                 $password = randNULC(6);
-                $comment = "up-WA-" . substr($phone, -4) . "-" . date("dmy");
+                $comment = "up-WhatsApp-" . substr($phone, -4) . "-" . date("dmy");
             }
         }
     }
@@ -1021,11 +1021,11 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     if (!empty($manualUsername)) {
         $checkUser = $API->comm("/ip/hotspot/user/print", array("?name" => $username));
         if (!empty($checkUser)) {
-            $errorMsg = "❌ *USERNAME SUDAH TERDAFTAR*\n\n";
-            $errorMsg .= "Username *$username* sudah digunakan.\n";
-            $errorMsg .= "Silakan gunakan username lain.";
+            $errorMsg = "❌ *USERNAME Already TERList*\n\n";
+            $errorMsg .= "Username *$username* Already ingunakan.\n";
+            $errorMsg .= "Please gunakan username Other.";
             sendWhatsAppMessage($phone, $errorMsg);
-            $API->disconnect();
+            $API->insconnect();
             return;
         }
     }
@@ -1035,26 +1035,26 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
         "server" => "all",
         "name" => $username,
         "password" => $password,
-        "profile" => $profileName,
+        "profileee" => $profileeeName,
         "comment" => $comment,
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    // Deduct balance for agent (only for non-admin)
-    if (!$isAdmin && $agent && $agentId) {
-        // Load Agent class if not already loaded
-        if (!class_exists('Agent')) {
-            require_once('../lib/Agent.class.php');
+    // Deduct balance for agenttt (only for non-admin)
+    if (!$isadmin && $agenttt && $agentttId) {
+        // Load agenttt class if not already loaded
+        if (!class_exists('agenttt')) {
+            require_once('../lib/agenttt.class.pPhone');
         }
         
-        $agentClass = new Agent();
-        $deductResult = $agentClass->deductBalance(
-            $agentId,
+        $agentttClass = new agenttt();
+        $deductResult = $agentttClass->deductBalance(
+            $agentttId,
             $buyPrice,
-            $profileName,
+            $profileeeName,
             $username,
-            'Voucher WhatsApp: ' . $profileName,
+            'voucher WhatsApp: ' . $profileeeName,
             'voucher_whatsapp'
         );
         
@@ -1063,7 +1063,7 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
             $balanceAfter = $deductResult['balance_after'];
         } else {
             // Log error but don't fail the transaction (voucher already created)
-            error_log("Failed to deduct balance for agent $agentId: " . $deductResult['message']);
+            error_log("Failed to deduct balance for agenttt $agentttId: " . $deductResult['message']);
         }
     }
     
@@ -1075,51 +1075,51 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     }
     
     // Send voucher to customer
-    $voucherData = [
+    $voucherdata = [
         'hotspot_name' => $hotspotname,
-        'profile' => $profileName,
+        'profileee' => $profileeeName,
         'username' => $username,
         'password' => $password,
-        'timelimit' => $profile['session-timeout'],
+        'timelimit' => $profileee['session-timeout'],
         'datalimit' => '',
-        'validity' => $validity,
+        'valiinty' => $valiinty,
         'price' => $priceFormatted,
         'login_url' => "http://$dnsname/login?username=$username&password=$password",
         'comment' => $comment
     ];
     
-    // Format and send voucher message directly (more reliable)
-    $voucherMsg = "🎫 *VOUCHER ANDA*\n\n";
+    // Format and send voucher message inrectly (more reliable)
+    $voucherMsg = "🎫 *voucher You*\n\n";
     $voucherMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
     $voucherMsg .= "Hotspot: *$hotspotname*\n";
-    $voucherMsg .= "Profile: *$profileName*\n\n";
+    $voucherMsg .= "profileee: *$profileeeName*\n\n";
     $voucherMsg .= "Username: `$username`\n";
     $voucherMsg .= "Password: `$password`\n\n";
     
-    if (!empty($profile['session-timeout'])) {
-        $voucherMsg .= "Time Limit: " . $profile['session-timeout'] . "\n";
+    if (!empty($profileee['session-timeout'])) {
+        $voucherMsg .= "Time Limit: " . $profileee['session-timeout'] . "\n";
     }
-    if (!empty($validity)) {
-        $voucherMsg .= "Validity: $validity\n";
+    if (!empty($valiinty)) {
+        $voucherMsg .= "Valiinty: $valiinty\n";
     }
     if (!empty($priceFormatted)) {
-        $voucherMsg .= "Harga: $priceFormatted\n";
+        $voucherMsg .= "Price: $priceFormatted\n";
     }
     
-    // Show balance for agent (not for admin)
-    if (!$isAdmin && $balanceAfter > 0) {
-        $voucherMsg .= "\n💳 Saldo Anda: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n";
+    // Show balance for agenttt (not for admin)
+    if (!$isadmin && $balanceAfter > 0) {
+        $voucherMsg .= "\n💳 Balance You: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n";
     }
     
-    $voucherMsg .= "\nLogin URL:\n";
+    $voucherMsg .= "\nlogin URL:\n";
     $voucherMsg .= "http://$dnsname/login?username=$username&password=$password\n\n";
     $voucherMsg .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $voucherMsg .= "_Terima kasih telah menggunakan layanan kami_";
+    $voucherMsg .= "_receive thanks telah menggunakan laYesnan We_";
     
     // Determine recipient phones
     $recipientPhones = [];
     
-    // Always send to agent (the one who made the command)
+    // AlWhatsAppys send to agenttt (the one who made the command)
     $recipientPhones[] = $phone;
     
     // If customer phone is provided, also send to customer
@@ -1135,18 +1135,18 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     foreach ($recipientPhones as $recipientPhone) {
         $voucherResult = sendWhatsAppMessage($recipientPhone, $voucherMsg);
         
-        // Log transaction (only for agent phone)
+        // Log transaction (only for agenttt phone)
         if ($recipientPhone == $phone) {
             logWhatsAppTransaction($phone, $username, $voucherResult['success'] ? 'SUCCESS' : 'FAILED', json_encode($voucherResult));
             
             // Log if voucher send failed
             if (!$voucherResult['success']) {
-                logWebhookError($phone, "BELI $profileName", "Gagal kirim voucher ke agent. Error: " . ($voucherResult['message'] ?? 'Unknown'));
+                logWebhootorror($phone, "BELI $profileeeName", "Failed Send voucher to agenttt. Error: " . ($voucherResult['message'] ?? 'Unknown'));
             }
         } else {
             // Log for customer
             if (!$voucherResult['success']) {
-                logWebhookError($phone, "BELI $profileName", "Gagal kirim voucher ke customer ($recipientPhone). Error: " . ($voucherResult['message'] ?? 'Unknown'));
+                logWebhootorror($phone, "BELI $profileeeName", "Failed Send voucher to customer ($recipientPhone). Error: " . ($voucherResult['message'] ?? 'Unknown'));
             }
         }
         
@@ -1155,19 +1155,19 @@ function purchaseVoucher($phone, $profileName, $mode = 'default', $customerPhone
     }
     
     // Log transaction
-    logWhatsAppTransaction($phone, $username, 'SUCCESS', json_encode(['profile' => $profile, 'mode' => $mode]));
+    logWhatsAppTransaction($phone, $username, 'SUCCESS', json_encode(['profileee' => $profileee, 'mode' => $mode]));
 }
 
 /**
  * Send price list
  */
 function sendPriceList($phone) {
-    // Check if user is agent first
-    $agent = getWhatsAppAgentByPhone($phone);
+    // Check if user is agenttt first
+    $agenttt = getWhatsAppagentttByPhone($phone);
     
-    if ($agent) {
-        // Send agent-specific price list
-        sendAgentPriceList($phone, $agent);
+    if ($agenttt) {
+        // Send agenttt-specific price list
+        sendagentttPriceList($phone, $agenttt);
     } else {
         // Send general price list
         sendGeneralPriceList($phone);
@@ -1175,71 +1175,71 @@ function sendPriceList($phone) {
 }
 
 /**
- * Send agent-specific price list
+ * Send agenttt-specific price list
  */
-function sendAgentPriceList($phone, $agent) {
+function sendagentttPriceList($phone, $agenttt) {
     try {
         // Load database connection
         if (!function_exists('getDBConnection')) {
-            if (file_exists('../include/db_config.php')) {
-                require_once('../include/db_config.php');
+            if (file_exists('../include/db_config.pPhone')) {
+                require_once('../include/db_config.pPhone');
             } else {
-                sendWhatsAppMessage($phone, "❌ Database tidak tersedia.");
+                sendWhatsAppMessage($phone, "❌ database not available.");
                 return;
             }
         }
         
         $db = getDBConnection();
         if (!$db) {
-            sendWhatsAppMessage($phone, "❌ Koneksi database gagal.");
+            sendWhatsAppMessage($phone, "❌ Connection database Failed.");
             return;
         }
         
-        // Load Agent class
-        if (!class_exists('Agent')) {
-            require_once('../lib/Agent.class.php');
+        // Load agenttt class
+        if (!class_exists('agenttt')) {
+            require_once('../lib/agenttt.class.pPhone');
         }
         
-        $agentClass = new Agent();
-        $agentPrices = $agentClass->getAllAgentPrices($agent['id']);
+        $agentttClass = new agenttt();
+        $agentttPrices = $agentttClass->getAllagentttPrices($agenttt['id']);
         
-        if (empty($agentPrices)) {
-            sendWhatsAppMessage($phone, "❌ *HARGA BELUM DISET*\n\nBelum ada harga yang diset untuk agent Anda.\n\nSilakan hubungi admin untuk setting harga.");
+        if (empty($agentttPrices)) {
+            sendWhatsAppMessage($phone, "❌ *Price Not yet inSET*\n\nNot available yet Price Yesng inset for agenttt You.\n\nPlease Contact admin for setting Price.");
             return;
         }
         
-        $message = "*💰 DAFTAR HARGA AGENT*\n";
-        $message .= "*Agent: {$agent['agent_name']}*\n";
-        $message .= "*Saldo: Rp " . number_format($agent['balance'], 0, ',', '.') . "*\n";
+        $message = "*💰 List Price agenttT*\n";
+        $message .= "*agenttt: {$agenttt['agenttt_name']}*\n";
+        $message .= "*Balance: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "*\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         
-        foreach ($agentPrices as $price) {
+        foreach ($agentttPrices as $price) {
             $profit = $price['sell_price'] - $price['buy_price'];
             $profitPercent = $price['buy_price'] > 0 ? round(($profit / $price['buy_price']) * 100, 1) : 0;
             
-            $message .= "*{$price['profile_name']}*\n";
-            $message .= "Harga Beli: Rp " . number_format($price['buy_price'], 0, ',', '.') . "\n";
-            $message .= "Harga Jual: Rp " . number_format($price['sell_price'], 0, ',', '.') . "\n";
+            $message .= "*{$price['profileee_name']}*\n";
+            $message .= "Price Beli: Rp " . number_format($price['buy_price'], 0, ',', '.') . "\n";
+            $message .= "Price Jual: Rp " . number_format($price['sell_price'], 0, ',', '.') . "\n";
             $message .= "Profit: Rp " . number_format($profit, 0, ',', '.') . " ({$profitPercent}%)\n\n";
         }
         
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
         $message .= "*Cara order:*\n";
-        $message .= "• VOUCHER <NAMA_PAKET>\n";
-        $message .= "• BELI <NAMA_PAKET>\n";
-        $message .= "• VCR <NAMA_PAKET>\n\n";
-        $message .= "*Contoh:* VOUCHER 1JAM";
+        $message .= "• voucher <Name_Package>\n";
+        $message .= "• BELI <Name_Package>\n";
+        $message .= "• VCR <Name_Package>\n\n";
+        $message .= "*Contoh:* voucher 1Hour";
         
         sendWhatsAppMessage($phone, $message);
         
     } catch (Exception $e) {
-        error_log("Error in sendAgentPriceList: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ Terjadi kesalahan saat mengambil daftar harga.\n\nSilakan coba lagi.");
+        error_log("Error in sendagentttPriceList: " . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ An error occurred saat mengambil List Price.\n\nPlease Try again.");
     }
 }
 
 /**
- * Send general price list (for non-agents)
+ * Send general price list (for non-agenttts)
  */
 function sendGeneralPriceList($phone) {
     global $sessionConfig;
@@ -1248,7 +1248,7 @@ function sendGeneralPriceList($phone) {
     $data = $sessionConfig;
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1258,7 +1258,7 @@ function sendGeneralPriceList($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "Sistem sedang maintenance.");
+        sendWhatsAppMessage($phone, "System seandg maintenance.");
         return;
     }
     
@@ -1274,26 +1274,26 @@ function sendGeneralPriceList($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "Gagal terhubung ke server.");
+        sendWhatsAppMessage($phone, "Failed Connected to server.");
         return;
     }
     
-    // Get all profiles
-    $profiles = $API->comm("/ip/hotspot/user/profile/print");
-    $API->disconnect();
+    // Get all profileees
+    $profileees = $API->comm("/ip/hotspot/user/profileee/print");
+    $API->insconnect();
     
-    $message = "*📋 DAFTAR PAKET WIFI*\n";
+    $message = "*📋 List Package WIFI*\n";
     $message .= "*$hotspotname*\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
     
-    foreach ($profiles as $profile) {
-        $name = $profile['name'];
+    foreach ($profileees as $profileee) {
+        $name = $profileee['name'];
         if ($name == 'default' || $name == 'default-encryption') continue;
         
-        $ponlogin = $profile['on-login'];
+        $ponlogin = $profileee['on-login'];
         if (empty($ponlogin)) continue;
         
-        $validity = explode(",", $ponlogin)[3];
+        $valiinty = explode(",", $ponlogin)[3];
         $price = explode(",", $ponlogin)[2];
         $sprice = explode(",", $ponlogin)[4];
         
@@ -1306,14 +1306,14 @@ function sendGeneralPriceList($phone) {
         }
         
         $message .= "*$name*\n";
-        $message .= "Validity: $validity\n";
-        $message .= "Harga: $priceFormatted\n\n";
+        $message .= "Valiinty: $valiinty\n";
+        $message .= "Price: $priceFormatted\n\n";
     }
     
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
     $message .= "Cara order:\n";
-    $message .= "Ketik: *BELI <NAMA_PAKET>*\n";
-    $message .= "Contoh: *BELI 1JAM*";
+    $message .= "totik: *BELI <Name_Package>*\n";
+    $message .= "Contoh: *BELI 1Hour*";
     
     sendWhatsAppMessage($phone, $message);
 }
@@ -1321,17 +1321,17 @@ function sendGeneralPriceList($phone) {
 /**
  * Add PPPoE Secret
  */
-function addPPPoESecret($phone, $username, $password, $profile) {
+function addPPPoESecret($phone, $username, $password, $profileee) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1341,7 +1341,7 @@ function addPPPoESecret($phone, $username, $password, $profile) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1355,23 +1355,23 @@ function addPPPoESecret($phone, $username, $password, $profile) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Check if username already exists
     $checkUser = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (!empty($checkUser)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME SUDAH ADA*\n\nUsername *$username* sudah terdaftar.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME already exists*\n\nUsername *$username* Already terList.");
         return;
     }
     
-    // Check if profile exists
-    $checkProfile = $API->comm("/ppp/profile/print", array("?name" => $profile));
-    if (empty($checkProfile)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *PROFILE TIDAK DITEMUKAN*\n\nProfile *$profile* tidak ada di MikroTik.");
+    // Check if profileee exists
+    $checkprofileee = $API->comm("/ppp/profileee/print", array("?name" => $profileee));
+    if (empty($checkprofileee)) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *profileee not found*\n\nprofileee *$profileee* does not exist in MikroTik.");
         return;
     }
     
@@ -1380,28 +1380,28 @@ function addPPPoESecret($phone, $username, $password, $profile) {
         "name" => $username,
         "password" => $password,
         "service" => "pppoe",
-        "profile" => $profile
+        "profileee" => $profileee
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET BERHASIL DITAMBAH*\n\nUsername: *$username*\nProfile: *$profile*");
+    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET Success inAdd*\n\nUsername: *$username*\nprofileee: *$profileee*");
 }
 
 /**
- * Edit PPPoE Secret Profile
+ * Eint PPPoE Secret profileee
  */
-function editPPPoESecret($phone, $username, $newProfile) {
+function eintPPPoESecret($phone, $username, $newprofileee) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1411,7 +1411,7 @@ function editPPPoESecret($phone, $username, $newProfile) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1425,35 +1425,35 @@ function editPPPoESecret($phone, $username, $newProfile) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
     $userId = $users[0]['.id'];
     
-    // Check if new profile exists
-    $checkProfile = $API->comm("/ppp/profile/print", array("?name" => $newProfile));
-    if (empty($checkProfile)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *PROFILE TIDAK DITEMUKAN*\n\nProfile *$newProfile* tidak ada di MikroTik.");
+    // Check if new profileee exists
+    $checkprofileee = $API->comm("/ppp/profileee/print", array("?name" => $newprofileee));
+    if (empty($checkprofileee)) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *profileee not found*\n\nprofileee *$newprofileee* does not exist in MikroTik.");
         return;
     }
     
-    // Update profile
+    // Update profileee
     $API->comm("/ppp/secret/set", array(
         ".id" => $userId,
-        "profile" => $newProfile
+        "profileee" => $newprofileee
     ));
     
-    // Disconnect active session (jika ada) agar client reconnect dengan profile baru
+    // insconnect active session (if ada) agar client reconnect with profileee New
     $activeSessions = $API->comm("/ppp/active/print", array("?name" => $username));
     if (!empty($activeSessions)) {
         foreach ($activeSessions as $activeSession) {
@@ -1466,12 +1466,12 @@ function editPPPoESecret($phone, $username, $newProfile) {
         $activeSessionCount = 0;
     }
     
-    $API->disconnect();
+    $API->insconnect();
     
     // Build response message
-    $message = "✅ *PROFILE BERHASIL DIUPDATE*\n\nUsername: *$username*\nProfile Baru: *$newProfile*";
+    $message = "✅ *profileee Success inUPDATE*\n\nUsername: *$username*\nprofileee New: *$newprofileee*";
     if ($activeSessionCount > 0) {
-        $message .= "\n\n✔️ Session aktif ($activeSessionCount) sudah dihapus.\nClient akan reconnect otomatis dengan profile baru.";
+        $message .= "\n\n✔️ Session Active ($activeSessionCount) Already inDelete.\nclient akan reconnect Automatic with profileee New.";
     }
     
     sendWhatsAppMessage($phone, $message);
@@ -1485,12 +1485,12 @@ function deletePPPoESecret($phone, $username) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1500,7 +1500,7 @@ function deletePPPoESecret($phone, $username) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1514,15 +1514,15 @@ function deletePPPoESecret($phone, $username) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -1531,9 +1531,9 @@ function deletePPPoESecret($phone, $username) {
     // Delete user
     $API->comm("/ppp/secret/remove", array(".id" => $userId));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET BERHASIL DIHAPUS*\n\nUsername: *$username*");
+    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET successfully deleted*\n\nUsername: *$username*");
 }
 
 /**
@@ -1544,12 +1544,12 @@ function checkMikroTikPing($phone) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1559,7 +1559,7 @@ function checkMikroTikPing($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1576,33 +1576,33 @@ function checkMikroTikPing($phone) {
     $pingTime = round(($endTime - $startTime) * 1000, 2);
     
     if ($connected) {
-        $API->disconnect();
-        $message = "✅ *PING BERHASIL*\n\n";
+        $API->insconnect();
+        $message = "✅ *PING Success*\n\n";
         $message .= "IP: *$iphost*\n";
         $message .= "Response Time: *{$pingTime} ms*";
     } else {
-        $message = "❌ *PING GAGAL*\n\n";
+        $message = "❌ *PING Failed*\n\n";
         $message .= "IP: *$iphost*\n";
-        $message .= "Tidak dapat terhubung ke MikroTik.";
+        $message .= "No dapat Connected to MikroTik.";
     }
     
     sendWhatsAppMessage($phone, $message);
 }
 
 /**
- * Check MikroTik Status
+ * Check MikroTik status
  */
-function checkMikroTikStatus($phone) {
+function checkMikroTikstatus($phone) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1612,7 +1612,7 @@ function checkMikroTikStatus($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1626,7 +1626,7 @@ function checkMikroTikStatus($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -1641,9 +1641,9 @@ function checkMikroTikStatus($phone) {
     // Get version
     $version = $resource[0]['version'] ?? 'Unknown';
     
-    $API->disconnect();
+    $API->insconnect();
     
-    $message = "📊 *STATUS MIKROTIK*\n\n";
+    $message = "📊 *status MIKROTIK*\n\n";
     $message .= "Identity: *$identityName*\n";
     $message .= "IP: *$iphost*\n";
     $message .= "Version: *$version*\n";
@@ -1660,12 +1660,12 @@ function checkPPPoEActive($phone) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1675,7 +1675,7 @@ function checkPPPoEActive($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1689,25 +1689,25 @@ function checkPPPoEActive($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Get active PPPoE connections
     $active = $API->comm("/ppp/active/print");
-    $API->disconnect();
+    $API->insconnect();
     
-    $message = "📡 *PPPoE AKTIF*\n\n";
-    $message .= "Total: *" . count($active) . " koneksi*\n\n";
+    $message = "📡 *PPPoE Active*\n\n";
+    $message .= "total: *" . count($active) . " Connection*\n\n";
     
     if (empty($active)) {
-        $message .= "Tidak ada koneksi aktif.";
+        $message .= "does not exist Connection Active.";
     } else {
         $count = 0;
         foreach ($active as $conn) {
             $count++;
             if ($count > 10) {
-                $message .= "\n... dan " . (count($active) - 10) . " koneksi lainnya";
+                $message .= "\n... and " . (count($active) - 10) . " Connection Others";
                 break;
             }
             $name = $conn['name'] ?? 'Unknown';
@@ -1730,12 +1730,12 @@ function checkMikroTikResource($phone) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1745,7 +1745,7 @@ function checkMikroTikResource($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1759,36 +1759,36 @@ function checkMikroTikResource($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Get resource
     $resource = $API->comm("/system/resource/print");
-    $API->disconnect();
+    $API->insconnect();
     
     $res = $resource[0];
     
     $cpu = $res['cpu-load'] ?? '0%';
     $cpuCount = $res['cpu-count'] ?? '1';
-    $ramTotal = $res['total-memory'] ?? '0';
+    $ramtotal = $res['total-memory'] ?? '0';
     $ramUsed = $res['used-memory'] ?? '0';
     $ramFree = $res['free-memory'] ?? '0';
-    $ramPercent = $ramTotal > 0 ? round(($ramUsed / $ramTotal) * 100, 1) : 0;
+    $ramPercent = $ramtotal > 0 ? round(($ramUsed / $ramtotal) * 100, 1) : 0;
     
-    $diskTotal = $res['total-hdd-space'] ?? '0';
-    $diskFree = $res['free-hdd-space'] ?? '0';
-    $diskUsed = $diskTotal - $diskFree;
-    $diskPercent = $diskTotal > 0 ? round(($diskUsed / $diskTotal) * 100, 1) : 0;
+    $insktotal = $res['total-hdd-space'] ?? '0';
+    $inskFree = $res['free-hdd-space'] ?? '0';
+    $inskUsed = $insktotal - $inskFree;
+    $inskPercent = $insktotal > 0 ? round(($inskUsed / $insktotal) * 100, 1) : 0;
     
     // Format bytes
-    include_once('../lib/formatbytesbites.php');
-    $ramTotalFormatted = formatBytes($ramTotal);
+    include_once('../lib/formatbytesbites.pPhone');
+    $ramtotalFormatted = formatBytes($ramtotal);
     $ramUsedFormatted = formatBytes($ramUsed);
     $ramFreeFormatted = formatBytes($ramFree);
-    $diskTotalFormatted = formatBytes($diskTotal);
-    $diskUsedFormatted = formatBytes($diskUsed);
-    $diskFreeFormatted = formatBytes($diskFree);
+    $insktotalFormatted = formatBytes($insktotal);
+    $inskUsedFormatted = formatBytes($inskUsed);
+    $inskFreeFormatted = formatBytes($inskFree);
     
     $message = "💻 *RESOURCE MIKROTIK*\n\n";
     $message .= "⚙️ *CPU*\n";
@@ -1797,29 +1797,29 @@ function checkMikroTikResource($phone) {
     $message .= "💾 *RAM*\n";
     $message .= "Used: *$ramUsedFormatted* ($ramPercent%)\n";
     $message .= "Free: *$ramFreeFormatted*\n";
-    $message .= "Total: *$ramTotalFormatted*\n\n";
-    $message .= "💿 *DISK*\n";
-    $message .= "Used: *$diskUsedFormatted* ($diskPercent%)\n";
-    $message .= "Free: *$diskFreeFormatted*\n";
-    $message .= "Total: *$diskTotalFormatted*";
+    $message .= "total: *$ramtotalFormatted*\n\n";
+    $message .= "💿 *inSK*\n";
+    $message .= "Used: *$inskUsedFormatted* ($inskPercent%)\n";
+    $message .= "Free: *$inskFreeFormatted*\n";
+    $message .= "total: *$insktotalFormatted*";
     
     sendWhatsAppMessage($phone, $message);
 }
 
 /**
- * Disable PPPoE Secret
+ * insable PPPoE Secret
  */
-function disablePPPoESecret($phone, $username) {
+function insablePPPoESecret($phone, $username) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1829,7 +1829,7 @@ function disablePPPoESecret($phone, $username) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1843,36 +1843,36 @@ function disablePPPoESecret($phone, $username) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
     $userId = $users[0]['.id'];
-    $isDisabled = isset($users[0]['disabled']) && $users[0]['disabled'] == 'true';
+    $isinsabled = isset($users[0]['insabled']) && $users[0]['insabled'] == 'true';
     
-    if ($isDisabled) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "ℹ️ *SUDAH DISABLE*\n\nUsername *$username* sudah dalam keadaan disable.");
+    if ($isinsabled) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "ℹ️ *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
         return;
     }
     
-    // Disable user
+    // insable user
     $API->comm("/ppp/secret/set", array(
         ".id" => $userId,
-        "disabled" => "yes"
+        "insabled" => "yes"
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET BERHASIL DISABLE*\n\nUsername: *$username*");
+    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET Success inSABLE*\n\nUsername: *$username*");
 }
 
 /**
@@ -1883,12 +1883,12 @@ function enablePPPoESecret($phone, $username) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1898,7 +1898,7 @@ function enablePPPoESecret($phone, $username) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1912,52 +1912,52 @@ function enablePPPoESecret($phone, $username) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
     $userId = $users[0]['.id'];
-    $isDisabled = isset($users[0]['disabled']) && $users[0]['disabled'] == 'true';
+    $isinsabled = isset($users[0]['insabled']) && $users[0]['insabled'] == 'true';
     
-    if (!$isDisabled) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "ℹ️ *SUDAH ENABLE*\n\nUsername *$username* sudah dalam keadaan enable.");
+    if (!$isinsabled) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "ℹ️ *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
         return;
     }
     
     // Enable user
     $API->comm("/ppp/secret/set", array(
         ".id" => $userId,
-        "disabled" => "no"
+        "insabled" => "no"
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET BERHASIL ENABLE*\n\nUsername: *$username*");
+    sendWhatsAppMessage($phone, "✅ *PPPoE SECRET Success ENABLE*\n\nUsername: *$username*");
 }
 
 /**
- * Disable Hotspot User
+ * insable Hotspot User
  */
-function disableHotspotUser($phone, $username) {
+function insableHotspotUser($phone, $username) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -1967,7 +1967,7 @@ function disableHotspotUser($phone, $username) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -1981,36 +1981,36 @@ function disableHotspotUser($phone, $username) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ip/hotspot/user/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
     $userId = $users[0]['.id'];
-    $isDisabled = isset($users[0]['disabled']) && $users[0]['disabled'] == 'true';
+    $isinsabled = isset($users[0]['insabled']) && $users[0]['insabled'] == 'true';
     
-    if ($isDisabled) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "ℹ️ *SUDAH DISABLE*\n\nUsername *$username* sudah dalam keadaan disable.");
+    if ($isinsabled) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "ℹ️ *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
         return;
     }
     
-    // Disable user
+    // insable user
     $API->comm("/ip/hotspot/user/set", array(
         ".id" => $userId,
-        "disabled" => "yes"
+        "insabled" => "yes"
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *HOTSPOT USER BERHASIL DISABLE*\n\nUsername: *$username*");
+    sendWhatsAppMessage($phone, "✅ *HOTSPOT USER Success inSABLE*\n\nUsername: *$username*");
 }
 
 /**
@@ -2021,12 +2021,12 @@ function enableHotspotUser($phone, $username) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -2036,7 +2036,7 @@ function enableHotspotUser($phone, $username) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -2050,52 +2050,52 @@ function enableHotspotUser($phone, $username) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Find user
     $users = $API->comm("/ip/hotspot/user/print", array("?name" => $username));
     if (empty($users)) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "❌ *USERNAME TIDAK DITEMUKAN*\n\nUsername *$username* tidak ada di MikroTik.");
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
     $userId = $users[0]['.id'];
-    $isDisabled = isset($users[0]['disabled']) && $users[0]['disabled'] == 'true';
+    $isinsabled = isset($users[0]['insabled']) && $users[0]['insabled'] == 'true';
     
-    if (!$isDisabled) {
-        $API->disconnect();
-        sendWhatsAppMessage($phone, "ℹ️ *SUDAH ENABLE*\n\nUsername *$username* sudah dalam keadaan enable.");
+    if (!$isinsabled) {
+        $API->insconnect();
+        sendWhatsAppMessage($phone, "ℹ️ *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
         return;
     }
     
     // Enable user
     $API->comm("/ip/hotspot/user/set", array(
         ".id" => $userId,
-        "disabled" => "no"
+        "insabled" => "no"
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
-    sendWhatsAppMessage($phone, "✅ *HOTSPOT USER BERHASIL ENABLE*\n\nUsername: *$username*");
+    sendWhatsAppMessage($phone, "✅ *HOTSPOT USER Success ENABLE*\n\nUsername: *$username*");
 }
 
 /**
- * Check PPPoE Offline (not connected)
+ * Check PPPoE offline (not connected)
  */
-function checkPPPoEOffline($phone) {
+function checkPPPoEoffline($phone) {
     global $sessionConfig;
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi session tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -2105,7 +2105,7 @@ function checkPPPoEOffline($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -2119,12 +2119,12 @@ function checkPPPoEOffline($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+        sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     // Get all PPPoE secrets
-    // Note: Filter by service manually because query might not work as expected
+    // Note: filter by service manually because query might not work as expected
     $allSecrets = $API->comm("/ppp/secret/print");
     
     // Get active PPPoE connections
@@ -2137,12 +2137,12 @@ function checkPPPoEOffline($phone) {
         }
     }
     
-    // Filter PPPoE secrets and find offline users
+    // filter PPPoE secrets and find offline users
     $offlineUsers = array();
     foreach ($allSecrets as $secret) {
         $name = trim($secret['name'] ?? '');
         $service = isset($secret['service']) ? strtolower($secret['service']) : '';
-        $disabled = isset($secret['disabled']) && $secret['disabled'] == 'true';
+        $insabled = isset($secret['insabled']) && $secret['insabled'] == 'true';
         
         // Skip if empty name
         if (empty($name)) continue;
@@ -2150,37 +2150,37 @@ function checkPPPoEOffline($phone) {
         // Skip if not PPPoE service (should be 'pppoe')
         if ($service != 'pppoe') continue;
         
-        // Skip disabled users
-        if ($disabled) continue;
+        // Skip insabled users
+        if ($insabled) continue;
         
         // Check if not in active connections (case-insensitive comparison)
         $nameLower = strtolower($name);
         if (!in_array($nameLower, $activeNames)) {
-            $profile = $secret['profile'] ?? 'N/A';
+            $profileee = $secret['profileee'] ?? 'N/A';
             $offlineUsers[] = [
                 'name' => $name,
-                'profile' => $profile
+                'profileee' => $profileee
             ];
         }
     }
     
-    $API->disconnect();
+    $API->insconnect();
     
-    $message = "📴 *PPPoE OFFLINE*\n\n";
-    $message .= "Total: *" . count($offlineUsers) . " user offline*\n\n";
+    $message = "📴 *PPPoE offline*\n\n";
+    $message .= "total: *" . count($offlineUsers) . " user offline*\n\n";
     
     if (empty($offlineUsers)) {
-        $message .= "✅ Semua user PPPoE sedang online.";
+        $message .= "✅ all user PPPoE seandg online.";
     } else {
         $count = 0;
         foreach ($offlineUsers as $user) {
             $count++;
             if ($count > 20) {
-                $message .= "\n... dan " . (count($offlineUsers) - 20) . " user lainnya";
+                $message .= "\n... and " . (count($offlineUsers) - 20) . " user Others";
                 break;
             }
             $message .= "$count. *{$user['name']}*\n";
-            $message .= "   Profile: {$user['profile']}\n\n";
+            $message .= "   profileee: {$user['profileee']}\n\n";
         }
     }
     
@@ -2191,210 +2191,210 @@ function checkPPPoEOffline($phone) {
  * Send help message
  */
 function sendHelp($phone) {
-    $message = "*🤖 BANTUAN BOT VOUCHER*\n";
+    $message = "*🤖 Help BOT voucher*\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-    $message .= "*Perintah yang tersedia:*\n\n";
-    $message .= "📋 *HARGA* atau *PAKET*\n";
-    $message .= "Melihat daftar paket dan harga\n\n";
-    $message .= "🎫 *VOUCHER [USERNAME] <NAMA_PAKET> [NOMER]*\n";
+    $message .= "*Command Yesng terseina:*\n\n";
+    $message .= "📋 *Price* or *Package*\n";
+    $message .= "MeView List Package and Price\n\n";
+    $message .= "🎫 *voucher [USERNAME] <Name_Package> [NOMER]*\n";
     $message .= "Membeli voucher (Username = Password)\n";
-    $message .= "Contoh: VOUCHER 3K\n";
-    $message .= "Contoh dengan nomor: VOUCHER 3K 08123456789\n";
-    $message .= "Contoh username manual: VOUCHER user123 3K\n";
-    $message .= "Contoh lengkap: VOUCHER user123 3K 08123456789\n";
-    $message .= "Voucher akan dikirim ke nomor pembeli dan agent\n\n";
-    $message .= "⚡ *VCR [USERNAME] <NAMA_PAKET> [NOMER]*\n";
-    $message .= "Perintah singkat untuk VOUCHER\n";
+    $message .= "Contoh: voucher 3K\n";
+    $message .= "Contoh with Number: voucher 3K 08123456789\n";
+    $message .= "Contoh username manual: voucher user123 3K\n";
+    $message .= "Contoh lengkap: voucher user123 3K 08123456789\n";
+    $message .= "voucher akan inSend to Number Buyer and agenttt\n\n";
+    $message .= "⚡ *VCR [USERNAME] <Name_Package> [NOMER]*\n";
+    $message .= "Command singkat for voucher\n";
     $message .= "Contoh: VCR 3K, VCR user123 3K 08123456789\n\n";
-    $message .= "⚙️ *GENERATE [USERNAME] <NAMA_PAKET> [NOMER]*\n";
-    $message .= "Alias untuk VOUCHER\n";
+    $message .= "⚙️ *GENERATE [USERNAME] <Name_Package> [NOMER]*\n";
+    $message .= "Alias for voucher\n";
     $message .= "Contoh: GENERATE 3K, GENERATE user123 3K 08123456789\n\n";
-    $message .= "👤 *MEMBER <NAMA_PAKET>*\n";
+    $message .= "👤 *MEMBER <Name_Package>*\n";
     $message .= "Membeli member (Username ≠ Password)\n";
     $message .= "Contoh: MEMBER 3K\n\n";
-    $message .= "🛒 *BELI <NAMA_PAKET>*\n";
+    $message .= "🛒 *BELI <Name_Package>*\n";
     $message .= "Membeli voucher (menggunakan setting default)\n";
-    $message .= "Contoh: BELI 1JAM\n\n";
-    $message .= "🔍 *CARIPERANGKAT <NOMOR|USERNAME>*\n";
-    $message .= "Cari Device ID dari nomor telepon atau username PPPoE\n";
-    $message .= "Contoh: CARIPERANGKAT 081234567890\n";
-    $message .= "Contoh: CARIPERANGKAT user123\n\n";
-    $message .= "📡 *GANTI WIFI <SSID_BARU>*\n";
-    $message .= "Ubah WiFi SSID ONU Anda (untuk pelanggan terdaftar)\n";
-    $message .= "Contoh: GANTI WIFI ALIJAYA-GUEST\n\n";
-    $message .= "📡 *GANTI WIFI <NOMOR/USERNAME> <SSID_BARU>*\n";
-    $message .= "Ubah WiFi SSID Pelanggan (Admin)\n";
-    $message .= "Contoh: GANTI WIFI 081234567890 ALIJAYA-NET\n\n";
-    $message .= "🔐 *GANTI SANDI <PASSWORD_BARU>*\n";
-    $message .= "Ubah WiFi Password ONU Anda (untuk pelanggan terdaftar)\n";
-    $message .= "Contoh: GANTI SANDI password123456\n\n";
-    $message .= "🔐 *GANTI SANDI <NOMOR/USERNAME> <PASSWORD_BARU>*\n";
-    $message .= "Ubah WiFi Password Pelanggan (Admin)\n";
-    $message .= "Contoh: GANTI SANDI 081234567890 password123456\n\n";
+    $message .= "Contoh: BELI 1Hour\n\n";
+    $message .= "🔍 *SearcPhoneERNumberT <Number|USERNAME>*\n";
+    $message .= "Search Device ID from Phone Number or username PPPoE\n";
+    $message .= "Contoh: SearcPhoneERNumberT 081234567890\n";
+    $message .= "Contoh: SearcPhoneERNumberT user123\n\n";
+    $message .= "📡 *GANTI WIFI <SSID_New>*\n";
+    $message .= "Change WiFi SSID ONU You (for Customer terList)\n";
+    $message .= "Contoh: GANTI WIFI ALIJAYes-GUEST\n\n";
+    $message .= "📡 *GANTI WIFI <Number/USERNAME> <SSID_New>*\n";
+    $message .= "Change WiFi SSID Customer (admin)\n";
+    $message .= "Contoh: GANTI WIFI 081234567890 ALIJAYes-NET\n\n";
+    $message .= "🔐 *GANTI SANin <PASSWORD_New>*\n";
+    $message .= "Change WiFi Password ONU You (for Customer terList)\n";
+    $message .= "Contoh: GANTI SANin password123456\n\n";
+    $message .= "🔐 *GANTI SANin <Number/USERNAME> <PASSWORD_New>*\n";
+    $message .= "Change WiFi Password Customer (admin)\n";
+    $message .= "Contoh: GANTI SANin 081234567890 password123456\n\n";
     
-    $message .= "💳 *TAGIHAN <NAMA/HP>*\n";
-    $message .= "Cek tagihan pelanggan billing\n";
-    $message .= "Contoh: TAGIHAN 081234567890\n";
-    $message .= "Contoh: TAGIHAN John Doe\n\n";
+    $message .= "💳 *Invoice <Name/Phone>*\n";
+    $message .= "Check Invoice Customer billing\n";
+    $message .= "Contoh: Invoice 081234567890\n";
+    $message .= "Contoh: Invoice John Doe\n\n";
     
-    $message .= "💰 *BAYAR <NAMA/HP> [PERIODE]*\n";
-    $message .= "Bayar tagihan pelanggan (Admin/Agent)\n";
-    $message .= "Contoh: BAYAR 081234567890\n";
-    $message .= "Contoh: BAYAR John Doe 2025-12\n\n";
+    $message .= "💰 *BAYesR <Name/Phone> [Period]*\n";
+    $message .= "BaYesr Invoice Customer (admin/agenttt)\n";
+    $message .= "Contoh: BAYesR 081234567890\n";
+    $message .= "Contoh: BAYesR John Doe 2025-12\n\n";
     
-    $message .= "📝 *REG <NOMOR_HP>*\n";
-    $message .= "Registrasi nomor agent/pelanggan\n";
+    $message .= "📝 *REG <Number_Phone>*\n";
+    $message .= "Registrasi Number agenttt/Customer\n";
     $message .= "Contoh: REG 081234567890\n\n";
     
-    // Admin-only commands
-    $isAdmin = isWhatsAppAdmin($phone);
-    if ($isAdmin) {
+    // admin-only commands
+    $isadmin = isWhatsAppadmin($phone);
+    if ($isadmin) {
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "*🔐 PERINTAH ADMIN*\n\n";
-        $message .= "➕ *TAMBAH <username> <password> <profile>*\n";
-        $message .= "Tambah PPPoE Secret\n";
-        $message .= "Contoh: TAMBAH user123 pass123 profile1\n\n";
-        $message .= "✏️ *EDIT <username> <profile_baru>*\n";
-        $message .= "Edit profile PPPoE Secret\n";
-        $message .= "Contoh: EDIT user123 profile2\n\n";
-        $message .= "🗑️ *HAPUS <username>*\n";
-        $message .= "Hapus PPPoE Secret\n";
-        $message .= "Contoh: HAPUS user123\n\n";
-        $message .= "📡 *PING* atau *CEK PING*\n";
-        $message .= "Test koneksi ke MikroTik\n\n";
-        $message .= "📊 *STATUS* atau *CEK*\n";
-        $message .= "Cek status MikroTik (Identity, Version, Uptime)\n\n";
-        $message .= "🔌 *PPPOE* atau *PPP*\n";
-        $message .= "Cek koneksi PPPoE aktif\n\n";
-        $message .= "💻 *RESOURCE* atau *RES*\n";
-        $message .= "Cek resource MikroTik (CPU, RAM, Disk)\n\n";
-        $message .= "🔒 *DISABLE PPPOE <username>*\n";
-        $message .= "Disable PPPoE Secret\n";
-        $message .= "Contoh: DISABLE PPPOE user123\n\n";
+        $message .= "*🔐 Command admin*\n\n";
+        $message .= "➕ *Add <username> <password> <profileee>*\n";
+        $message .= "Add PPPoE Secret\n";
+        $message .= "Contoh: Add user123 pass123 profileee1\n\n";
+        $message .= "✏️ *EinT <username> <profileee_New>*\n";
+        $message .= "Eint profileee PPPoE Secret\n";
+        $message .= "Contoh: EinT user123 profileee2\n\n";
+        $message .= "🗑️ *Delete <username>*\n";
+        $message .= "Delete PPPoE Secret\n";
+        $message .= "Contoh: Delete user123\n\n";
+        $message .= "📡 *PING* or *Check PING*\n";
+        $message .= "Test Connection to MikroTik\n\n";
+        $message .= "📊 *status* or *Check*\n";
+        $message .= "Check status MikroTik (Identity, Version, Uptime)\n\n";
+        $message .= "🔌 *PPPOE* or *PPP*\n";
+        $message .= "Check Connection PPPoE Active\n\n";
+        $message .= "💻 *RESOURCE* or *RES*\n";
+        $message .= "Check resource MikroTik (CPU, RAM, insk)\n\n";
+        $message .= "🔒 *inSABLE PPPOE <username>*\n";
+        $message .= "insable PPPoE Secret\n";
+        $message .= "Contoh: inSABLE PPPOE user123\n\n";
         $message .= "🔓 *ENABLE PPPOE <username>*\n";
         $message .= "Enable PPPoE Secret\n";
         $message .= "Contoh: ENABLE PPPOE user123\n\n";
-        $message .= "🔒 *DISABLE HOTSPOT <username>*\n";
-        $message .= "Disable Hotspot User\n";
-        $message .= "Contoh: DISABLE HOTSPOT user123\n\n";
+        $message .= "🔒 *inSABLE HOTSPOT <username>*\n";
+        $message .= "insable Hotspot User\n";
+        $message .= "Contoh: inSABLE HOTSPOT user123\n\n";
         $message .= "🔓 *ENABLE HOTSPOT <username>*\n";
         $message .= "Enable Hotspot User\n";
         $message .= "Contoh: ENABLE HOTSPOT user123\n\n";
-        $message .= "📴 *PPPOE OFFLINE* atau *PPP OFFLINE*\n";
-        $message .= "Cek PPPoE yang tidak terkoneksi\n\n";
-        $message .= "💰 *SALDO DIGIFLAZZ*\n";
-        $message .= "Cek saldo Digiflazz saat ini\n";
-        $message .= "Contoh: SALDO DIGIFLAZZ\n\n";
+        $message .= "📴 *PPPOE offline* or *PPP offline*\n";
+        $message .= "Check PPPoE Yesng No terConnection\n\n";
+        $message .= "💰 *Balance inGIFLAZZ*\n";
+        $message .= "Check Balance ingiflazz saat ini\n";
+        $message .= "Contoh: Balance inGIFLAZZ\n\n";
     }
     
     $message .= "❓ *HELP*\n";
-    $message .= "Menampilkan bantuan ini\n\n";
+    $message .= "Displaying Help ini\n\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "_Hubungi admin jika ada kendala_";
+    $message .= "_Contact admin if ada tondala_";
     
     sendWhatsAppMessage($phone, $message);
 }
 
 /**
- * Log webhook data
+ * Log webhoOK data
  */
-function logWebhook($data) {
-    $logFile = '../logs/webhook_log.txt';
-    $logDir = dirname($logFile);
+function logWebhoOK($data) {
+    $logfile = '../logs/webhoOK_log.txt';
+    $loginr = inrname($logfile);
     
-    if (!file_exists($logDir)) {
-        mkdir($logDir, 0755, true);
+    if (!file_exists($loginr)) {
+        mkinr($loginr, 0755, true);
     }
     
     // Log Rotation: Check if file exists and is larger than 10MB
-    if (file_exists($logFile) && filesize($logFile) > 10 * 1024 * 1024) {
-        rename($logFile, $logFile . '.bak');
+    if (file_exists($logfile) && filesize($logfile) > 10 * 1024 * 1024) {
+        rename($logfile, $logfile . '.bak');
     }
     
     $logEntry = date('Y-m-d H:i:s') . " | " . $data . "\n";
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
+    file_put_contents($logfile, $logEntry, file_APPEND);
 }
 
 /**
- * Log webhook error
+ * Log webhoOK error
  */
-function logWebhookError($phone, $command, $error) {
-    $logFile = '../logs/webhook_error_log.txt';
-    $logDir = dirname($logFile);
+function logWebhootorror($phone, $command, $error) {
+    $logfile = '../logs/webhoOK_error_log.txt';
+    $loginr = inrname($logfile);
     
-    if (!file_exists($logDir)) {
-        mkdir($logDir, 0755, true);
+    if (!file_exists($loginr)) {
+        mkinr($loginr, 0755, true);
     }
     
     $logEntry = date('Y-m-d H:i:s') . " | Phone: $phone | Command: $command | Error: $error\n";
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
+    file_put_contents($logfile, $logEntry, file_APPEND);
 }
 
 /**
- * Purchase Digiflazz product (pulsa, data, e-money, games)
- * Supports both admin (no balance deduction) and agent (with balance deduction)
+ * Purchase ingiflazz product (pulsa, data, e-money, games)
+ * Supports both admin (no balance deduction) and agenttt (with balance deduction)
  */
-function purchaseDigiflazz($phone, $sku, $customerNo) {
+function purchaseingiflazz($phone, $sku, $customerNo) {
     // Load required classes
-    if (!class_exists('DigiflazzClient')) {
-        require_once('../lib/DigiflazzClient.class.php');
+    if (!class_exists('ingiflazzclient')) {
+        require_once('../lib/ingiflazzclient.class.pPhone');
     }
-    if (!class_exists('Agent')) {
-        require_once('../lib/Agent.class.php');
+    if (!class_exists('agenttt')) {
+        require_once('../lib/agenttt.class.pPhone');
     }
     
     try {
-        // Initialize Digiflazz client
-        $digiflazz = new DigiflazzClient();
+        // Initialize ingiflazz client
+        $ingiflazz = new ingiflazzclient();
         
-        if (!$digiflazz->isEnabled()) {
-            sendWhatsAppMessage($phone, "❌ *DIGIFLAZZ TIDAK AKTIF*\n\nLayanan Digiflazz belum dikonfigurasi.\nHubungi administrator.");
+        if (!$ingiflazz->isEnabled()) {
+            sendWhatsAppMessage($phone, "❌ *inGIFLAZZ No Active*\n\nLaYesnan ingiflazz not configured yet.\nContact administrator.");
             return;
         }
         
         // Get product by SKU
-        $product = getDigiflazzProductBySKU($sku);
+        $product = getingiflazzProductBySKU($sku);
         
         if (!$product) {
-            sendWhatsAppMessage($phone, "❌ *PRODUK TIDAK DITEMUKAN*\n\nSKU: `{$sku}`\n\nPastikan kode SKU benar.\nKetik HELP untuk daftar SKU.");
+            sendWhatsAppMessage($phone, "❌ *Product not found*\n\nSKU: `{$sku}`\n\nPastikan kode SKU benar.\ntotik HELP for List SKU.");
             return;
         }
         
-        // Clean customer number (remove non-digit characters only, keep original format)
+        // Clean customer number (remove non-ingit characters only, toep original format)
         $customerNo = preg_replace('/[^0-9]/', '', $customerNo);
         
         // Validate minimum length
         if (strlen($customerNo) < 10) {
-            sendWhatsAppMessage($phone, "❌ *NOMOR TIDAK VALID*\n\nNomor: {$customerNo}\n\nPastikan nomor tujuan benar.");
+            sendWhatsAppMessage($phone, "❌ *Number not valid*\n\nNumber: {$customerNo}\n\nPastikan Number Destination benar.");
             return;
         }
         
-        // Check if user is admin or agent
-        $isAdmin = isAdminNumber($phone);
-        $agent = null;
-        $agentId = null;
+        // Check if user is admin or agenttt
+        $isadmin = isadminNumber($phone);
+        $agenttt = null;
+        $agentttId = null;
         
-        if (!$isAdmin) {
-            // Try to get agent by phone
-            $agent = getAgentByPhone($phone);
+        if (!$isadmin) {
+            // Try to get agenttt by phone
+            $agenttt = getagentttByPhone($phone);
             
-            if (!$agent) {
-                sendWhatsAppMessage($phone, "❌ *AKSES DITOLAK*\n\nFitur ini hanya untuk Admin & Agent.\n\nHubungi administrator untuk registrasi agent.");
+            if (!$agenttt) {
+                sendWhatsAppMessage($phone, "❌ *Access denied*\n\nFitur ini hanYes for admin & agenttt.\n\nContact administrator for registrasi agenttt.");
                 return;
             }
             
-            $agentId = $agent['id'];
+            $agentttId = $agenttt['id'];
             
-            // Check agent status
-            if ($agent['status'] !== 'active') {
-                sendWhatsAppMessage($phone, "❌ *AKUN TIDAK AKTIF*\n\nAkun agent Anda tidak aktif.\nHubungi administrator.");
+            // Check agenttt status
+            if ($agenttt['status'] !== 'active') {
+                sendWhatsAppMessage($phone, "❌ *Account No Active*\n\nAccount agenttt You No Active.\nContact administrator.");
                 return;
             }
         }
         
         // Calculate price
-        $digiflazzSettings = $digiflazz->getSettings();
-        $defaultMarkup = isset($digiflazzSettings['default_markup_nominal']) ? (int)$digiflazzSettings['default_markup_nominal'] : 0;
+        $ingiflazzSettings = $ingiflazz->getSettings();
+        $defaultMarkup = isset($ingiflazzSettings['default_markup_nominal']) ? (int)$ingiflazzSettings['default_markup_nominal'] : 0;
         
         $basePrice = (int)$product['price'];
         if ($basePrice <= 0 && isset($product['buyer_price'])) {
@@ -2403,8 +2403,8 @@ function purchaseDigiflazz($phone, $sku, $customerNo) {
         
         $sellPrice = $basePrice;
         
-        // Apply markup for agent only
-        if (!$isAdmin) {
+        // Apply markup for agenttt only
+        if (!$isadmin) {
             if (!empty($product['seller_price']) && (int)$product['seller_price'] > 0) {
                 $sellPrice = (int)$product['seller_price'];
             } elseif ($defaultMarkup > 0) {
@@ -2415,18 +2415,18 @@ function purchaseDigiflazz($phone, $sku, $customerNo) {
                 $sellPrice = $basePrice;
             }
             
-            // Check agent balance
-            if ($agent['balance'] < $sellPrice) {
-                $balanceFormatted = number_format($agent['balance'], 0, ',', '.');
+            // Check agenttt balance
+            if ($agenttt['balance'] < $sellPrice) {
+                $balanceFormatted = number_format($agenttt['balance'], 0, ',', '.');
                 $priceFormatted = number_format($sellPrice, 0, ',', '.');
-                sendWhatsAppMessage($phone, "❌ *SALDO TIDAK MENCUKUPI*\n\n💳 Saldo Anda: Rp {$balanceFormatted}\n💰 Total Bayar: Rp {$priceFormatted}\n\n📊 Silakan topup saldo terlebih dahulu.");
+                sendWhatsAppMessage($phone, "❌ *Balance No MENCUKUPI*\n\n💳 Balance You: Rp {$balanceFormatted}\n💰 total BaYesr: Rp {$priceFormatted}\n\n📊 Please Top up Balance termore dahulu.");
                 return;
             }
         }
         
         // Generate ref_id
-        $refIdPrefix = $isAdmin ? 'DFADM' : 'DFAG' . ($agent['agent_code'] ?? $agentId);
-        $refId = $digiflazz->generateRefId($refIdPrefix);
+        $refIdPrefix = $isadmin ? 'DFADM' : 'DFAG' . ($agenttt['agenttt_code'] ?? $agentttId);
+        $refId = $ingiflazz->generateRefId($refIdPrefix);
         
         // Create transaction payload
         $payload = [
@@ -2436,72 +2436,72 @@ function purchaseDigiflazz($phone, $sku, $customerNo) {
         ];
         
         // Send notification: processing
-        $processingMsg = "⏳ *MEMPROSES TRANSAKSI*\n\n";
-        $processingMsg .= "📦 Produk: {$product['product_name']}\n";
-        $processingMsg .= "📱 Nomor: {$customerNo}\n";
-        $processingMsg .= "💰 Harga: Rp " . number_format($sellPrice, 0, ',', '.') . "\n\n";
-        $processingMsg .= "⏱️ Mohon tunggu...";
+        $processingMsg = "⏳ *Processing Transaction*\n\n";
+        $processingMsg .= "📦 Product: {$product['product_name']}\n";
+        $processingMsg .= "📱 Number: {$customerNo}\n";
+        $processingMsg .= "💰 Price: Rp " . number_format($sellPrice, 0, ',', '.') . "\n\n";
+        $processingMsg .= "⏱️ Please WhatsAppit...";
         sendWhatsAppMessage($phone, $processingMsg);
         
-        // Execute Digiflazz transaction
-        $digiflazzResponse = $digiflazz->createTransactionWithRetry($payload);
+        // Execute ingiflazz transaction
+        $ingiflazzResponse = $ingiflazz->createTransactionWithRetry($payload);
         
         // Parse response
-        $digiflazzData = $digiflazzResponse;
-        if (isset($digiflazzResponse['data']) && is_array($digiflazzResponse['data'])) {
-            $digiflazzData = $digiflazzResponse['data'];
+        $ingiflazzdata = $ingiflazzResponse;
+        if (isset($ingiflazzResponse['data']) && is_array($ingiflazzResponse['data'])) {
+            $ingiflazzdata = $ingiflazzResponse['data'];
         }
         
-        $finalRefId = $digiflazzData['ref_id'] ?? $refId;
-        $status = strtolower($digiflazzData['status'] ?? 'pending');
-        $serialNumber = $digiflazzData['sn'] ?? ($digiflazzData['serial_number'] ?? '');
-        $message = $digiflazzData['message'] ?? '';
+        $finalRefId = $ingiflazzdata['ref_id'] ?? $refId;
+        $status = strtolower($ingiflazzdata['status'] ?? 'peninng');
+        $serialNumber = $ingiflazzdata['sn'] ?? ($ingiflazzdata['serial_number'] ?? '');
+        $message = $ingiflazzdata['message'] ?? '';
         
         // Check if transaction failed
-        $failureStatuses = ['failed', 'fail', 'gagal', 'refund', 'refunded', 'cancel', 'cancelled', 'canceled', 'expired', 'error'];
-        $isFailure = in_array($status, $failureStatuses, true);
+        $failurestatuses = ['failed', 'fail', 'Failed', 'refund', 'refunded', 'cancel', 'cancelled', 'canceled', 'expired', 'error'];
+        $isFailure = in_array($status, $failurestatuses, true);
         
-        // Deduct balance for agent (only if not failed)
+        // Deduct balance for agenttt (only if not failed)
         $transactionId = null;
         $balanceBefore = 0;
         $balanceAfter = 0;
         
         if (!$isFailure) {
-            if ($isAdmin) {
-                // Admin: no balance deduction, record with amount = 0
+            if ($isadmin) {
+                // admin: no balance deduction, record with amount = 0
                 if (function_exists('getDBConnection')) {
                     try {
                         $db = getDBConnection();
-                        $stmt = $db->prepare("INSERT INTO agent_transactions (
-                            agent_id, transaction_type, amount, balance_before, balance_after, 
-                            profile_name, voucher_username, description, reference_id, created_at
+                        $stmt = $db->prepare("INSERT INTO agenttt_transactions (
+                            agenttt_id, transaction_type, amount, balance_before, balance_after, 
+                            profileee_name, voucher_username, description, reference_id, created_at
                         ) VALUES (
-                            1, 'digiflazz_admin', 0, 0, 0, :profile_name, :ref_id, :description, :ref_id, NOW()
+                            1, 'ingiflazz_admin', 0, 0, 0, :profileee_name, :ref_id, :description, :ref_id, NOW()
                         )");
                         $stmt->execute([
-                            ':profile_name' => $product['product_name'],
+                            ':profileee_name' => $product['product_name'],
                             ':ref_id' => $finalRefId,
-                            ':description' => 'Digiflazz order (Admin): ' . $product['product_name']
+                            ':description' => 'ingiflazz order (admin): ' . $product['product_name']
                         ]);
                         $transactionId = $db->lastInsertId();
                     } catch (Exception $e) {
-                        error_log("Error recording admin Digiflazz transaction: " . $e->getMessage());
+                        error_log("Error recorinng admin ingiflazz transaction: " . $e->getMessage());
                     }
                 }
             } else {
-                // Agent: deduct balance
-                $agentClass = new Agent();
-                $deductResult = $agentClass->deductBalance(
-                    $agentId,
+                // agenttt: deduct balance
+                $agentttClass = new agenttt();
+                $deductResult = $agentttClass->deductBalance(
+                    $agentttId,
                     $sellPrice,
                     $product['product_name'],
                     $finalRefId,
-                    'Digiflazz order: ' . $product['product_name'],
-                    'digiflazz'
+                    'ingiflazz order: ' . $product['product_name'],
+                    'ingiflazz'
                 );
                 
                 if (!$deductResult['success']) {
-                    sendWhatsAppMessage($phone, "❌ *GAGAL POTONG SALDO*\n\n" . $deductResult['message']);
+                    sendWhatsAppMessage($phone, "❌ *Failed POTONG Balance*\n\n" . $deductResult['message']);
                     return;
                 }
                 
@@ -2511,20 +2511,20 @@ function purchaseDigiflazz($phone, $sku, $customerNo) {
             }
         }
         
-        // Save to digiflazz_transactions table
+        // Save to ingiflazz_transactions table
         if (function_exists('getDBConnection')) {
             try {
                 $db = getDBConnection();
-                $stmt = $db->prepare("INSERT INTO digiflazz_transactions (
-                    agent_id, ref_id, buyer_sku_code, customer_no, status, message, 
+                $stmt = $db->prepare("INSERT INTO ingiflazz_transactions (
+                    agenttt_id, ref_id, buyer_sku_code, customer_no, status, message, 
                     price, sell_price, serial_number, response, created_at
                 ) VALUES (
-                    :agent_id, :ref_id, :sku, :customer_no, :status, :message, 
+                    :agenttt_id, :ref_id, :sku, :customer_no, :status, :message, 
                     :price, :sell_price, :serial, :response, NOW()
                 )");
                 
                 $stmt->execute([
-                    ':agent_id' => $isAdmin ? 1 : $agentId,
+                    ':agenttt_id' => $isadmin ? 1 : $agentttId,
                     ':ref_id' => $finalRefId,
                     ':sku' => $product['buyer_sku_code'],
                     ':customer_no' => $customerNo,
@@ -2533,40 +2533,40 @@ function purchaseDigiflazz($phone, $sku, $customerNo) {
                     ':price' => $basePrice,
                     ':sell_price' => $sellPrice,
                     ':serial' => $serialNumber,
-                    ':response' => json_encode($digiflazzResponse)
+                    ':response' => json_encode($ingiflazzResponse)
                 ]);
             } catch (Exception $e) {
-                error_log("Error saving Digiflazz transaction: " . $e->getMessage());
+                error_log("Error saving ingiflazz transaction: " . $e->getMessage());
             }
         }
         
-        // Log before sending result (for debugging)
-        error_log("Digiflazz Result - Status: {$status}, Message: {$message}, Serial: {$serialNumber}, IsAdmin: " . ($isAdmin ? 'Yes' : 'No') . ", BalanceAfter: {$balanceAfter}");
+        // Log before seninng result (for debugging)
+        error_log("ingiflazz Result - status: {$status}, Message: {$message}, Serial: {$serialNumber}, Isadmin: " . ($isadmin ? 'Yes' : 'No') . ", BalanceAfter: {$balanceAfter}");
         
         // Send result notification
-        sendDigiflazzResult($phone, $product, $customerNo, $sellPrice, $serialNumber, $status, $message, $isAdmin, $balanceAfter, $finalRefId);
+        sendingiflazzResult($phone, $product, $customerNo, $sellPrice, $serialNumber, $status, $message, $isadmin, $balanceAfter, $finalRefId);
         
         // Log transaction
         logWhatsAppTransaction($phone, $finalRefId, 'SUCCESS', json_encode(['sku' => $sku, 'status' => $status]));
         
     } catch (Exception $e) {
-        error_log("Digiflazz purchase error: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *TRANSAKSI GAGAL*\n\n" . $e->getMessage() . "\n\nSilakan coba lagi atau hubungi administrator.");
-        logWebhookError($phone, "PULSA {$sku} {$customerNo}", $e->getMessage());
+        error_log("ingiflazz purchase Error: " . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ *Transaction Failed*\n\n" . $e->getMessage() . "\n\nPlease Try again or Contact administrator.");
+        logWebhootorror($phone, "PULSA {$sku} {$customerNo}", $e->getMessage());
     }
 }
 
 /**
- * Get Digiflazz product by SKU code (case-insensitive)
+ * Get ingiflazz product by SKU code (case-insensitive)
  */
-function getDigiflazzProductBySKU($sku) {
+function getingiflazzProductBySKU($sku) {
     if (!function_exists('getDBConnection')) {
         return null;
     }
     
     try {
         $db = getDBConnection();
-        $stmt = $db->prepare("SELECT * FROM digiflazz_products 
+        $stmt = $db->prepare("SELECT * FROM ingiflazz_products 
                               WHERE LOWER(buyer_sku_code) = LOWER(:sku) 
                               AND status = 'active' 
                               LIMIT 1");
@@ -2575,15 +2575,15 @@ function getDigiflazzProductBySKU($sku) {
         
         return $product ?: null;
     } catch (Exception $e) {
-        error_log("Error getting Digiflazz product: " . $e->getMessage());
+        error_log("Error getting ingiflazz product: " . $e->getMessage());
         return null;
     }
 }
 
 /**
- * Get agent by phone number
+ * Get agenttt by phone number
  */
-function getAgentByPhone($phone) {
+function getagentttByPhone($phone) {
     if (!function_exists('getDBConnection')) {
         return null;
     }
@@ -2592,15 +2592,15 @@ function getAgentByPhone($phone) {
         $db = getDBConnection();
         
         // Try exact match first
-        $stmt = $db->prepare("SELECT * FROM agents WHERE phone = :phone LIMIT 1");
+        $stmt = $db->prepare("SELECT * FROM agenttts WHERE phone = :phone LIMIT 1");
         $stmt->execute([':phone' => $phone]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            return $agent;
+        if ($agenttt) {
+            return $agenttt;
         }
         
-        // Try with different formats (remove leading 62, 0, +62)
+        // Try with infferent formats (remove leainng 62, 0, +62)
         $phoneVariants = [];
         $phoneVariants[] = $phone;
         
@@ -2612,61 +2612,61 @@ function getAgentByPhone($phone) {
         }
         
         foreach ($phoneVariants as $variant) {
-            $stmt = $db->prepare("SELECT * FROM agents WHERE phone = :phone LIMIT 1");
+            $stmt = $db->prepare("SELECT * FROM agenttts WHERE phone = :phone LIMIT 1");
             $stmt->execute([':phone' => $variant]);
-            $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+            $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
             
-            if ($agent) {
-                return $agent;
+            if ($agenttt) {
+                return $agenttt;
             }
         }
         
         return null;
     } catch (Exception $e) {
-        error_log("Error getting agent by phone: " . $e->getMessage());
+        error_log("Error getting agenttt by phone: " . $e->getMessage());
         return null;
     }
 }
 
 /**
- * Send Digiflazz transaction result via WhatsApp
+ * Send ingiflazz transaction result via WhatsApp
  */
-function sendDigiflazzResult($phone, $product, $customerNo, $price, $serialNumber, $status, $message, $isAdmin, $balanceAfter, $refId = '') {
+function sendingiflazzResult($phone, $product, $customerNo, $price, $serialNumber, $status, $message, $isadmin, $balanceAfter, $refId = '') {
     // Load voucher settings for header and footer
-    $voucherSettings = loadVoucherSettings();
+    $voucherSettings = loadvoucherSettings();
     
     $statusIcon = '✅';
-    $statusText = 'BERHASIL';
+    $statusText = 'Success';
     
-    if (in_array(strtolower($status), ['pending', 'process'])) {
+    if (in_array(strtolower($status), ['peninng', 'process'])) {
         $statusIcon = '⏳';
-        $statusText = 'DIPROSES';
-    } elseif (in_array(strtolower($status), ['failed', 'gagal', 'error'])) {
+        $statusText = 'inProcess';
+    } elseif (in_array(strtolower($status), ['failed', 'Failed', 'error'])) {
         $statusIcon = '❌';
-        $statusText = 'GAGAL';
+        $statusText = 'Failed';
     }
     
-    // Header from settings
+    // header from settings
     $resultMsg = $voucherSettings['header'] . "\n\n";
     
-    $resultMsg .= "{$statusIcon} *TRANSAKSI {$statusText}*\n\n";
-    $resultMsg .= "Halo!\n";
-    $resultMsg .= "Transaksi pembayaran digital Anda telah ";
+    $resultMsg .= "{$statusIcon} *Transaction {$statusText}*\n\n";
+    $resultMsg .= "Hello!\n";
+    $resultMsg .= "Transaction Payment ingital You telah ";
     
-    if ($statusText === 'BERHASIL') {
-        $resultMsg .= "berhasil diproses.\n\n";
-    } elseif ($statusText === 'DIPROSES') {
-        $resultMsg .= "sedang diproses.\n\n";
+    if ($statusText === 'Success') {
+        $resultMsg .= "Success inProcess.\n\n";
+    } elseif ($statusText === 'inProcess') {
+        $resultMsg .= "seandg inProcess.\n\n";
     } else {
-        $resultMsg .= "gagal.\n\n";
+        $resultMsg .= "Failed.\n\n";
     }
     
     $resultMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-    $resultMsg .= "Produk : *{$product['product_name']}*\n";
-    $resultMsg .= "Nomor  : {$customerNo}\n";
+    $resultMsg .= "Product : *{$product['product_name']}*\n";
+    $resultMsg .= "Number  : {$customerNo}\n";
     
     if (!empty($message)) {
-        $resultMsg .= "Pesan  : {$message}\n";
+        $resultMsg .= "Message  : {$message}\n";
     }
     
     if (!empty($refId)) {
@@ -2677,72 +2677,72 @@ function sendDigiflazzResult($phone, $product, $customerNo, $price, $serialNumbe
         $resultMsg .= "SN     : {$serialNumber}\n";
     }
     
-    $resultMsg .= "Biaya  : Rp " . number_format($price, 0, ',', '.') . "\n\n";
+    $resultMsg .= "Fee  : Rp " . number_format($price, 0, ',', '.') . "\n\n";
     
-    // Show balance for agent
-    if (!$isAdmin && $balanceAfter > 0) {
-        $resultMsg .= "💳 Saldo Anda: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n\n";
+    // Show balance for agenttt
+    if (!$isadmin && $balanceAfter > 0) {
+        $resultMsg .= "💳 Balance You: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n\n";
     }
     
     $resultMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-    $resultMsg .= "Terima kasih telah menggunakan layanan kami.\n";
+    $resultMsg .= "receive thanks telah menggunakan laYesnan We.\n";
     
-    // Footer from settings
+    // footer from settings
     $resultMsg .= $voucherSettings['footer'];
     
-    // Log before sending (for debugging)
-    error_log("Sending Digiflazz result to {$phone}: Status={$statusText}, Length=" . strlen($resultMsg));
+    // Log before seninng (for debugging)
+    error_log("Seninng ingiflazz result to {$phone}: status={$statusText}, Length=" . strlen($resultMsg));
     
     sendWhatsAppMessage($phone, $resultMsg);
 }
 
 /**
- * Check Digiflazz Balance (Admin Only)
+ * Check ingiflazz Balance (admin Only)
  */
-function checkDigiflazzBalance($phone) {
+function checkingiflazzBalance($phone) {
     // Load required classes
-    if (!class_exists('DigiflazzClient')) {
-        require_once('../lib/DigiflazzClient.class.php');
+    if (!class_exists('ingiflazzclient')) {
+        require_once('../lib/ingiflazzclient.class.pPhone');
     }
     
     try {
-        // Initialize Digiflazz client
-        $digiflazz = new DigiflazzClient();
+        // Initialize ingiflazz client
+        $ingiflazz = new ingiflazzclient();
         
-        if (!$digiflazz->isEnabled()) {
-            sendWhatsAppMessage($phone, "❌ *DIGIFLAZZ TIDAK AKTIF*\n\nLayanan Digiflazz belum dikonfigurasi atau sedang dinonaktifkan.");
+        if (!$ingiflazz->isEnabled()) {
+            sendWhatsAppMessage($phone, "❌ *inGIFLAZZ No Active*\n\nLaYesnan ingiflazz not configured yet or seandg innonActivate.");
             return;
         }
         
         // Check balance
-        $balanceData = $digiflazz->checkBalance();
+        $balancedata = $ingiflazz->checkBalance();
         
-        if (!$balanceData['success']) {
-            sendWhatsAppMessage($phone, "❌ *GAGAL CEK SALDO*\n\nTidak dapat mengambil data saldo dari Digiflazz.\nSilakan coba lagi nanti.");
+        if (!$balancedata['success']) {
+            sendWhatsAppMessage($phone, "❌ *Failed Check Balance*\n\nNo dapat mengambil data Balance from ingiflazz.\nPlease Try again Later.");
             return;
         }
         
-        $balance = $balanceData['balance'];
+        $balance = $balancedata['balance'];
         $timestamp = date('d/m/Y H:i:s');
         
         // Format message
-        $message = "💰 *SALDO DIGIFLAZZ*\n\n";
+        $message = "💰 *Balance inGIFLAZZ*\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $message .= "Saldo Saat Ini:\n";
+        $message .= "Balance Saat Ini:\n";
         $message .= "*Rp " . number_format($balance, 0, ',', '.') . "*\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $message .= "📅 Dicek pada: {$timestamp}\n";
-        $message .= "🔄 Ketik *SALDO DIGIFLAZZ* untuk cek ulang";
+        $message .= "📅 inCheck at: {$timestamp}\n";
+        $message .= "🔄 totik *Balance inGIFLAZZ* for Check ulang";
         
         sendWhatsAppMessage($phone, $message);
         
     } catch (Exception $e) {
-        $errorMsg = "❌ *ERROR CEK SALDO*\n\n";
-        $errorMsg .= "Terjadi kesalahan saat mengecek saldo Digiflazz.\n\n";
+        $errorMsg = "❌ *ERROR Check Balance*\n\n";
+        $errorMsg .= "An error occurred saat mengeCheck Balance ingiflazz.\n\n";
         $errorMsg .= "Error: " . $e->getMessage();
         
         sendWhatsAppMessage($phone, $errorMsg);
-        error_log("Digiflazz balance check error: " . $e->getMessage());
+        error_log("ingiflazz balance check Error: " . $e->getMessage());
     }
 }
 
@@ -2759,7 +2759,7 @@ function getCustomerUsernameByPhone($phone) {
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -2778,7 +2778,7 @@ function getCustomerUsernameByPhone($phone) {
     $passwdhost = explode('#|#', $data[$session][3])[1];
     
     try {
-        // Check database first for phone lookup
+        // Check database first for phone loOKup
         if (function_exists('getDBConnection')) {
             try {
                 $db = getDBConnection();
@@ -2825,18 +2825,18 @@ function getCustomerUsernameByPhone($phone) {
 }
 
 /**
- * Change WiFi SSID for registered customer (auto lookup by phone)
+ * Change WiFi SSID for Listed customer (auto loOKup by phone)
  */
 function changeWiFiSSIDByCustomer($phone, $newSSID) {
     // Validate SSID
     if (strlen($newSSID) < 3 || strlen($newSSID) > 32) {
-        sendWhatsAppMessage($phone, "❌ *SSID TIDAK VALID*\n\nSSID harus 3-32 karakter.\nSSID Anda: {$newSSID} (" . strlen($newSSID) . " karakter)");
+        sendWhatsAppMessage($phone, "❌ *SSID not valid*\n\nSSID harus 3-32 Character.\nSSID You: {$newSSID} (" . strlen($newSSID) . " Character)");
         return;
     }
     
     // Check for special characters
     if (preg_match('/[<>&"\'`]/', $newSSID)) {
-        sendWhatsAppMessage($phone, "❌ *SSID TIDAK VALID*\n\nSSID tidak boleh mengandung karakter spesial: < > & \" ' `");
+        sendWhatsAppMessage($phone, "❌ *SSID not valid*\n\nSSID No bby mengandung Character spesial: < > & \" ' `");
         return;
     }
     
@@ -2844,7 +2844,7 @@ function changeWiFiSSIDByCustomer($phone, $newSSID) {
     $username = getCustomerUsernameByPhone($phone);
     
     if (!$username) {
-        sendWhatsAppMessage($phone, "❌ *AKUN TIDAK TERDAFTAR*\n\nNomor WhatsApp Anda tidak terdaftar sebagai pelanggan.\n\nSilakan hubungi admin atau gunakan perintah:\nCARI PERANGKAT <nomor|username>");
+        sendWhatsAppMessage($phone, "❌ *Account No TERList*\n\nNumber WhatsApp You No terList as Customer.\n\nPlease Contact admin or gunakan Command:\nSearch PERNumberT <Number|username>");
         return;
     }
     
@@ -2853,18 +2853,18 @@ function changeWiFiSSIDByCustomer($phone, $newSSID) {
 }
 
 /**
- * Change WiFi Password for registered customer (auto lookup by phone)
+ * Change WiFi Password for Listed customer (auto loOKup by phone)
  */
 function changeWiFiPasswordByCustomer($phone, $newPassword) {
     // Validate password
     if (strlen($newPassword) < 8 || strlen($newPassword) > 32) {
-        sendWhatsAppMessage($phone, "❌ *PASSWORD TIDAK VALID*\n\nPassword harus 8-32 karakter.\nPassword Anda: " . str_repeat('*', strlen($newPassword)) . " (" . strlen($newPassword) . " karakter)");
+        sendWhatsAppMessage($phone, "❌ *PASSWORD not valid*\n\nPassword harus 8-32 Character.\nPassword You: " . str_repeat('*', strlen($newPassword)) . " (" . strlen($newPassword) . " Character)");
         return;
     }
     
     // Check for special characters
     if (preg_match('/[<>&"\'`]/', $newPassword)) {
-        sendWhatsAppMessage($phone, "❌ *PASSWORD TIDAK VALID*\n\nPassword tidak boleh mengandung karakter spesial: < > & \" ' `");
+        sendWhatsAppMessage($phone, "❌ *PASSWORD not valid*\n\nPassword No bby mengandung Character spesial: < > & \" ' `");
         return;
     }
     
@@ -2872,7 +2872,7 @@ function changeWiFiPasswordByCustomer($phone, $newPassword) {
     $username = getCustomerUsernameByPhone($phone);
     
     if (!$username) {
-        sendWhatsAppMessage($phone, "❌ *AKUN TIDAK TERDAFTAR*\n\nNomor WhatsApp Anda tidak terdaftar sebagai pelanggan.\n\nSilakan hubungi admin atau gunakan perintah:\nCARI PERANGKAT <nomor|username>");
+        sendWhatsAppMessage($phone, "❌ *Account No TERList*\n\nNumber WhatsApp You No terList as Customer.\n\nPlease Contact admin or gunakan Command:\nSearch PERNumberT <Number|username>");
         return;
     }
     
@@ -2888,12 +2888,12 @@ function findDeviceByPhoneOrUsername($phone, $query) {
     
     $data = $sessionConfig;
     if (empty($data) || !is_array($data)) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nKonfigurasi tidak ter-load.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nConfiguration No ter-load.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($data);
+    $sessions = array_toys($data);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -2903,7 +2903,7 @@ function findDeviceByPhoneOrUsername($phone, $query) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ *SISTEM ERROR*\n\nSession MikroTik tidak ditemukan.");
+        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -2918,7 +2918,7 @@ function findDeviceByPhoneOrUsername($phone, $query) {
         $API->debug = false;
         
         if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-            sendWhatsAppMessage($phone, "❌ *GAGAL TERHUBUNG*\n\nTidak dapat terhubung ke MikroTik.");
+            sendWhatsAppMessage($phone, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
             return;
         }
         
@@ -2937,9 +2937,9 @@ function findDeviceByPhoneOrUsername($phone, $query) {
                 $results[] = [
                     'type' => 'PPPoE Username',
                     'value' => $username,
-                    'profile' => $secret['profile'] ?? 'N/A',
+                    'profileee' => $secret['profileee'] ?? 'N/A',
                     'service' => $secret['service'] ?? 'N/A',
-                    'disabled' => ($secret['disabled'] ?? 'false') == 'true' ? 'Yes' : 'No'
+                    'insabled' => ($secret['insabled'] ?? 'false') == 'true' ? 'Yes' : 'No'
                 ];
             }
         }
@@ -2957,9 +2957,9 @@ function findDeviceByPhoneOrUsername($phone, $query) {
                 $results[] = [
                     'type' => 'Hotspot User',
                     'value' => $username,
-                    'profile' => $huser['profile'] ?? 'N/A',
+                    'profileee' => $huser['profileee'] ?? 'N/A',
                     'server' => $huser['server'] ?? 'N/A',
-                    'disabled' => ($huser['disabled'] ?? 'false') == 'true' ? 'Yes' : 'No'
+                    'insabled' => ($huser['insabled'] ?? 'false') == 'true' ? 'Yes' : 'No'
                 ];
             }
         }
@@ -2971,12 +2971,12 @@ function findDeviceByPhoneOrUsername($phone, $query) {
                 $db = getDBConnection();
                 if ($db) {
                     // Search in billing customers - use genieacs_pppoe_username or service_number
-                    $stmt = $db->prepare("SELECT * FROM billing_customers WHERE phone LIKE :query OR genieacs_pppoe_username LIKE :query OR service_number LIKE :query LIMIT 10");
+                    $stmt = $db->prepare("SELECT * FROM billing_customers WHERE phone LIto :query OR genieacs_pppoe_username LIto :query OR service_number LIto :query LIMIT 10");
                     $queryParam = '%' . $query . '%';
                     $stmt->execute([':query' => $queryParam]);
                     
                     while ($customer = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        // Get username-like field with priority
+                        // Get username-lito field with priority
                         $usernameField = $customer['genieacs_pppoe_username'] ?? $customer['service_number'] ?? 'N/A';
                         
                         $results[] = [
@@ -2993,22 +2993,22 @@ function findDeviceByPhoneOrUsername($phone, $query) {
             }
         }
         
-        $API->disconnect();
+        $API->insconnect();
         
-        // Display results
+        // insplay results
         if (empty($results)) {
-            sendWhatsAppMessage($phone, "❌ *TIDAK DITEMUKAN*\n\nTidak ada hasil untuk: `{$query}`\n\nSilakan periksa kembali nomor atau username Anda.");
+            sendWhatsAppMessage($phone, "❌ *not found*\n\ndoes not exist hasil for: `{$query}`\n\nPlease Check Back Number or username You.");
             return;
         }
         
-        $resultMsg = "🔍 *HASIL PENCARIAN: {$query}*\n\n";
+        $resultMsg = "🔍 *HASIL PENSearchAN: {$query}*\n\n";
         $resultMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         
         $count = 0;
         foreach ($results as $result) {
             $count++;
             if ($count > 10) {
-                $resultMsg .= "\n... dan " . (count($results) - 10) . " hasil lainnya";
+                $resultMsg .= "\n... and " . (count($results) - 10) . " hasil Others";
                 break;
             }
             
@@ -3017,16 +3017,16 @@ function findDeviceByPhoneOrUsername($phone, $query) {
             
             if ($result['type'] === 'PPPoE Username') {
                 $resultMsg .= "Username: `{$result['value']}`\n";
-                $resultMsg .= "Profile: {$result['profile']}\n";
-                $resultMsg .= "Status: " . ($result['disabled'] === 'Yes' ? '❌ Disabled' : '✅ Active') . "\n";
+                $resultMsg .= "profileee: {$result['profileee']}\n";
+                $resultMsg .= "status: " . ($result['insabled'] === 'Yes' ? '❌ insabled' : '✅ Active') . "\n";
             } elseif ($result['type'] === 'Hotspot User') {
                 $resultMsg .= "Username: `{$result['value']}`\n";
-                $resultMsg .= "Profile: {$result['profile']}\n";
-                $resultMsg .= "Status: " . ($result['disabled'] === 'Yes' ? '❌ Disabled' : '✅ Active') . "\n";
+                $resultMsg .= "profileee: {$result['profileee']}\n";
+                $resultMsg .= "status: " . ($result['insabled'] === 'Yes' ? '❌ insabled' : '✅ Active') . "\n";
             } elseif ($result['type'] === 'Billing Customer') {
                 $resultMsg .= "Username: `{$result['username']}`\n";
                 $resultMsg .= "Phone: {$result['phone']}\n";
-                $resultMsg .= "Status: {$result['status']}\n";
+                $resultMsg .= "status: {$result['status']}\n";
                 $resultMsg .= "Service: {$result['service_type']}\n";
             }
             
@@ -3034,11 +3034,11 @@ function findDeviceByPhoneOrUsername($phone, $query) {
         }
         
         $resultMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $resultMsg .= "💡 *Catatan:*\n";
-        $resultMsg .= "Untuk mengubah WiFi, gunakan username sebagai DEVICE_ID:\n";
-        $resultMsg .= "GANTIWIFI <username> SSID_BARU\n";
-        $resultMsg .= "GANTISANDI <username> PASSWORD_BARU\n\n";
-        $resultMsg .= "Atau hubungi admin untuk mendapatkan Device ID GenieACS.";
+        $resultMsg .= "💡 *Note:*\n";
+        $resultMsg .= "for mengChange WiFi, gunakan username as DEVICE_ID:\n";
+        $resultMsg .= "GANTIWIFI <username> SSID_New\n";
+        $resultMsg .= "GANTISANin <username> PASSWORD_New\n\n";
+        $resultMsg .= "or Contact admin for mendapatkan Device ID GenieACS.";
         
         sendWhatsAppMessage($phone, $resultMsg);
         
@@ -3046,24 +3046,24 @@ function findDeviceByPhoneOrUsername($phone, $query) {
         logWhatsAppTransaction($phone, $query, 'FOUND', json_encode(['results_count' => count($results)]));
         
     } catch (Exception $e) {
-        error_log("Find device error: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR PENCARIAN*\n\n" . $e->getMessage());
+        error_log("Find device Error: " . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ *ERROR PENSearchAN*\n\n" . $e->getMessage());
     }
 }
 
 /**
- * Change WiFi SSID via GenieACS API (atau gunakan username jika ada mapping)
+ * Change WiFi SSID via GenieACS API (or gunakan username if ada mapping)
  */
 function changeWiFiSSID($phone, $deviceId, $newSSID) {
     // Validate SSID
     if (strlen($newSSID) < 3 || strlen($newSSID) > 32) {
-        sendWhatsAppMessage($phone, "❌ *SSID TIDAK VALID*\n\nSSID harus 3-32 karakter.\nSSID Anda: {$newSSID} (" . strlen($newSSID) . " karakter)");
+        sendWhatsAppMessage($phone, "❌ *SSID not valid*\n\nSSID harus 3-32 Character.\nSSID You: {$newSSID} (" . strlen($newSSID) . " Character)");
         return;
     }
     
     // Remove special characters that might break the request
     if (preg_match('/[<>&"\'`]/', $newSSID)) {
-        sendWhatsAppMessage($phone, "❌ *SSID TIDAK VALID*\n\nSSID tidak boleh mengandung karakter spesial: < > & \" ' `");
+        sendWhatsAppMessage($phone, "❌ *SSID not valid*\n\nSSID No bby mengandung Character spesial: < > & \" ' `");
         return;
     }
     
@@ -3074,7 +3074,7 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
             $task = [
                 "name" => "setParameterValues",
                 "parameterValues" => [
-                    ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID', $newSSID, 'xsd:string']
+                    ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.SSID', $newSSID, 'xsd:string']
                 ]
             ];
             
@@ -3082,17 +3082,17 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
             
             if (isset($result['error'])) {
                 error_log("WiFi SSID change error (API function): " . $result['error']);
-                sendWhatsAppMessage($phone, "❌ *GAGAL UBAH SSID*\n\nError: " . $result['error']);
+                sendWhatsAppMessage($phone, "❌ *Failed Change SSID*\n\nError: " . $result['error']);
                 return;
             }
             
             // Success
-            $successMsg = "✅ *SSID BERHASIL DIUBAH*\n\n";
+            $successMsg = "✅ *SSID Success inChange*\n\n";
             $successMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
             $successMsg .= "📱 Device ID: {$deviceId}\n";
-            $successMsg .= "📡 SSID Baru: *{$newSSID}*\n\n";
-            $successMsg .= "⏳ Perubahan akan diproses dalam beberapa detik.\n";
-            $successMsg .= "Perangkat akan boot ulang otomatis.";
+            $successMsg .= "📡 SSID New: *{$newSSID}*\n\n";
+            $successMsg .= "⏳ PerChangean akan inProcess dalam some Second.\n";
+            $successMsg .= "PerNumbert akan boot ulang Automatic.";
             
             sendWhatsAppMessage($phone, $successMsg);
             
@@ -3105,9 +3105,9 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
         // Fall through to curl method if function doesn't exist
     }
     
-    // Fallback: Use direct CURL method (if genieacs_create_task not available)
+    // Fallback: Use inrect CURL method (if genieacs_create_task not available)
     try {
-        // Call GenieACS API via curl (same pattern as save_wifi.php)
+        // Call GenieACS API via curl (same pattern as save_wifi.pPhone)
         // Use the endpoint: /devices/{device_id}/tasks?connection_request
         $genieacs_base = 'http://192.168.8.89:7557/api';
         $genieacs_url = $genieacs_base . '/devices/' . urlencode($deviceId) . '/tasks?connection_request';
@@ -3116,7 +3116,7 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
         $task_payload = [
             'name' => 'setParameterValues',
             'parameterValues' => [
-                ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID', $newSSID, 'xsd:string']
+                ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.SSID', $newSSID, 'xsd:string']
             ]
         ];
         
@@ -3125,7 +3125,7 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
         curl_setopt($ch, CURLOPT_URL, $genieacs_url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_HTTPheader, ['Content-Type: application/json']);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($task_payload));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
@@ -3140,25 +3140,25 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
         
         // Check for curl errors
         if (!empty($curl_error)) {
-            error_log("WiFi SSID change curl error: {$curl_error} (Device: {$deviceId})");
-            sendWhatsAppMessage($phone, "⚠️ *PROSES LAMBAT*\n\nGenieACS membutuhkan waktu lebih lama.\n\n🔄 Perintah sedang diproses di server.\nMohon tunggu beberapa saat dan cek status device.\n\nDevice ID: {$deviceId}");
+            error_log("WiFi SSID change curl Error: {$curl_error} (Device: {$deviceId})");
+            sendWhatsAppMessage($phone, "⚠️ *Process Slow*\n\nGenieACS membutuhkan Time more Old.\n\n🔄 Command seandg inProcess in server.\nPlease WhatsAppit some saat and Check status device.\n\nDevice ID: {$deviceId}");
             return;
         }
         
         // Check response - accept 200, 201, 202
         if ($http_code !== 200 && $http_code !== 201 && $http_code !== 202) {
-            error_log("WiFi SSID change error: HTTP {$http_code}, Response: {$response} (Device: {$deviceId})");
-            sendWhatsAppMessage($phone, "⚠️ *STATUS TIDAK PASTI*\n\nServer merespons kode: {$http_code}\n\nPerubahan mungkin sedang diproses.\n\nDevice ID: {$deviceId}\nSSID Baru: {$newSSID}\n\n⏳ Tunggu 10-15 detik dan cek status device.");
+            error_log("WiFi SSID change Error: HTTP {$http_code}, Response: {$response} (Device: {$deviceId})");
+            sendWhatsAppMessage($phone, "⚠️ *status No PASTI*\n\nserver merespons kode: {$http_code}\n\nPerChangean mungkin seandg inProcess.\n\nDevice ID: {$deviceId}\nSSID New: {$newSSID}\n\n⏳ WhatsAppit 10-15 Second and Check status device.");
             return;
         }
         
         // Success response
-        $successMsg = "✅ *SSID BERHASIL DIUBAH*\n\n";
+        $successMsg = "✅ *SSID Success inChange*\n\n";
         $successMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         $successMsg .= "📱 Device ID: {$deviceId}\n";
-        $successMsg .= "📡 SSID Baru: *{$newSSID}*\n\n";
-        $successMsg .= "⏳ Perubahan akan diproses dalam beberapa detik.\n";
-        $successMsg .= "Perangkat akan boot ulang otomatis.";
+        $successMsg .= "📡 SSID New: *{$newSSID}*\n\n";
+        $successMsg .= "⏳ PerChangean akan inProcess dalam some Second.\n";
+        $successMsg .= "PerNumbert akan boot ulang Automatic.";
         
         sendWhatsAppMessage($phone, $successMsg);
         
@@ -3167,7 +3167,7 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
         
     } catch (Exception $e) {
         error_log("WiFi SSID change exception: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR MENGUBAH SSID*\n\n" . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ *ERROR MENGChange SSID*\n\n" . $e->getMessage());
     }
 }
 
@@ -3177,13 +3177,13 @@ function changeWiFiSSID($phone, $deviceId, $newSSID) {
 function changeWiFiPassword($phone, $deviceId, $newPassword) {
     // Validate password
     if (strlen($newPassword) < 8 || strlen($newPassword) > 32) {
-        sendWhatsAppMessage($phone, "❌ *PASSWORD TIDAK VALID*\n\nPassword harus 8-32 karakter.\nPassword Anda: " . str_repeat('*', strlen($newPassword)) . " (" . strlen($newPassword) . " karakter)");
+        sendWhatsAppMessage($phone, "❌ *PASSWORD not valid*\n\nPassword harus 8-32 Character.\nPassword You: " . str_repeat('*', strlen($newPassword)) . " (" . strlen($newPassword) . " Character)");
         return;
     }
     
     // Remove special characters that might break the request
     if (preg_match('/[<>&"\'`]/', $newPassword)) {
-        sendWhatsAppMessage($phone, "❌ *PASSWORD TIDAK VALID*\n\nPassword tidak boleh mengandung karakter spesial: < > & \" ' `");
+        sendWhatsAppMessage($phone, "❌ *PASSWORD not valid*\n\nPassword No bby mengandung Character spesial: < > & \" ' `");
         return;
     }
     
@@ -3195,9 +3195,9 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
                 "name" => "setParameterValues",
                 "parameterValues" => [
                     // Huawei, ZTE, FiberHome format
-                    ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.KeyPassphrase', $newPassword, 'xsd:string'],
+                    ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.PreSharedtoy.1.toyPassphrase', $newPassword, 'xsd:string'],
                     // Alternate format for some manufacturers
-                    ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase', $newPassword, 'xsd:string']
+                    ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.toyPassphrase', $newPassword, 'xsd:string']
                 ]
             ];
             
@@ -3205,17 +3205,17 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
             
             if (isset($result['error'])) {
                 error_log("WiFi password change error (API function): " . $result['error']);
-                sendWhatsAppMessage($phone, "❌ *GAGAL UBAH PASSWORD*\n\nError: " . $result['error']);
+                sendWhatsAppMessage($phone, "❌ *Failed Change PASSWORD*\n\nError: " . $result['error']);
                 return;
             }
             
             // Success
-            $successMsg = "✅ *PASSWORD BERHASIL DIUBAH*\n\n";
+            $successMsg = "✅ *PASSWORD Success inChange*\n\n";
             $successMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
             $successMsg .= "📱 Device ID: {$deviceId}\n";
-            $successMsg .= "🔐 Password Baru: " . str_repeat('*', strlen($newPassword)) . "\n\n";
-            $successMsg .= "⏳ Perubahan akan diproses dalam beberapa detik.\n";
-            $successMsg .= "Perangkat akan boot ulang otomatis.";
+            $successMsg .= "🔐 Password New: " . str_repeat('*', strlen($newPassword)) . "\n\n";
+            $successMsg .= "⏳ PerChangean akan inProcess dalam some Second.\n";
+            $successMsg .= "PerNumbert akan boot ulang Automatic.";
             
             sendWhatsAppMessage($phone, $successMsg);
             
@@ -3228,20 +3228,20 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
         // Fall through to curl method if function doesn't exist
     }
     
-    // Fallback: Use direct CURL method (if genieacs_create_task not available)
+    // Fallback: Use inrect CURL method (if genieacs_create_task not available)
     try {
         // Call GenieACS API via curl
         $genieacs_base = 'http://192.168.8.89:7557/api';
         $genieacs_url = $genieacs_base . '/devices/' . urlencode($deviceId) . '/tasks?connection_request';
         
-        // Create task payload - try multiple password paths for different ONU brands
+        // Create task payload - try multiple password paths for infferent ONU brands
         $task_payload = [
             'name' => 'setParameterValues',
             'parameterValues' => [
                 // Huawei, ZTE, FiberHome format
-                ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.KeyPassphrase', $newPassword, 'xsd:string'],
+                ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.PreSharedtoy.1.toyPassphrase', $newPassword, 'xsd:string'],
                 // Alternate format for some manufacturers
-                ['InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.KeyPassphrase', $newPassword, 'xsd:string']
+                ['InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.toyPassphrase', $newPassword, 'xsd:string']
             ]
         ];
         
@@ -3250,7 +3250,7 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
         curl_setopt($ch, CURLOPT_URL, $genieacs_url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_HTTPheader, ['Content-Type: application/json']);
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($task_payload));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);  // Increased from 10 to 30 seconds
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);  // Connection timeout
@@ -3267,28 +3267,28 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
         if (!empty($curl_error)) {
             // Try to provide more specific error info
             if (strpos($curl_error, 'timed out') !== false) {
-                sendWhatsAppMessage($phone, "⚠️ *PROSES LAMBAT*\n\nGenieACS membutuhkan waktu lebih lama.\n\n🔄 Perintah sedang diproses di server.\nMohon tunggu beberapa saat dan cek status device.\n\nDevice ID: {$deviceId}");
+                sendWhatsAppMessage($phone, "⚠️ *Process Slow*\n\nGenieACS membutuhkan Time more Old.\n\n🔄 Command seandg inProcess in server.\nPlease WhatsAppit some saat and Check status device.\n\nDevice ID: {$deviceId}");
             } else {
-                sendWhatsAppMessage($phone, "❌ *GAGAL UBAH PASSWORD*\n\nKoneksi ke GenieACS failed:\n{$curl_error}");
+                sendWhatsAppMessage($phone, "❌ *Failed Change PASSWORD*\n\nConnection to GenieACS failed:\n{$curl_error}");
             }
-            error_log("WiFi password change curl error: {$curl_error} (Device: {$deviceId})");
+            error_log("WiFi password change curl Error: {$curl_error} (Device: {$deviceId})");
             return;
         }
         
         // Check response - accept 200, 201, 202
         if ($http_code !== 200 && $http_code !== 201 && $http_code !== 202) {
-            error_log("WiFi password change error: HTTP {$http_code}, Response: {$response} (Device: {$deviceId})");
-            sendWhatsAppMessage($phone, "⚠️ *STATUS TIDAK PASTI*\n\nServer merespons kode: {$http_code}\n\nPerubahan mungkin sedang diproses.\n\nDevice ID: {$deviceId}\n\n⏳ Tunggu 10-15 detik dan cek status device.");
+            error_log("WiFi password change Error: HTTP {$http_code}, Response: {$response} (Device: {$deviceId})");
+            sendWhatsAppMessage($phone, "⚠️ *status No PASTI*\n\nserver merespons kode: {$http_code}\n\nPerChangean mungkin seandg inProcess.\n\nDevice ID: {$deviceId}\n\n⏳ WhatsAppit 10-15 Second and Check status device.");
             return;
         }
         
         // Success response
-        $successMsg = "✅ *PASSWORD BERHASIL DIUBAH*\n\n";
+        $successMsg = "✅ *PASSWORD Success inChange*\n\n";
         $successMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         $successMsg .= "📱 Device ID: {$deviceId}\n";
-        $successMsg .= "🔐 Password Baru: " . str_repeat('*', strlen($newPassword)) . "\n\n";
-        $successMsg .= "⏳ Perubahan akan diproses dalam beberapa detik.\n";
-        $successMsg .= "Perangkat akan boot ulang otomatis.";
+        $successMsg .= "🔐 Password New: " . str_repeat('*', strlen($newPassword)) . "\n\n";
+        $successMsg .= "⏳ PerChangean akan inProcess dalam some Second.\n";
+        $successMsg .= "PerNumbert akan boot ulang Automatic.";
         
         sendWhatsAppMessage($phone, $successMsg);
         
@@ -3297,7 +3297,7 @@ function changeWiFiPassword($phone, $deviceId, $newPassword) {
         
     } catch (Exception $e) {
         error_log("WiFi password change exception: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR MENGUBAH PASSWORD*\n\n" . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ *ERROR MENGChange PASSWORD*\n\n" . $e->getMessage());
     }
 }
 
@@ -3308,48 +3308,48 @@ function checkWhatsAppCustomerBills($phone, $customerIdentifier) {
     try {
         // Load database connection
         if (!function_exists('getDBConnection')) {
-            if (file_exists('../include/db_config.php')) {
-                require_once('../include/db_config.php');
+            if (file_exists('../include/db_config.pPhone')) {
+                require_once('../include/db_config.pPhone');
             } else {
-                sendWhatsAppMessage($phone, "❌ Database tidak tersedia.");
+                sendWhatsAppMessage($phone, "❌ database not available.");
                 return;
             }
         }
         
         $db = getDBConnection();
         if (!$db) {
-            sendWhatsAppMessage($phone, "❌ Koneksi database gagal.");
+            sendWhatsAppMessage($phone, "❌ Connection database Failed.");
             return;
         }
         
         // Search customer by name or phone
         $stmt = $db->prepare(
-            "SELECT bc.*, bp.profile_name, bp.price_monthly as price " .
+            "SELECT bc.*, bp.profileee_name, bp.price_monthly as price " .
             "FROM billing_customers bc " .
-            "LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id " .
-            "WHERE bc.name LIKE :identifier OR bc.phone LIKE :identifier " .
+            "LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id " .
+            "WHERE bc.name LIto :identifier OR bc.phone LIto :identifier " .
             "LIMIT 5"
         );
         $stmt->execute([':identifier' => '%' . $customerIdentifier . '%']);
         $customers = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($customers)) {
-            sendWhatsAppMessage($phone, "❌ *PELANGGAN TIDAK DITEMUKAN*\n\nTidak ada pelanggan dengan nama atau nomor HP: *$customerIdentifier*");
+            sendWhatsAppMessage($phone, "❌ *Customer not found*\n\ndoes not exist Customer with Name or Mobile Number: *$customerIdentifier*");
             return;
         }
         
         if (count($customers) > 1) {
             // Multiple customers found
-            $message = "🔍 *DITEMUKAN " . count($customers) . " PELANGGAN*\n\n";
+            $message = "🔍 *inTEMUKAN " . count($customers) . " Customer*\n\n";
             
             foreach ($customers as $index => $customer) {
                 $message .= "*" . ($index + 1) . ". {$customer['name']}*\n";
-                $message .= "HP: {$customer['phone']}\n";
-                $message .= "Profile: {$customer['profile_name']}\n";
-                $message .= "Status: " . ($customer['is_isolated'] ? '❌ Terisolir' : '✅ Aktif') . "\n\n";
+                $message .= "Phone: {$customer['phone']}\n";
+                $message .= "profileee: {$customer['profileee_name']}\n";
+                $message .= "status: " . ($customer['is_isolated'] ? '❌ Terisolir' : '✅ Active') . "\n\n";
             }
             
-            $message .= "Gunakan nama lengkap atau nomor HP yang lebih spesifik.";
+            $message .= "Gunakan Full Name or Mobile Number Yesng more spesifik.";
             sendWhatsAppMessage($phone, $message);
             return;
         }
@@ -3364,45 +3364,45 @@ function checkWhatsAppCustomerBills($phone, $customerIdentifier) {
             "ORDER BY period DESC LIMIT 6"
         );
         $stmt->execute([':customer_id' => $customer['id']]);
-        $unpaidInvoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $unpaiinnvoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
-        $message = "💳 *INFO TAGIHAN PELANGGAN*\n\n";
-        $message .= "👤 Nama: *{$customer['name']}*\n";
-        $message .= "📞 HP: {$customer['phone']}\n";
-        $message .= "📦 Profile: {$customer['profile_name']}\n";
+        $message = "💳 *INFO Invoice Customer*\n\n";
+        $message .= "👤 Name: *{$customer['name']}*\n";
+        $message .= "📞 Phone: {$customer['phone']}\n";
+        $message .= "📦 profileee: {$customer['profileee_name']}\n";
         $message .= "💰 Tarif: Rp " . number_format($customer['price'], 0, ',', '.') . "/bulan\n";
-        $message .= "📊 Status: " . ($customer['is_isolated'] ? '❌ Terisolir' : '✅ Aktif') . "\n\n";
+        $message .= "📊 status: " . ($customer['is_isolated'] ? '❌ Terisolir' : '✅ Active') . "\n\n";
         
-        if (empty($unpaidInvoices)) {
-            $message .= "✅ *TIDAK ADA TAGIHAN TERTUNGGAK*\n\n";
-            $message .= "Semua tagihan sudah lunas.";
+        if (empty($unpaiinnvoices)) {
+            $message .= "✅ *does not exist Invoice TERTUNGGAK*\n\n";
+            $message .= "all Invoice Already lunas.";
         } else {
-            $message .= "❌ *TAGIHAN TERTUNGGAK: " . count($unpaidInvoices) . "*\n\n";
+            $message .= "❌ *Invoice TERTUNGGAK: " . count($unpaiinnvoices) . "*\n\n";
             
             $totalUnpaid = 0;
             
-            foreach ($unpaidInvoices as $invoice) {
+            foreach ($unpaiinnvoices as $invoice) {
                 $totalUnpaid += $invoice['amount'];
                 $dueDate = date('d/m/Y', strtotime($invoice['due_date']));
                 $period = date('M Y', strtotime($invoice['period'] . '-01'));
                 
                 $message .= "📅 *$period*\n";
-                $message .= "Jumlah: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n";
+                $message .= "Amount: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n";
                 $message .= "Jatuh tempo: $dueDate\n";
-                $message .= "Status: " . ucfirst($invoice['status']) . "\n\n";
+                $message .= "status: " . ucfirst($invoice['status']) . "\n\n";
             }
             
-            $message .= "💰 *Total Tertunggak: Rp " . number_format($totalUnpaid, 0, ',', '.') . "*\n\n";
-            $message .= "📝 *Cara bayar:*\n";
-            $message .= "• BAYAR {$customer['phone']} - Bayar bulan ini\n";
-            $message .= "• BAYAR {$customer['phone']} 2025-12 - Bayar periode tertentu";
+            $message .= "💰 *total Tertunggak: Rp " . number_format($totalUnpaid, 0, ',', '.') . "*\n\n";
+            $message .= "📝 *Cara baYesr:*\n";
+            $message .= "• BAYesR {$customer['phone']} - BaYesr This month\n";
+            $message .= "• BAYesR {$customer['phone']} 2025-12 - BaYesr Period tertentu";
         }
         
         sendWhatsAppMessage($phone, $message);
         
     } catch (Exception $e) {
         error_log("Error in checkWhatsAppCustomerBills: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ Terjadi kesalahan saat mengecek tagihan.\n\nSilakan coba lagi.");
+        sendWhatsAppMessage($phone, "❌ An error occurred saat mengeCheck Invoice.\n\nPlease Try again.");
     }
 }
 
@@ -3413,45 +3413,45 @@ function processWhatsAppBillPayment($phone, $customerIdentifier, $period) {
     try {
         // Load database connection
         if (!function_exists('getDBConnection')) {
-            if (file_exists('../include/db_config.php')) {
-                require_once('../include/db_config.php');
+            if (file_exists('../include/db_config.pPhone')) {
+                require_once('../include/db_config.pPhone');
             } else {
-                sendWhatsAppMessage($phone, "❌ Database tidak tersedia.");
+                sendWhatsAppMessage($phone, "❌ database not available.");
                 return;
             }
         }
         
         $db = getDBConnection();
         if (!$db) {
-            sendWhatsAppMessage($phone, "❌ Koneksi database gagal.");
+            sendWhatsAppMessage($phone, "❌ Connection database Failed.");
             return;
         }
         
-        // Check if user is admin or agent
-        $isAdmin = isWhatsAppAdmin($phone);
-        $agent = null;
+        // Check if user is admin or agenttt
+        $isadmin = isWhatsAppadmin($phone);
+        $agenttt = null;
         
-        if (!$isAdmin) {
-            $agent = getWhatsAppAgentByPhone($phone);
-            if (!$agent) {
-                sendWhatsAppMessage($phone, "❌ *AKSES DITOLAK*\n\nAnda tidak terdaftar sebagai admin atau agent.");
+        if (!$isadmin) {
+            $agenttt = getWhatsAppagentttByPhone($phone);
+            if (!$agenttt) {
+                sendWhatsAppMessage($phone, "❌ *Access denied*\n\nYou No terList as admin or agenttt.");
                 return;
             }
         }
         
         // Search customer
         $stmt = $db->prepare(
-            "SELECT bc.*, bp.profile_name, bp.price_monthly as price " .
+            "SELECT bc.*, bp.profileee_name, bp.price_monthly as price " .
             "FROM billing_customers bc " .
-            "LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id " .
-            "WHERE bc.name LIKE :identifier OR bc.phone LIKE :identifier " .
+            "LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id " .
+            "WHERE bc.name LIto :identifier OR bc.phone LIto :identifier " .
             "LIMIT 1"
         );
         $stmt->execute([':identifier' => '%' . $customerIdentifier . '%']);
         $customer = $stmt->fetch(PDO::FETCH_ASSOC);
         
         if (!$customer) {
-            sendWhatsAppMessage($phone, "❌ *PELANGGAN TIDAK DITEMUKAN*\n\nTidak ada pelanggan dengan nama atau nomor HP: *$customerIdentifier*");
+            sendWhatsAppMessage($phone, "❌ *Customer not found*\n\ndoes not exist Customer with Name or Mobile Number: *$customerIdentifier*");
             return;
         }
         
@@ -3464,136 +3464,136 @@ function processWhatsAppBillPayment($phone, $customerIdentifier, $period) {
         $invoice = $stmt->fetch(PDO::FETCH_ASSOC);
         
         if (!$invoice) {
-            sendWhatsAppMessage($phone, "❌ Tagihan untuk periode $period tidak ditemukan.");
+            sendWhatsAppMessage($phone, "❌ Invoice for Period $period not found.");
             return;
         }
         
         if ($invoice['status'] === 'paid') {
-            sendWhatsAppMessage($phone, "✅ Tagihan periode $period sudah lunas.\n\nDibayar pada: " . date('d/m/Y H:i', strtotime($invoice['paid_at'])));
+            sendWhatsAppMessage($phone, "✅ Invoice Period $period Already lunas.\n\ninbaYesr at: " . date('d/m/Y H:i', strtotime($invoice['paid_at'])));
             return;
         }
         
         // Send processing message
-        $processingMsg = "⏳ *MEMPROSES PEMBAYARAN*\n\n";
-        $processingMsg .= "👤 Pelanggan: {$customer['name']}\n";
-        $processingMsg .= "📅 Periode: $period\n";
-        $processingMsg .= "💰 Jumlah: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n\n";
-        $processingMsg .= "🔄 Sedang diproses...";
+        $processingMsg = "⏳ *Processing Payment*\n\n";
+        $processingMsg .= "👤 Customer: {$customer['name']}\n";
+        $processingMsg .= "📅 Period: $period\n";
+        $processingMsg .= "💰 Amount: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n\n";
+        $processingMsg .= "🔄 Seandg inProcess...";
         sendWhatsAppMessage($phone, $processingMsg);
         
-        if ($isAdmin) {
-            // Admin payment (no balance deduction)
+        if ($isadmin) {
+            // admin payment (no balance deduction)
             $stmt = $db->prepare(
                 "UPDATE billing_invoices SET " .
                 "status = 'paid', paid_at = NOW(), payment_channel = 'admin_whatsapp', " .
                 "reference_number = :ref_number " .
                 "WHERE id = :invoice_id"
             );
-            $refNumber = 'ADMIN-WA-' . time();
+            $refNumber = 'admin-WhatsApp-' . time();
             $stmt->execute([':ref_number' => $refNumber, ':invoice_id' => $invoice['id']]);
             
-            $paymentMethod = 'Admin (WhatsApp)';
+            $paymentMethod = 'admin (WhatsApp)';
             
         } else {
-            // Agent payment (with balance deduction)
+            // agenttt payment (with balance deduction)
             // Check balance
-            if ($agent['balance'] < $invoice['amount']) {
-                $reply = "❌ *SALDO TIDAK CUKUP*\n\n";
-                $reply .= "Saldo Anda: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n";
-                $reply .= "Dibutuhkan: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n";
-                $reply .= "Kurang: Rp " . number_format($invoice['amount'] - $agent['balance'], 0, ',', '.') . "\n\n";
-                $reply .= "Silakan topup saldo terlebih dahulu.";
+            if ($agenttt['balance'] < $invoice['amount']) {
+                $reply = "❌ *Balance No CUKUP*\n\n";
+                $reply .= "Balance You: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
+                $reply .= "inbutuhkan: Rp " . number_format($invoice['amount'], 0, ',', '.') . "\n";
+                $reply .= "less: Rp " . number_format($invoice['amount'] - $agenttt['balance'], 0, ',', '.') . "\n\n";
+                $reply .= "Please Top up Balance termore dahulu.";
                 sendWhatsAppMessage($phone, $reply);
                 return;
             }
             
-            // Load Agent class
-            if (!class_exists('Agent')) {
-                require_once('../lib/Agent.class.php');
+            // Load agenttt class
+            if (!class_exists('agenttt')) {
+                require_once('../lib/agenttt.class.pPhone');
             }
             
-            $agentClass = new Agent();
+            $agentttClass = new agenttt();
             
             // Start transaction
             $db->beginTransaction();
             
             try {
-                // Deduct agent balance
-                $deductResult = $agentClass->deductBalance(
-                    $agent['id'],
+                // Deduct agenttt balance
+                $deductResult = $agentttClass->deductBalance(
+                    $agenttt['id'],
                     $invoice['amount'],
                     'billing_payment',
                     $customer['name'],
-                    "Bayar tagihan {$customer['name']} periode $period",
+                    "BaYesr Invoice {$customer['name']} Period $period",
                     'billing_payment'
                 );
                 
                 if (!$deductResult['success']) {
                     $db->rollBack();
-                    sendWhatsAppMessage($phone, "❌ Gagal memotong saldo: " . $deductResult['message']);
+                    sendWhatsAppMessage($phone, "❌ Failed memotong Balance: " . $deductResult['message']);
                     return;
                 }
                 
                 // Update invoice status
                 $stmt = $db->prepare(
                     "UPDATE billing_invoices SET " .
-                    "status = 'paid', paid_at = NOW(), payment_channel = 'agent_whatsapp', " .
-                    "reference_number = :ref_number, paid_via_agent_id = :agent_id " .
+                    "status = 'paid', paid_at = NOW(), payment_channel = 'agenttt_whatsapp', " .
+                    "reference_number = :ref_number, paid_via_agenttt_id = :agenttt_id " .
                     "WHERE id = :invoice_id"
                 );
-                $refNumber = 'AG-WA-' . $agent['agent_code'] . '-' . time();
+                $refNumber = 'AG-WhatsApp-' . $agenttt['agenttt_code'] . '-' . time();
                 $stmt->execute([
                     ':ref_number' => $refNumber,
-                    ':agent_id' => $agent['id'],
+                    ':agenttt_id' => $agenttt['id'],
                     ':invoice_id' => $invoice['id']
                 ]);
                 
-                // Record agent billing payment
+                // Record agenttt billing payment
                 $stmt = $db->prepare(
-                    "INSERT INTO agent_billing_payments (agent_id, invoice_id, amount, status, processed_by, payment_method) " .
-                    "VALUES (:agent_id, :invoice_id, :amount, 'paid', 'whatsapp', 'agent_balance')"
+                    "INSERT INTO agenttt_billing_payments (agenttt_id, invoice_id, amount, status, processed_by, payment_method) " .
+                    "VALUES (:agenttt_id, :invoice_id, :amount, 'paid', 'whatsapp', 'agenttt_balance')"
                 );
                 $stmt->execute([
-                    ':agent_id' => $agent['id'],
+                    ':agenttt_id' => $agenttt['id'],
                     ':invoice_id' => $invoice['id'],
                     ':amount' => $invoice['amount']
                 ]);
                 
                 $db->commit();
-                $paymentMethod = "Agent {$agent['agent_name']} (WhatsApp)";
+                $paymentMethod = "agenttt {$agenttt['agenttt_name']} (WhatsApp)";
                 
             } catch (Exception $e) {
                 $db->rollBack();
-                error_log("Error in agent payment transaction: " . $e->getMessage());
-                sendWhatsAppMessage($phone, "❌ Terjadi kesalahan saat memproses pembayaran.");
+                error_log("Error in agenttt payment transaction: " . $e->getMessage());
+                sendWhatsAppMessage($phone, "❌ An error occurred saat Processing Payment.");
                 return;
             }
         }
         
-        // Restore customer profile if isolated
+        // Restore customer profileee if isolated
         if ($customer['is_isolated']) {
-            restoreWhatsAppCustomerProfile($customer);
+            restoreWhatsAppCustomerprofileee($customer);
         }
         
         // Send success message
-        $successMsg = "✅ *PEMBAYARAN BERHASIL*\n\n";
-        $successMsg .= "👤 Pelanggan: *{$customer['name']}*\n";
-        $successMsg .= "📞 HP: {$customer['phone']}\n";
-        $successMsg .= "📅 Periode: *$period*\n";
-        $successMsg .= "💰 Jumlah: *Rp " . number_format($invoice['amount'], 0, ',', '.') . "*\n";
+        $successMsg = "✅ *Payment Success*\n\n";
+        $successMsg .= "👤 Customer: *{$customer['name']}*\n";
+        $successMsg .= "📞 Phone: {$customer['phone']}\n";
+        $successMsg .= "📅 Period: *$period*\n";
+        $successMsg .= "💰 Amount: *Rp " . number_format($invoice['amount'], 0, ',', '.') . "*\n";
         $successMsg .= "💳 Metode: $paymentMethod\n";
         $successMsg .= "📝 Referensi: `$refNumber`\n\n";
         
-        if (!$isAdmin && $agent) {
-            $updatedAgent = $agentClass->getAgentById($agent['id']);
-            $successMsg .= "💳 Saldo tersisa: Rp " . number_format($updatedAgent['balance'], 0, ',', '.') . "\n\n";
+        if (!$isadmin && $agenttt) {
+            $updatedagenttt = $agentttClass->getagentttById($agenttt['id']);
+            $successMsg .= "💳 Balance terRemaining: Rp " . number_format($updatedagenttt['balance'], 0, ',', '.') . "\n\n";
         }
         
         if ($customer['is_isolated']) {
-            $successMsg .= "✅ *Pelanggan telah dikembalikan ke profile aktif.*\n\n";
+            $successMsg .= "✅ *Customer telah inBackkan to profileee Active.*\n\n";
         }
         
-        $successMsg .= "✨ _Pembayaran telah dicatat dalam sistem._";
+        $successMsg .= "✨ _Payment telah incatat dalam System._";
         
         sendWhatsAppMessage($phone, $successMsg);
         
@@ -3602,24 +3602,24 @@ function processWhatsAppBillPayment($phone, $customerIdentifier, $period) {
             $db->rollBack();
         }
         error_log("Error in processWhatsAppBillPayment: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ Terjadi kesalahan saat memproses pembayaran.\n\nSilakan coba lagi.");
+        sendWhatsAppMessage($phone, "❌ An error occurred saat Processing Payment.\n\nPlease Try again.");
     }
 }
 
 /**
- * Restore customer profile from isolation via WhatsApp
+ * Restore customer profileee from isolation via WhatsApp
  */
-function restoreWhatsAppCustomerProfile($customer) {
+function restoreWhatsAppCustomerprofileee($customer) {
     try {
         // Load session config
         global $sessionConfig;
         if (empty($sessionConfig)) {
-            error_log("No session config for profile restoration");
+            error_log("No session config for profileee restoration");
             return false;
         }
         
         // Get first session
-        $sessions = array_keys($sessionConfig);
+        $sessions = array_toys($sessionConfig);
         $session = null;
         foreach ($sessions as $s) {
             if ($s != 'mikhmon') {
@@ -3629,18 +3629,18 @@ function restoreWhatsAppCustomerProfile($customer) {
         }
         
         if (!$session) {
-            error_log("No MikroTik session found for profile restoration");
+            error_log("No MikroTik session found for profileee restoration");
             return false;
         }
         
         // Load session config
-        $sessionData = $sessionConfig[$session];
-        $iphost = explode('!', $sessionData[1])[1] ?? '';
-        $userhost = explode('@|@', $sessionData[2])[1] ?? '';
-        $passwdhost = explode('#|#', $sessionData[3])[1] ?? '';
+        $sessiondata = $sessionConfig[$session];
+        $iphost = explode('!', $sessiondata[1])[1] ?? '';
+        $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
+        $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
         
         if (empty($iphost) || empty($userhost) || empty($passwdhost)) {
-            error_log("Incomplete session config for profile restoration");
+            error_log("Incomplete session config for profileee restoration");
             return false;
         }
         
@@ -3649,7 +3649,7 @@ function restoreWhatsAppCustomerProfile($customer) {
         $API->debug = false;
         
         if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-            error_log("Failed to connect to MikroTik for profile restoration");
+            error_log("Failed to connect to MikroTik for profileee restoration");
             return false;
         }
         
@@ -3660,21 +3660,21 @@ function restoreWhatsAppCustomerProfile($customer) {
         
         if (!empty($pppoeUsers)) {
             $pppoeUser = $pppoeUsers[0];
-            $currentProfile = $pppoeUser['profile'] ?? '';
+            $currentprofileee = $pppoeUser['profileee'] ?? '';
             
-            // Check if user is isolated (profile contains 'isolir' or similar)
-            if (stripos($currentProfile, 'isolir') !== false || stripos($currentProfile, 'block') !== false) {
-                // Restore to original profile
+            // Check if user is isolated (profileee contains 'isolir' or similar)
+            if (stripos($currentprofileee, 'isolir') !== false || stripos($currentprofileee, 'block') !== false) {
+                // Restore to original profileee
                 $API->comm("/ppp/secret/set", array(
                     ".id" => $pppoeUser['.id'],
-                    "profile" => $customer['profile_name'] // Restore to customer's profile
+                    "profileee" => $customer['profileee_name'] // Restore to customer's profileee
                 ));
                 
-                error_log("Restored customer {$customer['name']} from profile $currentProfile to {$customer['profile_name']}");
+                error_log("Restored customer {$customer['name']} from profileee $currentprofileee to {$customer['profileee_name']}");
             }
         }
         
-        $API->disconnect();
+        $API->insconnect();
         
         // Update customer isolation status
         $db = getDBConnection();
@@ -3686,7 +3686,7 @@ function restoreWhatsAppCustomerProfile($customer) {
         return true;
         
     } catch (Exception $e) {
-        error_log("Error in restoreWhatsAppCustomerProfile: " . $e->getMessage());
+        error_log("Error in restoreWhatsAppCustomerprofileee: " . $e->getMessage());
         return false;
     }
 }
@@ -3694,7 +3694,7 @@ function restoreWhatsAppCustomerProfile($customer) {
 /**
  * Check if WhatsApp user is admin
  */
-function isWhatsAppAdmin($phone) {
+function isWhatsAppadmin($phone) {
     // Load admin phone numbers from config or database
     $adminPhones = ['6281947215703', '081947215703']; // Add your admin numbers here
     
@@ -3702,8 +3702,8 @@ function isWhatsAppAdmin($phone) {
     $cleanPhone = preg_replace('/^(\+62|62|0)/', '', $phone);
     
     foreach ($adminPhones as $adminPhone) {
-        $cleanAdminPhone = preg_replace('/^(\+62|62|0)/', '', $adminPhone);
-        if ($cleanPhone === $cleanAdminPhone) {
+        $cleanadminPhone = preg_replace('/^(\+62|62|0)/', '', $adminPhone);
+        if ($cleanPhone === $cleanadminPhone) {
             return true;
         }
     }
@@ -3712,9 +3712,9 @@ function isWhatsAppAdmin($phone) {
 }
 
 /**
- * Get agent price for specific profile (WhatsApp)
+ * Get agenttt price for specific profileee (WhatsApp)
  */
-function getWhatsAppAgentPrice($agentId, $profileName) {
+function getWhatsAppagentttPrice($agentttId, $profileeeName) {
     try {
         if (!function_exists('getDBConnection')) {
             return null;
@@ -3725,20 +3725,20 @@ function getWhatsAppAgentPrice($agentId, $profileName) {
             return null;
         }
         
-        $stmt = $db->prepare("SELECT * FROM agent_prices WHERE agent_id = :agent_id AND profile_name = :profile_name");
-        $stmt->execute([':agent_id' => $agentId, ':profile_name' => $profileName]);
+        $stmt = $db->prepare("SELECT * FROM agenttt_prices WHERE agenttt_id = :agenttt_id AND profileee_name = :profileee_name");
+        $stmt->execute([':agenttt_id' => $agentttId, ':profileee_name' => $profileeeName]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
         
     } catch (Exception $e) {
-        error_log("Error in getWhatsAppAgentPrice: " . $e->getMessage());
+        error_log("Error in getWhatsAppagentttPrice: " . $e->getMessage());
         return null;
     }
 }
 
 /**
- * Get agent by WhatsApp phone number
+ * Get agenttt by WhatsApp phone number
  */
-function getWhatsAppAgentByPhone($phone) {
+function getWhatsAppagentttByPhone($phone) {
     try {
         if (!function_exists('getDBConnection')) {
             return null;
@@ -3753,8 +3753,8 @@ function getWhatsAppAgentByPhone($phone) {
         $cleanPhone = preg_replace('/^(\+62|62|0)/', '', $phone);
         
         $stmt = $db->prepare(
-            "SELECT * FROM agents WHERE " .
-            "(phone LIKE :phone1 OR phone LIKE :phone2 OR phone LIKE :phone3) " .
+            "SELECT * FROM agenttts WHERE " .
+            "(phone LIto :phone1 OR phone LIto :phone2 OR phone LIto :phone3) " .
             "AND status = 'active'"
         );
         $stmt->execute([
@@ -3766,15 +3766,15 @@ function getWhatsAppAgentByPhone($phone) {
         return $stmt->fetch(PDO::FETCH_ASSOC);
         
     } catch (Exception $e) {
-        error_log("Error in getWhatsAppAgentByPhone: " . $e->getMessage());
+        error_log("Error in getWhatsAppagentttByPhone: " . $e->getMessage());
         return null;
     }
 }
 
 /**
- * Process WhatsApp agent registration
+ * Process WhatsApp agenttt registration
  */
-function processWhatsAppAgentRegistration($phone, $phoneNumber) {
+function processWhatsAppagentttRegistration($phone, $phoneNumber) {
     try {
         // Clean phone number
         $cleanPhone = preg_replace('/[^0-9]/', '', $phoneNumber);
@@ -3783,33 +3783,33 @@ function processWhatsAppAgentRegistration($phone, $phoneNumber) {
         if (substr($cleanPhone, 0, 2) === '62') {
             $cleanPhone = '0' . substr($cleanPhone, 2);
         } elseif (substr($cleanPhone, 0, 1) === '1' && strlen($cleanPhone) > 10) {
-            // Remove country code if it looks like +1 format
+            // Remove country code if it loOKs lito +1 format
             $cleanPhone = '0' . $cleanPhone;
         }
         
         if (strlen($cleanPhone) < 10 || strlen($cleanPhone) > 15) {
-            sendWhatsAppMessage($phone, "❌ *NOMOR HP TIDAK VALID*\n\nFormat nomor HP tidak sesuai.\n\n*Contoh format yang benar:*\n• 081234567890\n• 08123456789\n• 6281234567890");
+            sendWhatsAppMessage($phone, "❌ *Mobile Number not valid*\n\nFormat Mobile Number No sesuai.\n\n*Contoh format Yesng benar:*\n• 081234567890\n• 08123456789\n• 6281234567890");
             return;
         }
         
         // Load database connection
         if (!function_exists('getDBConnection')) {
-            if (file_exists('../include/db_config.php')) {
-                require_once('../include/db_config.php');
+            if (file_exists('../include/db_config.pPhone')) {
+                require_once('../include/db_config.pPhone');
             } else {
-                sendWhatsAppMessage($phone, "❌ Database tidak tersedia.");
+                sendWhatsAppMessage($phone, "❌ database not available.");
                 return;
             }
         }
         
         $db = getDBConnection();
         if (!$db) {
-            sendWhatsAppMessage($phone, "❌ Koneksi database gagal.");
+            sendWhatsAppMessage($phone, "❌ Connection database Failed.");
             return;
         }
         
         // Send processing message
-        sendWhatsAppMessage($phone, "🔍 *MENCARI NOMOR HP...*\n\nMencari nomor: $cleanPhone\n\n⏳ Mohon tunggu...");
+        sendWhatsAppMessage($phone, "🔍 *MENSearch Mobile Number...*\n\nMenSearch Number: $cleanPhone\n\n⏳ Please WhatsAppit...");
         
         // Clean sender phone for comparison
         $senderPhone = preg_replace('/[^0-9]/', '', $phone);
@@ -3817,19 +3817,19 @@ function processWhatsAppAgentRegistration($phone, $phoneNumber) {
             $senderPhone = '0' . substr($senderPhone, 2);
         }
         
-        // Check if this phone is already registered as agent
-        $stmt = $db->prepare("SELECT id, agent_name, phone FROM agents WHERE phone = :phone");
+        // Check if this phone is already Listed as agenttt
+        $stmt = $db->prepare("SELECT id, agenttt_name, phone FROM agenttts WHERE phone = :phone");
         $stmt->execute([':phone' => $senderPhone]);
-        $existingAgent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $existingagenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($existingAgent) {
-            sendWhatsAppMessage($phone, "⚠️ *SUDAH TERDAFTAR*\n\nNomor WhatsApp Anda sudah terdaftar sebagai:\n\n👤 **{$existingAgent['agent_name']}**\n📞 {$existingAgent['phone']}\n\nJika ingin mengganti, hubungi administrator.");
+        if ($existingagenttt) {
+            sendWhatsAppMessage($phone, "⚠️ *Already TERList*\n\nNumber WhatsApp You Already terList as:\n\n👤 **{$existingagenttt['agenttt_name']}**\n📞 {$existingagenttt['phone']}\n\nif ingin mengganti, Contact administrator.");
             return;
         }
         
-        // Search for agent by phone number (flexible matching)
+        // Search for agenttt by phone number (flexible matching)
         $stmt = $db->prepare(
-            "SELECT id, agent_code, agent_name, phone, status FROM agents " .
+            "SELECT id, agenttt_code, agenttt_name, phone, status FROM agenttts " .
             "WHERE (phone = :phone1 OR phone = :phone2 OR phone = :phone3 OR phone = :phone4) " .
             "AND status = 'active' LIMIT 1"
         );
@@ -3839,9 +3839,9 @@ function processWhatsAppAgentRegistration($phone, $phoneNumber) {
             ':phone3' => '+62' . substr($cleanPhone, 1),
             ':phone4' => $phoneNumber // Original input
         ]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if (!$agent) {
+        if (!$agenttt) {
             // Also check billing customers
             $stmt = $db->prepare(
                 "SELECT id, name, phone FROM billing_customers " .
@@ -3857,47 +3857,49 @@ function processWhatsAppAgentRegistration($phone, $phoneNumber) {
             $customer = $stmt->fetch(PDO::FETCH_ASSOC);
             
             if ($customer) {
-                sendWhatsAppMessage($phone, "✅ *REGISTRASI BERHASIL*\n\n🎉 **Selamat datang, {$customer['name']}!**\n\n👤 **Status:** PELANGGAN\n📞 **HP:** {$customer['phone']}\n💬 **WhatsApp:** Terhubung\n\n📋 **Fitur yang tersedia:**\n• TAGIHAN [nama/hp] - Cek tagihan\n• HARGA - Lihat paket\n\n🤖 Akun WhatsApp Anda sekarang terhubung dengan sistem billing.");
+                sendWhatsAppMessage($phone, "✅ *REGISTRASI Success*\n\n🎉 **SeOldt datang, {$customer['name']}!**\n\n👤 **status:** Customer\n📞 **Phone:** {$customer['phone']}\n💬 **WhatsApp:** Connected\n\n📋 **Fitur Yesng terseina:**\n• Invoice [Name/Phone] - Check Invoice\n• Price - View Package\n\n🤖 Account WhatsApp You Now Connected with System billing.");
                 return;
             }
             
-            sendWhatsAppMessage($phone, "❌ *NOMOR TIDAK DITEMUKAN*\n\nNomor HP **$cleanPhone** tidak terdaftar dalam sistem.\n\n📝 **Kemungkinan penyebab:**\n• Nomor belum didaftarkan sebagai agent\n• Format nomor tidak sesuai\n• Status agent tidak aktif\n\n💡 **Solusi:**\n• Pastikan nomor HP sudah terdaftar\n• Hubungi administrator untuk registrasi\n• Coba format nomor lain (dengan/tanpa kode negara)");
+            sendWhatsAppMessage($phone, "❌ *Number not found*\n\nMobile Number **$cleanPhone** No terList dalam System.\n\n📝 **tomungkinan penyebab:**\n• Number Not yet inListkan as agenttt\n• Format Number No sesuai\n• status agenttt No Active\n\n💡 **Solusi:**\n• Pastikan Mobile Number Already terList\n• Contact administrator for registrasi\n• Coba format Number Other (with/tanpa kode negara)");
             return;
         }
         
-        // Check if the requesting phone matches the agent phone
+        // Check if the requesting phone matches the agenttt phone
         if ($senderPhone !== $cleanPhone && $senderPhone !== ('62' . substr($cleanPhone, 1))) {
-            sendWhatsAppMessage($phone, "❌ *NOMOR TIDAK COCOK*\n\nAnda hanya bisa registrasi nomor HP Anda sendiri.\n\n📱 **Nomor WhatsApp Anda:** $senderPhone\n🔍 **Nomor yang dicari:** $cleanPhone\n\n💡 Gunakan: `REG $senderPhone`");
+            sendWhatsAppMessage($phone, "❌ *Number No COCOK*\n\nYou hanYes bisa registrasi Mobile Number You seninri.\n\n📱 **Number WhatsApp You:** $senderPhone\n🔍 **Number Yesng inSearch:** $cleanPhone\n\n💡 Gunakan: `REG $senderPhone`");
             return;
         }
         
         // Success message
-        $message = "✅ *REGISTRASI BERHASIL*\n\n";
-        $message .= "🎉 **Selamat datang, {$agent['agent_name']}!**\n\n";
-        $message .= "👤 **Status:** AGENT\n";
-        $message .= "🏷️ **Kode:** {$agent['agent_code']}\n";
-        $message .= "📞 **HP:** {$agent['phone']}\n";
-        $message .= "💬 **WhatsApp:** Terhubung\n\n";
-        $message .= "🎫 **Fitur Agent:**\n";
-        $message .= "• HARGA - Lihat harga agent\n";
-        $message .= "• VOUCHER [paket] - Generate voucher\n";
-        $message .= "• BAYAR [nama/hp] - Bayar tagihan\n";
-        $message .= "• TAGIHAN [nama/hp] - Cek tagihan\n\n";
-        $message .= "🤖 **Akun WhatsApp Anda sekarang terhubung dengan sistem agent!**\n\n";
-        $message .= "💡 Ketik HARGA untuk melihat daftar paket agent.";
+        $message = "✅ *REGISTRASI Success*\n\n";
+        $message .= "🎉 **SeOldt datang, {$agenttt['agenttt_name']}!**\n\n";
+        $message .= "👤 **status:** agenttT\n";
+        $message .= "🏷️ **Kode:** {$agenttt['agenttt_code']}\n";
+        $message .= "📞 **Phone:** {$agenttt['phone']}\n";
+        $message .= "💬 **WhatsApp:** Connected\n\n";
+        $message .= "🎫 **Fitur agenttt:**\n";
+        $message .= "• Price - View Price agenttt\n";
+        $message .= "• voucher [Package] - Generate voucher\n";
+        $message .= "• BAYesR [Name/Phone] - BaYesr Invoice\n";
+        $message .= "• Invoice [Name/Phone] - Check Invoice\n\n";
+        $message .= "🤖 **Account WhatsApp You Now Connected with System agenttt!**\n\n";
+        $message .= "💡 totik Price for meView List Package agenttt.";
         
         sendWhatsAppMessage($phone, $message);
         
         // Log successful registration
-        error_log("WhatsApp agent registration successful: Agent {$agent['agent_name']} (ID: {$agent['id']}) confirmed with phone: $phone");
+        error_log("WhatsApp agenttt registration successful: agenttt {$agenttt['agenttt_name']} (ID: {$agenttt['id']}) confirmed with phone: $phone");
         
     } catch (Exception $e) {
-        error_log("Error in processWhatsAppAgentRegistration: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ Terjadi kesalahan saat registrasi.\n\nSilakan coba lagi atau hubungi administrator.");
+        error_log("Error in processWhatsAppagentttRegistration: " . $e->getMessage());
+        sendWhatsAppMessage($phone, "❌ An error occurred saat registrasi.\n\nPlease Try again or Contact administrator.");
     }
 }
 
 // Return success response
 http_response_code(200);
-echo json_encode(['status' => 'success', 'message' => 'Webhook processed']);
+echo json_encode(['status' => 'success', 'message' => 'WebhoOK processed']);
+
+
 

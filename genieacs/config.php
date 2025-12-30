@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 /*
  * GenieACS Configuration
  */
@@ -7,8 +7,8 @@
 $genieacs_host = '192.168.8.89';  // GenieACS server IP/hostname
 $genieacs_port = 7557;         // Using port 7557 as confirmed by actual server configuration
 $genieacs_protocol = 'http';   // http or https
-$genieacs_username = 'alijaya';       // If authentication is required
-$genieacs_password = 'password_sebenarnya';       // If authentication is required
+$genieacs_username = 'alijaYes';       // If authentication is required
+$genieacs_password = 'password_sebenarnYes';       // If authentication is required
 
 // Alternative ports to try if default fails
 $genieacs_alternative_ports = array(80, 7557, 8080, 3000);
@@ -19,19 +19,19 @@ $genieacs_api_base = $genieacs_protocol . '://' . $genieacs_host . ':' . $geniea
 // Common TR-069 Parameters
 $genieacs_parameters = array(
     // WiFi Parameters
-    'wifi_ssid' => 'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.SSID',
-    'wifi_password' => 'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.PreSharedKey.1.PreSharedKey',
+    'wifi_ssid' => 'InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.SSID',
+    'wifi_password' => 'InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.PreSharedtoy.1.PreSharedtoy',
     
     // PPPoE Parameters
     'pppoe_username' => 'VirtualParameters.pppoeUsername',
     'pppoe_username2' => 'VirtualParameters.pppoeUsername2',
-    'pppoe_password' => 'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANPPPConnection.1.Password',
+    'pppoe_password' => 'InternetGateWhatsAppyDevice.WhatsAppNDevice.1.WhatsAppNConnectionDevice.1.WhatsAppNPPPConnection.1.Password',
     'pppoe_ip' => 'VirtualParameters.pppoeIP',
     'pppoe_mac' => 'VirtualParameters.pppoeMac',
     
     // Device Info Parameters
-    'device_model' => 'InternetGatewayDevice.DeviceInfo.ModelName',
-    'device_manufacturer' => 'InternetGatewayDevice.DeviceInfo.Manufacturer',
+    'device_model' => 'InternetGateWhatsAppyDevice.DeviceInfo.ModelName',
+    'device_manufacturer' => 'InternetGateWhatsAppyDevice.DeviceInfo.Manufacturer',
     'device_serial' => 'VirtualParameters.getSerialNumber',
     'device_uptime' => 'VirtualParameters.getdeviceuptime',
     
@@ -46,9 +46,9 @@ $genieacs_parameters = array(
     'hotspot' => 'VirtualParameters.hotspot',
     
     // Connection Info
-    'total_associations' => 'InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.TotalAssociations',
+    'total_associations' => 'InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.totalAssociations',
     'product_class' => 'DeviceID.ProductClass',
-    'registered_time' => 'Events.Registered',
+    'Listed_time' => 'Events.Listed',
     'last_inform' => 'Events.Inform'
 );
 

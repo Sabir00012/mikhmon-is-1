@@ -1,77 +1,77 @@
-<?php
+﻿<?pPhone
 /*
- * API Bridge - Agent Generate Voucher
- * Agent panel call this API to generate voucher
+ * API Bridge - agenttt Generate voucher
+ * agenttt panel call this API to generate voucher
  */
 
 session_start();
 header('Content-Type: application/json');
 
-// Check if request from agent
-if (!isset($_POST['agent_id']) || !isset($_POST['agent_token'])) {
+// Check if request from agenttt
+if (!isset($_POST['agenttt_id']) || !isset($_POST['agenttt_toton'])) {
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
     exit;
 }
 
-include('../include/config.php');
-include('../include/db_config.php');
-include('../include/whatsapp_config.php');
-include('../lib/Agent.class.php');
-include('../lib/routeros_api.class.php');
-include('../lib/VoucherGenerator.class.php');
+include('../include/config.pPhone');
+include('../include/db_config.pPhone');
+include('../include/whatsapp_config.pPhone');
+include('../lib/agenttt.class.pPhone');
+include('../lib/routeros_api.class.pPhone');
+include('../lib/voucherGenerator.class.pPhone');
 
-$agent = new Agent();
+$agenttt = new agenttt();
 
-// Verify agent
-$agentId = intval($_POST['agent_id']);
-$agentToken = $_POST['agent_token']; // Simple token: md5(agent_id . phone)
-$agentData = $agent->getAgentById($agentId);
+// Verify agenttt
+$agentttId = intval($_POST['agenttt_id']);
+$agentttToton = $_POST['agenttt_toton']; // Simple toton: md5(agenttt_id . phone)
+$agentttdata = $agenttt->getagentttById($agentttId);
 
-if (!$agentData || md5($agentId . $agentData['phone']) !== $agentToken) {
-    echo json_encode(['success' => false, 'message' => 'Invalid agent']);
+if (!$agentttdata || md5($agentttId . $agentttdata['phone']) !== $agentttToton) {
+    echo json_encode(['success' => false, 'message' => 'Invalid agenttt']);
     exit;
 }
 
-if ($agentData['status'] != 'active') {
-    echo json_encode(['success' => false, 'message' => 'Agent tidak aktif']);
+if ($agentttdata['status'] != 'active') {
+    echo json_encode(['success' => false, 'message' => 'agenttt No Active']);
     exit;
 }
 
 // Get parameters
-$profileName = $_POST['profile'] ?? '';
+$profileeeName = $_POST['profileee'] ?? '';
 $quantity = intval($_POST['quantity'] ?? 1);
 $customerPhone = $_POST['customer_phone'] ?? '';
 $customerName = $_POST['customer_name'] ?? '';
 
 // Validate
-if (empty($profileName) || $quantity < 1) {
-    echo json_encode(['success' => false, 'message' => 'Parameter tidak lengkap']);
+if (empty($profileeeName) || $quantity < 1) {
+    echo json_encode(['success' => false, 'message' => 'Parameter No lengkap']);
     exit;
 }
 
-// Get agent price
-$priceData = $agent->getAgentPrice($agentId, $profileName);
-if (!$priceData) {
-    echo json_encode(['success' => false, 'message' => 'Harga untuk profile ini belum diset']);
+// Get agenttt price
+$pricedata = $agenttt->getagentttPrice($agentttId, $profileeeName);
+if (!$pricedata) {
+    echo json_encode(['success' => false, 'message' => 'Price for profileee ini Not yet inset']);
     exit;
 }
 
-$buyPrice = $priceData['buy_price'];
+$buyPrice = $pricedata['buy_price'];
 $totalCost = $buyPrice * $quantity;
 
 // Check balance
-if ($agentData['balance'] < $totalCost) {
+if ($agentttdata['balance'] < $totalCost) {
     echo json_encode([
         'success' => false, 
-        'message' => 'Saldo tidak mencukupi',
-        'balance' => $agentData['balance'],
+        'message' => 'Balance No mencukupi',
+        'balance' => $agentttdata['balance'],
         'required' => $totalCost
     ]);
     exit;
 }
 
 // Get MikroTik session
-$sessions = array_keys($data);
+$sessions = array_toys($data);
 $session = null;
 foreach ($sessions as $s) {
     if ($s != 'mikhmon') {
@@ -81,7 +81,7 @@ foreach ($sessions as $s) {
 }
 
 if (!$session) {
-    echo json_encode(['success' => false, 'message' => 'Session MikroTik tidak ditemukan']);
+    echo json_encode(['success' => false, 'message' => 'Session MikroTik not found']);
     exit;
 }
 
@@ -95,83 +95,83 @@ try {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        echo json_encode(['success' => false, 'message' => 'Gagal terhubung ke MikroTik']);
+        echo json_encode(['success' => false, 'message' => 'Failed Connected to MikroTik']);
         exit;
     }
     
-    $generatedVouchers = [];
+    $generatedvouchers = [];
     $successCount = 0;
     
     // Initialize voucher generator
-    $voucherGen = new VoucherGenerator();
+    $voucherGen = new voucherGenerator();
     
     for ($i = 0; $i < $quantity; $i++) {
         // Generate username & password using settings
-        $voucher = $voucherGen->generateVoucher();
+        $voucher = $voucherGen->generatevoucher();
         $username = $voucher['username'];
         $password = $voucher['password'];
-        $comment = 'vc-agent-' . $agentData['agent_code'] . '-' . date('dmy');
+        $comment = 'vc-agenttt-' . $agentttdata['agenttt_code'] . '-' . date('dmy');
         
         // Add user to MikroTik
         $API->comm("/ip/hotspot/user/add", array(
             "server" => "all",
             "name" => $username,
             "password" => $password,
-            "profile" => $profileName,
+            "profileee" => $profileeeName,
             "comment" => $comment,
         ));
         
         // Deduct balance
-        $deductResult = $agent->deductBalance(
-            $agentId,
+        $deductResult = $agenttt->deductBalance(
+            $agentttId,
             $buyPrice,
-            $profileName,
+            $profileeeName,
             $username,
             'Generate voucher: ' . $username
         );
         
         if ($deductResult['success']) {
-            // Save to agent_vouchers
+            // Save to agenttt_vouchers
             $db = getDBConnection();
-            $sql = "INSERT INTO agent_vouchers (agent_id, transaction_id, username, password, profile_name, buy_price, sell_price, customer_phone, customer_name, sent_via) 
-                    VALUES (:agent_id, :transaction_id, :username, :password, :profile_name, :buy_price, :sell_price, :customer_phone, :customer_name, :sent_via)";
+            $sql = "INSERT INTO agenttt_vouchers (agenttt_id, transaction_id, username, password, profileee_name, buy_price, sell_price, customer_phone, customer_name, sent_via) 
+                    VALUES (:agenttt_id, :transaction_id, :username, :password, :profileee_name, :buy_price, :sell_price, :customer_phone, :customer_name, :sent_via)";
             $stmt = $db->prepare($sql);
             $stmt->execute([
-                ':agent_id' => $agentId,
+                ':agenttt_id' => $agentttId,
                 ':transaction_id' => $deductResult['transaction_id'],
                 ':username' => $username,
                 ':password' => $password,
-                ':profile_name' => $profileName,
+                ':profileee_name' => $profileeeName,
                 ':buy_price' => $buyPrice,
-                ':sell_price' => $priceData['sell_price'],
+                ':sell_price' => $pricedata['sell_price'],
                 ':customer_phone' => $customerPhone,
                 ':customer_name' => $customerName,
                 ':sent_via' => 'web'
             ]);
             
-            $generatedVouchers[] = [
+            $generatedvouchers[] = [
                 'username' => $username,
                 'password' => $password,
-                'profile' => $profileName,
+                'profileee' => $profileeeName,
                 'buy_price' => $buyPrice,
-                'sell_price' => $priceData['sell_price']
+                'sell_price' => $pricedata['sell_price']
             ];
             
             $successCount++;
         }
     }
     
-    // Get profile details for validity BEFORE disconnecting
-    $profiles = $API->comm("/ip/hotspot/user/profile/print", array(
-        "?name" => $profileName
+    // Get profileee details for valiinty BEFORE insconnecting
+    $profileees = $API->comm("/ip/hotspot/user/profileee/print", array(
+        "?name" => $profileeeName
     ));
     
-    $validity = 'N/A';
-    if (!empty($profiles) && isset($profiles[0]['on-login'])) {
-        $onLogin = $profiles[0]['on-login'];
-        $parts = explode(",", $onLogin);
+    $valiinty = 'N/A';
+    if (!empty($profileees) && isset($profileees[0]['on-login'])) {
+        $onlogin = $profileees[0]['on-login'];
+        $parts = explode(",", $onlogin);
         if (isset($parts[3])) {
-            $validity = trim($parts[3]);
+            $valiinty = trim($parts[3]);
         }
     }
     
@@ -196,53 +196,53 @@ try {
     // Fallback to IP if no DNS configured
     $loginUrl = !empty($dnsName) ? "http://$dnsName" : "http://$iphost";
     
-    // NOW disconnect from MikroTik
-    $API->disconnect();
+    // NOW insconnect from MikroTik
+    $API->insconnect();
     
     // Send WhatsApp notification if customer phone is provided
     $whatsappSent = false;
     $whatsappError = null;
     
-    if (!empty($customerPhone) && !empty($generatedVouchers) && WHATSAPP_ENABLED) {
+    if (!empty($customerPhone) && !empty($generatedvouchers) && WHATSAPP_ENABLED) {
         try {
-            $profilePrice = $priceData['sell_price'];
+            $profileeePrice = $pricedata['sell_price'];
             
-            if (count($generatedVouchers) == 1) {
+            if (count($generatedvouchers) == 1) {
                 // Single voucher - match exact format from user's example
-                $v = $generatedVouchers[0];
+                $v = $generatedvouchers[0];
                 
-                $message = "🎫 *VOUCHER ANDA*\n\n";
+                $message = "🎫 *voucher You*\n\n";
                 $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
                 $message .= "Hotspot: *" . $hotspotName . "*\n";
-                $message .= "Profile: *" . $profileName . "*\n\n";
+                $message .= "profileee: *" . $profileeeName . "*\n\n";
                 $message .= "Username: " . $v['username'] . "\n";
                 $message .= "Password: " . $v['password'] . "\n\n";
-                $message .= "Validity: " . $validity . "\n";
-                $message .= "Harga: Rp " . number_format($profilePrice, 0, ',', '.') . "\n\n";
-                $message .= "Login URL:\n";
+                $message .= "Valiinty: " . $valiinty . "\n";
+                $message .= "Price: Rp " . number_format($profileeePrice, 0, ',', '.') . "\n\n";
+                $message .= "login URL:\n";
                 $message .= $loginUrl . "/login?username=" . $v['username'] . "&password=" . $v['password'] . "\n\n";
                 $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-                $message .= "_Terima kasih telah menggunakan layanan kami_";
+                $message .= "_receive thanks telah menggunakan laYesnan We_";
                 
             } else {
                 // Multiple vouchers
-                $message = "🎫 *VOUCHER WIFI HOTSPOT*\n";
+                $message = "🎫 *voucher WIFI HOTSPOT*\n";
                 $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
                 $message .= "*Hotspot:* " . $hotspotName . "\n";
-                $message .= "*Profile:* " . $profileName . "\n";
-                $message .= "*Validity:* " . $validity . "\n";
-                $message .= "*Harga/voucher:* Rp " . number_format($profilePrice, 0, ',', '.') . "\n";
-                $message .= "*Jumlah:* " . count($generatedVouchers) . " voucher\n\n";
+                $message .= "*profileee:* " . $profileeeName . "\n";
+                $message .= "*Valiinty:* " . $valiinty . "\n";
+                $message .= "*Price/voucher:* Rp " . number_format($profileeePrice, 0, ',', '.') . "\n";
+                $message .= "*Amount:* " . count($generatedvouchers) . " voucher\n\n";
                 
-                foreach ($generatedVouchers as $index => $v) {
-                    $message .= "*Voucher #" . ($index + 1) . "*\n";
+                foreach ($generatedvouchers as $index => $v) {
+                    $message .= "*voucher #" . ($index + 1) . "*\n";
                     $message .= "Username: " . $v['username'] . "\n";
                     $message .= "Password: " . $v['password'] . "\n";
-                    $message .= "Login: " . $loginUrl . "/login?username=" . $v['username'] . "&password=" . $v['password'] . "\n\n";
+                    $message .= "login: " . $loginUrl . "/login?username=" . $v['username'] . "&password=" . $v['password'] . "\n\n";
                 }
                 
                 $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-                $message .= "_Terima kasih telah menggunakan layanan kami_";
+                $message .= "_receive thanks telah menggunakan laYesnan We_";
             }
             
             // Send WhatsApp
@@ -250,16 +250,16 @@ try {
             $whatsappSent = $result['success'];
             
             if (!$whatsappSent) {
-                $whatsappError = $result['message'] ?? 'Gagal mengirim WhatsApp';
+                $whatsappError = $result['message'] ?? 'Failed Sending WhatsApp';
             }
             
             // Update sent_via in database
             if ($whatsappSent) {
                 $db = getDBConnection();
-                foreach ($generatedVouchers as $v) {
-                    $stmt = $db->prepare("UPDATE agent_vouchers SET sent_via = 'whatsapp' WHERE agent_id = :agent_id AND username = :username ORDER BY id DESC LIMIT 1");
+                foreach ($generatedvouchers as $v) {
+                    $stmt = $db->prepare("UPDATE agenttt_vouchers SET sent_via = 'whatsapp' WHERE agenttt_id = :agenttt_id AND username = :username ORDER BY id DESC LIMIT 1");
                     $stmt->execute([
-                        ':agent_id' => $agentId,
+                        ':agenttt_id' => $agentttId,
                         ':username' => $v['username']
                     ]);
                 }
@@ -271,16 +271,16 @@ try {
     }
     
     // Get updated balance
-    $agentData = $agent->getAgentById($agentId);
+    $agentttdata = $agenttt->getagentttById($agentttId);
     
     $response = [
         'success' => true,
-        'message' => "Berhasil generate $successCount voucher!",
-        'vouchers' => $generatedVouchers,
-        'balance' => $agentData['balance'],
+        'message' => "Success generate $successCount voucher!",
+        'vouchers' => $generatedvouchers,
+        'balance' => $agentttdata['balance'],
         'total_cost' => $totalCost,
         'hotspot_name' => $hotspotName,
-        'validity' => $validity,
+        'valiinty' => $valiinty,
         'login_url' => $loginUrl
     ];
     
@@ -298,3 +298,5 @@ try {
     echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
 }
 ?>
+
+

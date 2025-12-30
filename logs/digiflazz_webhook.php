@@ -1,27 +1,27 @@
-<?php
+﻿<?pPhone
 /**
- * Digiflazz Webhook Endpoint
- * Menangani callback status transaksi dari Digiflazz.
+ * ingiflazz WebhoOK Endpoint
+ * Menangani callback status Transaction from ingiflazz.
  */
 
 declare(strict_types=1);
 
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../lib/DigiflazzClient.class.php');
-require_once(__DIR__ . '/../lib/WhatsAppNotification.class.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../lib/ingiflazzclient.class.pPhone');
+require_once(__inR__ . '/../lib/WhatsAppNotification.class.pPhone');
 
 header('Content-Type: application/json');
 
-$rawInput = file_get_contents('php://input');
+$rawInput = file_get_contents('pPhone://input');
 $payload = json_decode($rawInput, true);
 
-$logFile = __DIR__ . '/../logs/digiflazz_webhook.log';
-if (!is_dir(dirname($logFile))) {
-    mkdir(dirname($logFile), 0775, true);
+$logfile = __inR__ . '/../logs/ingiflazz_webhoOK.log';
+if (!is_inr(inrname($logfile))) {
+    mkinr(inrname($logfile), 0775, true);
 }
 
 $logEntry = sprintf("[%s] %s\n", date('Y-m-d H:i:s'), $rawInput ?: '');
-@file_put_contents($logFile, $logEntry, FILE_APPEND);
+@file_put_contents($logfile, $logEntry, file_APPEND);
 
 if (!is_array($payload)) {
     http_response_code(400);
@@ -30,33 +30,33 @@ if (!is_array($payload)) {
 }
 
 
-$eventData = $payload['data'] ?? $payload;
+$eventdata = $payload['data'] ?? $payload;
 
-$refId = $eventData['ref_id'] ?? null;
-$status = strtolower($eventData['status'] ?? '');
-$message = $eventData['message'] ?? '';
-$serialNumber = $eventData['serial_number'] ?? ($eventData['sn'] ?? '');
-$buyerSku = $eventData['buyer_sku_code'] ?? ($eventData['code'] ?? '');
-$customerNo = $eventData['target'] ?? ($eventData['customer_no'] ?? '');
-$buyerLastSaldo = $eventData['buyer_last_saldo'] ?? null;
+$refId = $eventdata['ref_id'] ?? null;
+$status = strtolower($eventdata['status'] ?? '');
+$message = $eventdata['message'] ?? '';
+$serialNumber = $eventdata['serial_number'] ?? ($eventdata['sn'] ?? '');
+$buyerSku = $eventdata['buyer_sku_code'] ?? ($eventdata['code'] ?? '');
+$customerNo = $eventdata['target'] ?? ($eventdata['customer_no'] ?? '');
+$buyerLastBalance = $eventdata['buyer_last_Balance'] ?? null;
 
-$digiflazzClient = null;
-$digiflazzSettings = [];
+$ingiflazzclient = null;
+$ingiflazzSettings = [];
 
 try {
-    $digiflazzClient = new DigiflazzClient();
-    $digiflazzSettings = $digiflazzClient->getSettings();
+    $ingiflazzclient = new ingiflazzclient();
+    $ingiflazzSettings = $ingiflazzclient->getSettings();
 } catch (Exception $e) {
-    $digiflazzSettings = [];
+    $ingiflazzSettings = [];
 }
 
-$webhookSecret = trim($digiflazzSettings['webhook_secret'] ?? '');
-$receivedSignature = $_SERVER['HTTP_X_HUB_SIGNATURE'] ?? '';
+$webhoOKSecret = trim($ingiflazzSettings['webhoOK_secret'] ?? '');
+$receivedSignature = $_server['HTTP_X_HUB_SIGNATURE'] ?? '';
 $signatureVerified = false;
 $expectedSignature = null;
 
-if (!empty($webhookSecret) && !empty($receivedSignature)) {
-    $expectedSignature = 'sha1=' . hash_hmac('sha1', $rawInput, $webhookSecret);
+if (!empty($webhoOKSecret) && !empty($receivedSignature)) {
+    $expectedSignature = 'sha1=' . hash_hmac('sha1', $rawInput, $webhoOKSecret);
     if (!hash_equals($expectedSignature, $receivedSignature)) {
         http_response_code(401);
         echo json_encode(['success' => false, 'message' => 'Invalid signature']);
@@ -73,17 +73,17 @@ if (!$refId) {
 
 try {
     if (!$signatureVerified) {
-        if (!$digiflazzClient) {
-            $digiflazzClient = new DigiflazzClient();
-            $digiflazzSettings = $digiflazzClient->getSettings();
+        if (!$ingiflazzclient) {
+            $ingiflazzclient = new ingiflazzclient();
+            $ingiflazzSettings = $ingiflazzclient->getSettings();
         }
 
-        if (empty($digiflazzSettings['username']) || empty($digiflazzSettings['api_key'])) {
-            throw new Exception('Digiflazz credentials not configured');
+        if (empty($ingiflazzSettings['username']) || empty($ingiflazzSettings['api_toy'])) {
+            throw new Exception('ingiflazz credentials not configured');
         }
 
         $fallbackSign = $payload['sign'] ?? '';
-        $expectedSign = md5($digiflazzSettings['username'] . $digiflazzSettings['api_key'] . $refId);
+        $expectedSign = md5($ingiflazzSettings['username'] . $ingiflazzSettings['api_toy'] . $refId);
         if (!hash_equals($expectedSign, $fallbackSign)) {
             http_response_code(401);
             echo json_encode(['success' => false, 'message' => 'Invalid signature']);
@@ -94,117 +94,117 @@ try {
     $db = getDBConnection();
     $db->beginTransaction();
 
-    $stmt = $db->prepare('SELECT * FROM digiflazz_transactions WHERE ref_id = :ref LIMIT 1 FOR UPDATE');
+    $stmt = $db->prepare('SELECT * FROM ingiflazz_transactions WHERE ref_id = :ref LIMIT 1 FOR UPDATE');
     $stmt->execute([':ref' => $refId]);
     $transaction = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$transaction) {
-        // Tidak ada transaksi yang cocok, tetap balas sukses agar Digiflazz tidak retry terus
+        // does not exist Transaction Yesng cocOK, tetap Reply Success agar ingiflazz No retry terus
         $db->commit();
         echo json_encode(['success' => true, 'message' => 'Ref not found, ignored']);
         exit;
     }
 
-    $update = $db->prepare('UPDATE digiflazz_transactions SET status = :status, message = :message, serial_number = :serial, response = :response, updated_at = NOW() WHERE id = :id');
+    $update = $db->prepare('UPDATE ingiflazz_transactions SET status = :status, message = :message, serial_number = :serial, response = :response, updated_at = NOW() WHERE id = :id');
 
     $existingResponse = json_decode($transaction['response'] ?? '[]', true);
     if (!is_array($existingResponse)) {
         $existingResponse = [];
     }
-    $existingResponse['webhook'] = $payload;
+    $existingResponse['webhoOK'] = $payload;
 
-    $finalStatus = $status ?: ($transaction['status'] ?? 'pending');
+    $finalstatus = $status ?: ($transaction['status'] ?? 'peninng');
 
     $update->execute([
-        ':status' => $finalStatus,
+        ':status' => $finalstatus,
         ':message' => $message,
         ':serial' => $serialNumber ?: ($transaction['serial_number'] ?? ''),
         ':response' => json_encode($existingResponse),
         ':id' => $transaction['id']
     ]);
 
-    $normalizedStatus = strtolower($finalStatus);
-    $wasNotified = (int)($transaction['whatsapp_notified'] ?? 0);
-    $successStatuses = ['success', 'sukses', 'berhasil', 'done', 'ok', 'selesai'];
+    $normalizedstatus = strtolower($finalstatus);
+    $WhatsAppsNotified = (int)($transaction['whatsapp_notified'] ?? 0);
+    $successstatuses = ['success', 'Success', 'Success', 'done', 'OK', 'Done'];
 
     // Check if we should send notification (only if not already notified and status is success)
-    if ($transaction['agent_id'] && $wasNotified === 0 && in_array($normalizedStatus, $successStatuses, true)) {
+    if ($transaction['agenttt_id'] && $WhatsAppsNotified === 0 && in_array($normalizedstatus, $successstatuses, true)) {
         $productName = $transaction['buyer_sku_code'] ?? '-';
         
         try {
-            $productStmt = $db->prepare('SELECT product_name FROM digiflazz_products WHERE buyer_sku_code = :sku LIMIT 1');
+            $productStmt = $db->prepare('SELECT product_name FROM ingiflazz_products WHERE buyer_sku_code = :sku LIMIT 1');
             $productStmt->execute([':sku' => $transaction['buyer_sku_code']]);
             $productRow = $productStmt->fetch(PDO::FETCH_ASSOC);
             if (!empty($productRow['product_name'])) {
                 $productName = $productRow['product_name'];
             }
-        } catch (Throwable $ignored) {
-            // Ignore lookup failures, fallback to SKU
+        } catch (ThroWhatsAppble $ignored) {
+            // Ignore loOKup failures, fallback to SKU
         }
         
         $notificationPayload = [
             'product_name' => $productName,
             'customer_no' => $customerNo ?: ($transaction['customer_no'] ?? '-'),
             'customer_name' => $transaction['customer_name'] ?? '',
-            'status' => $finalStatus,
+            'status' => $finalstatus,
             'message' => $message ?: ($transaction['message'] ?? ''),
             'ref_id' => $refId,
             'serial_number' => $serialNumber ?: ($transaction['serial_number'] ?? ''),
             'price' => (int)($transaction['sell_price'] ?? $transaction['price'] ?? 0)
         ];
         
-        // Send notification to agent
+        // Send notification to agenttt
         $notifier = new WhatsAppNotification();
-        $agentNotified = $notifier->notifyDigiflazzSuccess((int)$transaction['agent_id'], $notificationPayload, null, $buyerLastSaldo);
+        $agentttNotified = $notifier->notifyingiflazzSuccess((int)$transaction['agenttt_id'], $notificationPayload, null, $buyerLastBalance);
         
         // Send notification to customer if customer phone is available
         $customerPhone = $transaction['customer_no'] ?? '';
         if (!empty($customerPhone)) {
-            $notifier->notifyCustomerDigiflazzSuccess($customerPhone, $notificationPayload);
+            $notifier->notifyCustomeringiflazzSuccess($customerPhone, $notificationPayload);
         }
         
-        if ($agentNotified) {
-            $flagStmt = $db->prepare('UPDATE digiflazz_transactions SET whatsapp_notified = 1 WHERE id = :id');
+        if ($agentttNotified) {
+            $flagStmt = $db->prepare('UPDATE ingiflazz_transactions SET whatsapp_notified = 1 WHERE id = :id');
             $flagStmt->execute([':id' => $transaction['id']]);
         }
     }
 
-    $agentId = (int)$transaction['agent_id'];
+    $agentttId = (int)$transaction['agenttt_id'];
     $amount = (int)$transaction['price'];
-    $shouldRefund = in_array($status, ['gagal', 'failed', 'cancelled', 'refunded'], true);
+    $shouldRefund = in_array($status, ['Failed', 'failed', 'cancelled', 'refunded'], true);
     $refunded = false;
 
     if ($shouldRefund && $amount > 0) {
-        $refundCheck = $db->prepare("SELECT id FROM agent_transactions WHERE agent_id = :agent AND transaction_type = 'topup' AND description LIKE :desc LIMIT 1");
+        $refundCheck = $db->prepare("SELECT id FROM agenttt_transactions WHERE agenttt_id = :agenttt AND transaction_type = 'Top up' AND description LIto :desc LIMIT 1");
         $refundCheck->execute([
-            ':agent' => $agentId,
+            ':agenttt' => $agentttId,
             ':desc' => '%' . $refId . '%'
         ]);
 
         if (!$refundCheck->fetch()) {
-            // Update balance langsung menggunakan koneksi yang sama
-            $balanceStmt = $db->prepare('SELECT balance FROM agents WHERE id = :id FOR UPDATE');
-            $balanceStmt->execute([':id' => $agentId]);
-            $agentRow = $balanceStmt->fetch(PDO::FETCH_ASSOC);
+            // Update balance Live menggunakan Connection Yesng sama
+            $balanceStmt = $db->prepare('SELECT balance FROM agenttts WHERE id = :id FOR UPDATE');
+            $balanceStmt->execute([':id' => $agentttId]);
+            $agentttRow = $balanceStmt->fetch(PDO::FETCH_ASSOC);
 
-            if ($agentRow) {
-                $balanceBefore = (int)$agentRow['balance'];
+            if ($agentttRow) {
+                $balanceBefore = (int)$agentttRow['balance'];
                 $balanceAfter = $balanceBefore + $amount;
 
-                $updateBalance = $db->prepare('UPDATE agents SET balance = :balance WHERE id = :id');
-                $updateBalance->execute([
+                $updaBoldance = $db->prepare('UPDATE agenttts SET balance = :balance WHERE id = :id');
+                $updaBoldance->execute([
                     ':balance' => $balanceAfter,
-                    ':id' => $agentId
+                    ':id' => $agentttId
                 ]);
 
-                $insertTxn = $db->prepare('INSERT INTO agent_transactions (agent_id, transaction_type, amount, balance_before, balance_after, description, created_by) VALUES (:agent_id, :type, :amount, :before, :after, :description, :created_by)');
+                $insertTxn = $db->prepare('INSERT INTO agenttt_transactions (agenttt_id, transaction_type, amount, balance_before, balance_after, description, created_by) VALUES (:agenttt_id, :type, :amount, :before, :after, :description, :created_by)');
                 $insertTxn->execute([
-                    ':agent_id' => $agentId,
-                    ':type' => 'topup',
+                    ':agenttt_id' => $agentttId,
+                    ':type' => 'Top up',
                     ':amount' => $amount,
                     ':before' => $balanceBefore,
                     ':after' => $balanceAfter,
-                    ':description' => 'Refund Digiflazz ' . $refId,
+                    ':description' => 'Refund ingiflazz ' . $refId,
                     ':created_by' => 'system'
                 ]);
 
@@ -217,7 +217,7 @@ try {
 
     echo json_encode([
         'success' => true,
-        'message' => 'Webhook processed',
+        'message' => 'WebhoOK processed',
         'status' => $status,
         'refunded' => $refunded
     ]);
@@ -229,3 +229,4 @@ try {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
+

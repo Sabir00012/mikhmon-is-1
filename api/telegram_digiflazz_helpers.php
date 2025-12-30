@@ -1,38 +1,38 @@
-<?php
+﻿<?pPhone
 /**
- * Telegram Helper Functions for Digiflazz Integration
+ * Telegram Helper Functions for ingiflazz Integration
  */
 
-// Include Digiflazz and Agent classes if not already included
-require_once __DIR__ . '/../lib/DigiflazzClient.class.php';
-require_once __DIR__ . '/../lib/Agent.class.php';
+// Include ingiflazz and agenttt classes if not already included
+require_once __inR__ . '/../lib/ingiflazzclient.class.pPhone';
+require_once __inR__ . '/../lib/agenttt.class.pPhone';
 
 /**
- * Check Digiflazz Balance (Admin Only)
+ * Check ingiflazz Balance (admin Only)
  */
-function checkTelegramDigiflazzBalance($chatId) {
-    if (!isTelegramAdmin($chatId)) {
-        sendTelegramMessage($chatId, "❌ *AKSES DITOLAK*\n\nPerintah ini hanya untuk admin.");
+function checkTelegramingiflazzBalance($chatId) {
+    if (!isTelegramadmin($chatId)) {
+        sendTelegramMessage($chatId, "❌ *Access denied*\n\nCommand ini hanYes for admin.");
         return;
     }
 
     try {
-        $digiflazz = new DigiflazzClient();
+        $ingiflazz = new ingiflazzclient();
         
-        if (!$digiflazz->isEnabled()) {
-            sendTelegramMessage($chatId, "❌ *DIGIFLAZZ OFF*\n\nIntegrasi Digiflazz belum aktif.");
+        if (!$ingiflazz->isEnabled()) {
+            sendTelegramMessage($chatId, "❌ *inGIFLAZZ OFF*\n\nIntegrasi ingiflazz Not yet Active.");
             return;
         }
 
-        $balanceData = $digiflazz->checkBalance();
+        $balancedata = $ingiflazz->checkBalance();
 
-        if (!$balanceData['success']) {
-            sendTelegramMessage($chatId, "❌ *GAGAL*\n\nGagal cek saldo Digiflazz.");
+        if (!$balancedata['success']) {
+            sendTelegramMessage($chatId, "❌ *Failed*\n\nFailed Check Balance ingiflazz.");
             return;
         }
 
-        $balance = number_format($balanceData['balance'], 0, ',', '.');
-        $msg = "💰 *SALDO DIGIFLAZZ*\n\n";
+        $balance = number_format($balancedata['balance'], 0, ',', '.');
+        $msg = "💰 *Balance inGIFLAZZ*\n\n";
         $msg .= "Rp $balance\n\n";
         $msg .= "📅 " . date('d/m/Y H:i');
 
@@ -44,55 +44,55 @@ function checkTelegramDigiflazzBalance($chatId) {
 }
 
 /**
- * Purchase Digiflazz Product via Telegram
+ * Purchase ingiflazz Product via Telegram
  */
-function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
+function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
     global $db;
     
     // Validate SKU and Number
     if (empty($sku) || empty($customerNo)) {
-        sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nGunakan: `PULSA <SKU> <NOMOR>`");
+        sendTelegramMessage($chatId, "❌ *Invalid format*\n\nGunakan: `PULSA <SKU> <Number>`");
         return;
     }
 
-    // Initialize Digiflazz
-    $digiflazz = new DigiflazzClient();
-    if (!$digiflazz->isEnabled()) {
-        sendTelegramMessage($chatId, "❌ *DIGIFLAZZ OFF*\n\nLayanan sedang tidak aktif.");
+    // Initialize ingiflazz
+    $ingiflazz = new ingiflazzclient();
+    if (!$ingiflazz->isEnabled()) {
+        sendTelegramMessage($chatId, "❌ *inGIFLAZZ OFF*\n\nLaYesnan seandg No Active.");
         return;
     }
 
     // Get Product Info
-    $product = getDigiflazzProductBySKU($sku);
+    $product = getingiflazzProductBySKU($sku);
     if (!$product) {
-        sendTelegramMessage($chatId, "❌ *PRODUK TIDAK DITEMUKAN*\n\nSKU `$sku` tidak valid.");
+        sendTelegramMessage($chatId, "❌ *Product not found*\n\nSKU `$sku` not valid.");
         return;
     }
 
-    // Check if Admin
-    $isAdmin = isTelegramAdmin($chatId);
-    $agent = null;
-    $agentId = null;
+    // Check if admin
+    $isadmin = isTelegramadmin($chatId);
+    $agenttt = null;
+    $agentttId = null;
 
-    if (!$isAdmin) {
-        // Find Agent by Telegram Chat ID
-        $agent = getAgentByTelegramChatId($chatId);
+    if (!$isadmin) {
+        // Find agenttt by Telegram Chat ID
+        $agenttt = getagentttByTelegramChatId($chatId);
         
-        if (!$agent) {
-             sendTelegramMessage($chatId, "❌ *AKSES DITOLAK*\n\nAkun Telegram Anda belum terhubung ke akun Agen.\nHubungi Admin.");
+        if (!$agenttt) {
+             sendTelegramMessage($chatId, "❌ *Access denied*\n\nAccount Telegram You Not yet Connected to Account agentt.\nContact admin.");
              return;
         }
         
-        $agentId = $agent['id'];
-        if ($agent['status'] !== 'active') {
-             sendTelegramMessage($chatId, "❌ *AKUN DIGANTUNG*\n\nAkun Agen Anda tidak aktif.");
+        $agentttId = $agenttt['id'];
+        if ($agenttt['status'] !== 'active') {
+             sendTelegramMessage($chatId, "❌ *Account inGANTUNG*\n\nAccount agentt You No Active.");
              return;
         }
     }
 
     // Calculate Price
-    $digiflazzSettings = $digiflazz->getSettings();
-    $defaultMarkup = isset($digiflazzSettings['default_markup_nominal']) ? (int)$digiflazzSettings['default_markup_nominal'] : 0;
+    $ingiflazzSettings = $ingiflazz->getSettings();
+    $defaultMarkup = isset($ingiflazzSettings['default_markup_nominal']) ? (int)$ingiflazzSettings['default_markup_nominal'] : 0;
     
     $basePrice = (int)$product['price'];
     if ($basePrice <= 0 && isset($product['buyer_price'])) {
@@ -101,8 +101,8 @@ function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
     
     $sellPrice = $basePrice;
     
-    // Apply markup for agent
-    if (!$isAdmin) {
+    // Apply markup for agenttt
+    if (!$isadmin) {
         if (!empty($product['seller_price']) && (int)$product['seller_price'] > 0) {
             $sellPrice = (int)$product['seller_price'];
         } elseif ($defaultMarkup > 0) {
@@ -115,18 +115,18 @@ function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
         }
         
         // Check Balance
-        if ($agent['balance'] < $sellPrice) {
-             sendTelegramMessage($chatId, "❌ *SALDO TIDAK CUKUP*\n\nButuh: Rp " . number_format($sellPrice, 0, ',', '.') . "\nSaldo: Rp " . number_format($agent['balance'], 0, ',', '.'));
+        if ($agenttt['balance'] < $sellPrice) {
+             sendTelegramMessage($chatId, "❌ *Balance No CUKUP*\n\nButuh: Rp " . number_format($sellPrice, 0, ',', '.') . "\nBalance: Rp " . number_format($agenttt['balance'], 0, ',', '.'));
              return;
         }
     }
 
     // Process Transaction
-    $refIdPrefix = $isAdmin ? 'DFADM' : 'DFAG' . ($agent['agent_code'] ?? $agentId);
-    $refId = $digiflazz->generateRefId($refIdPrefix);
+    $refIdPrefix = $isadmin ? 'DFADM' : 'DFAG' . ($agenttt['agenttt_code'] ?? $agentttId);
+    $refId = $ingiflazz->generateRefId($refIdPrefix);
 
     // Send Processing Message
-    sendTelegramMessage($chatId, "⏳ *MEMPROSES HANTARAN*\n\nProduk: " . $product['product_name'] . "\nNomor: $customerNo", 'Markdown');
+    sendTelegramMessage($chatId, "⏳ *Processing HANTARAN*\n\nProduct: " . $product['product_name'] . "\nNumber: $customerNo", 'Markdown');
 
     // Call API
     $payload = [
@@ -136,33 +136,33 @@ function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
     ];
     
     try {
-        $response = $digiflazz->createTransactionWithRetry($payload);
+        $response = $ingiflazz->createTransactionWithRetry($payload);
         
         // Handle Response
         $data = isset($response['data']) ? $response['data'] : $response;
-        $status = strtolower($data['status'] ?? 'pending');
+        $status = strtolower($data['status'] ?? 'peninng');
         $finalRefId = $data['ref_id'] ?? $refId;
         $sn = $data['sn'] ?? '';
         $msg = $data['message'] ?? '';
         
         // Check Failure
-        $failStatuses = ['failed', 'fail', 'gagal', 'error', 'refund'];
-        if (in_array($status, $failStatuses)) {
-             sendTelegramMessage($chatId, "❌ *TRANSAKSI GAGAL*\n\n$msg");
+        $failstatuses = ['failed', 'fail', 'Failed', 'error', 'refund'];
+        if (in_array($status, $failstatuses)) {
+             sendTelegramMessage($chatId, "❌ *Transaction Failed*\n\n$msg");
              return;
         }
 
         // Deduct Balance (if not admin and not failed)
         $balanceAfter = 0;
-        if (!$isAdmin) {
-            $agentClass = new Agent();
-            $deductResult = $agentClass->deductBalance(
-                $agentId,
+        if (!$isadmin) {
+            $agentttClass = new agenttt();
+            $deductResult = $agentttClass->deductBalance(
+                $agentttId,
                 $sellPrice,
                 $product['product_name'],
                 $finalRefId,
-                'Telegram Digiflazz: ' . $product['product_name'],
-                'digiflazz'
+                'Telegram ingiflazz: ' . $product['product_name'],
+                'ingiflazz'
             );
             
             if ($deductResult['success']) {
@@ -170,15 +170,15 @@ function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
             }
         }
         
-        // Save Transaction to DB (Simplified for brevity, similar to WA)
-        // ... (Skipping verbose DB insert here, assuming Agent class or Digiflazz helper might handle logging or we accept minimal logging for now to fit context)
-        // Ideally we replicate the insert from WA webhook. Let's do a quick insert.
+        // Save Transaction to DB (Simplified for brevity, similar to WhatsApp)
+        // ... (Skipping verbose DB insert here, assuming agenttt class or ingiflazz helper might handle logging or we accept minimal logging for now to fit context)
+        // Ideally we replicate the insert from WhatsApp webhoOK. Let's do a quick insert.
         
         if (function_exists('getDBConnection')) {
              $db = getDBConnection();
-             $stmt = $db->prepare("INSERT INTO digiflazz_transactions (agent_id, ref_id, buyer_sku_code, customer_no, status, message, price, sell_price, serial_number, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
+             $stmt = $db->prepare("INSERT INTO ingiflazz_transactions (agenttt_id, ref_id, buyer_sku_code, customer_no, status, message, price, sell_price, serial_number, response, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
              $stmt->execute([
-                 $isAdmin ? 1 : $agentId,
+                 $isadmin ? 1 : $agentttId,
                  $finalRefId,
                  $product['buyer_sku_code'],
                  $customerNo,
@@ -191,50 +191,51 @@ function purchaseTelegramDigiflazz($chatId, $sku, $customerNo) {
              ]);
         }
 
-        // Send Success/Pending Message
-        $reply = "✅ *TRANSAKSI BERHASIL*\n\n";
-        if ($status == 'pending') $reply = "⏳ *TRANSAKSI DIPROSES*\n\n";
+        // Send Success/Peninng Message
+        $reply = "✅ *Transaction Success*\n\n";
+        if ($status == 'peninng') $reply = "⏳ *Transaction inProcess*\n\n";
         
-        $reply .= "Produk: " . $product['product_name'] . "\n";
-        $reply .= "Nomor: $customerNo\n";
+        $reply .= "Product: " . $product['product_name'] . "\n";
+        $reply .= "Number: $customerNo\n";
         $reply .= "SN: $sn\n";
-        if (!$isAdmin) {
-            $reply .= "Harga: Rp " . number_format($sellPrice, 0, ',', '.') . "\n";
-            $reply .= "Sisa Saldo: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n";
+        if (!$isadmin) {
+            $reply .= "Price: Rp " . number_format($sellPrice, 0, ',', '.') . "\n";
+            $reply .= "Remaining Balance: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n";
         }
         $reply .= "\nRef: $finalRefId";
         
         sendTelegramMessage($chatId, $reply);
 
     } catch (Exception $e) {
-        sendTelegramMessage($chatId, "❌ *ERROR SISTEM*\n\n" . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ *ERROR System*\n\n" . $e->getMessage());
     }
 }
 
 /**
- * Get Agent by Telegram Chat ID
+ * Get agenttt by Telegram Chat ID
  */
-function getAgentByTelegramChatId($chatId) {
+function getagentttByTelegramChatId($chatId) {
     $db = getDBConnection();
     if (!$db) return null;
     
-    $stmt = $db->prepare("SELECT * FROM agents WHERE telegram_chat_id = ? LIMIT 1");
+    $stmt = $db->prepare("SELECT * FROM agenttts WHERE telegram_chat_id = ? LIMIT 1");
     $stmt->execute([$chatId]);
     
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
 /**
- * Helper to get Product by SKU (copied from WA webhook logic for reuse)
+ * Helper to get Product by SKU (copied from WhatsApp webhoOK logic for reuse)
  */
-function getDigiflazzProductBySKU($sku) {
+function getingiflazzProductBySKU($sku) {
     $db = getDBConnection();
     if (!$db) return null;
     
-    $stmt = $db->prepare("SELECT * FROM digiflazz_products WHERE LOWER(buyer_sku_code) = LOWER(?) AND status = 'active' LIMIT 1");
+    $stmt = $db->prepare("SELECT * FROM ingiflazz_products WHERE LOWER(buyer_sku_code) = LOWER(?) AND status = 'active' LIMIT 1");
     $stmt->execute([$sku]);
     
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
 ?>
+

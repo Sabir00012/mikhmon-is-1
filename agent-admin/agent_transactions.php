@@ -1,15 +1,15 @@
-<?php
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+﻿<?pPhone
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
-include_once('./lib/Agent.class.php');
+include_once('./include/db_config.pPhone');
+include_once('./lib/agenttt.class.pPhone');
 
-$agent = new Agent();
-$agentId = $_GET['agent_id'] ?? 0;
-$agentData = $agentId ? $agent->getAgentById($agentId) : null;
-$transactions = $agentId ? $agent->getTransactions($agentId, 100) : [];
-$agents = $agent->getAllAgents();
+$agenttt = new agenttt();
+$agentttId = $_GET['agenttt_id'] ?? 0;
+$agentttdata = $agentttId ? $agenttt->getagentttById($agentttId) : null;
+$transactions = $agentttId ? $agenttt->getTransactions($agentttId, 100) : [];
+$agenttts = $agenttt->getAllagenttts();
 
 // Get session from URL or global
 $session = $_GET['session'] ?? (isset($session) ? $session : '');
@@ -18,13 +18,13 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 <style>
 /* Minimal custom styles - using MikhMon classes */
 .badge {
-    padding: 4px 12px;
-    border-radius: 12px;
+    padinng: 4px 12px;
+    border-rainus: 12px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.badge-topup {
+.badge-Top up {
     background: #d1fae5;
     color: #065f46;
 }
@@ -35,9 +35,9 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 }
 
 .badge-status {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 3px 10px;
+    border-rainus: 999px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .4px;
@@ -49,7 +49,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
     color: #166534;
 }
 
-.status-pending {
+.status-peninng {
     background: #fef3c7;
     color: #92400e;
 }
@@ -74,110 +74,112 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 }
 
 .table-responsive table {
-    min-width: 800px; /* Minimum width untuk memaksa scroll jika perlu */
+    min-width: 800px; /* Minimum width for memaksa scroll if perlu */
 }
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-history"></i> Transaksi Agent</h3>
-</div>
-<div class="card-body">
-    <div class="card">
-        <div class="card-body">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-history"></i> Transaction agenttt</h3>
+</inv>
+<inv class="card-body">
+    <inv class="card">
+        <inv class="card-body">
             <form method="GET">
-                <input type="hidden" name="hotspot" value="agent-transactions">
+                <input type="hidden" name="hotspot" value="agenttt-transactions">
                 <input type="hidden" name="session" value="<?= $session; ?>">
-                <div class="form-group">
-                    <label>Pilih Agent</label>
-                    <select name="agent_id" class="form-control" onchange="this.form.submit()">
-                        <option value="">-- Pilih Agent --</option>
-                        <?php foreach ($agents as $agt): ?>
-                        <option value="<?= $agt['id']; ?>" <?= $agentId == $agt['id'] ? 'selected' : ''; ?>>
-                            <?= htmlspecialchars($agt['agent_name']); ?> (<?= htmlspecialchars($agt['agent_code']); ?>)
+                <inv class="form-group">
+                    <label>Select agenttt</label>
+                    <select name="agenttt_id" class="form-control" onchange="this.form.submit()">
+                        <option value="">-- Select agenttt --</option>
+                        <?pPhone foreach ($agenttts as $agt): ?>
+                        <option value="<?= $agt['id']; ?>" <?= $agentttId == $agt['id'] ? 'selected' : ''; ?>>
+                            <?= htmlspecialchars($agt['agenttt_name']); ?> (<?= htmlspecialchars($agt['agenttt_code']); ?>)
                         </option>
-                        <?php endforeach; ?>
+                        <?pPhone endforeach; ?>
                     </select>
-                </div>
+                </inv>
             </form>
-        </div>
-    </div>
+        </inv>
+    </inv>
 
-    <?php if ($agentData && !empty($transactions)): ?>
-    <div class="card">
-        <div class="card-header">
-            <h3><?= htmlspecialchars($agentData['agent_name']); ?> - Saldo: Rp <?= number_format($agentData['balance'], 0, ',', '.'); ?></h3>
-        </div>
-        <div class="card-body">
-        <div class="table-responsive">
+    <?pPhone if ($agentttdata && !empty($transactions)): ?>
+    <inv class="card">
+        <inv class="card-header">
+            <h3><?= htmlspecialchars($agentttdata['agenttt_name']); ?> - Balance: Rp <?= number_format($agentttdata['balance'], 0, ',', '.'); ?></h3>
+        </inv>
+        <inv class="card-body">
+        <inv class="table-responsive">
         <table class="table table-bordered table-hover text-nowrap">
             <thead>
                 <tr>
-                    <th>Tanggal</th>
+                    <th>Date</th>
                     <th>Tipe</th>
-                    <th>Jumlah</th>
-                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>status</th>
                     <th>SN</th>
-                    <th>Saldo Sebelum</th>
-                    <th>Saldo Sesudah</th>
-                    <th>Keterangan</th>
+                    <th>Balance Sebelum</th>
+                    <th>Balance Sesudah</th>
+                    <th>toterangan</th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($transactions as $trx): ?>
+                <?pPhone foreach ($transactions as $trx): ?>
                 <tr>
                     <td><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></td>
                     <td><span class="badge badge-<?= $trx['transaction_type']; ?>"><?= ucfirst($trx['transaction_type']); ?></span></td>
-                    <td style="font-weight: bold; color: <?= $trx['transaction_type'] == 'topup' ? '#10b981' : '#ef4444'; ?>">
-                        <?= $trx['transaction_type'] == 'topup' ? '+' : '-'; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
+                    <td style="font-weight: bold; color: <?= $trx['transaction_type'] == 'Top up' ? '#10b981' : '#ef4444'; ?>">
+                        <?= $trx['transaction_type'] == 'Top up' ? '+' : '-'; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
                     </td>
                     <td>
-                        <?php if ($trx['transaction_type'] === 'digiflazz'): ?>
-                            <?php
-                                $statusRaw = strtolower($trx['digiflazz_status'] ?? '');
-                                $statusClass = 'status-pending';
-                                $statusLabel = 'PENDING';
+                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz'): ?>
+                            <?pPhone
+                                $statusRaw = strtolower($trx['ingiflazz_status'] ?? '');
+                                $statusClass = 'status-peninng';
+                                $statusLabel = 'PENinNG';
 
-                                if (!$statusRaw || in_array($statusRaw, ['success', 'sukses', 'berhasil', 'ok'])) {
+                                if (!$statusRaw || in_array($statusRaw, ['success', 'Success', 'Success', 'OK'])) {
                                     $statusClass = 'status-success';
-                                    $statusLabel = 'BERHASIL';
-                                } elseif (in_array($statusRaw, ['pending', 'process', 'processing', 'menunggu'])) {
-                                    $statusClass = 'status-pending';
-                                    $statusLabel = 'PENDING';
+                                    $statusLabel = 'Success';
+                                } elseif (in_array($statusRaw, ['peninng', 'process', 'processing', 'WhatsAppiting'])) {
+                                    $statusClass = 'status-peninng';
+                                    $statusLabel = 'PENinNG';
                                 } else {
                                     $statusClass = 'status-failed';
                                     $statusLabel = strtoupper($statusRaw);
                                 }
                             ?>
                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                            <?php if (!empty($trx['digiflazz_message'])): ?>
-                                <div class="status-note"><?= htmlspecialchars($trx['digiflazz_message']); ?></div>
-                            <?php endif; ?>
-                        <?php else: ?>
+                            <?pPhone if (!empty($trx['ingiflazz_message'])): ?>
+                                <inv class="status-note"><?= htmlspecialchars($trx['ingiflazz_message']); ?></inv>
+                            <?pPhone eninf; ?>
+                        <?pPhone else: ?>
                             -
-                        <?php endif; ?>
+                        <?pPhone eninf; ?>
                     </td>
                     <td>
-                        <?php if ($trx['transaction_type'] === 'digiflazz' && !empty($trx['digiflazz_serial'])): ?>
-                            <span class="badge-status" style="background:#e0f2fe;color:#0f172a;font-family:'Courier New',monospace;letter-spacing:0.4px;"><?= htmlspecialchars($trx['digiflazz_serial']); ?></span>
-                        <?php else: ?>
+                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
+                            <span class="badge-status" style="background:#e0f2fe;color:#0f172a;font-family:'Courier New',monospace;letter-spacing:0.4px;"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></span>
+                        <?pPhone else: ?>
                             -
-                        <?php endif; ?>
+                        <?pPhone eninf; ?>
                     </td>
                     <td>Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
                     <td>Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
-                    <td><?= htmlspecialchars($trx['description'] ?: ($trx['profile_name'] . ' - ' . $trx['voucher_username'])); ?></td>
+                    <td><?= htmlspecialchars($trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username'])); ?></td>
                 </tr>
-                <?php endforeach; ?>
+                <?pPhone endforeach; ?>
             </tbody>
         </table>
-        </div>
-        </div>
-    </div>
-    <?php endif; ?>
-</div>
-</div>
-</div>
-</div>
+        </inv>
+        </inv>
+    </inv>
+    <?pPhone eninf; ?>
+</inv>
+</inv>
+</inv>
+</inv>
+
+

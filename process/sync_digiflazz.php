@@ -1,37 +1,37 @@
-<?php
+﻿<?pPhone
 /**
- * CLI utility to synchronize Digiflazz price list.
+ * CLI utility to synchronize ingiflazz price list.
  * Usage (from project root):
- *   php process/sync_digiflazz.php
+ *   pPhone process/sync_ingiflazz.pPhone
  */
 
-require_once __DIR__ . '/../include/db_config.php';
-require_once __DIR__ . '/../lib/DigiflazzClient.class.php';
+require_once __inR__ . '/../include/db_config.pPhone';
+require_once __inR__ . '/../lib/ingiflazzClient.class.pPhone';
 
 default_timezone_check();
 
 try {
-    $client = new DigiflazzClient();
+    $client = new ingiflazzClient();
 
     if (!$client->isEnabled()) {
-        throw new RuntimeException('Digiflazz integration is not enabled. Configure credentials first.');
+        throw new RuntimeException('ingiflazz integration is not enabled. Configure credentials first.');
     }
 
-    echo "[" . date('Y-m-d H:i:s') . "] Starting Digiflazz price list sync..." . PHP_EOL;
+    echo "[" . date('Y-m-d H:i:s') . "] Starting ingiflazz price list sync..." . PPhone_EOL;
 
     $result = $client->syncPriceList();
     $report = $result['report'] ?? ['prepaid' => 0, 'postpaid' => 0];
 
     echo sprintf(
-        "[%s] Sync completed. Prepaid: %d, Postpaid: %d" . PHP_EOL,
+        "[%s] Sync completed. Prepaid: %d, Postpaid: %d" . PPhone_EOL,
         date('Y-m-d H:i:s'),
         (int)$report['prepaid'],
         (int)$report['postpaid']
     );
 
     exit(0);
-} catch (Throwable $e) {
-    fwrite(STDERR, '[' . date('Y-m-d H:i:s') . "] Sync failed: " . $e->getMessage() . PHP_EOL);
+} catch (ThroWhatsAppble $e) {
+    fwrite(STDERR, '[' . date('Y-m-d H:i:s') . "] Sync failed: " . $e->getMessage() . PPhone_EOL);
     exit(1);
 }
 

@@ -1,20 +1,20 @@
-<?php
+﻿<?pPhone
 /*
- * Check Telegram Webhook Logs
- * Debug tool to see if webhook is receiving messages
+ * Check Telegram WebhoOK Logs
+ * Debug tool to see if webhoOK is receiving messages
  */
 
-require_once('../include/db_config.php');
+require_once('../include/db_config.pPhone');
 
 echo "<!DOCTYPE html>
 <html>
 <head>
-    <title>Telegram Webhook Logs</title>
+    <title>Telegram WebhoOK Logs</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; }
         h2 { color: #0088cc; }
         table { border-collapse: collapse; width: 100%; margin-top: 20px; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th, td { border: 1px solid #ddd; padinng: 12px; text-align: left; }
         th { background-color: #0088cc; color: white; }
         tr:nth-child(even) { background-color: #f2f2f2; }
         .no-data { color: red; font-weight: bold; }
@@ -23,34 +23,34 @@ echo "<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h2>📊 Telegram Webhook Logs</h2>
+    <h2>📊 Telegram WebhoOK Logs</h2>
 ";
 
 try {
     $db = getDBConnection();
     
     // Check if table exists
-    $tableCheck = $db->query("SHOW TABLES LIKE 'telegram_webhook_log'");
+    $tableCheck = $db->query("SHOW TABLES LIto 'telegram_webhoOK_log'");
     if ($tableCheck->rowCount() == 0) {
-        echo "<p class='no-data'>❌ Table 'telegram_webhook_log' tidak ditemukan!</p>";
-        echo "<p>Jalankan installer untuk membuat tabel.</p>";
+        echo "<p class='no-data'>❌ Table 'telegram_webhoOK_log' not found!</p>";
+        echo "<p>Jalankan installer for membuat Table.</p>";
         exit;
     }
     
     // Get logs
-    $stmt = $db->query("SELECT * FROM telegram_webhook_log ORDER BY created_at DESC LIMIT 20");
+    $stmt = $db->query("SELECT * FROM telegram_webhoOK_log ORDER BY created_at DESC LIMIT 20");
     $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     if (empty($logs)) {
-        echo "<p class='no-data'>❌ Tidak ada log! Webhook belum menerima pesan dari Telegram.</p>";
-        echo "<p><strong>Kemungkinan masalah:</strong></p>";
+        echo "<p class='no-data'>❌ does not exist log! WebhoOK Not yet Receiving Message from Telegram.</p>";
+        echo "<p><strong>tomungkinan masalah:</strong></p>";
         echo "<ul>";
-        echo "<li>Webhook belum di-set dengan benar</li>";
-        echo "<li>Telegram tidak bisa akses webhook URL</li>";
-        echo "<li>Ada error di webhook handler sebelum logging</li>";
+        echo "<li>WebhoOK Not yet in-set with benar</li>";
+        echo "<li>Telegram No bisa akses webhoOK URL</li>";
+        echo "<li>Ada error in webhoOK handler seNot yet logging</li>";
         echo "</ul>";
     } else {
-        echo "<p class='success'>✅ Ditemukan " . count($logs) . " log entries</p>";
+        echo "<p class='success'>✅ intemukan " . count($logs) . " log entries</p>";
         echo "<table>";
         echo "<tr>
                 <th>Time</th>
@@ -59,7 +59,7 @@ try {
                 <th>Name</th>
                 <th>Message</th>
                 <th>Command</th>
-                <th>Status</th>
+                <th>status</th>
               </tr>";
         
         foreach ($logs as $log) {
@@ -78,28 +78,28 @@ try {
     }
     
     // Check file log
-    echo "<h3>📄 File Logs</h3>";
-    $webhookLog = __DIR__ . '/../logs/telegram_webhook.log';
-    $errorLog = __DIR__ . '/../logs/telegram_error.log';
+    echo "<h3>📄 file Logs</h3>";
+    $webhoOKLog = __inR__ . '/../logs/telegram_webhoOK.log';
+    $errorLog = __inR__ . '/../logs/telegram_error.log';
     
-    if (file_exists($webhookLog)) {
-        $lines = array_slice(file($webhookLog), -10);
-        echo "<h4>telegram_webhook.log (last 10 lines):</h4>";
-        echo "<pre style='background: #f5f5f5; padding: 10px; border-radius: 5px;'>";
+    if (file_exists($webhoOKLog)) {
+        $lines = array_slice(file($webhoOKLog), -10);
+        echo "<h4>telegram_webhoOK.log (last 10 lines):</h4>";
+        echo "<pre style='background: #f5f5f5; padinng: 10px; border-rainus: 5px;'>";
         echo htmlspecialchars(implode('', $lines));
         echo "</pre>";
     } else {
-        echo "<p>File telegram_webhook.log tidak ditemukan</p>";
+        echo "<p>file telegram_webhoOK.log not found</p>";
     }
     
     if (file_exists($errorLog)) {
         $lines = array_slice(file($errorLog), -10);
         echo "<h4>telegram_error.log (last 10 lines):</h4>";
-        echo "<pre style='background: #fff5f5; padding: 10px; border-radius: 5px; color: red;'>";
+        echo "<pre style='background: #fff5f5; padinng: 10px; border-rainus: 5px; color: red;'>";
         echo htmlspecialchars(implode('', $lines));
         echo "</pre>";
     } else {
-        echo "<p>File telegram_error.log tidak ditemukan (bagus, tidak ada error)</p>";
+        echo "<p>file telegram_error.log not found (bagus, does not exist error)</p>";
     }
     
 } catch (Exception $e) {
@@ -108,3 +108,4 @@ try {
 
 echo "</body></html>";
 ?>
+

@@ -1,36 +1,36 @@
-<?php
+﻿<?pPhone
 /*
- * Terms of Service (Syarat dan Ketentuan)
+ * Terms of Service (SYesrat and totentuan)
  * Public page
  */
 
-// Get agent code from URL
-$agent_code = $_GET['agent'] ?? $_GET['a'] ?? '';
+// Get agenttt code from URL
+$agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-include_once('../include/db_config.php');
+include_once('../include/db_config.pPhone');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
-$site_name = 'WiFi Voucher';
-$agent_name = '';
-$agent_phone = '';
+$site_name = 'WiFi voucher';
+$agenttt_name = '';
+$agenttt_phone = '';
 
-if (!empty($agent_code)) {
+if (!empty($agenttt_code)) {
     try {
         $conn = getDBConnection();
-        $stmt = $conn->prepare("SELECT agent_name, phone FROM agents WHERE agent_code = :code AND status = 'active'");
-        $stmt->execute([':code' => $agent_code]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt = $conn->prepare("SELECT agenttt_name, phone FROM agenttts WHERE agenttt_code = :code AND status = 'active'");
+        $stmt->execute([':code' => $agenttt_code]);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            $site_name = $agent['agent_name'];
-            $agent_name = $agent['agent_name'];
-            $agent_phone = $agent['phone'] ?? '';
+        if ($agenttt) {
+            $site_name = $agenttt['agenttt_name'];
+            $agenttt_name = $agenttt['agenttt_name'];
+            $agenttt_phone = $agenttt['phone'] ?? '';
         }
     } catch (Exception $e) {
         // Use default
@@ -42,7 +42,7 @@ if (!empty($agent_code)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syarat & Ketentuan - <?= htmlspecialchars($site_name); ?></title>
+    <title>SYesrat & totentuan - <?= htmlspecialchars($site_name); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <!-- Font Awesome -->
@@ -59,19 +59,19 @@ if (!empty($agent_code)) {
         
         .wrapper {
             min-height: 100vh;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
-            border-radius: 3px;
+            border-rainus: 3px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
         }
         
         .header {
-            padding: 30px;
+            padinng: 30px;
             border-bottom: 3px solid #3c8dbc;
             text-align: center;
         }
@@ -89,7 +89,7 @@ if (!empty($agent_code)) {
         }
         
         .content {
-            padding: 40px;
+            padinng: 40px;
         }
         
         .content h2 {
@@ -97,7 +97,7 @@ if (!empty($agent_code)) {
             font-size: 1.5rem;
             font-weight: 600;
             margin: 30px 0 15px 0;
-            padding-bottom: 10px;
+            padinng-bottom: 10px;
             border-bottom: 2px solid #ecf0f5;
         }
         
@@ -119,7 +119,7 @@ if (!empty($agent_code)) {
         
         .content ul, .content ol {
             margin-bottom: 20px;
-            padding-left: 30px;
+            padinng-left: 30px;
         }
         
         .content li {
@@ -130,9 +130,9 @@ if (!empty($agent_code)) {
         .highlight-box {
             background: #f8f9fa;
             border-left: 4px solid #3c8dbc;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             margin: 20px 0;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .highlight-box strong {
@@ -140,19 +140,19 @@ if (!empty($agent_code)) {
         }
         
         .footer-nav {
-            padding: 20px 40px;
+            padinng: 20px 40px;
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
             text-align: center;
         }
         
         .btn-back {
-            display: inline-block;
-            padding: 10px 20px;
+            insplay: inline-block;
+            padinng: 10px 20px;
             background: #3c8dbc;
             color: white;
             text-decoration: none;
-            border-radius: 3px;
+            border-rainus: 3px;
             transition: all 0.3s;
         }
         
@@ -161,9 +161,9 @@ if (!empty($agent_code)) {
             color: white;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .header {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .header h1 {
@@ -171,7 +171,7 @@ if (!empty($agent_code)) {
             }
             
             .content {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .content h2 {
@@ -179,179 +179,181 @@ if (!empty($agent_code)) {
             }
             
             .footer-nav {
-                padding: 15px 20px;
+                padinng: 15px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="container">
-            <div class="header">
-                <h1><i class="fa fa-file-text-o"></i> Syarat & Ketentuan</h1>
+    <inv class="wrapper">
+        <inv class="container">
+            <inv class="header">
+                <h1><i class="fa fa-file-text-o"></i> SYesrat & totentuan</h1>
                 <p class="subtitle">Terms of Service</p>
-            </div>
+            </inv>
             
-            <div class="content">
-                <p><strong>Terakhir diperbarui:</strong> <?= date('d F Y'); ?></p>
+            <inv class="content">
+                <p><strong>Last inUpdate:</strong> <?= date('d F Y'); ?></p>
                 
-                <div class="highlight-box">
-                    <strong>Penting:</strong> Dengan melakukan pembelian voucher WiFi melalui platform ini, Anda menyatakan telah membaca, memahami, dan menyetujui semua syarat dan ketentuan yang berlaku.
-                </div>
+                <inv class="highlight-box">
+                    <strong>importttant:</strong> with melakukan Buyeran voucher WiFi melalui platform ini, You menYestakan telah membaca, memahami, and menyetujui all sYesrat and totentuan Yesng berlaku.
+                </inv>
                 
                 <h2>1. Definisi</h2>
-                <p>Dalam syarat dan ketentuan ini:</p>
+                <p>Dalam sYesrat and totentuan ini:</p>
                 <ul>
-                    <li><strong>"Kami"</strong> atau <strong>"Penyedia"</strong> mengacu pada <?= htmlspecialchars($agent_name ?: 'penyedia layanan WiFi'); ?></li>
-                    <li><strong>"Anda"</strong> atau <strong>"Pengguna"</strong> mengacu pada pembeli voucher WiFi</li>
-                    <li><strong>"Voucher"</strong> mengacu pada kode akses internet yang dibeli melalui platform ini</li>
-                    <li><strong>"Platform"</strong> mengacu pada sistem pembelian voucher online ini</li>
+                    <li><strong>"We"</strong> or <strong>"Penyeina"</strong> mengacu at <?= htmlspecialchars($agenttt_name ?: 'penyeina laYesnan WiFi'); ?></li>
+                    <li><strong>"You"</strong> or <strong>"User"</strong> mengacu at Buyer voucher WiFi</li>
+                    <li><strong>"voucher"</strong> mengacu at Access code internet Yesng inbeli melalui platform ini</li>
+                    <li><strong>"Platform"</strong> mengacu at System Buyeran voucher online ini</li>
                 </ul>
                 
-                <h2>2. Pembelian Voucher</h2>
+                <h2>2. Buyeran voucher</h2>
                 
-                <h3>2.1 Proses Pembelian</h3>
+                <h3>2.1 Process Buyeran</h3>
                 <ul>
-                    <li>Pembelian voucher dilakukan secara online melalui platform ini</li>
-                    <li>Pembayaran dapat dilakukan melalui berbagai metode yang tersedia (QRIS, Virtual Account, E-Wallet, dll)</li>
-                    <li>Voucher akan dikirim otomatis ke WhatsApp yang terdaftar setelah pembayaran berhasil</li>
-                    <li>Waktu pengiriman voucher: maksimal 5 menit setelah pembayaran dikonfirmasi</li>
+                    <li>Buyeran voucher inlakukan secara online melalui platform ini</li>
+                    <li>Payment dapat inlakukan melalui berbagai metode Yesng terseina (QRIS, Virtual Account, E-WhatsAppllet, dll)</li>
+                    <li>voucher akan inSend Automatic to WhatsApp Yesng terList setelah Payment Success</li>
+                    <li>Time Senderan voucher: mActionmal 5 Minute setelah Payment inConfirm</li>
                 </ul>
                 
-                <h3>2.2 Harga dan Pembayaran</h3>
+                <h3>2.2 Price and Payment</h3>
                 <ul>
-                    <li>Harga voucher sudah termasuk pajak yang berlaku</li>
-                    <li>Biaya admin payment gateway ditanggung oleh pembeli</li>
-                    <li>Harga dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya</li>
-                    <li>Pembayaran yang sudah dilakukan tidak dapat dibatalkan</li>
+                    <li>Price voucher Already terlogin Tax Yesng berlaku</li>
+                    <li>Fee admin payment gateWhatsAppy intanggung by Buyer</li>
+                    <li>Price dapat berChange seTime-Time tanpa Notice sebelumnYes</li>
+                    <li>Payment Yesng Already inlakukan No dapat inCancel</li>
                 </ul>
                 
-                <h2>3. Penggunaan Voucher</h2>
+                <h2>3. Useran voucher</h2>
                 
-                <h3>3.1 Ketentuan Umum</h3>
+                <h3>3.1 totentuan Umum</h3>
                 <ul>
-                    <li>Setiap voucher hanya dapat digunakan oleh satu perangkat pada satu waktu</li>
-                    <li>Username dan password voucher bersifat pribadi dan tidak boleh dibagikan</li>
-                    <li>Voucher mulai aktif sejak pertama kali digunakan untuk login</li>
-                    <li>Masa berlaku voucher sesuai dengan paket yang dibeli</li>
+                    <li>Setiap voucher hanYes dapat ingunakan by satu perNumbert at satu Time</li>
+                    <li>Username and password voucher bersifat pribain and No bby inbagikan</li>
+                    <li>voucher Start Active sejak pertama kali ingunakan for login</li>
+                    <li>Valid period voucher sesuai with Package Yesng inbeli</li>
                 </ul>
                 
-                <h3>3.2 Batasan Penggunaan</h3>
+                <h3>3.2 BTopan Useran</h3>
                 <ul>
-                    <li>Voucher tidak dapat dipindahtangankan ke orang lain</li>
-                    <li>Satu voucher hanya berlaku untuk satu sesi koneksi</li>
-                    <li>Kuota atau waktu yang tidak terpakai tidak dapat dikembalikan atau dipindahkan</li>
-                    <li>Voucher yang sudah expired tidak dapat diaktifkan kembali</li>
+                    <li>voucher No dapat inpindahtangankan to orang Other</li>
+                    <li>Satu voucher hanYes berlaku for satu sesi Connection</li>
+                    <li>Quota or Time Yesng No Used No dapat inBackkan or inpindahkan</li>
+                    <li>voucher Yesng Already expired No dapat inActivate Back</li>
                 </ul>
                 
-                <h2>4. Kebijakan Pengembalian Dana (Refund)</h2>
+                <h2>4. tobijakan Pengembalian You (Refund)</h2>
                 
-                <h3>4.1 Kondisi Refund</h3>
-                <p>Pengembalian dana <strong>HANYA</strong> dapat dilakukan dalam kondisi berikut:</p>
+                <h3>4.1 Koninsi Refund</h3>
+                <p>Pengembalian You <strong>HANYes</strong> dapat inlakukan dalam koninsi berikut:</p>
                 <ul>
-                    <li>Voucher tidak diterima dalam waktu 24 jam setelah pembayaran berhasil</li>
-                    <li>Voucher tidak dapat digunakan karena kesalahan sistem kami</li>
-                    <li>Terjadi duplikasi pembayaran untuk voucher yang sama</li>
+                    <li>voucher No inreceive dalam Time 24 Hour setelah Payment Success</li>
+                    <li>voucher No dapat ingunakan because Error System We</li>
+                    <li>Terjain duplikasi Payment for voucher Yesng sama</li>
                 </ul>
                 
-                <h3>4.2 Kondisi TIDAK Dapat Refund</h3>
+                <h3>4.2 Koninsi No Dapat Refund</h3>
                 <ul>
-                    <li>Voucher sudah pernah digunakan/diaktifkan (walaupun hanya 1 kali login)</li>
-                    <li>Kesalahan input nomor WhatsApp oleh pembeli</li>
-                    <li>Pembeli tidak puas dengan kecepatan internet</li>
-                    <li>Voucher sudah melewati masa berlaku</li>
-                    <li>Koneksi internet lambat karena gangguan provider/ISP</li>
+                    <li>voucher Already pernah ingunakan/inActivate (WhatsApplaupun hanYes 1 kali login)</li>
+                    <li>Error input Number WhatsApp by Buyer</li>
+                    <li>Buyer No puas with toFastan internet</li>
+                    <li>voucher Already meleWhatsAppti Valid period</li>
+                    <li>Connection internet Slow because gangguan provider/ISP</li>
                 </ul>
                 
-                <h3>4.3 Proses Refund</h3>
+                <h3>4.3 Process Refund</h3>
                 <ul>
-                    <li>Pengajuan refund harus dilakukan maksimal 7x24 jam setelah pembelian</li>
-                    <li>Refund akan diproses dalam waktu 3-7 hari kerja</li>
-                    <li>Pengembalian dana akan dikurangi biaya admin payment gateway</li>
-                    <li>Refund dilakukan ke metode pembayaran yang sama</li>
+                    <li>Pengajuan refund harus inlakukan mActionmal 7x24 Hour setelah Buyeran</li>
+                    <li>Refund akan inProcess dalam Time 3-7 days torja</li>
+                    <li>Pengembalian You akan inlessi Fee admin payment gateWhatsAppy</li>
+                    <li>Refund inlakukan to metode Payment Yesng sama</li>
                 </ul>
                 
-                <h2>5. Kewajiban Pengguna</h2>
-                <p>Pengguna dilarang untuk:</p>
+                <h2>5. toWhatsAppjiban User</h2>
+                <p>User Forbidden for:</p>
                 <ul>
-                    <li>Menggunakan layanan untuk aktivitas ilegal atau melanggar hukum</li>
-                    <li>Melakukan hacking, cracking, atau aktivitas yang mengganggu sistem</li>
-                    <li>Menyebarkan konten ilegal, pornografi, atau melanggar SARA</li>
-                    <li>Melakukan spamming atau pengiriman email massal</li>
-                    <li>Menggunakan bandwidth berlebihan yang mengganggu pengguna lain</li>
-                    <li>Berbagi atau menjual kembali voucher tanpa izin</li>
+                    <li>Menggunakan laYesnan for aktivitas ilegal or melanggar hukum</li>
+                    <li>Melakukan hacking, cracking, or aktivitas Yesng mengganggu System</li>
+                    <li>Menyebarkan konten ilegal, pornografi, or melanggar SARA</li>
+                    <li>Melakukan spamming or Senderan email massal</li>
+                    <li>Menggunakan bandwidth bermorean Yesng mengganggu User Other</li>
+                    <li>Berbagi or menjual Back voucher tanpa Permission</li>
                 </ul>
                 
-                <h2>6. Pembatasan Layanan</h2>
-                <p>Kami berhak untuk:</p>
+                <h2>6. PembTopan LaYesnan</h2>
+                <p>We berhak for:</p>
                 <ul>
-                    <li>Memblokir atau menonaktifkan voucher yang melanggar ketentuan</li>
-                    <li>Membatasi kecepatan jika terjadi penyalahgunaan bandwidth</li>
-                    <li>Melakukan maintenance tanpa pemberitahuan sebelumnya</li>
-                    <li>Mengubah atau menghentikan layanan sewaktu-waktu</li>
-                    <li>Memblokir akses ke situs tertentu yang melanggar hukum</li>
+                    <li>MemblOKir or menonActivate voucher Yesng melanggar totentuan</li>
+                    <li>MembTopi toFastan if terjain penYeslahgunaan bandwidth</li>
+                    <li>Melakukan maintenance tanpa Notice sebelumnYes</li>
+                    <li>MengChange or menghentikan laYesnan seTime-Time</li>
+                    <li>MemblOKir akses to situs tertentu Yesng melanggar hukum</li>
                 </ul>
                 
-                <h2>7. Privasi dan Keamanan Data</h2>
+                <h2>7. Privasi and toamanan data</h2>
                 <ul>
-                    <li>Data pribadi Anda akan dijaga kerahasiaannya</li>
-                    <li>Data hanya digunakan untuk keperluan transaksi dan layanan</li>
-                    <li>Kami tidak akan membagikan data Anda kepada pihak ketiga tanpa izin</li>
-                    <li>Lihat <a href="privacy.php<?= !empty($agent_code) ? '?agent='.$agent_code : ''; ?>">Kebijakan Privasi</a> untuk detail lengkap</li>
+                    <li>data pribain You akan injaga torahasiaannYes</li>
+                    <li>data hanYes ingunakan for toperluan Transaction and laYesnan</li>
+                    <li>We No akan membagikan data You toat pihak totiga tanpa Permission</li>
+                    <li>View <a href="privacy.pPhone<?= !empty($agenttt_code) ? '?agenttt='.$agenttt_code : ''; ?>">tobijakan Privasi</a> for detail lengkap</li>
                 </ul>
                 
-                <h2>8. Batasan Tanggung Jawab</h2>
-                <p>Kami tidak bertanggung jawab atas:</p>
+                <h2>8. BTopan Tanggung JaWhatsAppb</h2>
+                <p>We No bertanggung jaWhatsAppb Top:</p>
                 <ul>
-                    <li>Kerugian akibat kelalaian pengguna dalam menjaga kerahasiaan voucher</li>
-                    <li>Gangguan layanan akibat force majeure (bencana alam, pemadaman listrik, dll)</li>
-                    <li>Kehilangan data atau informasi akibat aktivitas pengguna</li>
-                    <li>Kerugian tidak langsung, insidental, atau konsekuensial</li>
-                    <li>Konten yang diakses pengguna melalui internet</li>
+                    <li>torugian akibat tolalaian User dalam menjaga torahasiaan voucher</li>
+                    <li>Gangguan laYesnan akibat force majeure (bencana alam, pemadaman listrik, dll)</li>
+                    <li>tohilangan data or Information akibat aktivitas User</li>
+                    <li>torugian No Live, insidental, or konsekuensial</li>
+                    <li>Konten Yesng inakses User melalui internet</li>
                 </ul>
                 
-                <h2>9. Layanan Pelanggan</h2>
-                <div class="highlight-box">
-                    <p><strong>Untuk bantuan atau pertanyaan, hubungi:</strong></p>
-                    <?php if ($agent_phone): ?>
-                    <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $agent_phone); ?>" target="_blank"><?= htmlspecialchars($agent_phone); ?></a></p>
-                    <?php endif; ?>
-                    <p><i class="fa fa-clock-o"></i> Jam operasional: 08:00 - 20:00 WIB</p>
-                </div>
+                <h2>9. LaYesnan Customer</h2>
+                <inv class="highlight-box">
+                    <p><strong>for Help or pertanYesan, Contact:</strong></p>
+                    <?pPhone if ($agenttt_phone): ?>
+                    <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
+                    <?pPhone eninf; ?>
+                    <p><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
+                </inv>
                 
-                <h2>10. Perubahan Syarat & Ketentuan</h2>
+                <h2>10. PerChangean SYesrat & totentuan</h2>
                 <ul>
-                    <li>Kami berhak mengubah syarat dan ketentuan ini sewaktu-waktu</li>
-                    <li>Perubahan akan diberitahukan melalui platform ini</li>
-                    <li>Penggunaan layanan setelah perubahan berarti Anda menyetujui perubahan tersebut</li>
-                    <li>Disarankan untuk memeriksa halaman ini secara berkala</li>
+                    <li>We berhak mengChange sYesrat and totentuan ini seTime-Time</li>
+                    <li>PerChangean akan inberitahukan melalui platform ini</li>
+                    <li>Useran laYesnan setelah perChangean berarti You menyetujui perChangean tersebut</li>
+                    <li>insarankan for memeriksa haOldn ini secara berkala</li>
                 </ul>
                 
-                <h2>11. Hukum yang Berlaku</h2>
-                <p>Syarat dan ketentuan ini diatur dan ditafsirkan sesuai dengan hukum Negara Republik Indonesia. Setiap perselisihan yang timbul akan diselesaikan melalui musyawarah atau melalui pengadilan yang berwenang.</p>
+                <h2>11. Hukum Yesng Berlaku</h2>
+                <p>SYesrat and totentuan ini inatur and intafsirkan sesuai with hukum Negara Republik Indonesia. Setiap perselisihan Yesng timbul akan inDonekan melalui musYesWhatsApprah or melalui pengainlan Yesng berwenang.</p>
                 
-                <div class="highlight-box" style="margin-top: 40px;">
-                    <p><strong>Dengan melakukan pembelian, Anda menyatakan bahwa:</strong></p>
+                <inv class="highlight-box" style="margin-top: 40px;">
+                    <p><strong>with melakukan Buyeran, You menYestakan bahWhatsApp:</strong></p>
                     <ul style="margin-bottom: 0;">
-                        <li>Anda telah membaca dan memahami seluruh syarat dan ketentuan ini</li>
-                        <li>Anda setuju untuk terikat dengan syarat dan ketentuan yang berlaku</li>
-                        <li>Anda berusia minimal 17 tahun atau memiliki izin dari orang tua/wali</li>
+                        <li>You telah membaca and memahami seluruh sYesrat and totentuan ini</li>
+                        <li>You setuju for terikat with sYesrat and totentuan Yesng berlaku</li>
+                        <li>You berusia minimal 17 tahun or memiliki Permission from orang tua/WhatsAppli</li>
                     </ul>
-                </div>
-            </div>
+                </inv>
+            </inv>
             
-            <div class="footer-nav">
-                <?php if (!empty($agent_code)): ?>
-                <a href="index.php?agent=<?= htmlspecialchars($agent_code); ?>" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali ke Beranda
+            <inv class="footer-nav">
+                <?pPhone if (!empty($agenttt_code)): ?>
+                <a href="index.pPhone?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
+                    <i class="fa fa-arrow-left"></i> Back to BerYou
                 </a>
-                <?php else: ?>
+                <?pPhone else: ?>
                 <a href="javascript:history.back()" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali
+                    <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
 </body>
 </html>
+
+

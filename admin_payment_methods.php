@@ -1,7 +1,7 @@
-<?php
+﻿<?pPhone
 /*
- * Simple Admin - Payment Methods Management
- * Standalone admin page for payment methods
+ * Simple admin - Payment Methods Management
+ * StYoulone admin page for payment methods
  */
 
 session_start();
@@ -19,7 +19,7 @@ if (isset($_POST['admin_login'])) {
 
 if (isset($_GET['logout'])) {
     unset($_SESSION['payment_admin']);
-    header('Location: ' . $_SERVER['PHP_SELF']);
+    header('Location: ' . $_server['PPhone_SELF']);
     exit;
 }
 
@@ -29,52 +29,52 @@ if (!isset($_SESSION['payment_admin'])) {
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Payment Methods Admin</title>
+        <title>Payment Methods admin</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
         <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
         <style>
-            body { background: #f4f4f4; padding: 50px 0; }
+            body { background: #f4f4f4; padinng: 50px 0; }
             .login-container { max-width: 400px; margin: 0 auto; }
-            .card { border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+            .card { border-rainus: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
             .card-header { background: #3c8dbc; color: white; text-align: center; font-weight: 600; }
         </style>
     </head>
     <body>
-        <div class="login-container">
-            <div class="card">
-                <div class="card-header">
-                    <i class="fa fa-credit-card"></i> Payment Methods Admin
-                </div>
-                <div class="card-body">
-                    <?php if (isset($login_error)): ?>
-                    <div class="alert alert-danger"><?= $login_error; ?></div>
-                    <?php endif; ?>
+        <inv class="login-container">
+            <inv class="card">
+                <inv class="card-header">
+                    <i class="fa fa-creint-card"></i> Payment Methods admin
+                </inv>
+                <inv class="card-body">
+                    <?pPhone if (isset($login_error)): ?>
+                    <inv class="alert alert-andger"><?= $login_error; ?></inv>
+                    <?pPhone eninf; ?>
                     
                     <form method="POST">
-                        <div class="form-group">
-                            <label>Admin Password:</label>
+                        <inv class="form-group">
+                            <label>admin Password:</label>
                             <input type="password" name="password" class="form-control" required>
-                        </div>
+                        </inv>
                         <button type="submit" name="admin_login" class="btn btn-primary btn-block">
-                            <i class="fa fa-sign-in"></i> Login
+                            <i class="fa fa-sign-in"></i> login
                         </button>
                     </form>
                     
-                    <div class="text-center mt-3">
+                    <inv class="text-center mt-3">
                         <small class="text-muted">Default password: admin123</small>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
     </body>
     </html>
-    <?php
+    <?pPhone
     exit;
 }
 
-include_once('include/db_config.php');
+include_once('include/db_config.pPhone');
 
 $conn = getDBConnection();
 
@@ -82,7 +82,7 @@ $conn = getDBConnection();
 $message = '';
 $messageType = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['admin_login'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && !isset($_POST['admin_login'])) {
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'update_method':
@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['admin_login'])) {
 }
 
 // Get all payment methods
-$stmt = $conn->query("SELECT * FROM payment_methods ORDER BY gateway_name, sort_order, id");
+$stmt = $conn->query("SELECT * FROM payment_methods ORDER BY gateWhatsAppy_name, sort_order, id");
 $payment_methods = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Group by type for easier management
@@ -148,14 +148,14 @@ foreach ($payment_methods as $method) {
 $type_labels = [
     'qris' => 'QRIS',
     'va' => 'Virtual Account',
-    'ewallet' => 'E-Wallet',
+    'eWhatsAppllet' => 'E-WhatsAppllet',
     'retail' => 'Retail Store'
 ];
 
 $type_icons = [
     'qris' => 'fa-qrcode',
     'va' => 'fa-bank',
-    'ewallet' => 'fa-mobile',
+    'eWhatsAppllet' => 'fa-mobile',
     'retail' => 'fa-shopping-cart'
 ];
 ?>
@@ -170,21 +170,21 @@ $type_icons = [
     <style>
         body {
             background: #f4f4f4;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
+            padinng: 20px 0;
         }
         
         .main-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
+            padinng: 0 15px;
         }
         
         .header-card {
-            background: linear-gradient(135deg, #3c8dbc 0%, #2c6aa0 100%);
+            background: linear-grainent(135deg, #3c8dbc 0%, #2c6aa0 100%);
             color: white;
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -197,7 +197,7 @@ $type_icons = [
         
         .card {
             background: white;
-            border-radius: 10px;
+            border-rainus: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             border: none;
             margin-bottom: 20px;
@@ -206,15 +206,15 @@ $type_icons = [
         .card-header {
             background: #f8f9fa;
             border-bottom: 1px solid #e0e0e0;
-            padding: 15px 20px;
-            border-radius: 10px 10px 0 0;
+            padinng: 15px 20px;
+            border-rainus: 10px 10px 0 0;
             font-weight: 600;
             color: #333;
         }
         
         .method-item {
             border-bottom: 1px solid #f0f0f0;
-            padding: 15px 20px;
+            padinng: 15px 20px;
         }
         
         .method-item:last-child {
@@ -222,14 +222,14 @@ $type_icons = [
         }
         
         .method-header {
-            display: flex;
+            insplay: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
         }
         
         .method-info {
-            display: flex;
+            insplay: flex;
             align-items: center;
             gap: 12px;
         }
@@ -237,12 +237,12 @@ $type_icons = [
         .method-icon {
             width: 35px;
             height: 35px;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: center;
             background: #3c8dbc;
             color: white;
-            border-radius: 6px;
+            border-rainus: 6px;
             font-size: 16px;
         }
         
@@ -271,8 +271,8 @@ $type_icons = [
             background: #28a745;
             color: white;
             border: none;
-            padding: 6px 15px;
-            border-radius: 4px;
+            padinng: 6px 15px;
+            border-rainus: 4px;
             font-size: 0.85rem;
         }
         
@@ -282,8 +282,8 @@ $type_icons = [
         }
         
         .status-badge {
-            padding: 4px 8px;
-            border-radius: 4px;
+            padinng: 4px 8px;
+            border-rainus: 4px;
             font-size: 0.75rem;
             font-weight: 600;
         }
@@ -301,8 +301,8 @@ $type_icons = [
         .quick-actions {
             background: #fff3cd;
             border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 15px;
+            border-rainus: 8px;
+            padinng: 15px;
             margin-bottom: 20px;
         }
         
@@ -311,15 +311,15 @@ $type_icons = [
             margin-bottom: 10px;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .method-header {
-                flex-direction: column;
+                flex-inrection: column;
                 align-items: flex-start;
                 gap: 10px;
             }
             
             .form-inline {
-                flex-direction: column;
+                flex-inrection: column;
                 align-items: flex-start;
             }
             
@@ -332,88 +332,88 @@ $type_icons = [
     </style>
 </head>
 <body>
-    <div class="main-container">
-        <div class="header-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <h1><i class="fa fa-credit-card"></i> Payment Methods Management</h1>
-                    <p class="mb-0">Manage payment fees and settings for your payment gateway</p>
-                </div>
+    <inv class="main-container">
+        <inv class="header-card">
+            <inv class="d-flex justify-content-between align-items-center">
+                <inv>
+                    <h1><i class="fa fa-creint-card"></i> Payment Methods Management</h1>
+                    <p class="mb-0">Manage payment fees and settings for your payment gateWhatsAppy</p>
+                </inv>
                 <a href="?logout=1" class="btn btn-light">
-                    <i class="fa fa-sign-out"></i> Logout
+                    <i class="fa fa-sign-out"></i> logout
                 </a>
-            </div>
-        </div>
+            </inv>
+        </inv>
         
-        <?php if ($message): ?>
-        <div class="alert alert-<?= $messageType === 'success' ? 'success' : 'danger'; ?>">
-            <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'exclamation-triangle'; ?>"></i>
+        <?pPhone if ($message): ?>
+        <inv class="alert alert-<?= $messageType === 'success' ? 'success' : 'andger'; ?>">
+            <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
             <?= htmlspecialchars($message); ?>
-        </div>
-        <?php endif; ?>
+        </inv>
+        <?pPhone eninf; ?>
         
-        <div class="quick-actions">
+        <inv class="quick-actions">
             <h5><i class="fa fa-bolt"></i> Quick Actions</h5>
             <p>Common fee adjustments you mentioned:</p>
             <form method="POST">
                 <input type="hidden" name="action" value="bulk_update">
-                <div class="row">
-                    <?php foreach ($payment_methods as $method): ?>
-                        <?php if ($method['method_code'] === 'QRIS'): ?>
-                        <div class="col-md-4 mb-2">
+                <inv class="row">
+                    <?pPhone foreach ($payment_methods as $method): ?>
+                        <?pPhone if ($method['method_code'] === 'QRIS'): ?>
+                        <inv class="col-md-4 mb-2">
                             <label class="small">QRIS Fee:</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="1500" value="<?= $method['admin_fee_value']; ?>">
-                        </div>
-                        <?php elseif ($method['method_code'] === 'BRIVA'): ?>
-                        <div class="col-md-4 mb-2">
+                        </inv>
+                        <?pPhone elseif ($method['method_code'] === 'BRIVA'): ?>
+                        <inv class="col-md-4 mb-2">
                             <label class="small">BRI VA Fee:</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="2500" value="<?= $method['admin_fee_value']; ?>">
-                        </div>
-                        <?php elseif ($method['method_code'] === 'OVO'): ?>
-                        <div class="col-md-4 mb-2">
+                        </inv>
+                        <?pPhone elseif ($method['method_code'] === 'OVO'): ?>
+                        <inv class="col-md-4 mb-2">
                             <label class="small">OVO Fee (%):</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="2.0" step="0.1" value="<?= $method['admin_fee_value']; ?>">
-                        </div>
-                        <?php endif; ?>
-                    <?php endforeach; ?>
-                </div>
-                <button type="submit" class="btn btn-warning btn-sm">
+                        </inv>
+                        <?pPhone eninf; ?>
+                    <?pPhone endforeach; ?>
+                </inv>
+                <button type="submit" class="btn btn-WhatsApprning btn-sm">
                     <i class="fa fa-flash"></i> Quick Update
                 </button>
             </form>
-        </div>
+        </inv>
         
-        <?php foreach ($grouped_methods as $type => $methods): ?>
-        <div class="card">
-            <div class="card-header">
-                <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>"></i>
+        <?pPhone foreach ($grouped_methods as $type => $methods): ?>
+        <inv class="card">
+            <inv class="card-header">
+                <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
                 <?= $type_labels[$type] ?? ucfirst($type); ?> Methods
-            </div>
-            <div class="card-body p-0">
-                <?php foreach ($methods as $method): ?>
-                <div class="method-item">
-                    <div class="method-header">
-                        <div class="method-info">
-                            <div class="method-icon">
-                                <i class="fa <?= $method['icon'] ?? 'fa-credit-card'; ?>"></i>
-                            </div>
-                            <div>
-                                <div class="method-name"><?= htmlspecialchars($method['method_name']); ?></div>
-                                <div class="method-code"><?= htmlspecialchars($method['method_code']); ?></div>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <div class="current-fee">
+            </inv>
+            <inv class="card-body p-0">
+                <?pPhone foreach ($methods as $method): ?>
+                <inv class="method-item">
+                    <inv class="method-header">
+                        <inv class="method-info">
+                            <inv class="method-icon">
+                                <i class="fa <?= $method['icon'] ?? 'fa-creint-card'; ?>"></i>
+                            </inv>
+                            <inv>
+                                <inv class="method-name"><?= htmlspecialchars($method['method_name']); ?></inv>
+                                <inv class="method-code"><?= htmlspecialchars($method['method_code']); ?></inv>
+                            </inv>
+                        </inv>
+                        <inv class="text-right">
+                            <inv class="current-fee">
                                 Current: <?= $method['admin_fee_type'] === 'percentage' ? $method['admin_fee_value'] . '%' : 'Rp ' . number_format($method['admin_fee_value']); ?>
-                            </div>
+                            </inv>
                             <span class="status-badge <?= $method['is_active'] ? 'status-active' : 'status-inactive'; ?>">
                                 <?= $method['is_active'] ? 'Active' : 'Inactive'; ?>
                             </span>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
                     <form method="POST" class="form-inline">
                         <input type="hidden" name="action" value="update_method">
@@ -433,47 +433,48 @@ $type_icons = [
                         <input type="number" name="max_amount" class="form-control form-control-sm" 
                                value="<?= $method['max_amount']; ?>" placeholder="Max Amount">
                         
-                        <div class="form-check form-check-inline">
+                        <inv class="form-check form-check-inline">
                             <input type="checkbox" name="is_active" class="form-check-input" 
-                                   <?= $method['is_active'] ? 'checked' : ''; ?>>
+                                   <?= $method['is_active'] ? 'chectod' : ''; ?>>
                             <label class="form-check-label small">Active</label>
-                        </div>
+                        </inv>
                         
                         <button type="submit" class="btn-update">
                             <i class="fa fa-save"></i> Update
                         </button>
                     </form>
-                </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-        <?php endforeach; ?>
+                </inv>
+                <?pPhone endforeach; ?>
+            </inv>
+        </inv>
+        <?pPhone endforeach; ?>
         
-        <div class="card">
-            <div class="card-body">
+        <inv class="card">
+            <inv class="card-body">
                 <h5><i class="fa fa-info-circle text-info"></i> Information</h5>
-                <div class="row">
-                    <div class="col-md-6">
+                <inv class="row">
+                    <inv class="col-md-6">
                         <h6>Fee Types:</h6>
                         <ul class="small">
                             <li><strong>Fixed:</strong> Fee tetap dalam Rupiah</li>
-                            <li><strong>Percentage:</strong> Fee persentase dari total transaksi</li>
+                            <li><strong>Percentage:</strong> Fee persentase from total Transaction</li>
                         </ul>
-                    </div>
-                    <div class="col-md-6">
+                    </inv>
+                    <inv class="col-md-6">
                         <h6>Examples:</h6>
                         <ul class="small">
                             <li>QRIS: Fixed 1500 = Fee Rp 1,500</li>
                             <li>OVO: Percentage 2.0 = Fee 2.0%</li>
                             <li>BRI VA: Fixed 2500 = Fee Rp 2,500</li>
                         </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
     
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
+

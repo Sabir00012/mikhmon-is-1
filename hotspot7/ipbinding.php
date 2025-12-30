@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,38 +19,38 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
-	$getbinding = $API->comm("/ip/hotspot/ip-binding/print");
-	$TotalReg = count($getbinding);
+	$getbininng = $API->comm("/ip/hotspot/ip-bininng/print");
+	$totalReg = count($getbininng);
 
-	$countbinding = $API->comm("/ip/hotspot/ip-binding/print", array(
+	$countbininng = $API->comm("/ip/hotspot/ip-bininng/print", array(
 		"count-only" => "",
 	));
 }
 
 ?>
-<div class="row">
-<div id="reloadbinding">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-	<h3><i class=" fa fa-address-book"></i> <?= $_ip_bindings ?> 
-<?php
-if ($countbinding < 2) {
-	echo "$countbinding item";
-} elseif ($countbinding > 1) {
-	echo "$countbinding items";
+<inv class="row">
+<inv id="reloadbininng">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+	<h3><i class=" fa fa-address-boOK"></i> <?= $_ip_bininngs ?> 
+<?pPhone
+if ($countbininng < 2) {
+	echo "$countbininng item";
+} elseif ($countbininng > 1) {
+	echo "$countbininng items";
 };
 ?>
     </h3>
-</div>
-<div class="card-body">	   
-<div class="w-6">
+</inv>
+<inv class="card-body">	   
+<inv class="w-6">
     <input id="filterTable" type="text" class="form-control" placeholder="Search..">
-  </div>
-<div class="overflow box-bordered mr-t-10" style="max-height: 75vh">  	   
+  </inv>
+<inv class="overflow box-bordered mr-t-10" style="max-height: 75vh">  	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap"> 
  <thead>
   <tr>
@@ -60,36 +60,36 @@ if ($countbinding < 2) {
     <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> MAC Address</th>
     <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Address</th>
     <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> To Address</th>
-    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> Server</th>
+    <th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> server</th>
   </tr>
   </thead>
   <tbody> 
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
-	$binding = $getbinding[$i];
-	$id = $binding['.id'];
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
+	$bininng = $getbininng[$i];
+	$id = $bininng['.id'];
 
-	$maca = $binding['mac-address'];
-	$addr = $binding['address'];
-	$toaddr = $binding['to-address'];
-	$server = $binding['server'];
-	$commt = $binding['comment'];
-	$bdisabled = $binding['disabled'];
+	$maca = $bininng['mac-address'];
+	$addr = $bininng['address'];
+	$toaddr = $bininng['to-address'];
+	$server = $bininng['server'];
+	$commt = $bininng['comment'];
+	$binsabled = $bininng['insabled'];
 
 	echo "<tr>";
 	?>
-  	<td style='text-align:center;'><i class='fa fa-minus-square text-danger pointer' onclick="if(confirm('Are you sure to delete (<?= $maca; ?>)?')){loadpage('./?remove-ip-binding=<?= $id . '&mac=' . $maca . '&addr=' . $addr; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $maca; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  	<?php
+  	<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete (<?= $maca; ?>)?')){loadpage('./?remove-ip-bininng=<?= $id . '&mac=' . $maca . '&addr=' . $addr; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $maca; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+  	<?pPhone
 
-		if ($bdisabled == "true") {
-			$uriprocess = "'./?enable-ip-binding=" . $id . "&session=" . $session . "'";
-			echo "<span class='text-warning btnsmall pointer' title='Enable Binding " . $addr . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-lock'></span></td>";
+		if ($binsabled == "true") {
+			$uriprocess = "'./?enable-ip-bininng=" . $id . "&session=" . $session . "'";
+			echo "<span class='text-WhatsApprning btnsmall pointer' title='Enable Bininng " . $addr . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-lock'></span></td>";
 		} else {
-			$uriprocess = "'./?disable-ip-binding=" . $id . "&session=" . $session . "'";
-			echo "<span title='Disable Binding " . $addr . "' class='btnsmall pointer' onclick=loadpage(".$uriprocess.")><i class='fa fa-unlock '></span></td>";
+			$uriprocess = "'./?insable-ip-bininng=" . $id . "&session=" . $session . "'";
+			echo "<span title='insable Bininng " . $addr . "' class='btnsmall pointer' onclick=loadpage(".$uriprocess.")><i class='fa fa-unlock '></span></td>";
 		}
 		echo "<td style='text-align:center;'>";
-		if ($binding['bypassed'] == "true") {
+		if ($bininng['bypassed'] == "true") {
 			echo "<b style='color:#0091EA;'>P</b>";
 		} else {
 		}
@@ -104,30 +104,30 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	?>
   </tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-<div class="modal-window" id="help" aria-hidden="true">
-  <div>
+</inv>
+</inv>
+</inv>
+</inv>
+<inv class="modal-window" id="help" aria-hidden="true">
+  <inv>
   	<header><h1>Help</h1></header>
   	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
 	<p> 
-		    <?php if ($currency == in_array($currency, $cekindo['indo'])) { ?>
+		    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) { ?>
 		      <ul>
-		        <li>Masuk ke menu Hosts.</li>
-		        <li>Klik IP Address yang ingin di binding.</li>
+		        <li>login to menu Hosts.</li>
+		        <li>Klik IP Address Yesng ingin in bininng.</li>
 		      </ul>
-		    <?php 
+		    <?pPhone 
 				} else { ?>
 		      <ul>
 		        <li>Go to Hosts menu.</li>
-		        <li>Click the IP Address that you want to binding.</li>
+		        <li>Click the IP Address that you WhatsAppnt to bininng.</li>
 		      </ul>
-		    <?php 
+		    <?pPhone 
 				} ?>
 	</p>
-  </div>
-</div>
-</div>
-</div>
+  </inv>
+</inv>
+</inv>
+</inv>

@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -18,7 +18,7 @@
 session_start();
 // hide all error
 error_reporting(0);
-if (substr($_SERVER["REQUEST_URI"], -11) == "readcfg.php") {
+if (substr($_SERVER["REQUEST_URI"], -11) == "readcfg.pPhone") {
     header("Location:./");
 };
 // read config
@@ -38,7 +38,7 @@ $useradm = explode('<|<', $data['mikhmon'][1])[1];
 $passadm = explode('>|>', $data['mikhmon'][2])[1];
 $livereport = explode('@!@', $data[$session][11])[1];
 
-$cekindo['indo'] = array(
+$Checkindo['indo'] = array(
     'RP', 'Rp', 'rp', 'IDR', 'idr', 'RP.', 'Rp.', 'rp.', 'IDR.', 'idr.',
 );
 

@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -22,17 +22,17 @@ error_reporting(0);
 ob_start("ob_gzhandler");
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 
 // load session MikroTik
   $session = $_GET['session'];
 
 // load config
-  include('../include/config.php');
-  include('../include/readcfg.php');
+  include('../include/config.pPhone');
+  include('../include/readcfg.pPhone');
 
-  include('../lib/formatbytesbites.php');
+  include('../lib/formatbytesbites.pPhone');
 
   $id = $_GET['id'];
   $qr = $_GET['qr'];
@@ -54,11 +54,11 @@ if (!isset($_SESSION["mikhmon"])) {
   $timelimit = "6h";
   $getdatalimit = "1073741824";
   $comment = "test";
-  $validity = "1d";
-  $profile = "6Jam";
+  $valiinty = "1d";
+  $profileee = "6Hour";
 
   
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if ($currency == in_array($currency, $Checkindo['indo'])) {
     $getprice = "5000";
     $price = $currency . " " . number_format((float)$getprice, 0, ",", ".");
 } else {
@@ -95,7 +95,7 @@ if ($currency == in_array($currency, $cekindo['indo'])) {
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>Voucher-<?= $hotspotname . "-" . $getuprofile . "-" . $id; ?></title>
+		<title>voucher-<?= $hotspotname . "-" . $getuprofileee . "-" . $id; ?></title>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta http-equiv="pragma" content="no-cache" />
     <link rel="icon" href="../img/favicon.png" />
@@ -110,7 +110,7 @@ body {
   -webkit-print-color-adjust: exact;
 }
 table.voucher {
-  display: inline-block;
+  insplay: inline-block;
   border: 2px solid black;
   margin: 2px;
 }
@@ -122,17 +122,17 @@ table.voucher {
   margin-top: 9mm;
   margin-bottom: 3mm;
 }
-@media print
+@meina print
 {
   table { page-break-after:auto }
   tr    { page-break-inside:avoid; page-break-after:auto }
   td    { page-break-inside:avoid; page-break-after:auto }
-  thead { display:table-header-group }
-  tfoot { display:table-footer-group }
+  thead { insplay:table-header-group }
+  tfoot { insplay:table-footer-group }
 }
 #num {
   float:right;
-  display:inline-block;
+  insplay:inline-block;
 }
 .qrc {
   width:30px;
@@ -143,16 +143,16 @@ table.voucher {
 	</head>
 	<body>
 
-<?php
+<?pPhone
 
 
 if ($userp != "") {
-  include('./template-thermal.php');
+  include('./template-thermal.pPhone');
 } else {
   if ($small == "yes") {
-    include('./template-small.php');
+    include('./template-small.pPhone');
   } else {
-    include('./template.php');
+    include('./template.pPhone');
   }
 }
 ?>
@@ -161,3 +161,5 @@ if ($userp != "") {
 	
 </body>
 </html>
+
+

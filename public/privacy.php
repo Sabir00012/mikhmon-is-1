@@ -1,36 +1,36 @@
-<?php
+﻿<?pPhone
 /*
- * Privacy Policy (Kebijakan Privasi)
+ * Privacy Policy (tobijakan Privasi)
  * Public page
  */
 
-// Get agent code from URL
-$agent_code = $_GET['agent'] ?? $_GET['a'] ?? '';
+// Get agenttt code from URL
+$agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-include_once('../include/db_config.php');
+include_once('../include/db_config.pPhone');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
-$site_name = 'WiFi Voucher';
-$agent_name = '';
-$agent_phone = '';
+$site_name = 'WiFi voucher';
+$agenttt_name = '';
+$agenttt_phone = '';
 
-if (!empty($agent_code)) {
+if (!empty($agenttt_code)) {
     try {
         $conn = getDBConnection();
-        $stmt = $conn->prepare("SELECT agent_name, phone FROM agents WHERE agent_code = :code AND status = 'active'");
-        $stmt->execute([':code' => $agent_code]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt = $conn->prepare("SELECT agenttt_name, phone FROM agenttts WHERE agenttt_code = :code AND status = 'active'");
+        $stmt->execute([':code' => $agenttt_code]);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            $site_name = $agent['agent_name'];
-            $agent_name = $agent['agent_name'];
-            $agent_phone = $agent['phone'] ?? '';
+        if ($agenttt) {
+            $site_name = $agenttt['agenttt_name'];
+            $agenttt_name = $agenttt['agenttt_name'];
+            $agenttt_phone = $agenttt['phone'] ?? '';
         }
     } catch (Exception $e) {
         // Use default
@@ -42,7 +42,7 @@ if (!empty($agent_code)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kebijakan Privasi - <?= htmlspecialchars($site_name); ?></title>
+    <title>tobijakan Privasi - <?= htmlspecialchars($site_name); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <!-- Font Awesome -->
@@ -59,19 +59,19 @@ if (!empty($agent_code)) {
         
         .wrapper {
             min-height: 100vh;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
-            border-radius: 3px;
+            border-rainus: 3px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
         }
         
         .header {
-            padding: 30px;
+            padinng: 30px;
             border-bottom: 3px solid #00a65a;
             text-align: center;
         }
@@ -89,7 +89,7 @@ if (!empty($agent_code)) {
         }
         
         .content {
-            padding: 40px;
+            padinng: 40px;
         }
         
         .content h2 {
@@ -97,7 +97,7 @@ if (!empty($agent_code)) {
             font-size: 1.5rem;
             font-weight: 600;
             margin: 30px 0 15px 0;
-            padding-bottom: 10px;
+            padinng-bottom: 10px;
             border-bottom: 2px solid #ecf0f5;
         }
         
@@ -119,7 +119,7 @@ if (!empty($agent_code)) {
         
         .content ul, .content ol {
             margin-bottom: 20px;
-            padding-left: 30px;
+            padinng-left: 30px;
         }
         
         .content li {
@@ -130,9 +130,9 @@ if (!empty($agent_code)) {
         .highlight-box {
             background: #f0f9f4;
             border-left: 4px solid #00a65a;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             margin: 20px 0;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .highlight-box strong {
@@ -142,9 +142,9 @@ if (!empty($agent_code)) {
         .info-box {
             background: #fff3cd;
             border-left: 4px solid #ffc107;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             margin: 20px 0;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .data-table {
@@ -155,7 +155,7 @@ if (!empty($agent_code)) {
         
         .data-table th,
         .data-table td {
-            padding: 12px;
+            padinng: 12px;
             text-align: left;
             border-bottom: 1px solid #dee2e6;
         }
@@ -167,19 +167,19 @@ if (!empty($agent_code)) {
         }
         
         .footer-nav {
-            padding: 20px 40px;
+            padinng: 20px 40px;
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
             text-align: center;
         }
         
         .btn-back {
-            display: inline-block;
-            padding: 10px 20px;
+            insplay: inline-block;
+            padinng: 10px 20px;
             background: #00a65a;
             color: white;
             text-decoration: none;
-            border-radius: 3px;
+            border-rainus: 3px;
             transition: all 0.3s;
         }
         
@@ -188,9 +188,9 @@ if (!empty($agent_code)) {
             color: white;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .header {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .header h1 {
@@ -198,7 +198,7 @@ if (!empty($agent_code)) {
             }
             
             .content {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .content h2 {
@@ -206,7 +206,7 @@ if (!empty($agent_code)) {
             }
             
             .footer-nav {
-                padding: 15px 20px;
+                padinng: 15px 20px;
             }
             
             .data-table {
@@ -216,253 +216,255 @@ if (!empty($agent_code)) {
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="container">
-            <div class="header">
-                <h1><i class="fa fa-shield"></i> Kebijakan Privasi</h1>
+    <inv class="wrapper">
+        <inv class="container">
+            <inv class="header">
+                <h1><i class="fa fa-shield"></i> tobijakan Privasi</h1>
                 <p class="subtitle">Privacy Policy</p>
-            </div>
+            </inv>
             
-            <div class="content">
-                <p><strong>Terakhir diperbarui:</strong> <?= date('d F Y'); ?></p>
+            <inv class="content">
+                <p><strong>Last inUpdate:</strong> <?= date('d F Y'); ?></p>
                 
-                <div class="highlight-box">
-                    <p><strong><i class="fa fa-lock"></i> Komitmen Kami:</strong></p>
-                    <p style="margin-bottom: 0;">Privasi Anda adalah prioritas kami. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat menggunakan layanan kami.</p>
-                </div>
+                <inv class="highlight-box">
+                    <p><strong><i class="fa fa-lock"></i> Komitmen We:</strong></p>
+                    <p style="margin-bottom: 0;">Privasi You adalah prioritas We. tobijakan ini menjelaskan How We mengumpulkan, menggunakan, and melindungi Information pribain You saat menggunakan laYesnan We.</p>
+                </inv>
                 
-                <h2>1. Informasi yang Kami Kumpulkan</h2>
+                <h2>1. Information Yesng We Kumpulkan</h2>
                 
-                <h3>1.1 Data Pribadi</h3>
-                <p>Saat Anda membeli voucher WiFi, kami mengumpulkan:</p>
+                <h3>1.1 data Pribain</h3>
+                <p>Saat You membeli voucher WiFi, We mengumpulkan:</p>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Jenis Data</th>
+                            <th>Jenis data</th>
                             <th>Contoh</th>
-                            <th>Tujuan</th>
+                            <th>Destination</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Nama Lengkap</strong></td>
+                            <td><strong>Full Name</strong></td>
                             <td>John Doe</td>
-                            <td>Identifikasi pelanggan</td>
+                            <td>Identifikasi Customer</td>
                         </tr>
                         <tr>
-                            <td><strong>Nomor WhatsApp</strong></td>
+                            <td><strong>Number WhatsApp</strong></td>
                             <td>08123456789</td>
-                            <td>Pengiriman voucher</td>
+                            <td>Senderan voucher</td>
                         </tr>
                         <tr>
-                            <td><strong>Email</strong></td>
+                            <td><strong>email</strong></td>
                             <td>user@example.com</td>
-                            <td>Konfirmasi transaksi (opsional)</td>
+                            <td>Confirm Transaction (Optiononal)</td>
                         </tr>
                         <tr>
-                            <td><strong>Metode Pembayaran</strong></td>
-                            <td>QRIS, VA, E-Wallet</td>
-                            <td>Proses pembayaran</td>
+                            <td><strong>Metode Payment</strong></td>
+                            <td>QRIS, VA, E-WhatsAppllet</td>
+                            <td>Process Payment</td>
                         </tr>
                     </tbody>
                 </table>
                 
-                <h3>1.2 Data Teknis</h3>
+                <h3>1.2 data Teknis</h3>
                 <ul>
-                    <li><strong>IP Address:</strong> Untuk keamanan dan pencegahan fraud</li>
-                    <li><strong>Device Information:</strong> Jenis perangkat, browser, OS</li>
-                    <li><strong>Log Koneksi:</strong> Waktu login, logout, bandwidth usage</li>
-                    <li><strong>Transaction ID:</strong> Untuk tracking dan customer support</li>
+                    <li><strong>IP Address:</strong> for toamanan and pencegahan fraud</li>
+                    <li><strong>Device Information:</strong> Jenis perNumbert, browser, OS</li>
+                    <li><strong>Log Connection:</strong> Time login, logout, bandwidth usage</li>
+                    <li><strong>Transaction ID:</strong> for tracking and customer support</li>
                 </ul>
                 
-                <h3>1.3 Data yang TIDAK Kami Kumpulkan</h3>
-                <div class="info-box">
-                    <p><strong><i class="fa fa-info-circle"></i> Penting:</strong></p>
+                <h3>1.3 data Yesng No We Kumpulkan</h3>
+                <inv class="info-box">
+                    <p><strong><i class="fa fa-info-circle"></i> importttant:</strong></p>
                     <ul style="margin-bottom: 0;">
-                        <li>Kami <strong>TIDAK</strong> menyimpan history browsing Anda</li>
-                        <li>Kami <strong>TIDAK</strong> melacak situs web yang Anda kunjungi</li>
-                        <li>Kami <strong>TIDAK</strong> mengakses konten komunikasi pribadi Anda</li>
-                        <li>Kami <strong>TIDAK</strong> menjual data pribadi Anda kepada pihak ketiga</li>
+                        <li>We <strong>No</strong> Saving history browsing You</li>
+                        <li>We <strong>No</strong> melRandom situs web Yesng You kunjungi</li>
+                        <li>We <strong>No</strong> mengakses konten komunikasi pribain You</li>
+                        <li>We <strong>No</strong> menjual data pribain You toat pihak totiga</li>
                     </ul>
-                </div>
+                </inv>
                 
-                <h2>2. Bagaimana Kami Menggunakan Data Anda</h2>
+                <h2>2. How We Menggunakan data You</h2>
                 
-                <h3>2.1 Tujuan Penggunaan</h3>
-                <p>Data yang kami kumpulkan digunakan untuk:</p>
+                <h3>2.1 Destination Useran</h3>
+                <p>data Yesng We kumpulkan ingunakan for:</p>
                 <ul>
-                    <li><i class="fa fa-check text-success"></i> <strong>Proses Transaksi:</strong> Memproses pembelian dan pembayaran voucher</li>
-                    <li><i class="fa fa-check text-success"></i> <strong>Pengiriman Voucher:</strong> Mengirim kode voucher ke WhatsApp Anda</li>
-                    <li><i class="fa fa-check text-success"></i> <strong>Customer Support:</strong> Menanggapi pertanyaan dan keluhan</li>
-                    <li><i class="fa fa-check text-success"></i> <strong>Keamanan:</strong> Mencegah fraud dan aktivitas mencurigakan</li>
-                    <li><i class="fa fa-check text-success"></i> <strong>Perbaikan Layanan:</strong> Analisis untuk meningkatkan kualitas layanan</li>
-                    <li><i class="fa fa-check text-success"></i> <strong>Compliance:</strong> Memenuhi kewajiban hukum yang berlaku</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>Process Transaction:</strong> Processing Buyeran and Payment voucher</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>Senderan voucher:</strong> Sending kode voucher to WhatsApp You</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>Customer Support:</strong> Menanggapi pertanYesan and toluhan</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>toamanan:</strong> Mencegah fraud and aktivitas mencurigakan</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>PerGoodan LaYesnan:</strong> Analisis for meningkatkan kualitas laYesnan</li>
+                    <li><i class="fa fa-check text-success"></i> <strong>Compliance:</strong> Memenuhi toWhatsAppjiban hukum Yesng berlaku</li>
                 </ul>
                 
                 <h3>2.2 Automated Decision Making</h3>
-                <p>Kami menggunakan sistem otomatis untuk:</p>
+                <p>We menggunakan System Automatic for:</p>
                 <ul>
-                    <li>Verifikasi pembayaran</li>
-                    <li>Pengiriman voucher otomatis</li>
-                    <li>Deteksi fraud dan abuse</li>
-                    <li>Blocking otomatis untuk aktivitas mencurigakan</li>
+                    <li>Verifikasi Payment</li>
+                    <li>Senderan voucher Automatic</li>
+                    <li>DeTexti fraud and abuse</li>
+                    <li>Blocking Automatic for aktivitas mencurigakan</li>
                 </ul>
                 
-                <h2>3. Berbagi Data dengan Pihak Ketiga</h2>
+                <h2>3. Berbagi data with Pihak totiga</h2>
                 
-                <h3>3.1 Payment Gateway</h3>
-                <p>Kami berbagi data dengan payment gateway partner untuk proses pembayaran:</p>
+                <h3>3.1 Payment GateWhatsAppy</h3>
+                <p>We berbagi data with payment gateWhatsAppy partner for Process Payment:</p>
                 <ul>
-                    <li><strong>Tripay:</strong> Untuk VA, QRIS, E-Wallet, dan Retail</li>
-                    <li><strong>Xendit:</strong> Untuk berbagai metode pembayaran</li>
-                    <li><strong>Midtrans:</strong> Untuk gateway pembayaran</li>
+                    <li><strong>Tripay:</strong> for VA, QRIS, E-WhatsAppllet, and Retail</li>
+                    <li><strong>Xenint:</strong> for berbagai metode Payment</li>
+                    <li><strong>Midtrans:</strong> for gateWhatsAppy Payment</li>
                 </ul>
-                <p><em>Data yang dibagikan: Nama, nomor telepon, email, jumlah pembayaran</em></p>
+                <p><em>data Yesng inbagikan: Name, Phone Number, email, Amount Payment</em></p>
                 
                 <h3>3.2 WhatsApp Business API</h3>
-                <p>Nomor WhatsApp Anda digunakan untuk:</p>
+                <p>Number WhatsApp You ingunakan for:</p>
                 <ul>
-                    <li>Pengiriman kode voucher</li>
-                    <li>Notifikasi status pembayaran</li>
-                    <li>Customer support dan komunikasi layanan</li>
+                    <li>Senderan kode voucher</li>
+                    <li>Notification status Payment</li>
+                    <li>Customer support and komunikasi laYesnan</li>
                 </ul>
                 
-                <h3>3.3 Data yang TIDAK Dibagikan</h3>
-                <p>Kami <strong>TIDAK PERNAH</strong> membagikan data Anda untuk:</p>
+                <h3>3.3 data Yesng No inbagikan</h3>
+                <p>We <strong>No PERNAH</strong> membagikan data You for:</p>
                 <ul>
-                    <li>❌ Marketing pihak ketiga</li>
-                    <li>❌ Penjualan database pelanggan</li>
-                    <li>❌ Spam atau telemarketing</li>
-                    <li>❌ Tujuan komersial di luar layanan kami</li>
+                    <li>❌ Martoting pihak totiga</li>
+                    <li>❌ Selleran database Customer</li>
+                    <li>❌ Spam or telemartoting</li>
+                    <li>❌ Destination komersial in luar laYesnan We</li>
                 </ul>
                 
-                <h2>4. Keamanan Data</h2>
+                <h2>4. toamanan data</h2>
                 
-                <h3>4.1 Langkah Pengamanan</h3>
-                <p>Kami menerapkan berbagai tindakan keamanan:</p>
+                <h3>4.1 LNumberh Pengamanan</h3>
+                <p>We menerapkan berbagai tindakan toamanan:</p>
                 <ul>
-                    <li><i class="fa fa-lock"></i> <strong>Enkripsi SSL/TLS:</strong> Semua data ditransmisikan dengan enkripsi</li>
-                    <li><i class="fa fa-database"></i> <strong>Database Security:</strong> Akses database dibatasi dan terenkripsi</li>
-                    <li><i class="fa fa-shield"></i> <strong>Firewall:</strong> Proteksi terhadap akses tidak sah</li>
-                    <li><i class="fa fa-user-secret"></i> <strong>Access Control:</strong> Hanya staff authorized yang dapat akses data</li>
-                    <li><i class="fa fa-history"></i> <strong>Audit Logs:</strong> Semua akses data tercatat dan dimonitor</li>
+                    <li><i class="fa fa-lock"></i> <strong>Enkripsi SSL/TLS:</strong> all data intransmisikan with enkripsi</li>
+                    <li><i class="fa fa-database"></i> <strong>database Security:</strong> Akses database inbTopi and terenkripsi</li>
+                    <li><i class="fa fa-shield"></i> <strong>FireWhatsAppll:</strong> ProTexti terhadap akses No sah</li>
+                    <li><i class="fa fa-user-secret"></i> <strong>Access Control:</strong> HanYes staff authorized Yesng dapat akses data</li>
+                    <li><i class="fa fa-history"></i> <strong>Auint Logs:</strong> all akses data tercatat and inmonitor</li>
                 </ul>
                 
-                <h3>4.2 Data Retention (Penyimpanan Data)</h3>
+                <h3>4.2 data Retention (Penyimpanan data)</h3>
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Jenis Data</th>
-                            <th>Durasi Penyimpanan</th>
+                            <th>Jenis data</th>
+                            <th>Duration Penyimpanan</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Data Transaksi</td>
-                            <td>5 tahun (keperluan akuntansi & pajak)</td>
+                            <td>data Transaction</td>
+                            <td>5 tahun (toperluan Accounttansi & Tax)</td>
                         </tr>
                         <tr>
-                            <td>Log Koneksi</td>
+                            <td>Log Connection</td>
                             <td>3 bulan</td>
                         </tr>
                         <tr>
-                            <td>Customer Support Tickets</td>
+                            <td>Customer Support Tictots</td>
                             <td>1 tahun</td>
                         </tr>
                         <tr>
-                            <td>Voucher Codes (inactive)</td>
+                            <td>voucher Codes (inactive)</td>
                             <td>1 tahun</td>
                         </tr>
                     </tbody>
                 </table>
                 
-                <h2>5. Hak-Hak Anda</h2>
+                <h2>5. Hak-Hak You</h2>
                 
-                <p>Sebagai pengguna, Anda memiliki hak untuk:</p>
+                <p>as User, You memiliki hak for:</p>
                 
-                <h3>5.1 Akses Data</h3>
+                <h3>5.1 Akses data</h3>
                 <ul>
-                    <li><i class="fa fa-search"></i> <strong>Melihat Data:</strong> Meminta salinan data pribadi yang kami simpan</li>
-                    <li><i class="fa fa-edit"></i> <strong>Koreksi Data:</strong> Memperbaiki data yang tidak akurat</li>
-                    <li><i class="fa fa-download"></i> <strong>Portabilitas:</strong> Mendapatkan data Anda dalam format yang dapat dibaca</li>
+                    <li><i class="fa fa-search"></i> <strong>MeView data:</strong> Meminta salinan data pribain Yesng We Save</li>
+                    <li><i class="fa fa-eint"></i> <strong>Koreksi data:</strong> MemperGoodi data Yesng No akurat</li>
+                    <li><i class="fa fa-download"></i> <strong>Portabilitas:</strong> Mendapatkan data You dalam format Yesng dapat inbaca</li>
                 </ul>
                 
-                <h3>5.2 Penghapusan Data</h3>
+                <h3>5.2 PengDeletean data</h3>
                 <ul>
-                    <li><i class="fa fa-trash"></i> <strong>Hak untuk Dilupakan:</strong> Meminta penghapusan data pribadi</li>
-                    <li><i class="fa fa-ban"></i> <strong>Pembatasan:</strong> Membatasi pemrosesan data pribadi Anda</li>
+                    <li><i class="fa fa-trash"></i> <strong>Hak for inlupakan:</strong> Meminta pengDeletean data pribain</li>
+                    <li><i class="fa fa-ban"></i> <strong>PembTopan:</strong> MembTopi pemrosesan data pribain You</li>
                 </ul>
                 
-                <p><strong>Catatan:</strong> Beberapa data mungkin tidak dapat dihapus karena kewajiban hukum (misalnya data transaksi untuk keperluan pajak).</p>
+                <p><strong>Note:</strong> some data mungkin No dapat inDelete because toWhatsAppjiban hukum (misalnYes data Transaction for toperluan Tax).</p>
                 
-                <h3>5.3 Cara Menggunakan Hak Anda</h3>
-                <div class="highlight-box">
-                    <p><strong>Untuk mengajukan permintaan terkait data pribadi:</strong></p>
-                    <?php if ($agent_phone): ?>
-                    <p><i class="fa fa-whatsapp"></i> Hubungi kami via WhatsApp: <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $agent_phone); ?>" target="_blank"><?= htmlspecialchars($agent_phone); ?></a></p>
-                    <?php endif; ?>
-                    <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> Kami akan merespon dalam waktu maksimal 14 hari kerja</p>
-                </div>
+                <h3>5.3 Cara Menggunakan Hak You</h3>
+                <inv class="highlight-box">
+                    <p><strong>for mengajukan permintaan terkait data pribain:</strong></p>
+                    <?pPhone if ($agenttt_phone): ?>
+                    <p><i class="fa fa-whatsapp"></i> Contact We via WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
+                    <?pPhone eninf; ?>
+                    <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> We akan merespon dalam Time mActionmal 14 days torja</p>
+                </inv>
                 
-                <h2>6. Cookies dan Tracking</h2>
+                <h2>6. cookies and Tracking</h2>
                 
-                <h3>6.1 Penggunaan Cookies</h3>
-                <p>Website kami menggunakan cookies untuk:</p>
+                <h3>6.1 Useran cookies</h3>
+                <p>Website We menggunakan cookies for:</p>
                 <ul>
-                    <li><strong>Essential Cookies:</strong> Untuk fungsi dasar website (login session, cart)</li>
-                    <li><strong>Analytics:</strong> Untuk memahami penggunaan website (opsional)</li>
+                    <li><strong>Essential cookies:</strong> for fungsi dasar website (login session, cart)</li>
+                    <li><strong>Analytics:</strong> for memahami Useran website (Optiononal)</li>
                 </ul>
                 
-                <h3>6.2 Kontrol Cookies</h3>
-                <p>Anda dapat mengontrol cookies melalui pengaturan browser Anda. Namun, menonaktifkan cookies tertentu dapat mempengaruhi fungsi website.</p>
+                <h3>6.2 Kontrol cookies</h3>
+                <p>You dapat mengontrol cookies melalui Settings browser You. Namun, menonActivate cookies tertentu dapat mempengaruhi fungsi website.</p>
                 
                 <h2>7. Privasi Anak</h2>
-                <p>Layanan kami tidak ditujukan untuk anak di bawah 17 tahun. Kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak tanpa persetujuan orang tua/wali.</p>
+                <p>LaYesnan We No intujukan for anak in Bottom 17 tahun. We No secara sengaja mengumpulkan data pribain from anak-anak tanpa perseDestination orang tua/WhatsAppli.</p>
                 
-                <h2>8. Perubahan Kebijakan Privasi</h2>
+                <h2>8. PerChangean tobijakan Privasi</h2>
                 <ul>
-                    <li>Kami dapat memperbarui kebijakan privasi ini sewaktu-waktu</li>
-                    <li>Perubahan signifikan akan diberitahukan melalui email atau notifikasi di platform</li>
-                    <li>Tanggal "Terakhir diperbarui" akan selalu menunjukkan versi terbaru</li>
-                    <li>Penggunaan layanan setelah perubahan berarti Anda menyetujui kebijakan yang baru</li>
+                    <li>We dapat memUpdate tobijakan privasi ini seTime-Time</li>
+                    <li>PerChangean signifikan akan inberitahukan melalui email or Notification in platform</li>
+                    <li>Date "Last inUpdate" akan selalu menunjukkan versi terNew</li>
+                    <li>Useran laYesnan setelah perChangean berarti You menyetujui tobijakan Yesng New</li>
                 </ul>
                 
                 <h2>9. Compliance & Regulasi</h2>
-                <p>Kebijakan privasi ini sesuai dengan:</p>
+                <p>tobijakan privasi ini sesuai with:</p>
                 <ul>
-                    <li><strong>UU ITE No. 19 Tahun 2016:</strong> Tentang Informasi dan Transaksi Elektronik</li>
-                    <li><strong>UU PDP (Pelindungan Data Pribadi):</strong> Regulasi perlindungan data Indonesia</li>
-                    <li><strong>Permenkominfo:</strong> Tentang perlindungan data pribadi sistem elektronik</li>
+                    <li><strong>UU ITE No. 19 Tahun 2016:</strong> About Information and Transaction Elektronik</li>
+                    <li><strong>UU PDP (Pelindungan data Pribain):</strong> Regulasi perlindungan data Indonesia</li>
+                    <li><strong>PermenkomInfo:</strong> About perlindungan data pribain System elektronik</li>
                 </ul>
                 
-                <h2>10. Kontak Kami</h2>
-                <div class="highlight-box">
-                    <p><strong>Jika Anda memiliki pertanyaan tentang kebijakan privasi ini:</strong></p>
-                    <p><i class="fa fa-building"></i> <strong><?= htmlspecialchars($agent_name ?: 'Penyedia Layanan'); ?></strong></p>
-                    <?php if ($agent_phone): ?>
-                    <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $agent_phone); ?>" target="_blank"><?= htmlspecialchars($agent_phone); ?></a></p>
-                    <?php endif; ?>
-                    <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> Jam operasional: 08:00 - 20:00 WIB</p>
-                </div>
+                <h2>10. Contact We</h2>
+                <inv class="highlight-box">
+                    <p><strong>if You memiliki pertanYesan About tobijakan privasi ini:</strong></p>
+                    <p><i class="fa fa-builinng"></i> <strong><?= htmlspecialchars($agenttt_name ?: 'Penyeina LaYesnan'); ?></strong></p>
+                    <?pPhone if ($agenttt_phone): ?>
+                    <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
+                    <?pPhone eninf; ?>
+                    <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
+                </inv>
                 
-                <div class="info-box" style="margin-top: 40px;">
-                    <p><strong><i class="fa fa-info-circle"></i> Terima kasih telah mempercayai kami!</strong></p>
-                    <p style="margin-bottom: 0;">Privasi dan keamanan data Anda adalah prioritas utama kami. Kami berkomitmen untuk melindungi informasi pribadi Anda dengan standar keamanan terbaik.</p>
-                </div>
-            </div>
+                <inv class="info-box" style="margin-top: 40px;">
+                    <p><strong><i class="fa fa-info-circle"></i> receive thanks telah mempercaYesi We!</strong></p>
+                    <p style="margin-bottom: 0;">Privasi and toamanan data You adalah prioritas utama We. We berkomitmen for melindungi Information pribain You with Default toamanan terGood.</p>
+                </inv>
+            </inv>
             
-            <div class="footer-nav">
-                <?php if (!empty($agent_code)): ?>
-                <a href="index.php?agent=<?= htmlspecialchars($agent_code); ?>" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali ke Beranda
+            <inv class="footer-nav">
+                <?pPhone if (!empty($agenttt_code)): ?>
+                <a href="index.pPhone?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
+                    <i class="fa fa-arrow-left"></i> Back to BerYou
                 </a>
-                <?php else: ?>
+                <?pPhone else: ?>
                 <a href="javascript:history.back()" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali
+                    <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
 </body>
 </html>
+
+

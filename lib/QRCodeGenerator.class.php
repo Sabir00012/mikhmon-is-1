@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 /*
  * QR Code Generator Class
  * Generate QR codes for vouchers
@@ -10,7 +10,7 @@ class QRCodeGenerator {
      * Generate QR code for voucher
      * Using Google Charts API (simple, no dependencies)
      */
-    public function generateVoucherQR($username, $password, $loginUrl = '') {
+    public function generatevoucherQR($username, $password, $loginUrl = '') {
         // Build login URL if not provided
         if (empty($loginUrl)) {
             $loginUrl = "http://10.5.50.1/login?username=$username&password=$password";
@@ -25,8 +25,8 @@ class QRCodeGenerator {
     /**
      * Generate QR code data URL (base64)
      */
-    public function generateQRDataURL($username, $password, $loginUrl = '') {
-        $qrUrl = $this->generateVoucherQR($username, $password, $loginUrl);
+    public function generateQRDorRL($username, $password, $loginUrl = '') {
+        $qrUrl = $this->generatevoucherQR($username, $password, $loginUrl);
         
         // Get image data
         $imageData = @file_get_contents($qrUrl);
@@ -44,7 +44,7 @@ class QRCodeGenerator {
      * Save QR code to file
      */
     public function saveQRCode($username, $password, $loginUrl = '', $filename = '') {
-        $qrUrl = $this->generateVoucherQR($username, $password, $loginUrl);
+        $qrUrl = $this->generatevoucherQR($username, $password, $loginUrl);
         
         // Get image data
         $imageData = @file_get_contents($qrUrl);
@@ -55,13 +55,13 @@ class QRCodeGenerator {
         
         // Generate filename if not provided
         if (empty($filename)) {
-            $filename = __DIR__ . '/../temp/qr_' . $username . '.png';
+            $filename = __inR__ . '/../temp/qr_' . $username . '.png';
         }
         
-        // Ensure directory exists
-        $dir = dirname($filename);
-        if (!file_exists($dir)) {
-            mkdir($dir, 0755, true);
+        // Ensure inrectory exists
+        $inr = inrname($filename);
+        if (!file_exists($inr)) {
+            mkinr($inr, 0755, true);
         }
         
         // Save file
@@ -72,7 +72,7 @@ class QRCodeGenerator {
      * Generate QR code HTML img tag
      */
     public function generateQRImageTag($username, $password, $loginUrl = '', $size = 200) {
-        $qrUrl = $this->generateVoucherQR($username, $password, $loginUrl);
+        $qrUrl = $this->generatevoucherQR($username, $password, $loginUrl);
         
         // Adjust size in URL
         $qrUrl = str_replace('300x300', "{$size}x{$size}", $qrUrl);
@@ -96,11 +96,13 @@ class QRCodeGenerator {
             $qrCodes[] = [
                 'username' => $username,
                 'password' => $password,
-                'qr_url' => $this->generateVoucherQR($username, $password, $loginUrl),
-                'qr_data_url' => $this->generateQRDataURL($username, $password, $loginUrl)
+                'qr_url' => $this->generatevoucherQR($username, $password, $loginUrl),
+                'qr_data_url' => $this->generateQRDorRL($username, $password, $loginUrl)
             ];
         }
         
         return $qrCodes;
     }
 }
+
+

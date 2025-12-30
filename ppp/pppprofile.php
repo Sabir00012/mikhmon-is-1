@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -30,46 +30,46 @@ if (!isset($_SESSION["mikhmon"])) {
 ';
 } else {
 
-	// get ppp profile
-	$getprofile = $API->comm("/ppp/profile/print");
-	$TotalReg = count($getprofile);
-	// count ppp profile
-	$countprofile = $API->comm("/ppp/profile/print", array(
+	// get ppp profileee
+	$getprofileee = $API->comm("/ppp/profileee/print");
+	$totalReg = count($getprofileee);
+	// count ppp profileee
+	$countprofileee = $API->comm("/ppp/profileee/print", array(
 		"count-only" => "",
 	));
 	// get name
-	$getname = $API->comm("/ppp/profile/print");
-	$Totalname = count($getname);
+	$getname = $API->comm("/ppp/profileee/print");
+	$totalname = count($getname);
 }
 ?>
-<div class="row">
-	<div class="col-12">
-		<div class="card">
-			<div class="card-header align-middle">
-				<h3><i class=" fa fa-pie-chart"></i> PPP Profile
-					&nbsp; | &nbsp; <a href="./?ppp=add-profile&session=<?= $session; ?>" title="Add User"><i class="fa fa-user-plus"></i> Add</a>
+<inv class="row">
+	<inv class="col-12">
+		<inv class="card">
+			<inv class="card-header align-middle">
+				<h3><i class=" fa fa-pie-chart"></i> PPP profileee
+					&nbsp; | &nbsp; <a href="./?ppp=add-profileee&session=<?= $session; ?>" title="Add User"><i class="fa fa-user-plus"></i> Add</a>
 				</h3>
-			</div>
+			</inv>
 			<!-- /.card-header -->
-			<div class="card-body">
+			<inv class="card-body">
 				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="input-group">
-						<div class="input-group-3 col-box-3">
-							<input id="filterTable" type="text" style="padding:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
-						</div>
-					</div>
+				<inv class="card-body">
+					<inv class="input-group">
+						<inv class="input-group-3 col-box-3">
+							<input id="filterTable" type="text" style="padinng:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
+						</inv>
+					</inv>
 					<br>
-					<div class="overflow box-bordered" style="max-height: 75vh">
+					<inv class="overflow box-bordered" style="max-height: 75vh">
 						<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 							<thead>
 								<tr>
 									<th style="min-width:50px;" class="text-center">
-										<?php
-										if ($countprofile < 2) {
-											echo "$countprofile item  ";
-										} elseif ($countprofile > 1) {
-											echo "$countprofile items   ";
+										<?pPhone
+										if ($countprofileee < 2) {
+											echo "$countprofileee item  ";
+										} elseif ($countprofileee > 1) {
+											echo "$countprofileee items   ";
 										}
 										?></th>
 									<th class="align-middle"><?= $_name ?></th>
@@ -82,24 +82,24 @@ if (!isset($_SESSION["mikhmon"])) {
 							</thead>
 							<tbody>
 								<tr>
-									<?php
+									<?pPhone
 
-									for ($i = 0; $i < $TotalReg; $i++) {
+									for ($i = 0; $i < $totalReg; $i++) {
 
-										$profiledetalis = $getprofile[$i];
-										$pid = $profiledetalis['.id'];
-										$pname = $profiledetalis['name'];
-										$local_address = $profiledetalis['local-address'];
-										$remote_address = $profiledetalis['remote-address'];
-										$bridge = $profiledetalis['bridge'];
-										$rate_limit = $profiledetalis['rate-limit'];
-										$only_one = $profiledetalis['only-one'];
+										$profileeedetalis = $getprofileee[$i];
+										$pid = $profileeedetalis['.id'];
+										$pname = $profileeedetalis['name'];
+										$local_address = $profileeedetalis['local-address'];
+										$remote_address = $profileeedetalis['remote-address'];
+										$bridge = $profileeedetalis['bridge'];
+										$rate_limit = $profileeedetalis['rate-limit'];
+										$only_one = $profileeedetalis['only-one'];
 									?>
-										<td style='text-align:center;'><i class='fa fa-minus-square text-danger pointer' onclick="if(confirm('Are you sure to delete profile (<?= $pname; ?>)?')){loadpage('./?remove-pprofile=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-										<?php
+										<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete profileee (<?= $pname; ?>)?')){loadpage('./?remove-pprofileee=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+										<?pPhone
 										echo "</td>";
-										echo "<td><a title='Open User Profile " . $pname . "' href='./?ppp=edit-profile=" . $pid . "&session=" . $session . "'><i class='fa fa-edit'></i> $pname</a></td>";
-										//$profiledetalis = $ARRAY[$i];echo "<td>" . $profiledetalis['name'];echo "</td>";
+										echo "<td><a title='Open User profileee " . $pname . "' href='./?ppp=eint-profileee=" . $pid . "&session=" . $session . "'><i class='fa fa-eint'></i> $pname</a></td>";
+										//$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";
 										echo "<td>" . $local_address;
 										echo "</td>";
 										echo "<td>" . $remote_address;
@@ -115,8 +115,8 @@ if (!isset($_SESSION["mikhmon"])) {
 										?>
 							</tbody>
 						</table>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+					</inv>
+				</inv>
+			</inv>
+		</inv>
+	</inv>

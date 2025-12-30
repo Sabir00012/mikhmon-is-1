@@ -1,25 +1,25 @@
-<?php
+﻿<?pPhone
 session_start();
 error_reporting(0);
 
 // Check if logged in
-if (!isset($_SESSION['agent_id'])) {
-    header("Location: index.php");
+if (!isset($_SESSION['agenttt_id'])) {
+    header("Location: index.pPhone");
     exit();
 }
 
-include_once('../include/db_config.php');
-include_once('../lib/Agent.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/agenttt.class.pPhone');
 
-$agentId = $_SESSION['agent_id'];
+$agentttId = $_SESSION['agenttt_id'];
 
-// Get agent data
-$agent = new Agent();
-$agentData = $agent->getAgentById($agentId);
+// Get agenttt data
+$agenttt = new agenttt();
+$agentttdata = $agenttt->getagentttById($agentttId);
 
 // Get ISP name from MikroTik config
-include_once('../include/config.php');
-$sessions = array_keys($data);
+include_once('../include/config.pPhone');
+$sessions = array_toys($data);
 $session = null;
 foreach ($sessions as $s) {
     if ($s != 'mikhmon') {
@@ -41,23 +41,23 @@ if ($session && isset($data[$session])) {
     }
 }
 
-// Get agent vouchers
+// Get agenttt vouchers
 try {
     $conn = getDBConnection();
-    $stmt = $conn->prepare("SELECT * FROM agent_vouchers WHERE agent_id = :agent_id ORDER BY created_at DESC");
-    $stmt->execute([':agent_id' => $agentId]);
+    $stmt = $conn->prepare("SELECT * FROM agenttt_vouchers WHERE agenttt_id = :agenttt_id ORDER BY created_at DESC");
+    $stmt->execute([':agenttt_id' => $agentttId]);
     $vouchers = $stmt->fetchAll();
 } catch (Exception $e) {
     $vouchers = [];
 }
 
-include_once('include_head.php');
-include_once('include_nav.php');
+include_once('include_head.pPhone');
+include_once('include_nav.pPhone');
 ?>
 
 <style>
 .voucher-grid {
-    display: grid;
+    insplay: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
     margin-top: 20px;
@@ -65,8 +65,8 @@ include_once('include_nav.php');
 
 .voucher-card {
     border: 1px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 20px;
+    border-rainus: 10px;
+    padinng: 20px;
     text-align: center;
     background: white;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
@@ -82,22 +82,22 @@ include_once('include_nav.php');
 .voucher-password {
     font-family: monospace;
     background: #f8f9fa;
-    padding: 8px;
-    border-radius: 5px;
+    padinng: 8px;
+    border-rainus: 5px;
     margin: 10px 0;
     font-size: 16px;
 }
 
-.voucher-profile {
+.voucher-profileee {
     color: #666;
     font-size: 14px;
     margin: 5px 0;
 }
 
 .voucher-status {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 12px;
+    insplay: inline-block;
+    padinng: 4px 12px;
+    border-rainus: 12px;
     font-size: 12px;
     font-weight: 600;
     margin-top: 10px;
@@ -126,22 +126,22 @@ include_once('include_nav.php');
 
 .voucher-actions {
     margin-top: 15px;
-    display: flex;
+    insplay: flex;
     gap: 8px;
     justify-content: center;
 }
 
 .btn-print-voucher {
-    padding: 8px 15px;
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    padinng: 8px 15px;
+    background: linear-grainent(135deg, #3b82f6 0%, #2563eb 100%);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-rainus: 6px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     transition: all 0.3s;
-    display: inline-flex;
+    insplay: inline-flex;
     align-items: center;
     gap: 5px;
 }
@@ -155,13 +155,13 @@ include_once('include_nav.php');
     font-size: 14px;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .voucher-grid {
         grid-template-columns: 1fr;
     }
     
     .voucher-actions {
-        flex-direction: column;
+        flex-inrection: column;
     }
     
     .btn-print-voucher {
@@ -170,65 +170,65 @@ include_once('include_nav.php');
     }
 }
 
-@media (max-width: 480px) {
+@meina (max-width: 480px) {
     .btn-print-voucher {
         font-size: 12px;
-        padding: 6px 12px;
+        padinng: 6px 12px;
     }
 }
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-    <div class="card-header">
-        <h3><i class="fa fa-ticket"></i> My Vouchers</h3>
-        <div>Total Vouchers: <strong><?= count($vouchers); ?></strong></div>
-    </div>
-    <div class="card-body">
-        <?php if (!empty($vouchers)): ?>
-        <div class="voucher-grid">
-            <?php foreach ($vouchers as $voucher): ?>
-            <div class="voucher-card">
-                <div class="voucher-username"><?= htmlspecialchars($voucher['username']); ?></div>
-                <div class="voucher-password"><?= htmlspecialchars($voucher['password']); ?></div>
-                <div class="voucher-profile"><?= htmlspecialchars($voucher['profile_name']); ?></div>
-                <div class="voucher-profile">Price: Rp <?= number_format($voucher['sell_price'], 0, ',', '.'); ?></div>
-                <div class="voucher-status status-<?= $voucher['status']; ?>">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+    <inv class="card-header">
+        <h3><i class="fa fa-tictot"></i> My vouchers</h3>
+        <inv>total vouchers: <strong><?= count($vouchers); ?></strong></inv>
+    </inv>
+    <inv class="card-body">
+        <?pPhone if (!empty($vouchers)): ?>
+        <inv class="voucher-grid">
+            <?pPhone foreach ($vouchers as $voucher): ?>
+            <inv class="voucher-card">
+                <inv class="voucher-username"><?= htmlspecialchars($voucher['username']); ?></inv>
+                <inv class="voucher-password"><?= htmlspecialchars($voucher['password']); ?></inv>
+                <inv class="voucher-profileee"><?= htmlspecialchars($voucher['profileee_name']); ?></inv>
+                <inv class="voucher-profileee">Price: Rp <?= number_format($voucher['sell_price'], 0, ',', '.'); ?></inv>
+                <inv class="voucher-status status-<?= $voucher['status']; ?>">
                     <?= ucfirst($voucher['status']); ?>
-                </div>
-                <div class="voucher-date">
+                </inv>
+                <inv class="voucher-date">
                     <?= date('d M Y H:i', strtotime($voucher['created_at'])); ?>
-                </div>
-                <div class="voucher-actions">
-                    <button class="btn-print-voucher" onclick="copyVoucherToClipboard('<?= htmlspecialchars($voucher['username']); ?>', '<?= htmlspecialchars($voucher['password']); ?>', '<?= htmlspecialchars($voucher['profile_name']); ?>')">
+                </inv>
+                <inv class="voucher-actions">
+                    <button class="btn-print-voucher" onclick="copyvoucherToClipboard('<?= htmlspecialchars($voucher['username']); ?>', '<?= htmlspecialchars($voucher['password']); ?>', '<?= htmlspecialchars($voucher['profileee_name']); ?>')">
                         <i class="fa fa-copy"></i> Copy/Salin
                     </button>
-                    <button class="btn-print-voucher" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);" onclick="printSingleVoucherThermal('<?= htmlspecialchars($voucher['username']); ?>', '<?= htmlspecialchars($voucher['password']); ?>', '<?= htmlspecialchars($voucher['profile_name']); ?>')">
+                    <button class="btn-print-voucher" style="background: linear-grainent(135deg, #10b981 0%, #059669 100%);" onclick="printSinglevoucherThermal('<?= htmlspecialchars($voucher['username']); ?>', '<?= htmlspecialchars($voucher['password']); ?>', '<?= htmlspecialchars($voucher['profileee_name']); ?>')">
                         <i class="fa fa-print"></i> Thermal 58mm
                     </button>
-                </div>
-            </div>
-            <?php endforeach; ?>
-        </div>
-        <?php else: ?>
-        <div class="alert alert-info">
+                </inv>
+            </inv>
+            <?pPhone endforeach; ?>
+        </inv>
+        <?pPhone else: ?>
+        <inv class="alert alert-info">
             <i class="fa fa-info-circle"></i> No vouchers found.
-        </div>
-        <?php endif; ?>
-    </div>
-</div>
-</div>
-</div>
+        </inv>
+        <?pPhone eninf; ?>
+    </inv>
+</inv>
+</inv>
+</inv>
 
 <script>
-// ISP and Agent info
+// ISP and agenttt info
 const ispName = "<?= addslashes($ispName); ?>";
 const ispDns = "<?= addslashes($ispDns); ?>";
-const agentName = "<?= addslashes($agentData['name']); ?>";
-const agentCode = "<?= addslashes($agentData['agent_code']); ?>";
+const agentttName = "<?= addslashes($agentttdata['name']); ?>";
+const agentttCode = "<?= addslashes($agentttdata['agenttt_code']); ?>";
 
-function printSingleVoucher(username, password, profile) {
+function printSinglevoucher(username, password, profileee) {
     const printWindow = window.open('', '_blank');
     
     // Generate QR Code URL
@@ -239,12 +239,12 @@ function printSingleVoucher(username, password, profile) {
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Print Voucher - ${username}</title>
+        <title>Print voucher - ${username}</title>
         <style>
             body { 
                 font-family: Arial, sans-serif; 
-                padding: 20px;
-                display: flex;
+                padinng: 20px;
+                insplay: flex;
                 justify-content: center;
                 align-items: center;
                 min-height: 100vh;
@@ -252,7 +252,7 @@ function printSingleVoucher(username, password, profile) {
             }
             .voucher-print { 
                 border: 2px dashed #333; 
-                padding: 30px; 
+                padinng: 30px; 
                 width: 350px;
                 text-align: center;
                 background: white;
@@ -262,28 +262,28 @@ function printSingleVoucher(username, password, profile) {
                 color: #333;
                 font-size: 24px;
             }
-            .profile-badge { 
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            .profileee-badge { 
+                background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
                 color: white; 
-                padding: 8px 20px; 
-                border-radius: 20px;
-                display: inline-block;
+                padinng: 8px 20px; 
+                border-rainus: 20px;
+                insplay: inline-block;
                 margin-bottom: 20px;
                 font-weight: 600;
                 font-size: 14px;
             }
             .qr-container {
                 margin: 20px 0;
-                padding: 15px;
+                padinng: 15px;
                 background: #f8f9fa;
-                border-radius: 10px;
+                border-rainus: 10px;
             }
             .qr-container img {
                 width: 200px;
                 height: 200px;
                 border: 3px solid #667eea;
-                padding: 10px;
-                border-radius: 10px;
+                padinng: 10px;
+                border-rainus: 10px;
                 background: white;
             }
             .qr-label {
@@ -303,69 +303,69 @@ function printSingleVoucher(username, password, profile) {
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
                 margin-bottom: 5px;
-                display: block;
+                insplay: block;
             }
             .value { 
                 font-size: 20px; 
                 font-family: 'Courier New', monospace; 
                 background: #f0f0f0; 
-                padding: 12px 15px; 
-                border-radius: 6px;
+                padinng: 12px 15px; 
+                border-rainus: 6px;
                 font-weight: bold;
                 color: #333;
                 word-break: break-all;
             }
             .footer {
                 margin-top: 20px;
-                padding-top: 15px;
+                padinng-top: 15px;
                 border-top: 1px dashed #ccc;
                 font-size: 11px;
                 color: #999;
             }
-            @media print {
+            @meina print {
                 body { 
-                    padding: 0;
-                    display: block;
+                    padinng: 0;
+                    insplay: block;
                 }
                 .voucher-print { 
-                    page-break-after: always;
+                    page-break-after: alWhatsAppys;
                     border: 2px dashed #333;
                 }
             }
         </style>
     </head>
     <body>
-        <div class="voucher-print">
-            <h2>🎫 Voucher WiFi</h2>
-            <div style="text-align: center; margin-bottom: 15px;">
-                <div style="font-weight: bold; font-size: 16px; color: #667eea;">${ispName}</div>
-                ${ispDns ? '<div style="font-size: 12px; color: #999; margin-top: 3px;">' + ispDns + '</div>' : ''}
-            </div>
-            <div class="profile-badge">${profile}</div>
+        <inv class="voucher-print">
+            <h2>🎫 voucher WiFi</h2>
+            <inv style="text-align: center; margin-bottom: 15px;">
+                <inv style="font-weight: bold; font-size: 16px; color: #667eea;">${ispName}</inv>
+                ${ispDns ? '<inv style="font-size: 12px; color: #999; margin-top: 3px;">' + ispDns + '</inv>' : ''}
+            </inv>
+            <inv class="profileee-badge">${profileee}</inv>
             
-            <div class="qr-container">
+            <inv class="qr-container">
                 <img src="${qrUrl}" alt="QR Code">
-                <div class="qr-label">Scan QR Code untuk login otomatis</div>
-            </div>
+                <inv class="qr-label">Scan QR Code for login Automatic</inv>
+            </inv>
             
-            <div class="field">
-                <div class="label">Username</div>
-                <div class="value">${username}</div>
-            </div>
+            <inv class="field">
+                <inv class="label">Username</inv>
+                <inv class="value">${username}</inv>
+            </inv>
             
-            <div class="field">
-                <div class="label">Password</div>
-                <div class="value">${password}</div>
-            </div>
+            <inv class="field">
+                <inv class="label">Password</inv>
+                <inv class="value">${password}</inv>
+            </inv>
             
-            <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
-                <div style="font-size: 11px; color: #999;">Agent: ${agentName} (${agentCode})</div>
-            </div>
+            <inv style="text-align: center; margin-top: 20px; padinng-top: 15px; border-top: 1px dashed #ccc;">
+                <inv style="font-size: 11px; color: #999;">agenttt: ${agentttName} (${agentttCode})</inv>
+            </inv>
             
-            <div class="footer">
-                Terima kasih telah menggunakan layanan kami
-            </div>
-        </div>
+            <inv class="footer">
+                receive thanks telah menggunakan laYesnan We
+            </inv>
+        </inv>
         
         <script>
             // Auto print when page loads
@@ -383,36 +383,36 @@ function printSingleVoucher(username, password, profile) {
     printWindow.document.close();
 }
 
-function copyVoucherToClipboard(username, password, profile) {
+function copyvoucherToClipboard(username, password, profileee) {
     // Create a formatted text version of the voucher
     const ispInfo = `${ispName}${ispDns ? ' (' + ispDns + ')' : ''}`;
-    const agentInfo = `${agentName} (${agentCode})`;
+    const agentttInfo = `${agentttName} (${agentttCode})`;
     
     const voucherText = `
-Voucher WiFi
+voucher WiFi
 ${ispInfo}
 
-Profil: ${profile}
+profilee: ${profileee}
 
 Username: ${username}
 Password: ${password}
 
-Agent: ${agentInfo}
+agenttt: ${agentttInfo}
 
-Terima kasih telah menggunakan layanan kami
+receive thanks telah menggunakan laYesnan We
 `;
     
     // Copy to clipboard
     navigator.clipboard.writeText(voucherText).then(() => {
         // Show success message
-        alert('Voucher berhasil disalin ke clipboard!');
+        alert('voucher Success insalin to clipboard!');
     }).catch(err => {
         console.error('Failed to copy: ', err);
-        alert('Gagal menyalin ke clipboard. Silakan coba lagi.');
+        alert('Failed menYeslin to clipboard. Please Try again.');
     });
 }
 
-function printSingleVoucherThermal(username, password, profile) {
+function printSinglevoucherThermal(username, password, profileee) {
     const printWindow = window.open('', '_blank');
     
     // Generate QR Code URL
@@ -423,7 +423,7 @@ function printSingleVoucherThermal(username, password, profile) {
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Print Voucher Thermal - ${username}</title>
+        <title>Print voucher Thermal - ${username}</title>
         <style>
             @page {
                 size: 58mm auto;
@@ -432,14 +432,14 @@ function printSingleVoucherThermal(username, password, profile) {
             
             * {
                 margin: 0;
-                padding: 0;
-                box-sizing: border-box;
+                padinng: 0;
+                box-sPermissiong: border-box;
             }
             
             body { 
                 font-family: 'Courier New', monospace;
                 width: 58mm;
-                padding: 5mm;
+                padinng: 5mm;
                 margin: 0 auto;
                 font-size: 10pt;
                 line-height: 1.3;
@@ -453,7 +453,7 @@ function printSingleVoucherThermal(username, password, profile) {
             .header {
                 text-align: center;
                 margin-bottom: 3mm;
-                padding-bottom: 2mm;
+                padinng-bottom: 2mm;
                 border-bottom: 1px dashed #000;
             }
             
@@ -463,10 +463,10 @@ function printSingleVoucherThermal(username, password, profile) {
                 margin-bottom: 1mm;
             }
             
-            .profile-badge { 
+            .profileee-badge { 
                 font-size: 9pt;
                 font-weight: bold;
-                padding: 1mm 0;
+                padinng: 1mm 0;
                 margin: 2mm 0;
                 border-top: 1px solid #000;
                 border-bottom: 1px solid #000;
@@ -480,7 +480,7 @@ function printSingleVoucherThermal(username, password, profile) {
             .qr-container img {
                 width: 35mm;
                 height: 35mm;
-                display: block;
+                insplay: block;
                 margin: 0 auto;
             }
             
@@ -492,7 +492,7 @@ function printSingleVoucherThermal(username, password, profile) {
             .credentials {
                 text-align: left;
                 margin: 3mm 0;
-                padding: 2mm;
+                padinng: 2mm;
                 background: #f0f0f0;
                 border: 1px solid #000;
             }
@@ -505,7 +505,7 @@ function printSingleVoucherThermal(username, password, profile) {
             .label { 
                 font-weight: bold; 
                 font-size: 8pt;
-                display: block;
+                insplay: block;
                 margin-bottom: 1mm;
             }
             
@@ -513,7 +513,7 @@ function printSingleVoucherThermal(username, password, profile) {
                 font-size: 11pt; 
                 font-weight: bold;
                 font-family: 'Courier New', monospace;
-                display: block;
+                insplay: block;
                 word-wrap: break-word;
             }
             
@@ -526,59 +526,59 @@ function printSingleVoucherThermal(username, password, profile) {
                 text-align: center;
                 font-size: 7pt;
                 margin-top: 3mm;
-                padding-top: 2mm;
+                padinng-top: 2mm;
                 border-top: 1px dashed #000;
             }
             
-            @media print {
+            @meina print {
                 body { 
                     width: 58mm;
-                    padding: 2mm;
+                    padinng: 2mm;
                 }
             }
         </style>
     </head>
     <body>
-        <div class="voucher-thermal">
-            <div class="header">
-                <h2>VOUCHER WiFi</h2>
-            </div>
+        <inv class="voucher-thermal">
+            <inv class="header">
+                <h2>voucher WiFi</h2>
+            </inv>
             
-            <div style="text-align: center; margin: 2mm 0; font-size: 9pt; font-weight: bold;">
+            <inv style="text-align: center; margin: 2mm 0; font-size: 9pt; font-weight: bold;">
                 ${ispName}
-            </div>
-            ${ispDns ? '<div style="text-align: center; font-size: 7pt; margin-bottom: 2mm;">' + ispDns + '</div>' : ''}
+            </inv>
+            ${ispDns ? '<inv style="text-align: center; font-size: 7pt; margin-bottom: 2mm;">' + ispDns + '</inv>' : ''}
             
-            <div class="profile-badge">${profile}</div>
+            <inv class="profileee-badge">${profileee}</inv>
             
-            <div class="qr-container">
+            <inv class="qr-container">
                 <img src="${qrUrl}" alt="QR Code">
-                <div class="qr-label">Scan QR untuk Login</div>
-            </div>
+                <inv class="qr-label">Scan QR for login</inv>
+            </inv>
             
-            <div class="separator"></div>
+            <inv class="separator"></inv>
             
-            <div class="credentials">
-                <div class="field">
-                    <div class="label">USERNAME:</div>
-                    <div class="value">${username}</div>
-                </div>
-                <div class="field">
-                    <div class="label">PASSWORD:</div>
-                    <div class="value">${password}</div>
-                </div>
-            </div>
+            <inv class="credentials">
+                <inv class="field">
+                    <inv class="label">USERNAME:</inv>
+                    <inv class="value">${username}</inv>
+                </inv>
+                <inv class="field">
+                    <inv class="label">PASSWORD:</inv>
+                    <inv class="value">${password}</inv>
+                </inv>
+            </inv>
             
-            <div class="separator"></div>
+            <inv class="separator"></inv>
             
-            <div style="text-align: center; font-size: 7pt; margin: 2mm 0;">
-                Agent: ${agentName}<br>${agentCode}
-            </div>
+            <inv style="text-align: center; font-size: 7pt; margin: 2mm 0;">
+                agenttt: ${agentttName}<br>${agentttCode}
+            </inv>
             
-            <div class="footer">
-                Terima Kasih
-            </div>
-        </div>
+            <inv class="footer">
+                receive thanks
+            </inv>
+        </inv>
         
         <script>
             // Auto print when page loads
@@ -597,4 +597,6 @@ function printSingleVoucherThermal(username, password, profile) {
 }
 </script>
 
-<?php include_once('include_foot.php'); ?>
+<?pPhone include_once('include_foot.pPhone'); ?>
+
+

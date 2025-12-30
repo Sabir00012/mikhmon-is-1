@@ -1,36 +1,36 @@
-<?php
+﻿<?pPhone
 /*
- * FAQ (Frequently Asked Questions)
+ * FAQ (Frequently Astod Questions)
  * Public page
  */
 
-// Get agent code from URL
-$agent_code = $_GET['agent'] ?? $_GET['a'] ?? '';
+// Get agenttt code from URL
+$agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-include_once('../include/db_config.php');
+include_once('../include/db_config.pPhone');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
-$site_name = 'WiFi Voucher';
-$agent_name = '';
-$agent_phone = '';
+$site_name = 'WiFi voucher';
+$agenttt_name = '';
+$agenttt_phone = '';
 
-if (!empty($agent_code)) {
+if (!empty($agenttt_code)) {
     try {
         $conn = getDBConnection();
-        $stmt = $conn->prepare("SELECT agent_name, phone FROM agents WHERE agent_code = :code AND status = 'active'");
-        $stmt->execute([':code' => $agent_code]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt = $conn->prepare("SELECT agenttt_name, phone FROM agenttts WHERE agenttt_code = :code AND status = 'active'");
+        $stmt->execute([':code' => $agenttt_code]);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            $site_name = $agent['agent_name'];
-            $agent_name = $agent['agent_name'];
-            $agent_phone = $agent['phone'] ?? '';
+        if ($agenttt) {
+            $site_name = $agenttt['agenttt_name'];
+            $agenttt_name = $agenttt['agenttt_name'];
+            $agenttt_phone = $agenttt['phone'] ?? '';
         }
     } catch (Exception $e) {
         // Use default
@@ -61,19 +61,19 @@ if (!empty($agent_code)) {
         
         .wrapper {
             min-height: 100vh;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
-            border-radius: 3px;
+            border-rainus: 3px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
         }
         
         .header {
-            padding: 30px;
+            padinng: 30px;
             border-bottom: 3px solid #f39c12;
             text-align: center;
         }
@@ -91,7 +91,7 @@ if (!empty($agent_code)) {
         }
         
         .content {
-            padding: 40px;
+            padinng: 40px;
         }
         
         .faq-category {
@@ -103,10 +103,10 @@ if (!empty($agent_code)) {
             font-size: 1.5rem;
             font-weight: 600;
             margin: 0 0 20px 0;
-            padding: 15px;
+            padinng: 15px;
             background: #fffbf0;
             border-left: 4px solid #f39c12;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .category-title i {
@@ -116,15 +116,15 @@ if (!empty($agent_code)) {
         .faq-item {
             margin-bottom: 15px;
             border: 1px solid #dee2e6;
-            border-radius: 3px;
+            border-rainus: 3px;
             overflow: hidden;
         }
         
         .faq-question {
             background: #f8f9fa;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             cursor: pointer;
-            display: flex;
+            insplay: flex;
             justify-content: space-between;
             align-items: center;
             transition: all 0.3s;
@@ -151,20 +151,20 @@ if (!empty($agent_code)) {
         }
         
         .faq-answer {
-            padding: 20px;
-            display: none;
+            padinng: 20px;
+            insplay: none;
             background: white;
             color: #444;
             line-height: 1.8;
         }
         
         .faq-answer.show {
-            display: block;
+            insplay: block;
         }
         
         .faq-answer ul,
         .faq-answer ol {
-            padding-left: 25px;
+            padinng-left: 25px;
             margin: 10px 0;
         }
         
@@ -179,24 +179,24 @@ if (!empty($agent_code)) {
         .tip-box {
             background: #d1ecf1;
             border-left: 4px solid #0c5460;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             margin: 15px 0;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .tip-box strong {
             color: #0c5460;
         }
         
-        .warning-box {
+        .WhatsApprning-box {
             background: #fff3cd;
             border-left: 4px solid #856404;
-            padding: 15px 20px;
+            padinng: 15px 20px;
             margin: 15px 0;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
-        .warning-box strong {
+        .WhatsApprning-box strong {
             color: #856404;
         }
         
@@ -207,9 +207,9 @@ if (!empty($agent_code)) {
         
         .search-box input {
             width: 100%;
-            padding: 15px 50px 15px 20px;
+            padinng: 15px 50px 15px 20px;
             border: 2px solid #dee2e6;
-            border-radius: 25px;
+            border-rainus: 25px;
             font-size: 1rem;
             transition: all 0.3s;
         }
@@ -230,19 +230,19 @@ if (!empty($agent_code)) {
         }
         
         .footer-nav {
-            padding: 20px 40px;
+            padinng: 20px 40px;
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
             text-align: center;
         }
         
         .btn-back {
-            display: inline-block;
-            padding: 10px 20px;
+            insplay: inline-block;
+            padinng: 10px 20px;
             background: #f39c12;
             color: white;
             text-decoration: none;
-            border-radius: 3px;
+            border-rainus: 3px;
             transition: all 0.3s;
         }
         
@@ -252,10 +252,10 @@ if (!empty($agent_code)) {
         }
         
         .contact-cta {
-            background: linear-gradient(135deg, #f39c12 0%, #e08e0b 100%);
+            background: linear-grainent(135deg, #f39c12 0%, #e08e0b 100%);
             color: white;
-            padding: 30px;
-            border-radius: 8px;
+            padinng: 30px;
+            border-rainus: 8px;
             text-align: center;
             margin-top: 40px;
         }
@@ -271,12 +271,12 @@ if (!empty($agent_code)) {
         }
         
         .contact-cta a {
-            display: inline-block;
-            padding: 12px 30px;
+            insplay: inline-block;
+            padinng: 12px 30px;
             background: white;
             color: #f39c12;
             text-decoration: none;
-            border-radius: 25px;
+            border-rainus: 25px;
             font-weight: 600;
             transition: all 0.3s;
         }
@@ -286,9 +286,9 @@ if (!empty($agent_code)) {
             box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .header {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .header h1 {
@@ -296,7 +296,7 @@ if (!empty($agent_code)) {
             }
             
             .content {
-                padding: 20px;
+                padinng: 20px;
             }
             
             .category-title {
@@ -304,403 +304,403 @@ if (!empty($agent_code)) {
             }
             
             .footer-nav {
-                padding: 15px 20px;
+                padinng: 15px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="container">
-            <div class="header">
-                <h1><i class="fa fa-question-circle"></i> Frequently Asked Questions</h1>
-                <p class="subtitle">Pertanyaan yang Sering Diajukan</p>
-            </div>
+    <inv class="wrapper">
+        <inv class="container">
+            <inv class="header">
+                <h1><i class="fa fa-question-circle"></i> Frequently Astod Questions</h1>
+                <p class="subtitle">PertanYesan Yesng Sering inajukan</p>
+            </inv>
             
-            <div class="content">
-                <div class="search-box">
-                    <input type="text" id="faqSearch" placeholder="Cari pertanyaan... (contoh: cara membeli, pembayaran, refund)">
+            <inv class="content">
+                <inv class="search-box">
+                    <input type="text" id="faqSearch" placeholder="Search pertanYesan... (contoh: cara membeli, Payment, refund)">
                     <i class="fa fa-search search-icon"></i>
-                </div>
+                </inv>
                 
-                <!-- CATEGORY 1: PEMBELIAN & PEMBAYARAN -->
-                <div class="faq-category">
+                <!-- CATEGORY 1: BuyerAN & Payment -->
+                <inv class="faq-category">
                     <h2 class="category-title">
-                        <i class="fa fa-shopping-cart"></i> Pembelian & Pembayaran
+                        <i class="fa fa-shopping-cart"></i> Buyeran & Payment
                     </h2>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Bagaimana cara membeli voucher WiFi?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>How cara membeli voucher WiFi?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Membeli voucher sangat mudah! Ikuti langkah berikut:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>Membeli voucher sangat Easy! Ikuti lNumberh berikut:</p>
                             <ol>
-                                <li><strong>Buka halaman pembelian</strong> melalui link yang diberikan</li>
-                                <li><strong>Pilih paket</strong> voucher sesuai kebutuhan Anda</li>
-                                <li><strong>Isi data:</strong> Nama lengkap dan nomor WhatsApp</li>
-                                <li><strong>Pilih metode pembayaran</strong> (QRIS, VA, E-Wallet, dll)</li>
-                                <li><strong>Selesaikan pembayaran</strong></li>
-                                <li><strong>Voucher otomatis dikirim</strong> ke WhatsApp Anda dalam 5 menit</li>
+                                <li><strong>Open haOldn Buyeran</strong> melalui link Yesng inberikan</li>
+                                <li><strong>Select Package</strong> voucher sesuai tobutuhan You</li>
+                                <li><strong>Isi data:</strong> Full Name and Number WhatsApp</li>
+                                <li><strong>Select metode Payment</strong> (QRIS, VA, E-WhatsAppllet, dll)</li>
+                                <li><strong>Donekan Payment</strong></li>
+                                <li><strong>voucher Automatic inSend</strong> to WhatsApp You dalam 5 Minute</li>
                             </ol>
-                            <div class="tip-box">
-                                <strong><i class="fa fa-lightbulb-o"></i> Tips:</strong> Pastikan nomor WhatsApp yang Anda masukkan aktif dan bisa menerima pesan!
-                            </div>
-                        </div>
-                    </div>
+                            <inv class="tip-box">
+                                <strong><i class="fa fa-lightbulb-o"></i> Tips:</strong> Pastikan Number WhatsApp Yesng You Enter Active and bisa Receiving Message!
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Metode pembayaran apa saja yang tersedia?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Metode Payment apa saja Yesng terseina?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Kami menyediakan berbagai metode pembayaran untuk kemudahan Anda:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>We menyeinakan berbagai metode Payment for toEasYesn You:</p>
                             <ul>
-                                <li><strong>QRIS:</strong> Scan QR dengan berbagai e-wallet (GoPay, OVO, Dana, dll)</li>
-                                <li><strong>Virtual Account:</strong> BCA, BNI, BRI, Mandiri, Permata, dll</li>
-                                <li><strong>E-Wallet:</strong> GoPay, OVO, Dana, ShopeePay, LinkAja</li>
+                                <li><strong>QRIS:</strong> Scan QR with berbagai e-WhatsAppllet (GoPay, OVO, You, dll)</li>
+                                <li><strong>Virtual Account:</strong> BCA, BNI, BRI, Maninri, Permata, dll</li>
+                                <li><strong>E-WhatsAppllet:</strong> GoPay, OVO, You, ShopeePay, LinkAja</li>
                                 <li><strong>Retail:</strong> Alfamart, Indomaret</li>
-                                <li><strong>Kartu Kredit/Debit:</strong> Visa, Mastercard (jika tersedia)</li>
+                                <li><strong>Kartu Kreint/debit:</strong> Visa, Mastercard (if terseina)</li>
                             </ul>
-                            <p><em>Setiap metode pembayaran mungkin dikenakan biaya admin yang berbeda.</em></p>
-                        </div>
-                    </div>
+                            <p><em>Setiap metode Payment mungkin intonakan Fee admin Yesng berbeda.</em></p>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Berapa lama voucher dikirim setelah pembayaran?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>How many Old voucher inSend setelah Payment?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Voucher dikirim <strong>otomatis</strong> ke WhatsApp Anda:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>voucher inSend <strong>Automatic</strong> to WhatsApp You:</p>
                             <ul>
-                                <li><i class="fa fa-check text-success"></i> <strong>QRIS & E-Wallet:</strong> 1-5 menit setelah pembayaran</li>
-                                <li><i class="fa fa-check text-success"></i> <strong>Virtual Account:</strong> 5-15 menit setelah transfer</li>
-                                <li><i class="fa fa-check text-success"></i> <strong>Retail (Alfamart/Indomaret):</strong> 5-30 menit setelah konfirmasi</li>
+                                <li><i class="fa fa-check text-success"></i> <strong>QRIS & E-WhatsAppllet:</strong> 1-5 Minute setelah Payment</li>
+                                <li><i class="fa fa-check text-success"></i> <strong>Virtual Account:</strong> 5-15 Minute setelah transfer</li>
+                                <li><i class="fa fa-check text-success"></i> <strong>Retail (Alfamart/Indomaret):</strong> 5-30 Minute setelah Confirm</li>
                             </ul>
-                            <div class="warning-box">
-                                <strong><i class="fa fa-exclamation-triangle"></i> Catatan:</strong> Jika voucher belum diterima dalam 1 jam, segera hubungi customer service kami dengan menyertakan bukti pembayaran.
-                            </div>
-                        </div>
-                    </div>
+                            <inv class="WhatsApprning-box">
+                                <strong><i class="fa fa-excOldtion-triangle"></i> Note:</strong> if voucher Not yet inreceive dalam 1 Hour, Soon Contact customer service We with menyertakan bukti Payment.
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Apakah ada biaya admin?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Do ada Fee admin?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Ya, biaya admin berbeda untuk setiap metode pembayaran:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>Yes, Fee admin berbeda for setiap metode Payment:</p>
                             <ul>
-                                <li><strong>QRIS:</strong> Biasanya 0.7% dari total transaksi</li>
+                                <li><strong>QRIS:</strong> BiasanYes 0.7% from total Transaction</li>
                                 <li><strong>Virtual Account:</strong> Rp 2.500 - Rp 4.000</li>
-                                <li><strong>E-Wallet:</strong> Gratis hingga 1.5%</li>
+                                <li><strong>E-WhatsAppllet:</strong> Free hingga 1.5%</li>
                                 <li><strong>Retail:</strong> Rp 2.500 - Rp 3.000</li>
                             </ul>
-                            <p><em>Biaya admin sudah ditampilkan di halaman pembayaran sebelum Anda konfirmasi.</em></p>
-                        </div>
-                    </div>
-                </div>
+                            <p><em>Fee admin Already inShow in haOldn Payment seNot yet You Confirm.</em></p>
+                        </inv>
+                    </inv>
+                </inv>
                 
-                <!-- CATEGORY 2: PENGGUNAAN VOUCHER -->
-                <div class="faq-category">
+                <!-- CATEGORY 2: UserAN voucher -->
+                <inv class="faq-category">
                     <h2 class="category-title">
-                        <i class="fa fa-wifi"></i> Penggunaan Voucher
+                        <i class="fa fa-wifi"></i> Useran voucher
                     </h2>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Bagaimana cara menggunakan voucher yang sudah dibeli?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>How cara menggunakan voucher Yesng Already inbeli?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
+                        </inv>
+                        <inv class="faq-answer">
                             <p>Cara menggunakan voucher WiFi:</p>
                             <ol>
-                                <li><strong>Hubungkan</strong> perangkat Anda ke jaringan WiFi</li>
-                                <li><strong>Buka browser</strong> (Chrome, Firefox, Safari, dll)</li>
-                                <li>Halaman login akan <strong>muncul otomatis</strong></li>
-                                <li><strong>Masukkan Username dan Password</strong> dari voucher</li>
-                                <li>Klik <strong>Login</strong></li>
-                                <li>Anda sudah terhubung ke internet! 🎉</li>
+                                <li><strong>Connect</strong> perNumbert You to Network WiFi</li>
+                                <li><strong>Open browser</strong> (Chrome, Firefox, Safari, dll)</li>
+                                <li>HaOldn login akan <strong>muncul Automatic</strong></li>
+                                <li><strong>Enter Username and Password</strong> from voucher</li>
+                                <li>Klik <strong>login</strong></li>
+                                <li>You Already Connected to internet! 🎉</li>
                             </ol>
-                            <div class="tip-box">
-                                <strong><i class="fa fa-lightbulb-o"></i> Cara Cepat:</strong> Gunakan link login yang dikirim di WhatsApp untuk langsung masuk tanpa input manual!
-                            </div>
-                        </div>
-                    </div>
+                            <inv class="tip-box">
+                                <strong><i class="fa fa-lightbulb-o"></i> Cara Fast:</strong> Gunakan link login Yesng inSend in WhatsApp for Live login tanpa input manual!
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Berapa lama voucher berlaku?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>How many Old voucher berlaku?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Masa berlaku voucher tergantung paket yang Anda beli:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>Valid period voucher tergantung Package Yesng You beli:</p>
                             <ul>
-                                <li><strong>Paket Jam:</strong> 1 - 12 jam (dihitung dari login pertama)</li>
-                                <li><strong>Paket Harian:</strong> 1 - 7 hari (24 jam x jumlah hari)</li>
-                                <li><strong>Paket Bulanan:</strong> 30 hari</li>
+                                <li><strong>Package Hour:</strong> 1 - 12 Hour (inhitung from login pertama)</li>
+                                <li><strong>Package daysan:</strong> 1 - 7 days (24 Hour x Amount days)</li>
+                                <li><strong>Package Bulanan:</strong> 30 days</li>
                             </ul>
-                            <div class="warning-box">
-                                <strong><i class="fa fa-exclamation-triangle"></i> Penting:</strong>
+                            <inv class="WhatsApprning-box">
+                                <strong><i class="fa fa-excOldtion-triangle"></i> importttant:</strong>
                                 <ul style="margin-top: 10px; margin-bottom: 0;">
-                                    <li>Masa aktif mulai sejak <strong>login pertama kali</strong>, bukan dari pembelian</li>
-                                    <li>Voucher yang sudah expired tidak dapat diperpanjang</li>
-                                    <li>Waktu yang tidak terpakai tidak dapat dikembalikan</li>
+                                    <li>Masa Active Start sejak <strong>login pertama kali</strong>, Openn from Buyeran</li>
+                                    <li>voucher Yesng Already expired No dapat inperpanjang</li>
+                                    <li>Time Yesng No Used No dapat inBackkan</li>
                                 </ul>
-                            </div>
-                        </div>
-                    </div>
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Apakah voucher bisa digunakan di beberapa perangkat?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Do voucher bisa ingunakan in some perNumbert?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p><strong>Tidak.</strong> Satu voucher hanya dapat digunakan untuk <strong>satu perangkat</strong> pada <strong>satu waktu</strong>.</p>
-                            <p>Jika Anda login di perangkat lain dengan voucher yang sama, perangkat sebelumnya akan otomatis terputus.</p>
-                            <div class="tip-box">
-                                <strong><i class="fa fa-lightbulb-o"></i> Solusi:</strong> Jika Anda memiliki banyak perangkat, belilah voucher terpisah untuk setiap perangkat atau gunakan fitur hotspot/tethering dari satu perangkat.
-                            </div>
-                        </div>
-                    </div>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p><strong>No.</strong> Satu voucher hanYes dapat ingunakan for <strong>satu perNumbert</strong> at <strong>satu Time</strong>.</p>
+                            <p>if You login in perNumbert Other with voucher Yesng sama, perNumbert sebelumnYes akan Automatic Disconnected.</p>
+                            <inv class="tip-box">
+                                <strong><i class="fa fa-lightbulb-o"></i> Solusi:</strong> if You memiliki many perNumbert, belilah voucher terpisah for setiap perNumbert or gunakan fitur hotspot/tethering from satu perNumbert.
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Kenapa saya tidak bisa login atau koneksi terputus?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>tonapa saYes No bisa login or Connection Disconnected?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Beberapa penyebab umum dan solusinya:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>some penyebab umum and solusinYes:</p>
                             <ol>
                                 <li>
                                     <strong>Username/Password salah:</strong>
                                     <ul>
-                                        <li>Pastikan tidak ada spasi di awal/akhir</li>
-                                        <li>Perhatikan huruf besar/kecil (case-sensitive)</li>
-                                        <li>Copy-paste dari pesan WhatsApp untuk akurasi</li>
+                                        <li>Pastikan does not exist spasi in aWhatsAppl/akhir</li>
+                                        <li>Perhatikan Letter Large/Small (case-sensitive)</li>
+                                        <li>Copy-paste from Message WhatsApp for akurasi</li>
                                     </ul>
                                 </li>
                                 <li>
-                                    <strong>Voucher sudah expired:</strong>
+                                    <strong>voucher Already expired:</strong>
                                     <ul>
-                                        <li>Cek masa berlaku voucher Anda</li>
-                                        <li>Voucher expired tidak dapat digunakan lagi</li>
+                                        <li>Check Valid period voucher You</li>
+                                        <li>voucher expired No dapat ingunakan lagi</li>
                                     </ul>
                                 </li>
                                 <li>
-                                    <strong>Voucher sedang digunakan perangkat lain:</strong>
+                                    <strong>voucher seandg ingunakan perNumbert Other:</strong>
                                     <ul>
-                                        <li>Logout dari perangkat lain terlebih dahulu</li>
-                                        <li>Tunggu 2-3 menit lalu coba lagi</li>
+                                        <li>logout from perNumbert Other termore dahulu</li>
+                                        <li>WhatsAppit 2-3 Minute lalu Try again</li>
                                     </ul>
                                 </li>
                                 <li>
-                                    <strong>Masalah jaringan WiFi:</strong>
+                                    <strong>Masalah Network WiFi:</strong>
                                     <ul>
-                                        <li>Restart WiFi Anda (OFF/ON)</li>
-                                        <li>Forget network dan reconnect</li>
-                                        <li>Coba pindah lokasi lebih dekat ke access point</li>
+                                        <li>Restart WiFi You (OFF/ON)</li>
+                                        <li>Forget network and reconnect</li>
+                                        <li>Coba pindah lOKasi more dekat to access point</li>
                                     </ul>
                                 </li>
                             </ol>
-                        </div>
-                    </div>
-                </div>
+                        </inv>
+                    </inv>
+                </inv>
                 
-                <!-- CATEGORY 3: REFUND & KOMPLAIN -->
-                <div class="faq-category">
+                <!-- CATEGORY 3: REFUND & KOMPOther -->
+                <inv class="faq-category">
                     <h2 class="category-title">
-                        <i class="fa fa-money"></i> Refund & Pengembalian Dana
+                        <i class="fa fa-money"></i> Refund & Pengembalian You
                     </h2>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Apakah voucher bisa dikembalikan (refund)?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Do voucher bisa inBackkan (refund)?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Refund <strong>HANYA</strong> dapat dilakukan dalam kondisi sangat terbatas:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>Refund <strong>HANYes</strong> dapat inlakukan dalam koninsi sangat terbTop:</p>
                             
-                            <p><strong style="color: #00a65a;"><i class="fa fa-check"></i> Kondisi DAPAT Refund:</strong></p>
+                            <p><strong style="color: #00a65a;"><i class="fa fa-check"></i> Koninsi DAPAT Refund:</strong></p>
                             <ul>
-                                <li>Voucher tidak diterima dalam 24 jam setelah pembayaran berhasil</li>
-                                <li>Voucher error/tidak bisa login karena kesalahan sistem kami</li>
-                                <li>Double payment untuk transaksi yang sama</li>
+                                <li>voucher No inreceive dalam 24 Hour setelah Payment Success</li>
+                                <li>voucher error/No bisa login because Error System We</li>
+                                <li>Double payment for Transaction Yesng sama</li>
                             </ul>
                             
-                            <p><strong style="color: #dd4b39;"><i class="fa fa-times"></i> Kondisi TIDAK DAPAT Refund:</strong></p>
+                            <p><strong style="color: #dd4b39;"><i class="fa fa-times"></i> Koninsi No DAPAT Refund:</strong></p>
                             <ul>
-                                <li>Voucher sudah pernah digunakan/login (walaupun cuma sekali)</li>
-                                <li>Salah input nomor WhatsApp sendiri</li>
-                                <li>Tidak puas dengan kecepatan internet</li>
-                                <li>Voucher sudah expired</li>
-                                <li>Berubah pikiran setelah membeli</li>
+                                <li>voucher Already pernah ingunakan/login (WhatsApplaupun cuma sekali)</li>
+                                <li>Salah input Number WhatsApp seninri</li>
+                                <li>No puas with toFastan internet</li>
+                                <li>voucher Already expired</li>
+                                <li>BerChange pikiran setelah membeli</li>
                             </ul>
                             
-                            <div class="warning-box">
-                                <strong><i class="fa fa-exclamation-triangle"></i> Penting:</strong> Pastikan semua data yang Anda masukkan sudah benar sebelum melakukan pembayaran, karena pembayaran yang sudah dikonfirmasi tidak dapat dibatalkan.
-                            </div>
-                        </div>
-                    </div>
+                            <inv class="WhatsApprning-box">
+                                <strong><i class="fa fa-excOldtion-triangle"></i> importttant:</strong> Pastikan all data Yesng You Enter Already benar seNot yet melakukan Payment, because Payment Yesng Already inConfirm No dapat inCancel.
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Bagaimana cara mengajukan refund?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>How cara mengajukan refund?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Untuk mengajukan refund:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>for mengajukan refund:</p>
                             <ol>
-                                <li>Hubungi customer service via WhatsApp</li>
-                                <li>Kirimkan informasi berikut:
+                                <li>Contact customer service via WhatsApp</li>
+                                <li>Submit Information berikut:
                                     <ul>
-                                        <li>Bukti pembayaran (screenshot/receipt)</li>
+                                        <li>Bukti Payment (screenshot/receipt)</li>
                                         <li>Transaction ID</li>
-                                        <li>Nomor WhatsApp yang digunakan saat pembelian</li>
+                                        <li>Number WhatsApp Yesng ingunakan saat Buyeran</li>
                                         <li>Alasan refund</li>
                                     </ul>
                                 </li>
-                                <li>Tim kami akan verifikasi dalam 1-2 hari kerja</li>
-                                <li>Jika disetujui, refund diproses dalam 3-7 hari kerja</li>
+                                <li>Tim We akan verifikasi dalam 1-2 days torja</li>
+                                <li>if insetujui, refund inProcess dalam 3-7 days torja</li>
                             </ol>
-                            <p><em>Refund akan dikurangi biaya admin payment gateway.</em></p>
-                        </div>
-                    </div>
+                            <p><em>Refund akan inlessi Fee admin payment gateWhatsAppy.</em></p>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Voucher tidak diterima, bagaimana?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>voucher No inreceive, How?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Jika voucher belum diterima setelah pembayaran:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>if voucher Not yet inreceive setelah Payment:</p>
                             <ol>
-                                <li><strong>Cek spam/folder lain</strong> di WhatsApp Anda</li>
-                                <li><strong>Pastikan nomor WhatsApp aktif</strong> dan bisa menerima pesan</li>
-                                <li><strong>Tunggu hingga 1 jam</strong> (untuk metode retail/VA)</li>
-                                <li>Jika masih belum diterima, <strong>hubungi customer service</strong> dengan membawa:
+                                <li><strong>Check spam/folder Other</strong> in WhatsApp You</li>
+                                <li><strong>Pastikan Number WhatsApp Active</strong> and bisa Receiving Message</li>
+                                <li><strong>WhatsAppit hingga 1 Hour</strong> (for metode retail/VA)</li>
+                                <li>if Still Not yet inreceive, <strong>Contact customer service</strong> with membaWhatsApp:
                                     <ul>
-                                        <li>Bukti pembayaran</li>
+                                        <li>Bukti Payment</li>
                                         <li>Transaction ID</li>
-                                        <li>Nomor WhatsApp yang digunakan</li>
+                                        <li>Number WhatsApp Yesng ingunakan</li>
                                     </ul>
                                 </li>
                             </ol>
-                            <p>Tim kami akan segera membantu mengirim ulang voucher Anda.</p>
-                        </div>
-                    </div>
-                </div>
+                            <p>Tim We akan Soon membantu Sending ulang voucher You.</p>
+                        </inv>
+                    </inv>
+                </inv>
                 
                 <!-- CATEGORY 4: TEKNIS & TROUBLESHOOTING -->
-                <div class="faq-category">
+                <inv class="faq-category">
                     <h2 class="category-title">
                         <i class="fa fa-wrench"></i> Teknis & Troubleshooting
                     </h2>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Koneksi lambat atau tidak stabil, kenapa?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Connection Slow or No stabil, tonapa?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Beberapa faktor yang mempengaruhi kecepatan:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>some faktor Yesng mempengaruhi toFastan:</p>
                             <ul>
-                                <li><strong>Jarak dari WiFi:</strong> Semakin jauh, semakin lemah signal</li>
-                                <li><strong>Jumlah pengguna:</strong> Banyak pengguna = bandwidth terbagi</li>
-                                <li><strong>Cuaca:</strong> Hujan/badai dapat mempengaruhi koneksi</li>
-                                <li><strong>Perangkat Anda:</strong> Device lawas mungkin tidak support kecepatan tinggi</li>
-                                <li><strong>Maintenance ISP:</strong> Gangguan dari provider internet</li>
+                                <li><strong>Space from WiFi:</strong> Semakin jauh, semakin lemah signal</li>
+                                <li><strong>Amount User:</strong> many User = bandwidth terbagi</li>
+                                <li><strong>Cuaca:</strong> Hujan/badai dapat mempengaruhi Connection</li>
+                                <li><strong>PerNumbert You:</strong> Device laWhatsApps mungkin No support toFastan Height</li>
+                                <li><strong>Maintenance ISP:</strong> Gangguan from provider internet</li>
                             </ul>
                             
-                            <p><strong>Solusi yang bisa dicoba:</strong></p>
+                            <p><strong>Solusi Yesng bisa incoba:</strong></p>
                             <ol>
-                                <li>Pindah lokasi lebih dekat ke access point</li>
-                                <li>Restart WiFi dan perangkat Anda</li>
-                                <li>Tutup aplikasi yang tidak digunakan</li>
-                                <li>Hindari download/streaming berat jika paket terbatas</li>
-                                <li>Gunakan di jam low traffic (dini hari)</li>
+                                <li>Pindah lOKasi more dekat to access point</li>
+                                <li>Restart WiFi and perNumbert You</li>
+                                <li>Close Application Yesng No ingunakan</li>
+                                <li>Hinfrom download/streaming berat if Package terbTop</li>
+                                <li>Gunakan in Hour low traffic (inni days)</li>
                             </ol>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Halaman login tidak muncul otomatis, bagaimana?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>HaOldn login No muncul Automatic, How?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Cara manual membuka halaman login:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>Cara manual memOpen haOldn login:</p>
                             <ol>
-                                <li><strong>Buka browser</strong> (Chrome/Firefox/Safari)</li>
-                                <li><strong>Ketik alamat:</strong> <code>192.168.1.1</code> atau <code>login.wifi</code></li>
-                                <li>Atau gunakan <strong>link login</strong> yang dikirim di WhatsApp</li>
-                                <li>Jika tetap tidak muncul, coba:
+                                <li><strong>Open browser</strong> (Chrome/Firefox/Safari)</li>
+                                <li><strong>totik aOldt:</strong> <code>192.168.1.1</code> or <code>login.wifi</code></li>
+                                <li>or gunakan <strong>link login</strong> Yesng inSend in WhatsApp</li>
+                                <li>if tetap No muncul, coba:
                                     <ul>
                                         <li>Clear cache/cookies browser</li>
                                         <li>Gunakan mode incognito/private</li>
-                                        <li>Coba browser lain</li>
-                                        <li>Restart perangkat</li>
+                                        <li>Coba browser Other</li>
+                                        <li>Restart perNumbert</li>
                                     </ul>
                                 </li>
                             </ol>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Apakah situs tertentu diblokir?</span>
+                    <inv class="faq-item">
+                        <inv class="faq-question">
+                            <span>Do situs tertentu inblOKir?</span>
                             <i class="fa fa-chevron-down icon"></i>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Untuk keamanan dan kenyamanan bersama, beberapa situs mungkin diblokir:</p>
+                        </inv>
+                        <inv class="faq-answer">
+                            <p>for toamanan and tonYesmanan bersama, some situs mungkin inblOKir:</p>
                             <ul>
-                                <li>Situs pornografi dan konten dewasa</li>
-                                <li>Situs judi online</li>
-                                <li>Situs phishing dan malware</li>
-                                <li>Situs yang melanggar hukum Indonesia</li>
+                                <li>Situs pornografi and konten deWhatsAppsa</li>
+                                <li>Situs juin online</li>
+                                <li>Situs phishing and malWhatsAppre</li>
+                                <li>Situs Yesng melanggar hukum Indonesia</li>
                             </ul>
-                            <p>Blocking dilakukan untuk:</p>
+                            <p>Blocking inlakukan for:</p>
                             <ul>
-                                <li>Kepatuhan terhadap regulasi pemerintah</li>
-                                <li>Melindungi pengguna dari ancaman cyber</li>
-                                <li>Menjaga bandwidth untuk konten legal</li>
+                                <li>topatuhan terhadap regulasi pemerintah</li>
+                                <li>Melindungi User from ancaman cyber</li>
+                                <li>Menjaga bandwidth for konten legal</li>
                             </ul>
-                        </div>
-                    </div>
-                </div>
+                        </inv>
+                    </inv>
+                </inv>
                 
                 <!-- CONTACT CTA -->
-                <div class="contact-cta">
-                    <h3><i class="fa fa-comments"></i> Masih Ada Pertanyaan?</h3>
-                    <p>Tim customer service kami siap membantu Anda!</p>
-                    <?php if ($agent_phone): ?>
-                    <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $agent_phone); ?>" target="_blank">
-                        <i class="fa fa-whatsapp"></i> Hubungi Kami di WhatsApp
+                <inv class="contact-cta">
+                    <h3><i class="fa fa-comments"></i> Still available PertanYesan?</h3>
+                    <p>Tim customer service We siap membantu You!</p>
+                    <?pPhone if ($agenttt_phone): ?>
+                    <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank">
+                        <i class="fa fa-whatsapp"></i> Contact We in WhatsApp
                     </a>
-                    <p style="margin-top: 15px; font-size: 0.9rem;">Jam operasional: 08:00 - 20:00 WIB</p>
-                    <?php else: ?>
-                    <p>Hubungi customer service untuk bantuan lebih lanjut</p>
-                    <?php endif; ?>
-                </div>
-            </div>
+                    <p style="margin-top: 15px; font-size: 0.9rem;">Hour operasional: 08:00 - 20:00 WIB</p>
+                    <?pPhone else: ?>
+                    <p>Contact customer service for Help more Continue</p>
+                    <?pPhone eninf; ?>
+                </inv>
+            </inv>
             
-            <div class="footer-nav">
-                <?php if (!empty($agent_code)): ?>
-                <a href="index.php?agent=<?= htmlspecialchars($agent_code); ?>" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali ke Beranda
+            <inv class="footer-nav">
+                <?pPhone if (!empty($agenttt_code)): ?>
+                <a href="index.pPhone?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
+                    <i class="fa fa-arrow-left"></i> Back to BerYou
                 </a>
-                <?php else: ?>
+                <?pPhone else: ?>
                 <a href="javascript:history.back()" class="btn-back">
-                    <i class="fa fa-arrow-left"></i> Kembali
+                    <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
     
     <script>
     $(document).ready(function() {
@@ -711,7 +711,7 @@ if (!empty($agent_code)) {
         });
         
         // Search functionality
-        $('#faqSearch').on('keyup', function() {
+        $('#faqSearch').on('toyup', function() {
             var value = $(this).val().toLowerCase();
             
             if (value === '') {
@@ -748,3 +748,5 @@ if (!empty($agent_code)) {
     </script>
 </body>
 </html>
+
+

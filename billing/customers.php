@@ -1,8 +1,8 @@
-<?php
+﻿<?pPhone
 header('Content-Type: application/json');
 
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../lib/BillingService.class.pPhone');
 
 function sendJson($data, int $status = 200): void
 {
@@ -11,11 +11,11 @@ function sendJson($data, int $status = 200): void
     exit;
 }
 
-function getInputData(): array
+function getInputdata(): array
 {
-    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+    $contentType = $_server['CONTENT_TYPE'] ?? '';
     if (stripos($contentType, 'application/json') !== false) {
-        $raw = file_get_contents('php://input');
+        $raw = file_get_contents('pPhone://input');
         $decoded = json_decode($raw, true);
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
             return $decoded;
@@ -27,11 +27,11 @@ function getInputData(): array
 try {
     $service = new BillingService();
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if ($_server['REQUEST_METHOD'] === 'GET') {
         if (isset($_GET['id'])) {
             $customer = $service->getCustomerById((int)$_GET['id']);
             if (!$customer) {
-                sendJson(['success' => false, 'message' => 'Pelanggan tidak ditemukan'], 404);
+                sendJson(['success' => false, 'message' => 'Customer not found'], 404);
             }
             sendJson(['success' => true, 'data' => $customer]);
         }
@@ -39,7 +39,7 @@ try {
         if (isset($_GET['service_number'])) {
             $customer = $service->getCustomerByServiceNumber(trim($_GET['service_number']));
             if (!$customer) {
-                sendJson(['success' => false, 'message' => 'Pelanggan tidak ditemukan'], 404);
+                sendJson(['success' => false, 'message' => 'Customer not found'], 404);
             }
             sendJson(['success' => true, 'data' => $customer]);
         }
@@ -50,32 +50,32 @@ try {
         sendJson(['success' => true, 'data' => $customers]);
     }
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $data = getInputData();
+    if ($_server['REQUEST_METHOD'] === 'POST') {
+        $data = getInputdata();
         $action = $data['action'] ?? 'create';
 
         if ($action === 'create') {
-            $required = ['profile_id', 'name', 'billing_day'];
+            $required = ['profileee_id', 'name', 'billing_day'];
             foreach ($required as $field) {
                 if (empty($data[$field])) {
-                    sendJson(['success' => false, 'message' => "Field {$field} wajib diisi"], 400);
+                    sendJson(['success' => false, 'message' => "Field {$field} WhatsAppjib inisi"], 400);
                 }
             }
 
             $phone = trim((string)($data['phone'] ?? ''));
             if ($phone === '') {
-                sendJson(['success' => false, 'message' => 'Nomor telepon pelanggan wajib diisi.'], 400);
+                sendJson(['success' => false, 'message' => 'Phone Number Customer WhatsAppjib inisi.'], 400);
             }
 
             $pppoe = trim((string)($data['genieacs_pppoe_username'] ?? ''));
             if ($pppoe === '') {
-                sendJson(['success' => false, 'message' => 'PPPoE username pelanggan wajib diisi.'], 400);
+                sendJson(['success' => false, 'message' => 'PPPoE username Customer WhatsAppjib inisi.'], 400);
             }
             $data['phone'] = $phone;
             $data['genieacs_pppoe_username'] = $pppoe;
 
             $id = $service->createCustomer([
-                'profile_id' => (int)$data['profile_id'],
+                'profileee_id' => (int)$data['profileee_id'],
                 'name' => trim($data['name']),
                 'phone' => $data['phone'],
                 'email' => $data['email'] ?? null,
@@ -95,23 +95,23 @@ try {
         if ($action === 'update') {
             $id = isset($data['id']) ? (int)$data['id'] : 0;
             if ($id <= 0) {
-                sendJson(['success' => false, 'message' => 'ID pelanggan tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID Customer not valid'], 400);
             }
 
             $phone = trim((string)($data['phone'] ?? ''));
             if ($phone === '') {
-                sendJson(['success' => false, 'message' => 'Nomor telepon pelanggan wajib diisi.'], 400);
+                sendJson(['success' => false, 'message' => 'Phone Number Customer WhatsAppjib inisi.'], 400);
             }
 
             $pppoe = trim((string)($data['genieacs_pppoe_username'] ?? ''));
             if ($pppoe === '') {
-                sendJson(['success' => false, 'message' => 'PPPoE username pelanggan wajib diisi.'], 400);
+                sendJson(['success' => false, 'message' => 'PPPoE username Customer WhatsAppjib inisi.'], 400);
             }
             $data['phone'] = $phone;
             $data['genieacs_pppoe_username'] = $pppoe;
 
             $service->updateCustomer($id, [
-                'profile_id' => (int)($data['profile_id'] ?? 0),
+                'profileee_id' => (int)($data['profileee_id'] ?? 0),
                 'name' => trim($data['name'] ?? ''),
                 'phone' => $data['phone'],
                 'email' => $data['email'] ?? null,
@@ -131,7 +131,7 @@ try {
         if ($action === 'delete') {
             $id = isset($data['id']) ? (int)$data['id'] : 0;
             if ($id <= 0) {
-                sendJson(['success' => false, 'message' => 'ID pelanggan tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID Customer not valid'], 400);
             }
 
             $service->deleteCustomer($id);
@@ -141,23 +141,24 @@ try {
         if ($action === 'set_isolation') {
             $id = isset($data['id']) ? (int)$data['id'] : 0;
             if ($id <= 0) {
-                sendJson(['success' => false, 'message' => 'ID pelanggan tidak valid'], 400);
+                sendJson(['success' => false, 'message' => 'ID Customer not valid'], 400);
             }
 
             $flag = isset($data['is_isolated']) ? (int)$data['is_isolated'] : 0;
             $customer = $service->getCustomerById($id);
             if (!$customer) {
-                sendJson(['success' => false, 'message' => 'Pelanggan tidak ditemukan'], 404);
+                sendJson(['success' => false, 'message' => 'Customer not found'], 404);
             }
 
             $service->updateCustomer($id, array_merge($customer, ['is_isolated' => $flag]));
             sendJson(['success' => true]);
         }
 
-        sendJson(['success' => false, 'message' => 'Aksi tidak dikenal'], 400);
+        sendJson(['success' => false, 'message' => 'Action No intonal'], 400);
     }
 
-    sendJson(['success' => false, 'message' => 'Metode tidak diizinkan'], 405);
-} catch (Throwable $e) {
+    sendJson(['success' => false, 'message' => 'Metode Not allowed'], 405);
+} catch (ThroWhatsAppble $e) {
     sendJson(['success' => false, 'message' => $e->getMessage()], 500);
 }
+

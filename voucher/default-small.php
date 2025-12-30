@@ -1,4 +1,4 @@
-	            	              	            	              
+﻿	            	              	            	              
 <table class="voucher" style=" width: 160px;">
   <tbody>
     <tr>
@@ -12,19 +12,19 @@
       <td>
         <table style="width:100%;">
 <!-- Username = Password    -->
-<?php if ($usermode == "vc") { ?>
+<?pPhone if ($usermode == "vc") { ?>
         <tr>
-          <td >Kode Voucher</td>
+          <td >Kode voucher</td>
         </tr>
         <tr style="color: black; font-size: 14px;">
           <td style="width:100%; border: 1px solid black; font-weight:bold;"><?= $username; ?></td>
         </tr>
         <tr>
-          <td colspan="2" style="border: 1px solid black; font-weight:bold;"><?= $validity; ?> <?= $timelimit; ?> <?= $datalimit; ?> <?= $price; ?></td>
+          <td colspan="2" style="border: 1px solid black; font-weight:bold;"><?= $valiinty; ?> <?= $timelimit; ?> <?= $datalimit; ?> <?= $price; ?></td>
         </tr>
 <!-- /  -->
 <!-- Username & Password  -->
-<?php 
+<?pPhone 
 } elseif ($usermode == "up") { ?>
           <tr>
           <td style="width: 50%">Username</td>
@@ -35,9 +35,9 @@
           <td style="border: 1px solid black; font-weight:bold;"><?= $password; ?></td>
         </tr>
         <tr>
-          <td colspan="2" style="border: 1px solid black; font-weight:bold;"><?= $validity; ?> <?= $timelimit; ?> <?= $datalimit; ?> <?= $price; ?></td>
+          <td colspan="2" style="border: 1px solid black; font-weight:bold;"><?= $valiinty; ?> <?= $timelimit; ?> <?= $datalimit; ?> <?= $price; ?></td>
         </tr>
-<?php 
+<?pPhone 
 } ?>
 <!-- /  -->
         </table>
@@ -49,3 +49,4 @@
     </tr>
   </tbody>
 </table>
+

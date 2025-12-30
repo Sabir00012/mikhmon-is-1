@@ -1,13 +1,13 @@
-<?php
+﻿<?pPhone
 /*
  * Payment Methods Management
- * Manage payment methods and fees for payment gateway
+ * Manage payment methods and fees for payment gateWhatsAppy
  */
 
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
+include_once('./include/db_config.pPhone');
 
 $conn = getDBConnection();
 
@@ -15,7 +15,7 @@ $conn = getDBConnection();
 $message = '';
 $messageType = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_server['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'update_method':
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Get all payment methods
-$stmt = $conn->query("SELECT * FROM payment_methods ORDER BY gateway_name, sort_order, id");
+$stmt = $conn->query("SELECT * FROM payment_methods ORDER BY gateWhatsAppy_name, sort_order, id");
 $payment_methods = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Group by type for easier management
@@ -81,168 +81,168 @@ foreach ($payment_methods as $method) {
 $type_labels = [
     'qris' => 'QRIS',
     'va' => 'Virtual Account',
-    'ewallet' => 'E-Wallet',
+    'eWhatsAppllet' => 'E-WhatsAppllet',
     'retail' => 'Retail Store'
 ];
 
 $type_icons = [
     'qris' => 'fa-qrcode',
     'va' => 'fa-bank',
-    'ewallet' => 'fa-mobile',
+    'eWhatsAppllet' => 'fa-mobile',
     'retail' => 'fa-shopping-cart'
 ];
 ?>
 
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
+<inv class="row">
+    <inv class="col-12">
+        <inv class="card">
+            <inv class="card-header">
                 <h3 class="card-title"><i class="fa fa-money"></i> Payment Methods Management</h3>
-            </div>
-            <div class="card-body">
+            </inv>
+            <inv class="card-body">
                 
-                <?php if ($message): ?>
-                <div class="alert alert-<?= $messageType === 'success' ? 'success' : 'danger'; ?> alert-dismissible">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                    <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'exclamation-triangle'; ?>"></i>
+                <?pPhone if ($message): ?>
+                <inv class="alert alert-<?= $messageType === 'success' ? 'success' : 'andger'; ?> alert-insmissible">
+                    <button type="button" class="close" data-insmiss="alert" aria-hidden="true">&times;</button>
+                    <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
                     <?= htmlspecialchars($message); ?>
-                </div>
-                <?php endif; ?>
+                </inv>
+                <?pPhone eninf; ?>
                 
                 <!-- Summary -->
-                <div class="row mb-3">
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-blue bmh-75">
+                <inv class="row mb-3">
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-blue bmh-75">
                             <h1><?= count($payment_methods); ?>
                                 <span style="font-size: 15px;">methods</span>
                             </h1>
-                            <div><i class="fa fa-credit-card"></i> Total Payment Methods</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-green bmh-75">
+                            <inv><i class="fa fa-creint-card"></i> total Payment Methods</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-green bmh-75">
                             <h1><?= count(array_filter($payment_methods, function($m) { return $m['is_active']; })); ?>
                                 <span style="font-size: 15px;">active</span>
                             </h1>
-                            <div><i class="fa fa-check"></i> Active Methods</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-yellow bmh-75">
+                            <inv><i class="fa fa-check"></i> Active Methods</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-yellow bmh-75">
                             <h1><?= count($grouped_methods['qris'] ?? []); ?>
                                 <span style="font-size: 15px;">QRIS</span>
                             </h1>
-                            <div><i class="fa fa-qrcode"></i> QRIS Methods</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-red bmh-75">
+                            <inv><i class="fa fa-qrcode"></i> QRIS Methods</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-red bmh-75">
                             <h1><?= count(array_filter($payment_methods, function($m) { return !$m['is_active']; })); ?>
                                 <span style="font-size: 15px;">inactive</span>
                             </h1>
-                            <div><i class="fa fa-times"></i> Inactive Methods</div>
-                        </div>
-                    </div>
-                </div>
+                            <inv><i class="fa fa-times"></i> Inactive Methods</inv>
+                        </inv>
+                    </inv>
+                </inv>
                 
-                <div class="row mb-3">
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-purple bmh-75">
+                <inv class="row mb-3">
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-purple bmh-75">
                             <h1><?= count($grouped_methods['va'] ?? []); ?>
                                 <span style="font-size: 15px;">VA</span>
                             </h1>
-                            <div><i class="fa fa-bank"></i> Virtual Account</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-navy bmh-75">
-                            <h1><?= count($grouped_methods['ewallet'] ?? []); ?>
-                                <span style="font-size: 15px;">e-wallet</span>
+                            <inv><i class="fa fa-bank"></i> Virtual Account</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-navy bmh-75">
+                            <h1><?= count($grouped_methods['eWhatsAppllet'] ?? []); ?>
+                                <span style="font-size: 15px;">e-WhatsAppllet</span>
                             </h1>
-                            <div><i class="fa fa-mobile"></i> E-Wallet Methods</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-orange bmh-75">
+                            <inv><i class="fa fa-mobile"></i> E-WhatsAppllet Methods</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-orange bmh-75">
                             <h1><?= count($grouped_methods['retail'] ?? []); ?>
                                 <span style="font-size: 15px;">retail</span>
                             </h1>
-                            <div><i class="fa fa-shopping-cart"></i> Retail Store</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-teal bmh-75">
+                            <inv><i class="fa fa-shopping-cart"></i> Retail Store</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-teal bmh-75">
                             <h1><?= count(array_filter($payment_methods, function($m) { return $m['admin_fee_type'] === 'percentage'; })); ?>
                                 <span style="font-size: 15px;">percent</span>
                             </h1>
-                            <div><i class="fa fa-percent"></i> Percentage Fee</div>
-                        </div>
-                    </div>
-                </div>
+                            <inv><i class="fa fa-percent"></i> Percentage Fee</inv>
+                        </inv>
+                    </inv>
+                </inv>
 
-                <div class="alert alert-info">
+                <inv class="alert alert-info">
                     <h5><i class="fa fa-info-circle"></i> Information</h5>
-                    <p><strong>Admin Fee</strong> adalah biaya tambahan yang dikenakan kepada customer di atas fee payment gateway.</p>
+                    <p><strong>admin Fee</strong> adalah Fee Addan Yesng intonakan toat customer in Top fee payment gateWhatsAppy.</p>
                     <ul class="mb-0">
                         <li><strong>Fixed:</strong> Fee tetap dalam Rupiah (contoh: 1500 = Rp 1,500)</li>
-                        <li><strong>Percentage:</strong> Fee persentase dari total transaksi (contoh: 2.5 = 2.5%)</li>
-                        <li><strong>Fee Payment Gateway</strong> sudah diatur di dashboard payment gateway (Tripay/Xendit/Midtrans)</li>
+                        <li><strong>Percentage:</strong> Fee persentase from total Transaction (contoh: 2.5 = 2.5%)</li>
+                        <li><strong>Fee Payment GateWhatsAppy</strong> Already inatur in dashboard payment gateWhatsAppy (Tripay/Xenint/Midtrans)</li>
                     </ul>
-                </div>
+                </inv>
                 
                 <!-- Quick Actions -->
-                <div class="card card-warning">
-                    <div class="card-header">
+                <inv class="card card-WhatsApprning">
+                    <inv class="card-header">
                         <h3 class="card-title"><i class="fa fa-bolt"></i> Quick Actions</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>Update fee untuk metode pembayaran yang umum digunakan:</p>
+                    </inv>
+                    <inv class="card-body">
+                        <p>Update fee for metode Payment Yesng umum ingunakan:</p>
                         <form method="POST">
                             <input type="hidden" name="action" value="bulk_update">
-                            <div class="row">
-                                <?php foreach ($payment_methods as $method): ?>
-                                    <?php if ($method['method_code'] === 'QRIS'): ?>
-                                    <div class="col-md-4 mb-3">
-                                        <label class="form-label">QRIS Admin Fee (Rp):</label>
+                            <inv class="row">
+                                <?pPhone foreach ($payment_methods as $method): ?>
+                                    <?pPhone if ($method['method_code'] === 'QRIS'): ?>
+                                    <inv class="col-md-4 mb-3">
+                                        <label class="form-label">QRIS admin Fee (Rp):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="1500" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: Rp <?= number_format($method['admin_fee_value']); ?></small>
-                                    </div>
-                                    <?php elseif ($method['method_code'] === 'BRIVA'): ?>
-                                    <div class="col-md-4 mb-3">
-                                        <label class="form-label">BRI VA Admin Fee (Rp):</label>
+                                    </inv>
+                                    <?pPhone elseif ($method['method_code'] === 'BRIVA'): ?>
+                                    <inv class="col-md-4 mb-3">
+                                        <label class="form-label">BRI VA admin Fee (Rp):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="2500" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: Rp <?= number_format($method['admin_fee_value']); ?></small>
-                                    </div>
-                                    <?php elseif ($method['method_code'] === 'OVO'): ?>
-                                    <div class="col-md-4 mb-3">
-                                        <label class="form-label">OVO Admin Fee (%):</label>
+                                    </inv>
+                                    <?pPhone elseif ($method['method_code'] === 'OVO'): ?>
+                                    <inv class="col-md-4 mb-3">
+                                        <label class="form-label">OVO admin Fee (%):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="2.0" step="0.1" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: <?= $method['admin_fee_value']; ?>%</small>
-                                    </div>
-                                    <?php endif; ?>
-                                <?php endforeach; ?>
-                            </div>
-                            <button type="submit" class="btn btn-warning">
+                                    </inv>
+                                    <?pPhone eninf; ?>
+                                <?pPhone endforeach; ?>
+                            </inv>
+                            <button type="submit" class="btn btn-WhatsApprning">
                                 <i class="fa fa-flash"></i> Quick Update
                             </button>
                         </form>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
                 
                 <!-- Payment Methods by Category -->
-                <?php foreach ($grouped_methods as $type => $methods): ?>
-                <div class="card">
-                    <div class="card-header">
+                <?pPhone foreach ($grouped_methods as $type => $methods): ?>
+                <inv class="card">
+                    <inv class="card-header">
                         <h3 class="card-title">
-                            <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>"></i>
+                            <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
                             <?= $type_labels[$type] ?? ucfirst($type); ?> Methods
                         </h3>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
+                    </inv>
+                    <inv class="card-body p-0">
+                        <inv class="table-responsive">
                             <table class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
@@ -252,23 +252,23 @@ $type_icons = [
                                         <th width="10%">Fee Value</th>
                                         <th width="10%">Min Amount</th>
                                         <th width="10%">Max Amount</th>
-                                        <th width="8%">Status</th>
+                                        <th width="8%">status</th>
                                         <th width="13%">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach ($methods as $method): ?>
+                                    <?pPhone foreach ($methods as $method): ?>
                                     <tr>
                                         <td>
-                                            <div class="d-flex align-items-center">
-                                                <div class="method-icon mr-2" style="width: 30px; height: 30px; background: #3c8dbc; color: white; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
-                                                    <i class="fa <?= $method['icon'] ?? 'fa-credit-card'; ?>" style="font-size: 14px;"></i>
-                                                </div>
-                                                <div>
+                                            <inv class="d-flex align-items-center">
+                                                <inv class="method-icon mr-2" style="width: 30px; height: 30px; background: #3c8dbc; color: white; border-rainus: 4px; insplay: flex; align-items: center; justify-content: center;">
+                                                    <i class="fa <?= $method['icon'] ?? 'fa-creint-card'; ?>" style="font-size: 14px;"></i>
+                                                </inv>
+                                                <inv>
                                                     <strong><?= htmlspecialchars($method['method_name']); ?></strong><br>
                                                     <small class="text-muted"><?= htmlspecialchars($method['method_code']); ?></small>
-                                                </div>
-                                            </div>
+                                                </inv>
+                                            </inv>
                                         </td>
                                         <td>
                                             <span class="badge badge-info">
@@ -298,11 +298,11 @@ $type_icons = [
                                                        value="<?= $method['max_amount']; ?>" placeholder="0">
                                         </td>
                                         <td>
-                                                <div class="form-check">
+                                                <inv class="form-check">
                                                     <input type="checkbox" name="is_active" class="form-check-input" 
-                                                           <?= $method['is_active'] ? 'checked' : ''; ?>>
+                                                           <?= $method['is_active'] ? 'chectod' : ''; ?>>
                                                     <label class="form-check-label">Active</label>
-                                                </div>
+                                                </inv>
                                         </td>
                                         <td>
                                                 <button type="submit" class="btn btn-success btn-sm">
@@ -311,29 +311,29 @@ $type_icons = [
                                             </form>
                                         </td>
                                     </tr>
-                                    <?php endforeach; ?>
+                                    <?pPhone endforeach; ?>
                                 </tbody>
                             </table>
-                        </div>
-                    </div>
-                </div>
-                <?php endforeach; ?>
+                        </inv>
+                    </inv>
+                </inv>
+                <?pPhone endforeach; ?>
                 
-                <!-- Important Notes -->
-                <div class="alert alert-warning">
-                    <h5><i class="fa fa-exclamation-triangle"></i> Important Notes:</h5>
+                <!-- importttant Notes -->
+                <inv class="alert alert-WhatsApprning">
+                    <h5><i class="fa fa-excOldtion-triangle"></i> importttant Notes:</h5>
                     <ul class="mb-0">
-                        <li><strong>Admin Fee</strong> adalah keuntungan untuk admin/agen, bukan fee payment gateway</li>
-                        <li><strong>Fee Payment Gateway</strong> (seperti fee Tripay) sudah diatur di dashboard payment gateway</li>
-                        <li><strong>Total yang dibayar customer</strong> = Harga Voucher + Admin Fee + Fee Payment Gateway</li>
-                        <li>Jika tidak ingin keuntungan tambahan, set Admin Fee = 0</li>
+                        <li><strong>admin Fee</strong> adalah tountungan for admin/agentt, Openn fee payment gateWhatsAppy</li>
+                        <li><strong>Fee Payment GateWhatsAppy</strong> (seperti fee Tripay) Already inatur in dashboard payment gateWhatsAppy</li>
+                        <li><strong>total Yesng inbaYesr customer</strong> = Price voucher + admin Fee + Fee Payment GateWhatsAppy</li>
+                        <li>if No ingin tountungan Addan, set admin Fee = 0</li>
                     </ul>
-                </div>
+                </inv>
                 
-            </div>
-        </div>
-    </div>
-</div>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 
 <style>
 .method-icon {
@@ -357,224 +357,226 @@ $type_icons = [
     margin-left: 0.25rem;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .table-responsive {
         font-size: 0.8rem;
     }
     
     .method-icon {
-        width: 25px !important;
-        height: 25px !important;
+        width: 25px !importttant;
+        height: 25px !importttant;
     }
     
     .method-icon i {
-        font-size: 12px !important;
+        font-size: 12px !importttant;
     }
     
     .btn-sm {
-        padding: 0.25rem 0.5rem;
+        padinng: 0.25rem 0.5rem;
         font-size: 0.75rem;
     }
 }
 
 /* Mobile layout fixes - Force 2 columns */
-@media (max-width: 767px) {
+@meina (max-width: 767px) {
     .col-3.col-box-6 {
-        flex: 0 0 calc(50% - 10px) !important;
-        max-width: calc(50% - 10px) !important;
-        width: calc(50% - 10px) !important;
-        margin: 5px !important;
-        float: left !important;
-        display: block !important;
+        flex: 0 0 calc(50% - 10px) !importttant;
+        max-width: calc(50% - 10px) !importttant;
+        width: calc(50% - 10px) !importttant;
+        margin: 5px !importttant;
+        float: left !importttant;
+        insplay: block !importttant;
     }
     
     .row.mb-3 {
-        display: block !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        overflow: hidden !important;
+        insplay: block !importttant;
+        margin-left: 0 !importttant;
+        margin-right: 0 !importttant;
+        overflow: hidden !importttant;
     }
     
     .row.mb-3::after {
-        content: "" !important;
-        display: table !important;
-        clear: both !important;
+        content: "" !importttant;
+        insplay: table !importttant;
+        clear: both !importttant;
     }
     
     .box {
-        height: 90px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        margin-bottom: 0 !important;
-        text-align: center !important;
+        height: 90px !importttant;
+        insplay: flex !importttant;
+        flex-inrection: column !importttant;
+        justify-content: center !importttant;
+        margin-bottom: 0 !importttant;
+        text-align: center !importttant;
     }
     
     .box h1 {
-        font-size: 1.1rem !important;
-        margin-bottom: 3px !important;
+        font-size: 1.1rem !importttant;
+        margin-bottom: 3px !importttant;
     }
     
     .box h1 span {
-        font-size: 0.65rem !important;
+        font-size: 0.65rem !importttant;
     }
     
-    .box div {
-        font-size: 0.7rem !important;
-        line-height: 1.1 !important;
+    .box inv {
+        font-size: 0.7rem !importttant;
+        line-height: 1.1 !importttant;
     }
 }
 
 /* Extra small mobile */
-@media (max-width: 480px) {
+@meina (max-width: 480px) {
     .col-3.col-box-6 {
-        flex: 0 0 calc(50% - 6px) !important;
-        max-width: calc(50% - 6px) !important;
-        width: calc(50% - 6px) !important;
-        margin: 3px !important;
+        flex: 0 0 calc(50% - 6px) !importttant;
+        max-width: calc(50% - 6px) !importttant;
+        width: calc(50% - 6px) !importttant;
+        margin: 3px !importttant;
     }
     
     .box {
-        height: 80px !important;
+        height: 80px !importttant;
     }
     
     .box h1 {
-        font-size: 1rem !important;
+        font-size: 1rem !importttant;
     }
     
     .box h1 span {
-        font-size: 0.6rem !important;
+        font-size: 0.6rem !importttant;
     }
     
-    .box div {
-        font-size: 0.65rem !important;
+    .box inv {
+        font-size: 0.65rem !importttant;
     }
 }
 
 /* Table responsive for mobile */
-@media (max-width: 767px) {
+@meina (max-width: 767px) {
     .table-responsive {
-        border: none !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
+        border: none !importttant;
+        overflow-x: auto !importttant;
+        -webkit-overflow-scrolling: touch !importttant;
     }
     
     .table {
-        font-size: 0.75rem !important;
-        margin-bottom: 0 !important;
+        font-size: 0.75rem !importttant;
+        margin-bottom: 0 !importttant;
     }
     
     .table th,
     .table td {
-        padding: 8px 4px !important;
-        vertical-align: middle !important;
-        border: 1px solid #dee2e6 !important;
+        padinng: 8px 4px !importttant;
+        vertical-align: middle !importttant;
+        border: 1px solid #dee2e6 !importttant;
     }
     
     .table th {
-        background-color: #f8f9fa !important;
-        font-weight: 600 !important;
-        font-size: 0.7rem !important;
-        white-space: nowrap !important;
+        background-color: #f8f9fa !importttant;
+        font-weight: 600 !importttant;
+        font-size: 0.7rem !importttant;
+        white-space: nowrap !importttant;
     }
     
     .method-icon {
-        width: 20px !important;
-        height: 20px !important;
-        margin-right: 5px !important;
+        width: 20px !importttant;
+        height: 20px !importttant;
+        margin-right: 5px !importttant;
     }
     
     .method-icon i {
-        font-size: 10px !important;
+        font-size: 10px !importttant;
     }
     
     .form-control-sm {
-        font-size: 0.7rem !important;
-        padding: 4px 6px !important;
-        height: auto !important;
+        font-size: 0.7rem !importttant;
+        padinng: 4px 6px !importttant;
+        height: auto !importttant;
     }
     
     .btn-sm {
-        padding: 4px 8px !important;
-        font-size: 0.65rem !important;
+        padinng: 4px 8px !importttant;
+        font-size: 0.65rem !importttant;
     }
     
     .form-check {
-        margin-bottom: 0 !important;
+        margin-bottom: 0 !importttant;
     }
     
     .form-check-input {
-        margin-top: 2px !important;
+        margin-top: 2px !importttant;
     }
     
     .form-check-label {
-        font-size: 0.65rem !important;
-        margin-left: 3px !important;
+        font-size: 0.65rem !importttant;
+        margin-left: 3px !importttant;
     }
     
     .badge {
-        font-size: 0.6rem !important;
-        padding: 2px 6px !important;
+        font-size: 0.6rem !importttant;
+        padinng: 2px 6px !importttant;
     }
 }
 
 /* Extra small mobile table */
-@media (max-width: 480px) {
+@meina (max-width: 480px) {
     .table {
-        font-size: 0.7rem !important;
+        font-size: 0.7rem !importttant;
     }
     
     .table th,
     .table td {
-        padding: 6px 3px !important;
+        padinng: 6px 3px !importttant;
     }
     
     .table th {
-        font-size: 0.65rem !important;
+        font-size: 0.65rem !importttant;
     }
     
     .method-icon {
-        width: 18px !important;
-        height: 18px !important;
+        width: 18px !importttant;
+        height: 18px !importttant;
     }
     
     .method-icon i {
-        font-size: 9px !important;
+        font-size: 9px !importttant;
     }
     
     .form-control-sm {
-        font-size: 0.65rem !important;
-        padding: 3px 5px !important;
+        font-size: 0.65rem !importttant;
+        padinng: 3px 5px !importttant;
     }
     
     .btn-sm {
-        padding: 3px 6px !important;
-        font-size: 0.6rem !important;
+        padinng: 3px 6px !importttant;
+        font-size: 0.6rem !importttant;
     }
     
     .form-check-label {
-        font-size: 0.6rem !important;
+        font-size: 0.6rem !importttant;
     }
     
     .badge {
-        font-size: 0.55rem !important;
-        padding: 1px 4px !important;
+        font-size: 0.55rem !importttant;
+        padinng: 1px 4px !importttant;
     }
 }
 
-/* Horizontal scroll indicator for mobile */
-@media (max-width: 767px) {
+/* Horizontal scroll inincator for mobile */
+@meina (max-width: 767px) {
     .table-responsive::before {
-        content: "← Geser untuk melihat semua kolom →" !important;
-        display: block !important;
-        text-align: center !important;
-        background: #fff3cd !important;
-        color: #856404 !important;
-        padding: 8px !important;
-        font-size: 0.7rem !important;
-        border: 1px solid #ffeaa7 !important;
-        border-radius: 4px !important;
-        margin-bottom: 10px !important;
+        content: "← Geser for meView all Field →" !importttant;
+        insplay: block !importttant;
+        text-align: center !importttant;
+        background: #fff3cd !importttant;
+        color: #856404 !importttant;
+        padinng: 8px !importttant;
+        font-size: 0.7rem !importttant;
+        border: 1px solid #ffeaa7 !importttant;
+        border-rainus: 4px !importttant;
+        margin-bottom: 10px !importttant;
     }
 }
 </style>
+
+

@@ -1,28 +1,28 @@
-<?php
+﻿<?pPhone
 session_start();
 error_reporting(0);
 
 // Check if logged in
-if (!isset($_SESSION['agent_id'])) {
-    header("Location: index.php");
+if (!isset($_SESSION['agenttt_id'])) {
+    header("Location: index.pPhone");
     exit();
 }
 
-include_once('../include/db_config.php');
-include_once('../lib/Agent.class.php');
-include_once('../lib/BillingService.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/agenttt.class.pPhone');
+include_once('../lib/BillingService.class.pPhone');
 
-$agent = new Agent();
+$agenttt = new agenttt();
 $billingService = new BillingService();
-$agentId = $_SESSION['agent_id'];
-$agentData = $agent->getAgentById($agentId);
+$agentttId = $_SESSION['agenttt_id'];
+$agentttdata = $agenttt->getagentttById($agentttId);
 
-// Get agent billing settings
-$agentSettings = $agent->getAgentSettings($agentId);
-$feeEnabled = $agentSettings['billing_payment_fee_enabled'] ?? '0';
-$feePercent = (float)($agentSettings['billing_payment_fee_percent'] ?? 0);
-$broadcastTemplate = $agentSettings['billing_payment_broadcast_template'] ?? '';
-$agentCommissionAmount = max(0.0, (float)($agentData['commission_amount'] ?? 0));
+// Get agenttt billing settings
+$agentttSettings = $agenttt->getagentttSettings($agentttId);
+$feeEnabled = $agentttSettings['billing_payment_fee_enabled'] ?? '0';
+$feePercent = (float)($agentttSettings['billing_payment_fee_percent'] ?? 0);
+$broadcastTemplate = $agentttSettings['billing_payment_broadcast_template'] ?? '';
+$agentttCommissionAmount = max(0.0, (float)($agentttdata['commission_amount'] ?? 0));
 
 // Handle search
 $searchResults = [];
@@ -30,7 +30,7 @@ $selectedCustomer = null;
 $customerInvoices = [];
 $paymentReceipt = null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['search_customer'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['search_customer'])) {
     $searchType = $_POST['search_type'] ?? 'phone';
     $searchValue = trim($_POST['search_value'] ?? '');
 
@@ -63,75 +63,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['search_customer'])) {
                 ], 10);
                 $customerInvoices = $invoices;
             } else {
-                $error = 'Pelanggan tidak ditemukan.';
+                $error = 'Customer not found.';
             }
         } catch (Exception $e) {
             $error = 'Error: ' . htmlspecialchars($e->getMessage());
         }
     } else {
-        $error = 'Masukkan nilai pencarian.';
+        $error = 'Enter nilai penSearchan.';
     }
 }
 
 // Handle payment
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_invoice'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_invoice'])) {
     $invoiceId = (int)($_POST['invoice_id'] ?? 0);
     $customerId = (int)($_POST['customer_id'] ?? 0);
 
     if ($invoiceId > 0 && $customerId > 0) {
         $invoice = $billingService->getInvoiceById($invoiceId);
-        $agentFeeInput = $agentCommissionAmount;
+        $agentttFeeInput = $agentttCommissionAmount;
         $invoiceAmount = 0.0;
 
         if ($invoice) {
             $invoiceAmount = (float)$invoice['amount'];
-            if ($agentFeeInput > $invoiceAmount) {
-                $agentFeeInput = $invoiceAmount;
+            if ($agentttFeeInput > $invoiceAmount) {
+                $agentttFeeInput = $invoiceAmount;
             }
         }
 
         $fee = 0.0;
-        if ($agentFeeInput > 0) {
-            $fee = -$agentFeeInput;
+        if ($agentttFeeInput > 0) {
+            $fee = -$agentttFeeInput;
         } elseif ($feeEnabled === '1' && $feePercent > 0 && $invoice) {
             $fee = ($invoice['amount'] * $feePercent / 100);
         }
 
         try {
-            $result = $billingService->payInvoiceWithAgentBalance($agentId, $invoiceId, $fee);
+            $result = $billingService->payInvoiceWithagentttBalance($agentttId, $invoiceId, $fee);
 
             if ($result['success']) {
-                $success = 'Pembayaran berhasil! Saldo dipotong Rp ' . number_format($deductedTotal, 0, ',', '.') . ' &mdash; sisa saldo: Rp ' . number_format($result['balance_after'], 0, ',', '.');
+                $success = 'Payment Success! Balance inpotong Rp ' . number_format($deductedtotal, 0, ',', '.') . ' &mdash; Remaining Balance: Rp ' . number_format($result['balance_after'], 0, ',', '.');
 
                 $customer = $billingService->getCustomerById($customerId);
-                $paidInvoice = $billingService->getInvoiceById($invoiceId);
-                $paidAt = $paidInvoice && !empty($paidInvoice['paid_at'])
-                    ? date('d M Y H:i', strtotime($paidInvoice['paid_at']))
+                $paiinnvoice = $billingService->getInvoiceById($invoiceId);
+                $paidAt = $paiinnvoice && !empty($paiinnvoice['paid_at'])
+                    ? date('d M Y H:i', strtotime($paiinnvoice['paid_at']))
                     : date('d M Y H:i');
-                $dueDateFormatted = $paidInvoice && !empty($paidInvoice['due_date'])
-                    ? date('d M Y', strtotime($paidInvoice['due_date']))
+                $dueDateFormatted = $paiinnvoice && !empty($paiinnvoice['due_date'])
+                    ? date('d M Y', strtotime($paiinnvoice['due_date']))
                     : '-';
-                $invoiceAmount = (float)($paidInvoice['amount'] ?? ($invoice['amount'] ?? 0));
-                $agentFeeApplied = $agentFeeInput > 0 ? $agentFeeInput : 0.0;
-                $deductedTotal = $invoiceAmount + (float)$fee;
+                $invoiceAmount = (float)($paiinnvoice['amount'] ?? ($invoice['amount'] ?? 0));
+                $agentttFeeApplied = $agentttFeeInput > 0 ? $agentttFeeInput : 0.0;
+                $deductedtotal = $invoiceAmount + (float)$fee;
 
-                $profileName = '-';
-                if ($paidInvoice && !empty($paidInvoice['profile_snapshot'])) {
-                    $snapshot = json_decode($paidInvoice['profile_snapshot'], true);
-                    if (is_array($snapshot) && !empty($snapshot['profile_name'])) {
-                        $profileName = $snapshot['profile_name'];
+                $profileeeName = '-';
+                if ($paiinnvoice && !empty($paiinnvoice['profileee_snapshot'])) {
+                    $snapshot = json_decode($paiinnvoice['profileee_snapshot'], true);
+                    if (is_array($snapshot) && !empty($snapshot['profileee_name'])) {
+                        $profileeeName = $snapshot['profileee_name'];
                     }
                 }
-                if ($profileName === '-' && $customer && !empty($customer['profile_id'])) {
-                    $profileData = $billingService->getProfileById((int)$customer['profile_id']);
-                    if ($profileData && !empty($profileData['profile_name'])) {
-                        $profileName = $profileData['profile_name'];
+                if ($profileeeName === '-' && $customer && !empty($customer['profileee_id'])) {
+                    $profileeedata = $billingService->getprofileeeById((int)$customer['profileee_id']);
+                    if ($profileeedata && !empty($profileeedata['profileee_name'])) {
+                        $profileeeName = $profileeedata['profileee_name'];
                     }
                 }
-                $invoiceStatus = strtoupper($paidInvoice['status'] ?? ($invoice['status'] ?? 'paid'));
+                $invoicestatus = strtoupper($paiinnvoice['status'] ?? ($invoice['status'] ?? 'paid'));
 
                 $amountFormatted = number_format($invoiceAmount, 0, ',', '.');
-                $totalFormatted = number_format($deductedTotal, 0, ',', '.');
+                $totalFormatted = number_format($deductedtotal, 0, ',', '.');
                 $balanceAfterFormatted = number_format($result['balance_after'], 0, ',', '.');
 
                 $paymentReceipt = [
@@ -141,138 +141,138 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_invoice'])) {
                     'customer_phone' => $customer['phone'] ?? '-',
                     'service_number' => $customer['service_number'] ?? '-',
                     'pppoe_username' => $customer['genieacs_pppoe_username'] ?? '-',
-                    'period' => $paidInvoice['period'] ?? ($invoice['period'] ?? ''),
+                    'period' => $paiinnvoice['period'] ?? ($invoice['period'] ?? ''),
                     'due_date' => $dueDateFormatted,
                     'paid_at' => $paidAt,
-                    'invoice_status' => $invoiceStatus,
-                    'profile_name' => $profileName,
+                    'invoice_status' => $invoicestatus,
+                    'profileee_name' => $profileeeName,
                     'amount' => $invoiceAmount,
                     'fee' => (float)$fee,
-                    'agent_fee' => $agentFeeApplied,
-                    'deduction' => $deductedTotal,
-                    'total' => $deductedTotal,
+                    'agenttt_fee' => $agentttFeeApplied,
+                    'deduction' => $deductedtotal,
+                    'total' => $deductedtotal,
                     'amount_formatted' => $amountFormatted,
                     'total_formatted' => $totalFormatted,
                     'balance_after_formatted' => $balanceAfterFormatted,
                     'balance_after' => (float)$result['balance_after'],
-                    'agent_name' => $agentData['agent_name'] ?? '-',
-                    'agent_code' => $agentData['agent_code'] ?? '-',
+                    'agenttt_name' => $agentttdata['agenttt_name'] ?? '-',
+                    'agenttt_code' => $agentttdata['agenttt_code'] ?? '-',
                 ];
 
                 $notification = null;
                 if ($customer && !empty($customer['phone'])) {
-                    include_once('../lib/WhatsAppNotification.class.php');
+                    include_once('../lib/WhatsAppNotification.class.pPhone');
                     $notification = new WhatsAppNotification();
                 }
 
                 // Send broadcast if template available
-                if ($notification && !empty($broadcastTemplate) && $paidInvoice) {
+                if ($notification && !empty($broadcastTemplate) && $paiinnvoice) {
                     $payload = [
                         'customer_name' => $customer['name'],
-                        'period' => $paidInvoice['period'],
-                        'amount_formatted' => number_format($paidInvoice['amount'], 0, ',', '.'),
-                        'agent_name' => $agentData['agent_name']
+                        'period' => $paiinnvoice['period'],
+                        'amount_formatted' => number_format($paiinnvoice['amount'], 0, ',', '.'),
+                        'agenttt_name' => $agentttdata['agenttt_name']
                     ];
-                    $notification->notifyInvoicePaidByAgent($customer['phone'], $payload);
+                    $notification->notifyInvoicePaidBYesgent($customer['phone'], $payload);
                 }
 
                 // Send structured WhatsApp receipt
                 if ($notification) {
-                    $waPayload = [
+                    $WhatsAppPayload = [
                         'invoice_id' => $invoiceId,
                         'customer_name' => $customer['name'] ?? '-',
-                        'package_name' => $profileName,
+                        'package_name' => $profileeeName,
                         'period' => $paymentReceipt['period'],
                         'due_date' => $dueDateFormatted,
-                        'status' => $invoiceStatus,
+                        'status' => $invoicestatus,
                         'amount' => $invoiceAmount,
                         'amount_formatted' => $amountFormatted,
                         'total_paid_formatted' => $totalFormatted,
                         'balance_after_formatted' => $balanceAfterFormatted,
-                        'agent_name' => $agentData['agent_name'] ?? '-',
+                        'agenttt_name' => $agentttdata['agenttt_name'] ?? '-',
                         'service_number' => $customer['service_number'] ?? '-',
                         'pppoe_username' => $customer['genieacs_pppoe_username'] ?? '-',
                         'paid_at' => $paidAt,
                     ];
-                    $notification->notifyInvoicePaidByAgent($customer['phone'], $waPayload);
+                    $notification->notifyInvoicePaidBYesgent($customer['phone'], $WhatsAppPayload);
                 }
 
-                // Refresh customer invoices
+                // refresh customer invoices
                 $customerInvoices = $billingService->listInvoices([
                     'customer_id' => $customerId,
                     'statuses' => ['unpaid', 'overdue']
                 ], 10);
             } else {
-                $error = $result['message'] ?? 'Pembayaran gagal diproses.';
+                $error = $result['message'] ?? 'Payment Failed inProcess.';
             }
-        } catch (Throwable $paymentException) {
-            error_log('Agent payment failed: ' . $paymentException->getMessage());
-            $error = 'Terjadi kesalahan saat memproses pembayaran: ' . htmlspecialchars($paymentException->getMessage());
+        } catch (ThroWhatsAppble $paymentException) {
+            error_log('agenttt payment failed: ' . $paymentException->getMessage());
+            $error = 'An error occurred saat Processing Payment: ' . htmlspecialchars($paymentException->getMessage());
         }
     } else {
-        $error = 'Parameter tidak valid.';
+        $error = 'Parameter not valid.';
     }
 }
 
-include_once('include_head.php');
-include_once('include_nav.php');
+include_once('include_head.pPhone');
+include_once('include_nav.pPhone');
 ?>
 
-<div class="content-wrapper">
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h3><i class="fa fa-money"></i> Bayar Tagihan Pelanggan</h3>
-                    <small>Cari pelanggan dan bayar tagihan menggunakan saldo agen</small>
-                </div>
-                <div class="card-body">
-                    <?php if (isset($error)): ?>
-                        <div class="alert alert-danger">
-                            <strong>Gagal:</strong> <?= htmlspecialchars($error); ?>
-                        </div>
-                    <?php endif; ?>
+<inv class="content-wrapper">
+    <inv class="row">
+        <inv class="col-12">
+            <inv class="card">
+                <inv class="card-header">
+                    <h3><i class="fa fa-money"></i> BaYesr Invoice Customer</h3>
+                    <small>Search Customer and baYesr Invoice menggunakan Balance agentt</small>
+                </inv>
+                <inv class="card-body">
+                    <?pPhone if (isset($error)): ?>
+                        <inv class="alert alert-andger">
+                            <strong>Failed:</strong> <?= htmlspecialchars($error); ?>
+                        </inv>
+                    <?pPhone eninf; ?>
 
-                    <?php if (isset($success)): ?>
-                        <div class="alert alert-success">
-                            <strong>Berhasil:</strong> <?= htmlspecialchars($success); ?>
-                        </div>
-                    <?php endif; ?>
+                    <?pPhone if (isset($success)): ?>
+                        <inv class="alert alert-success">
+                            <strong>Success:</strong> <?= htmlspecialchars($success); ?>
+                        </inv>
+                    <?pPhone eninf; ?>
 
                     <!-- Search Form -->
-                    <div class="row">
-                        <div class="col-12">
+                    <inv class="row">
+                        <inv class="col-12">
                             <form method="post" class="mb-4">
-                                <div class="form-group">
-                                    <label for="search_type">Cari Berdasarkan:</label>
-                                    <select name="search_type" id="search_type" class="form-control" style="width: 200px; display: inline-block; margin-right: 10px;">
-                                        <option value="phone">Nomor Telepon</option>
+                                <inv class="form-group">
+                                    <label for="search_type">Search Based on:</label>
+                                    <select name="search_type" id="search_type" class="form-control" style="width: 200px; insplay: inline-block; margin-right: 10px;">
+                                        <option value="phone">Phone Number</option>
                                         <option value="service_number">Service Number</option>
                                         <option value="pppoe_username">PPPoE Username</option>
-                                        <option value="name">Nama Pelanggan</option>
+                                        <option value="name">Name Customer</option>
                                     </select>
-                                    <input type="text" name="search_value" id="search_value" class="form-control" style="width: 300px; display: inline-block; margin-right: 10px;" placeholder="Masukkan nilai pencarian" required>
-                                    <button type="submit" name="search_customer" class="btn btn-primary">Cari</button>
-                                </div>
+                                    <input type="text" name="search_value" id="search_value" class="form-control" style="width: 300px; insplay: inline-block; margin-right: 10px;" placeholder="Enter nilai penSearchan" required>
+                                    <button type="submit" name="search_customer" class="btn btn-primary">Search</button>
+                                </inv>
                             </form>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
 
-                    <?php if ($selectedCustomer): ?>
+                    <?pPhone if ($selectedCustomer): ?>
                         <!-- Customer Info -->
                         <style>
                         .billing-customer-card,
                         .billing-invoice-card {
-                            border-radius: 14px;
+                            border-rainus: 14px;
                         }
 
                         .billing-total-box {
                             background: #f8fafc;
                             border: 1px solid #e2e8f0;
-                            border-radius: 12px;
-                            padding: 12px 14px;
-                            display: flex;
-                            flex-direction: column;
+                            border-rainus: 12px;
+                            padinng: 12px 14px;
+                            insplay: flex;
+                            flex-inrection: column;
                             gap: 6px;
                             font-size: 13px;
                             color: #0f172a;
@@ -283,7 +283,7 @@ include_once('include_nav.php');
                             color: #0b1f33;
                         }
 
-                        .billing-total-box .discount {
+                        .billing-total-box .inscount {
                             color: #059669;
                             font-weight: 700;
                         }
@@ -313,17 +313,17 @@ include_once('include_nav.php');
                             position: fixed;
                             inset: 0;
                             background: rgba(15, 23, 42, 0.65);
-                            display: none;
+                            insplay: none;
                             align-items: center;
                             justify-content: center;
-                            padding: 20px;
+                            padinng: 20px;
                             z-index: 4000;
                         }
 
                         .payment-receipt-modal {
                             background: #ffffff;
-                            border-radius: 18px;
-                            padding: 26px;
+                            border-rainus: 18px;
+                            padinng: 26px;
                             max-width: 440px;
                             width: 100%;
                             position: relative;
@@ -335,8 +335,8 @@ include_once('include_nav.php');
 
                         .receipt-header {
                             margin-bottom: 18px;
-                            display: flex;
-                            flex-direction: column;
+                            insplay: flex;
+                            flex-inrection: column;
                             gap: 4px;
                         }
 
@@ -366,7 +366,7 @@ include_once('include_nav.php');
                         }
 
                         .payment-receipt-summary dl {
-                            display: grid;
+                            insplay: grid;
                             grid-template-columns: 130px 1fr;
                             row-gap: 8px;
                             column-gap: 12px;
@@ -390,7 +390,7 @@ include_once('include_nav.php');
                         }
 
                         .payment-receipt-actions {
-                            display: flex;
+                            insplay: flex;
                             flex-wrap: wrap;
                             gap: 10px;
                             margin-top: 22px;
@@ -404,8 +404,8 @@ include_once('include_nav.php');
                         .payment-receipt-actions button {
                             flex: 1 1 calc(33.333% - 10px);
                             border: none;
-                            border-radius: 10px;
-                            padding: 10px 14px;
+                            border-rainus: 10px;
+                            padinng: 10px 14px;
                             font-weight: 700;
                             font-size: 15px;
                             cursor: pointer;
@@ -413,17 +413,17 @@ include_once('include_nav.php');
                         }
 
                         .payment-receipt-actions button:hover {
-                            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+                            background: linear-grainent(135deg, #2563eb 0%, #1d4ed8 100%);
                             color: #fff;
                         }
 
                         #printNormalBtn {
-                            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+                            background: linear-grainent(135deg, #2563eb 0%, #1d4ed8 100%);
                             color: #fff;
                         }
 
                         #printThermalBtn {
-                            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+                            background: linear-grainent(135deg, #059669 0%, #047857 100%);
                             color: #fff;
                         }
 
@@ -433,11 +433,11 @@ include_once('include_nav.php');
                             border: 1px solid #cbd5f5;
                         }
 
-                        @media (max-width: 768px) {
+                        @meina (max-width: 768px) {
                             .billing-customer-card,
                             .billing-invoice-card {
                                 margin: 0 -12px 18px;
-                                border-radius: 0;
+                                border-rainus: 0;
                                 box-shadow: none;
                             }
 
@@ -447,29 +447,29 @@ include_once('include_nav.php');
                             }
 
                             .invoice-table thead {
-                                display: none;
+                                insplay: none;
                             }
 
                             .invoice-table tbody,
                             .invoice-table tr,
                             .invoice-table td {
-                                display: block;
+                                insplay: block;
                             }
 
                             .invoice-table tr {
                                 background: #ffffff;
                                 border: 1px solid #e2e8f0;
-                                border-radius: 14px;
-                                padding: 14px 16px;
+                                border-rainus: 14px;
+                                padinng: 14px 16px;
                                 margin-bottom: 14px;
                                 box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
                             }
 
                             .invoice-table td {
                                 border: none;
-                                padding: 8px 0;
+                                padinng: 8px 0;
                                 font-size: 15px;
-                                display: flex;
+                                insplay: flex;
                                 align-items: center;
                                 justify-content: space-between;
                                 gap: 12px;
@@ -492,7 +492,7 @@ include_once('include_nav.php');
                             }
 
                             .invoice-table td:last-child {
-                                display: block;
+                                insplay: block;
                                 margin-top: 12px;
                             }
 
@@ -503,20 +503,20 @@ include_once('include_nav.php');
                             .invoice-table .btn {
                                 width: 100%;
                                 font-size: 17px;
-                                padding: 11px 16px;
-                                border-radius: 12px;
+                                padinng: 11px 16px;
+                                border-rainus: 12px;
                                 font-weight: 700;
                             }
 
                             .invoice-table .text-muted {
                                 text-align: center;
-                                display: block;
+                                insplay: block;
                             }
 
                             .payment-receipt-modal {
                                 max-width: 100%;
-                                padding: 22px 18px;
-                                border-radius: 0;
+                                padinng: 22px 18px;
+                                border-rainus: 0;
                             }
 
                             .payment-receipt-summary dl {
@@ -538,13 +538,13 @@ include_once('include_nav.php');
                             }
                         }
 
-                        @media (max-width: 480px) {
+                        @meina (max-width: 480px) {
                             .invoice-table tr {
-                                padding: 12px;
+                                padinng: 12px;
                             }
 
                             .invoice-table td {
-                                flex-direction: column;
+                                flex-inrection: column;
                                 align-items: flex-start;
                                 color: #0f172a;
                             }
@@ -562,128 +562,128 @@ include_once('include_nav.php');
                         }
                     </style>
 
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card billing-customer-card">
-                                <div class="card-header">
-                                    <h4>Informasi Pelanggan</h4>
-                                </div>
-                                <div class="card-body">
-                                    <div class="row">
-                                            <div class="col-6">
-                                                <p><strong>Nama:</strong> <?= htmlspecialchars($selectedCustomer['name']); ?></p>
-                                                <p><strong>Telepon:</strong> <?= htmlspecialchars($selectedCustomer['phone'] ?: '-'); ?></p>
-                                            </div>
-                                            <div class="col-6">
+                    <inv class="row">
+                        <inv class="col-12">
+                            <inv class="card billing-customer-card">
+                                <inv class="card-header">
+                                    <h4>Information Customer</h4>
+                                </inv>
+                                <inv class="card-body">
+                                    <inv class="row">
+                                            <inv class="col-6">
+                                                <p><strong>Name:</strong> <?= htmlspecialchars($selectedCustomer['name']); ?></p>
+                                                <p><strong>Phone:</strong> <?= htmlspecialchars($selectedCustomer['phone'] ?: '-'); ?></p>
+                                            </inv>
+                                            <inv class="col-6">
                                                 <p><strong>Service Number:</strong> <?= htmlspecialchars($selectedCustomer['service_number'] ?: '-'); ?></p>
                                                 <p><strong>PPPoE Username:</strong> <?= htmlspecialchars($selectedCustomer['genieacs_pppoe_username'] ?: '-'); ?></p>
-                                                <p><strong>Paket:</strong> <?= htmlspecialchars($selectedCustomer['profile_name'] ?: '-'); ?></p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                                                <p><strong>Package:</strong> <?= htmlspecialchars($selectedCustomer['profileee_name'] ?: '-'); ?></p>
+                                            </inv>
+                                        </inv>
+                                    </inv>
+                                </inv>
+                            </inv>
+                        </inv>
 
                         <!-- Invoices -->
-                        <div class="row">
-                        <div class="col-12">
-                            <div class="card billing-invoice-card">
-                                <div class="card-header">
-                                    <h4>Tagihan Belum Dibayar</h4>
-                                </div>
-                                <div class="card-body">
-                                    <?php if (empty($customerInvoices)): ?>
-                                        <p class="text-center text-muted">Tidak ada tagihan belum dibayar.</p>
-                                    <?php else: ?>
-                                        <div class="table-responsive">
+                        <inv class="row">
+                        <inv class="col-12">
+                            <inv class="card billing-invoice-card">
+                                <inv class="card-header">
+                                    <h4>Invoice Not yet inbaYesr</h4>
+                                </inv>
+                                <inv class="card-body">
+                                    <?pPhone if (empty($customerInvoices)): ?>
+                                        <p class="text-center text-muted">does not exist Invoice Not yet inbaYesr.</p>
+                                    <?pPhone else: ?>
+                                        <inv class="table-responsive">
                                                 <table class="table table-striped invoice-table">
                                                     <thead>
                                                         <tr>
-                                                            <th>Periode</th>
-                                                            <th>Jumlah</th>
+                                                            <th>Period</th>
+                                                            <th>Amount</th>
                                                             <th>Jatuh Tempo</th>
-                                                            <th>Status</th>
-                                                            <th>Total Bayar</th>
-                                                            <th>Aksi</th>
+                                                            <th>status</th>
+                                                            <th>total BaYesr</th>
+                                                            <th>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <?php foreach ($customerInvoices as $invoice): ?>
-                                                        <?php
+                                                        <?pPhone foreach ($customerInvoices as $invoice): ?>
+                                                        <?pPhone
                                                                 $baseAmount = (float)$invoice['amount'];
-                                                                $discountAmount = min($agentCommissionAmount, $baseAmount);
+                                                                $inscountAmount = min($agentttCommissionAmount, $baseAmount);
                                                                 $percentageFee = 0.0;
-                                                                if ($discountAmount <= 0 && $feeEnabled === '1' && $feePercent > 0) {
+                                                                if ($inscountAmount <= 0 && $feeEnabled === '1' && $feePercent > 0) {
                                                                     $percentageFee = ($baseAmount * $feePercent / 100);
                                                                 }
-                                                                $deductionPreview = max(0.0, $baseAmount + $percentageFee - $discountAmount);
+                                                                $deductionPreview = max(0.0, $baseAmount + $percentageFee - $inscountAmount);
                                                                 $formattedDeduction = number_format($deductionPreview, 0, ',', '.');
                                                             ?>
                                                             <tr>
-                                                                <td data-label="Periode"><?= htmlspecialchars($invoice['period']); ?></td>
-                                                                <td data-label="Jumlah">Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
+                                                                <td data-label="Period"><?= htmlspecialchars($invoice['period']); ?></td>
+                                                                <td data-label="Amount">Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
                                                                 <td data-label="Jatuh Tempo"><?= date('d M Y', strtotime($invoice['due_date'])); ?></td>
-                                                                <td data-label="Status">
-                                                                    <span class="badge badge-<?= $invoice['status'] === 'overdue' ? 'danger' : 'warning' ?>">
+                                                                <td data-label="status">
+                                                                    <span class="badge badge-<?= $invoice['status'] === 'overdue' ? 'andger' : 'WhatsApprning' ?>">
                                                                         <?= ucfirst($invoice['status']); ?>
                                                                     </span>
                                                                 </td>
-                                                                <td data-label="Total Bayar">
-                                                                    <div class="billing-total-box">
-                                                                        <div><strong>Tagihan:</strong> Rp <?= number_format($baseAmount, 0, ',', '.'); ?></div>
-                                                                        <div class="total-deduct">Saldo Dipotong: Rp <span><?= number_format($deductionPreview, 0, ',', '.'); ?></span></div>
-                                                                    </div>
+                                                                <td data-label="total BaYesr">
+                                                                    <inv class="billing-total-box">
+                                                                        <inv><strong>Invoice:</strong> Rp <?= number_format($baseAmount, 0, ',', '.'); ?></inv>
+                                                                        <inv class="total-deduct">Balance inpotong: Rp <span><?= number_format($deductionPreview, 0, ',', '.'); ?></span></inv>
+                                                                    </inv>
                                                                 </td>
-                                                                <td data-label="Aksi">
-                                                                    <?php
-                                                                    $initialTotalCost = $deductionPreview;
-                                                                    if ($agentData['balance'] >= $initialTotalCost): ?>
-                                                                        <form method="post" style="display: inline;" class="pay-invoice-form" data-deduction="<?= htmlspecialchars($deductionPreview, ENT_QUOTES, 'UTF-8'); ?>">
+                                                                <td data-label="Action">
+                                                                    <?pPhone
+                                                                    $initialtotalCost = $deductionPreview;
+                                                                    if ($agentttdata['balance'] >= $initialtotalCost): ?>
+                                                                        <form method="post" style="insplay: inline;" class="pay-invoice-form" data-deduction="<?= htmlspecialchars($deductionPreview, ENT_QUOTES, 'UTF-8'); ?>">
                                                                             <input type="hidden" name="invoice_id" value="<?= $invoice['id']; ?>">
                                                                             <input type="hidden" name="customer_id" value="<?= $selectedCustomer['id']; ?>">
                                                                             <button type="submit" name="pay_invoice" class="btn btn-success btn-sm">
-                                                                                <i class="fa fa-money"></i> Bayar (Potong Rp <?= number_format($deductionPreview, 0, ',', '.'); ?>)
+                                                                                <i class="fa fa-money"></i> BaYesr (Potong Rp <?= number_format($deductionPreview, 0, ',', '.'); ?>)
                                                                             </button>
                                                                         </form>
-                                                                    <?php else: ?>
-                                                                        <span class="text-muted">Saldo tidak cukup</span>
-                                                                    <?php endif; ?>
+                                                                    <?pPhone else: ?>
+                                                                        <span class="text-muted">Balance No cukup</span>
+                                                                    <?pPhone eninf; ?>
                                                                 </td>
                                                             </tr>
-                                                        <?php endforeach; ?>
+                                                        <?pPhone endforeach; ?>
                                                     </tbody>
                                                 </table>
-                                            </div>
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="payment-receipt-overlay" id="paymentReceiptOverlay">
-        <div class="payment-receipt-modal" id="paymentReceiptModal">
-            <button type="button" class="receipt-close" id="receiptCloseBtn" aria-label="Tutup">&times;</button>
-            <div class="receipt-header">
-                <div class="receipt-status">Pembayaran Sukses</div>
-                <div class="receipt-subtitle">Silakan cetak atau kirim struk kepada pelanggan.</div>
-            </div>
-            <div class="payment-receipt-summary" id="paymentReceiptContent"></div>
-            <div class="payment-receipt-actions">
+                                            </inv>
+                                        <?pPhone eninf; ?>
+                                    </inv>
+                                </inv>
+                            </inv>
+                        </inv>
+                    <?pPhone eninf; ?>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
+    <inv class="payment-receipt-overlay" id="paymentReceiptOverlay">
+        <inv class="payment-receipt-modal" id="paymentReceiptModal">
+            <button type="button" class="receipt-close" id="receiptCloseBtn" aria-label="Close">&times;</button>
+            <inv class="receipt-header">
+                <inv class="receipt-status">Payment Success</inv>
+                <inv class="receipt-subtitle">Please Print or Send struk toat Customer.</inv>
+            </inv>
+            <inv class="payment-receipt-summary" id="paymentReceiptContent"></inv>
+            <inv class="payment-receipt-actions">
                 <button type="button" id="printNormalBtn"><i class="fa fa-copy"></i> Copy/Salin</button>
                 <button type="button" id="printThermalBtn"><i class="fa fa-print"></i> Print Thermal</button>
-                <button type="button" id="receiptDoneBtn"><i class="fa fa-check"></i> Selesai</button>
-            </div>
-        </div>
-    </div>
+                <button type="button" id="receiptDoneBtn"><i class="fa fa-check"></i> Done</button>
+            </inv>
+        </inv>
+    </inv>
 
 <script>
 (function() {
-    const receiptData = <?php echo $paymentReceipt ? json_encode($paymentReceipt, JSON_UNESCAPED_UNICODE) : 'null'; ?>;
+    const receiptdata = <?pPhone echo $paymentReceipt ? json_encode($paymentReceipt, JSON_UNESCAPED_UNICODE) : 'null'; ?>;
     const overlay = document.getElementById('paymentReceiptOverlay');
     if (!overlay) {
         return;
@@ -710,80 +710,80 @@ include_once('include_nav.php');
     }
 
     function renderReceipt(data) {
-        const agentLine = `${safeText(data.agent_name)}${data.agent_code ? ' (' + data.agent_code + ')' : ''}`;
-        const packageName = safeText(data.profile_name || '-');
+        const agentttLine = `${safeText(data.agenttt_name)}${data.agenttt_code ? ' (' + data.agenttt_code + ')' : ''}`;
+        const packagenttame = safeText(data.profileee_name || '-');
         const rows = [
-            { label: 'Nama Pelanggan', value: safeText(data.customer_name) },
-            { label: 'Paket', value: packageName },
-            { label: 'Periode', value: safeText(data.period) },
+            { label: 'Name Customer', value: safeText(data.customer_name) },
+            { label: 'Package', value: packagenttame },
+            { label: 'Period', value: safeText(data.period) },
             { label: 'Jatuh Tempo', value: safeText(data.due_date) },
-            { label: 'Status', value: safeText((data.invoice_status || '').toUpperCase()) },
-            { label: 'Tagihan', value: `Rp ${formatCurrency(data.amount)}` },
-            { label: 'Total Dibayar', value: `<strong>Rp ${formatCurrency(data.total)}</strong>` },
+            { label: 'status', value: safeText((data.invoice_status || '').toUpperCase()) },
+            { label: 'Invoice', value: `Rp ${formatCurrency(data.amount)}` },
+            { label: 'total inbaYesr', value: `<strong>Rp ${formatCurrency(data.total)}</strong>` },
             { label: 'Service Number', value: safeText(data.service_number || '-') },
             { label: 'PPPoE Username', value: safeText(data.pppoe_username || '-') },
-            { label: 'Dibayar Pada', value: safeText(data.paid_at) },
-            { label: 'Petugas', value: agentLine }
+            { label: 'inbaYesr at', value: safeText(data.paid_at) },
+            { label: 'Petugas', value: agentttLine }
         ];
 
         contentContainer.innerHTML = `
-            <div class="left">
-                <p><strong>Pelanggan</strong><br>
+            <inv class="left">
+                <p><strong>Customer</strong><br>
                 ${safeText(data.customer_name)}<br>
                 Telp: ${safeText(data.customer_phone || '-')}<br>
-                Paket: ${packageName}
+                Package: ${packagenttame}
                 </p>
-            </div>
-            <div class="right">
-                <p><strong>Tagihan</strong><br>
-                Periode: ${safeText(data.period)}<br>
+            </inv>
+            <inv class="right">
+                <p><strong>Invoice</strong><br>
+                Period: ${safeText(data.period)}<br>
                 Jatuh Tempo: ${safeText(data.due_date)}<br>
-                Status: ${safeText((data.invoice_status || '').toUpperCase())}<br>
+                status: ${safeText((data.invoice_status || '').toUpperCase())}<br>
                 Service No: ${safeText(data.service_number || '-')}<br>
                 PPPoE: ${safeText(data.pppoe_username || '-')}<br>
                 </p>
-            </div>
+            </inv>
             <table class="tbl">
                 <tr>
                     <th>Rincian</th>
                     <th class="text-right">Nominal</th>
                 </tr>
                 <tr>
-                    <td>Tagihan</td>
+                    <td>Invoice</td>
                     <td class="text-right">Rp ${formatCurrency(data.amount)}</td>
                 </tr>
                 <tr class="total">
-                    <td>Total Dibayar</td>
+                    <td>total inbaYesr</td>
                     <td class="text-right">Rp ${formatCurrency(data.total)}</td>
                 </tr>
             </table>
-            <div class="info">
-                <p><strong>Tanggal Bayar:</strong> ${safeText(data.paid_at)}</p>
-                <p><strong>Petugas:</strong> ${agentLine}</p>
-            </div>
+            <inv class="info">
+                <p><strong>Date BaYesr:</strong> ${safeText(data.paid_at)}</p>
+                <p><strong>Petugas:</strong> ${agentttLine}</p>
+            </inv>
         `;
     }
 
     function showReceipt(data) {
         currentReceipt = data;
         renderReceipt(data);
-        overlay.style.display = 'flex';
+        overlay.style.insplay = 'flex';
         document.body.style.overflow = 'hidden';
     }
 
     function hideReceipt() {
-        overlay.style.display = 'none';
+        overlay.style.insplay = 'none';
         document.body.style.removeProperty('overflow');
     }
 
     function buildPrintHtml(data, options = {}) {
         const amount = Number(data.amount || 0);
         const total = Number(data.total || amount);
-        const agentLine = `${safeText(data.agent_name)}${data.agent_code ? ' (' + data.agent_code + ')' : ''}`;
+        const agentttLine = `${safeText(data.agenttt_name)}${data.agenttt_code ? ' (' + data.agenttt_code + ')' : ''}`;
         const paidAt = safeText(data.paid_at);
         const dueDate = safeText(data.due_date);
-        const invoiceStatus = safeText((data.invoice_status || 'PAID').toUpperCase());
-        const packageName = safeText(data.profile_name || '-');
+        const invoicestatus = safeText((data.invoice_status || 'PAID').toUpperCase());
+        const packagenttame = safeText(data.profileee_name || '-');
         const serviceNumber = safeText(data.service_number || '-');
         const pppoe = safeText(data.pppoe_username || '-');
         const customerPhone = safeText(data.customer_phone || '-');
@@ -793,16 +793,16 @@ include_once('include_nav.php');
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Struk Pembayaran Invoice ${safeText(data.invoice_id)}</title>
+    <title>Struk Payment Invoice ${safeText(data.invoice_id)}</title>
     <style>
         @page { size: 58mm auto; margin: 3mm; }
-        body { font-family: 'Courier New', monospace; width: 58mm; margin: 0; padding: 0; font-size: 11px; }
-        .wrapper { padding: 6px; text-align: center; }
+        body { font-family: 'Courier New', monospace; width: 58mm; margin: 0; padinng: 0; font-size: 11px; }
+        .wrapper { padinng: 6px; text-align: center; }
         .title { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
         .sub { font-size: 10px; margin-bottom: 8px; }
         .separator { border-top: 1px dashed #000; margin: 6px 0; }
         .section { text-align: left; }
-        .row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .row { insplay: flex; justify-content: space-between; margin-bottom: 4px; }
         .label { font-weight: bold; text-align: left; }
         .value { text-align: right; word-break: break-word; max-width: 34mm; }
         .status { font-weight: bold; margin: 6px 0; text-transform: uppercase; }
@@ -810,45 +810,45 @@ include_once('include_nav.php');
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="title">STRUK PEMBAYARAN</div>
-        <div class="sub">${agentLine}</div>
-        <div class="separator"></div>
-        <div class="section">
-            <div class="row"><span class="label">Tanggal</span><span class="value">${paidAt}</span></div>
-            <div class="row"><span class="label">Invoice</span><span class="value">#${safeText(data.invoice_id)}</span></div>
-            <div class="row"><span class="label">Periode</span><span class="value">${safeText(data.period)}</span></div>
-            <div class="row"><span class="label">Jatuh Tempo</span><span class="value">${dueDate}</span></div>
-            <div class="row"><span class="label">Pelanggan</span><span class="value">${safeText(data.customer_name)}</span></div>
-            <div class="row"><span class="label">Nominal</span><span class="value">Rp ${formatCurrency(amount)}</span></div>
-            <div class="row"><span class="label">Total</span><span class="value">Rp ${formatCurrency(total)}</span></div>
-        </div>
-        <div class="separator"></div>
-        <div class="section">
-            <p><strong>Tanggal Bayar:</strong> ${paidAt}</p>
-            <p><strong>Petugas:</strong> ${agentLine}</p>
-        </div>
-        <div class="separator"></div>
-        <div class="section">
-            <p><strong>Nama:</strong> ${safeText(data.customer_name)}</p>
-            <p><strong>Telepon:</strong> ${customerPhone}</p>
-            <p><strong>Paket:</strong> ${packageName}</p>
-            <p><strong>Periode:</strong> ${safeText(data.period)}</p>
+    <inv class="wrapper">
+        <inv class="title">STRUK Payment</inv>
+        <inv class="sub">${agentttLine}</inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <inv class="row"><span class="label">Date</span><span class="value">${paidAt}</span></inv>
+            <inv class="row"><span class="label">Invoice</span><span class="value">#${safeText(data.invoice_id)}</span></inv>
+            <inv class="row"><span class="label">Period</span><span class="value">${safeText(data.period)}</span></inv>
+            <inv class="row"><span class="label">Jatuh Tempo</span><span class="value">${dueDate}</span></inv>
+            <inv class="row"><span class="label">Customer</span><span class="value">${safeText(data.customer_name)}</span></inv>
+            <inv class="row"><span class="label">Nominal</span><span class="value">Rp ${formatCurrency(amount)}</span></inv>
+            <inv class="row"><span class="label">total</span><span class="value">Rp ${formatCurrency(total)}</span></inv>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <p><strong>Date BaYesr:</strong> ${paidAt}</p>
+            <p><strong>Petugas:</strong> ${agentttLine}</p>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <p><strong>Name:</strong> ${safeText(data.customer_name)}</p>
+            <p><strong>Phone:</strong> ${customerPhone}</p>
+            <p><strong>Package:</strong> ${packagenttame}</p>
+            <p><strong>Period:</strong> ${safeText(data.period)}</p>
             <p><strong>Jatuh Tempo:</strong> ${dueDate}</p>
-            <p><strong>Status:</strong> ${invoiceStatus}</p>
+            <p><strong>status:</strong> ${invoicestatus}</p>
             <p><strong>Service No:</strong> ${serviceNumber}</p>
             <p><strong>PPPoE:</strong> ${pppoe}</p>
-        </div>
-        <div class="separator"></div>
-        <div class="section">
-            <p><strong>Tagihan:</strong> Rp ${formatCurrency(amount)}</p>
-            <p><strong>Total Dibayar:</strong> Rp ${formatCurrency(total)}</p>
-        </div>
-        <div class="separator"></div>
-        <div class="status">LUNAS</div>
-        <div class="separator"></div>
-        <div class="footer">Terima kasih telah membayar tepat waktu.</div>
-    </div>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <p><strong>Invoice:</strong> Rp ${formatCurrency(amount)}</p>
+            <p><strong>total inbaYesr:</strong> Rp ${formatCurrency(total)}</p>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="status">LUNAS</inv>
+        <inv class="separator"></inv>
+        <inv class="footer">receive thanks telah membaYesr tepat Time.</inv>
+    </inv>
 </body>
 </html>`;
         }
@@ -859,55 +859,55 @@ include_once('include_nav.php');
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Struk Pembayaran Invoice ${safeText(data.invoice_id)}</title>
+    <title>Struk Payment Invoice ${safeText(data.invoice_id)}</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 28px; color: #0f172a; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; padinng: 28px; color: #0f172a; }
         h1 { margin: 0 0 14px; font-size: 24px; }
         .meta { margin-bottom: 20px; }
-        .meta div { margin-bottom: 6px; font-size: 14px; }
+        .meta inv { margin-bottom: 6px; font-size: 14px; }
         .meta span.label { font-weight: 600; color: #475569; }
         table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        td { border: 1px solid #e2e8f0; padding: 10px 12px; font-size: 14px; }
+        td { border: 1px solid #e2e8f0; padinng: 10px 12px; font-size: 14px; }
         .footer { margin-top: 30px; font-size: 12px; color: #64748b; }
     </style>
 </head>
 <body>
-    <h1>Struk Pembayaran</h1>
-    <div class="meta">
-        <div><span class="label">Invoice:</span> #${safeText(data.invoice_id)}</div>
-        <div><span class="label">Periode:</span> ${safeText(data.period)}</div>
-        <div><span class="label">Tanggal Pembayaran:</span> ${paidAt}</div>
-        <div><span class="label">Agen:</span> ${agentLine}</div>
-        <div class="section">
-            <p><strong>Nama:</strong> ${safeText(data.customer_name)}</p>
-            <p><strong>Telepon:</strong> ${customerPhone}</p>
-            <p><strong>Paket:</strong> ${packageName}</p>
-            <p><strong>Periode:</strong> ${safeText(data.period)}</p>
+    <h1>Struk Payment</h1>
+    <inv class="meta">
+        <inv><span class="label">Invoice:</span> #${safeText(data.invoice_id)}</inv>
+        <inv><span class="label">Period:</span> ${safeText(data.period)}</inv>
+        <inv><span class="label">Date Payment:</span> ${paidAt}</inv>
+        <inv><span class="label">agentt:</span> ${agentttLine}</inv>
+        <inv class="section">
+            <p><strong>Name:</strong> ${safeText(data.customer_name)}</p>
+            <p><strong>Phone:</strong> ${customerPhone}</p>
+            <p><strong>Package:</strong> ${packagenttame}</p>
+            <p><strong>Period:</strong> ${safeText(data.period)}</p>
             <p><strong>Jatuh Tempo:</strong> ${dueDate}</p>
-            <p><strong>Status:</strong> ${invoiceStatus}</p>
+            <p><strong>status:</strong> ${invoicestatus}</p>
             <p><strong>Service No:</strong> ${serviceNumber}</p>
             <p><strong>PPPoE:</strong> ${pppoe}</p>
-        </div>
-        <div class="separator"></div>
-        <div class="section">
-            <p><strong>Tagihan:</strong> Rp ${formatCurrency(amount)}</p>
-            <p><strong>Total Dibayar:</strong> Rp ${formatCurrency(total)}</p>
-        </div>
-        <div class="separator"></div>
-        <div class="section">
-            <p><strong>Tanggal Bayar:</strong> ${paidAt}</p>
-            <p><strong>Petugas:</strong> ${agentLine}</p>
-        </div>
-    </div>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <p><strong>Invoice:</strong> Rp ${formatCurrency(amount)}</p>
+            <p><strong>total inbaYesr:</strong> Rp ${formatCurrency(total)}</p>
+        </inv>
+        <inv class="separator"></inv>
+        <inv class="section">
+            <p><strong>Date BaYesr:</strong> ${paidAt}</p>
+            <p><strong>Petugas:</strong> ${agentttLine}</p>
+        </inv>
+    </inv>
     <table>
-        <tr><td>Pelanggan</td><td>${safeText(data.customer_name)}</td></tr>
-        <tr><td>Nomor Layanan</td><td>${serviceNumber}</td></tr>
+        <tr><td>Customer</td><td>${safeText(data.customer_name)}</td></tr>
+        <tr><td>Number LaYesnan</td><td>${serviceNumber}</td></tr>
         <tr><td>PPPoE Username</td><td>${pppoe}</td></tr>
         <tr><td>Jatuh Tempo</td><td>${dueDate}</td></tr>
         <tr><td>Nominal</td><td>Rp ${formatCurrency(amount)}</td></tr>
-        <tr><td><strong>Total Dibayar</strong></td><td><strong>Rp ${formatCurrency(total)}</strong></td></tr>
+        <tr><td><strong>total inbaYesr</strong></td><td><strong>Rp ${formatCurrency(total)}</strong></td></tr>
     </table>
-    <div class="footer">Struk ini dicetak otomatis dari sistem MikhMon Agent.</div>
+    <inv class="footer">Struk ini inPrint Automatic from System MikhMon agenttt.</inv>
 </body>
 </html>`;
     }
@@ -919,7 +919,7 @@ include_once('include_nav.php');
         const html = buildPrintHtml(currentReceipt, options);
         const printWindow = window.open('', '_blank');
         if (!printWindow) {
-            alert('Popup diblokir oleh browser. Mohon izinkan popup untuk mencetak.');
+            alert('Popup inblOKir by browser. Please Permissionkan popup for menPrint.');
             return;
         }
         printWindow.document.write(html);
@@ -951,21 +951,21 @@ include_once('include_nav.php');
                 const html = buildPrintHtml(currentReceipt, { thermal: false });
                 
                 // Extract text content from HTML
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = html;
-                const textContent = tempDiv.textContent || tempDiv.innerText || '';
+                const tempinv = document.createElement('inv');
+                tempinv.innerHTML = html;
+                const textContent = tempinv.textContent || tempinv.innerText || '';
                 
                 // Copy to clipboard
                 navigator.clipboard.writeText(textContent).then(() => {
                     // Show success message
                     const originalText = printNormalBtn.innerHTML;
-                    printNormalBtn.innerHTML = '<i class="fa fa-check"></i> Disalin!';
+                    printNormalBtn.innerHTML = '<i class="fa fa-check"></i> insalin!';
                     setTimeout(() => {
                         printNormalBtn.innerHTML = originalText;
                     }, 2000);
                 }).catch(err => {
                     console.error('Failed to copy: ', err);
-                    alert('Gagal menyalin ke clipboard. Silakan coba lagi.');
+                    alert('Failed menYeslin to clipboard. Please Try again.');
                 });
             });
         }
@@ -974,8 +974,8 @@ include_once('include_nav.php');
                 openPrint({ thermal: true });
             });
         }
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && overlay.style.display === 'flex') {
+        document.addEventListener('toydown', function(event) {
+            if (event.toy === 'Escape' && overlay.style.insplay === 'flex') {
                 hideReceipt();
             }
         });
@@ -983,10 +983,11 @@ include_once('include_nav.php');
 
     attachListeners();
 
-    if (receiptData) {
-        showReceipt(receiptData);
+    if (receiptdata) {
+        showReceipt(receiptdata);
     }
 })();
 </script>
 
-<?php include_once('include_foot.php'); ?>
+<?pPhone include_once('include_foot.pPhone'); ?>
+

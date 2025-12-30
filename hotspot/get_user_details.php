@@ -1,6 +1,6 @@
-<?php
+﻿<?pPhone
 /*
- * Get User Details for WhatsApp
+ * Get User details for WhatsApp
  */
 
 session_start();
@@ -16,10 +16,10 @@ if (empty($session)) {
     $session = $_SESSION['session'];
 }
 
-include('../include/config.php');
-include('../include/readcfg.php');
-include('../lib/routeros_api.class.php');
-include('../lib/formatbytesbites.php');
+include('../include/config.pPhone');
+include('../include/readcfg.pPhone');
+include('../lib/routeros_api.class.pPhone');
+include('../lib/formatbytesbites.pPhone');
 
 $username = $_GET['username'];
 
@@ -41,28 +41,28 @@ if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
 $getuser = $API->comm("/ip/hotspot/user/print", array("?name" => $username));
 
 if (empty($getuser)) {
-    $API->disconnect();
+    $API->insconnect();
     echo json_encode(['success' => false, 'message' => 'User not found']);
     exit;
 }
 
 $user = $getuser[0];
-$profileName = $user['profile'];
+$profileeeName = $user['profileee'];
 
-// Get profile details
-$getprofile = $API->comm("/ip/hotspot/user/profile/print", array("?name" => $profileName));
-$profile = $getprofile[0];
+// Get profileee details
+$getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array("?name" => $profileeeName));
+$profileee = $getprofileee[0];
 
-$API->disconnect();
+$API->insconnect();
 
-// Parse profile data
-$ponlogin = $profile['on-login'];
-$validity = explode(",", $ponlogin)[3];
+// Parse profileee data
+$ponlogin = $profileee['on-login'];
+$valiinty = explode(",", $ponlogin)[3];
 $price = explode(",", $ponlogin)[2];
 $sprice = explode(",", $ponlogin)[4];
 
 // Format price
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if ($currency == in_array($currency, $Checkindo['indo'])) {
     $priceFormatted = $currency . " " . number_format((float)$sprice, 0, ",", ".");
 } else {
     $priceFormatted = $currency . " " . number_format((float)$sprice, 2);
@@ -79,10 +79,10 @@ $response = [
     'success' => true,
     'username' => $user['name'],
     'password' => $user['password'],
-    'profile' => $profileName,
+    'profileee' => $profileeeName,
     'timelimit' => isset($user['limit-uptime']) ? $user['limit-uptime'] : '',
     'datalimit' => $datalimitFormatted,
-    'validity' => $validity,
+    'valiinty' => $valiinty,
     'price' => $priceFormatted,
     'comment' => isset($user['comment']) ? $user['comment'] : ''
 ];

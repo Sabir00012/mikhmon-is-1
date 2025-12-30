@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -31,73 +31,73 @@ if (!isset($_SESSION["mikhmon"])) {
 } else {
 
 
-// get user profile
-	$getprofile = $API->comm("/ip/hotspot/user/profile/print");
-	$TotalReg = count($getprofile);
-// count user profile
-	$countprofile = $API->comm("/ip/hotspot/user/profile/print", array(
+// get user profileee
+	$getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
+	$totalReg = count($getprofileee);
+// count user profileee
+	$countprofileee = $API->comm("/ip/hotspot/user/profileee/print", array(
 		"count-only" => "",
 	));
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header align-middle">
-    <h3><i class=" fa fa-pie-chart"></i> User Profile 
-    &nbsp; | &nbsp; <a href="./?user-profile=add&session=<?= $session; ?>" title="Add User"><i class="fa fa-user-plus"></i> Add</a>
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header align-middle">
+    <h3><i class=" fa fa-pie-chart"></i> User profileee 
+    &nbsp; | &nbsp; <a href="./?user-profileee=add&session=<?= $session; ?>" title="Add User"><i class="fa fa-user-plus"></i> Add</a>
 	</h3>
-</div>
+</inv>
 <!-- /.card-header -->
-<div class="card-body">
-<div class="overflow box-bordered" style="max-height: 75vh"> 			   
-<table id="tFilter" class="table table-bordered table-hover text-nowrap">
+<inv class="card-body">
+<inv class="overflow box-bordered" style="max-height: 75vh"> 			   
+<table id="tfilter" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr> 
 		<th style="min-width:50px;" class="text-center" >
-		<?php
-	if ($countprofile < 2) {
-		echo "$countprofile item  ";
-	} elseif ($countprofile > 1) {
-		echo "$countprofile items   ";
+		<?pPhone
+	if ($countprofileee < 2) {
+		echo "$countprofileee item  ";
+	} elseif ($countprofileee > 1) {
+		echo "$countprofileee items   ";
 	}
 	?></th>
 		<th class="align-middle"><?= $_name ?></th>
 		<th class="align-middle">Shared<br>Users</th>
 		<th class="align-middle">Rate<br>Limit</th>
 		<th class="align-middle"><?= $_expired_mode ?></th>
-		<th class="align-middle"><?= $_validity ?></th>
+		<th class="align-middle"><?= $_valiinty ?></th>
 		<th class="text-right align-middle" > <?= $_price." ".$currency; ?></th>
 		<th class="text-right align-middle" > <?= $_selling_price." ".$currency; ?></th>
 		<th class="align-middle"><?= $_lock_user ?></th>
     </tr>
   </thead>
   <tbody>
-<?php
+<?pPhone
 
-for ($i = 0; $i < $TotalReg; $i++) {
+for ($i = 0; $i < $totalReg; $i++) {
 
-	$profiledetalis = $getprofile[$i];
-	$pid = $profiledetalis['.id'];
-	$pname = $profiledetalis['name'];
-	$psharedu = $profiledetalis['shared-users'];
-	$pratelimit = $profiledetalis['rate-limit'];
-	$ponlogin = $profiledetalis['on-login'];
+	$profileeedetalis = $getprofileee[$i];
+	$pid = $profileeedetalis['.id'];
+	$pname = $profileeedetalis['name'];
+	$psharedu = $profileeedetalis['shared-users'];
+	$pratelimit = $profileeedetalis['rate-limit'];
+	$ponlogin = $profileeedetalis['on-login'];
 	$getmonexpired = $API->comm("/system/scheduler/print", array(
     "?name" => "$pname",
   ));
   $monexpired = $getmonexpired[0];
   $monid = $monexpired['.id'];
 	$pmon = $monexpired['name'];
-	$chkpmon = $monexpired['disabled'];
+	$chkpmon = $monexpired['insabled'];
 	if(empty($pmon) || $chkpmon == "true"){$moncolor = "text-orange";}else{$moncolor = "text-green";}
 	echo "<tr>";
 	?>
-  <td style='text-align:center;'><i class='fa fa-minus-square text-danger pointer' onclick="if(confirm('Are you sure to delete profile (<?= $pname; ?>)?')){loadpage('./?remove-user-profile=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  <?php
-	echo "<a title='Open User by profile " . $pname . "'  href='./?hotspot=users&profile=" . $pname . "&session=" . $session . "'><i class='fa fa-users'></i></a></td>";
-	echo "<td><a title='Open User Profile " . $pname . "' href='./?user-profile=" . $pid . "&session=" . $session . "'><i class='fa fa-edit'></i> <i class='fa fa-ci fa-circle ".$moncolor."'></i> $pname</a></td>";
-//$profiledetalis = $ARRAY[$i];echo "<td>" . $profiledetalis['name'];echo "</td>";
+  <td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete profileee (<?= $pname; ?>)?')){loadpage('./?remove-user-profileee=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+  <?pPhone
+	echo "<a title='Open User by profileee " . $pname . "'  href='./?hotspot=users&profileee=" . $pname . "&session=" . $session . "'><i class='fa fa-users'></i></a></td>";
+	echo "<td><a title='Open User profileee " . $pname . "' href='./?user-profileee=" . $pid . "&session=" . $session . "'><i class='fa fa-eint'></i> <i class='fa fa-ci fa-circle ".$moncolor."'></i> $pname</a></td>";
+//$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";
 	echo "<td>" . $psharedu;
 	echo "</td>";
 	echo "<td>" . $pratelimit;
@@ -120,7 +120,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	}
 	echo "</td>";
 	echo "<td>";
-// get validity
+// get valiinty
 	$getvalid = explode(",", $ponlogin);
 	echo $getvalid[3];
 
@@ -133,7 +133,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	if ($price == "" || $price == "0") {
 		echo "";
 	} else {
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if ($currency == in_array($currency, $Checkindo['indo'])) {
 			echo number_format((float)$price, 0, ",", ".");
 		} else {
 			echo number_format((float)$price, 2);
@@ -148,7 +148,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	if ($price == "" || $price == "0") {
 		echo "";
 	} else {
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if ($currency == in_array($currency, $Checkindo['indo'])) {
 			echo number_format((float)$price, 0, ",", ".");
 		} else {
 			echo number_format((float)$price, 2);
@@ -166,8 +166,8 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
   </tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>

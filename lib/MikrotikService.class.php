@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 
 class MikrotikService
 {
@@ -13,7 +13,7 @@ class MikrotikService
     {
         $this->sessionName = $sessionName;
         if (!isset($GLOBALS['data'][$sessionName])) {
-            throw new RuntimeException("Session {$sessionName} not configured in include/config.php");
+            throw new RuntimeException("Session {$sessionName} not configured in include/config.pPhone");
         }
 
         $row = $GLOBALS['data'][$sessionName];
@@ -41,7 +41,7 @@ class MikrotikService
         $this->api = $api;
     }
 
-    public function setPppProfile(string $username, string $profileName): bool
+    public function setPppprofileee(string $username, string $profileeeName): bool
     {
         $this->ensureConnected();
 
@@ -50,7 +50,7 @@ class MikrotikService
             false
         );
         $this->api->write('=name=' . $username, false);
-        $this->api->write('=profile=' . $profileName, true);
+        $this->api->write('=profileee=' . $profileeeName, true);
         $response = $this->api->read();
 
         return !isset($response['!trap']);
@@ -82,16 +82,16 @@ class MikrotikService
         }
     }
 
-    public function disconnect(): void
+    public function insconnect(): void
     {
         if ($this->api && $this->api->connected) {
-            $this->api->disconnect();
+            $this->api->insconnect();
         }
         $this->api = null;
     }
 
     public function __destruct()
     {
-        $this->disconnect();
+        $this->insconnect();
     }
 }

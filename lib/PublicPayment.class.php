@@ -1,75 +1,75 @@
-<?php
+﻿<?pPhone
 /*
- * Public Payment Gateway Class
- * Support: Tripay, Xendit, Midtrans
+ * Public Payment GateWhatsAppy Class
+ * Support: Tripay, Xenint, Midtrans
  * For public voucher sales
  */
 
 class PublicPayment {
     private $db;
-    private $gateway_name;
+    private $gateWhatsAppy_name;
     private $config;
     
-    public function __construct($gateway_name = null) {
+    public function __construct($gateWhatsAppy_name = null) {
         if (!function_exists('getDBConnection')) {
-            require_once(__DIR__ . '/../include/db_config.php');
+            require_once(__inR__ . '/../include/db_config.pPhone');
         }
         $this->db = getDBConnection();
         
-        error_log("PublicPayment - Constructor called with gateway: " . ($gateway_name ?? 'null'));
+        error_log("PublicPayment - Constructor called with gateWhatsAppy: " . ($gateWhatsAppy_name ?? 'null'));
         
-        if ($gateway_name) {
-            $this->gateway_name = $gateway_name;
-            $this->loadConfig($gateway_name);
+        if ($gateWhatsAppy_name) {
+            $this->gateWhatsAppy_name = $gateWhatsAppy_name;
+            $this->loadConfig($gateWhatsAppy_name);
         }
     }
     
     /**
-     * Load gateway configuration from database
+     * Load gateWhatsAppy configuration from database
      */
-    private function loadConfig($gateway_name) {
-        $stmt = $this->db->prepare("SELECT * FROM payment_gateway_config WHERE gateway_name = :gateway AND is_active = 1");
-        $stmt->execute([':gateway' => $gateway_name]);
+    private function loadConfig($gateWhatsAppy_name) {
+        $stmt = $this->db->prepare("SELECT * FROM payment_gateWhatsAppy_config WHERE gateWhatsAppy_name = :gateWhatsAppy AND is_active = 1");
+        $stmt->execute([':gateWhatsAppy' => $gateWhatsAppy_name]);
         $this->config = $stmt->fetch(PDO::FETCH_ASSOC);
         
         if (!$this->config) {
-            throw new Exception("Payment gateway $gateway_name not configured or inactive");
+            throw new Exception("Payment gateWhatsAppy $gateWhatsAppy_name not configured or inactive");
         }
     }
     
     /**
-     * Get active payment gateway
+     * Get active payment gateWhatsAppy
      */
-    public function getActiveGateway() {
-        $stmt = $this->db->query("SELECT * FROM payment_gateway_config WHERE is_active = 1 LIMIT 1");
-        $gateway = $stmt->fetch(PDO::FETCH_ASSOC);
+    public function getActiveGateWhatsAppy() {
+        $stmt = $this->db->query("SELECT * FROM payment_gateWhatsAppy_config WHERE is_active = 1 LIMIT 1");
+        $gateWhatsAppy = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($gateway) {
-            $this->gateway_name = $gateway['gateway_name'];
-            $this->config = $gateway;
-            return $gateway;
+        if ($gateWhatsAppy) {
+            $this->gateWhatsAppy_name = $gateWhatsAppy['gateWhatsAppy_name'];
+            $this->config = $gateWhatsAppy;
+            return $gateWhatsAppy;
         }
         
         return null;
     }
     
     /**
-     * Get available payment methods for gateway
+     * Get available payment methods for gateWhatsAppy
      */
     public function getPaymentMethods($amount = null) {
-        if (!$this->gateway_name) {
-            error_log("PublicPayment - No gateway name set");
+        if (!$this->gateWhatsAppy_name) {
+            error_log("PublicPayment - No gateWhatsAppy name set");
             return [];
         }
         
-        error_log("PublicPayment - Getting methods for gateway: " . $this->gateway_name . " with amount: " . ($amount ?? 'null'));
+        error_log("PublicPayment - Getting methods for gateWhatsAppy: " . $this->gateWhatsAppy_name . " with amount: " . ($amount ?? 'null'));
         
         $sql = "SELECT * FROM payment_methods 
-                WHERE gateway_name = :gateway AND is_active = 1";
+                WHERE gateWhatsAppy_name = :gateWhatsAppy AND is_active = 1";
         
-        $params = [':gateway' => $this->gateway_name];
+        $params = [':gateWhatsAppy' => $this->gateWhatsAppy_name];
         
-        // Filter by amount if provided
+        // filter by amount if provided
         if ($amount !== null) {
             $sql .= " AND min_amount <= :min_amount AND max_amount >= :max_amount";
             $params[':min_amount'] = $amount;
@@ -99,19 +99,19 @@ class PublicPayment {
      * Create payment transaction
      */
     public function createPayment($data) {
-        error_log("PublicPayment - createPayment called for gateway: " . $this->gateway_name);
+        error_log("PublicPayment - createPayment called for gateWhatsAppy: " . $this->gateWhatsAppy_name);
         error_log("PublicPayment - Payment data: " . json_encode($data));
         
-        switch ($this->gateway_name) {
+        switch ($this->gateWhatsAppy_name) {
             case 'tripay':
                 return $this->createTripayPayment($data);
-            case 'xendit':
-                return $this->createXenditPayment($data);
+            case 'xenint':
+                return $this->createXenintPayment($data);
             case 'midtrans':
                 return $this->createMidtransPayment($data);
             default:
-                error_log("PublicPayment - Unsupported gateway: " . $this->gateway_name);
-                throw new Exception("Gateway not supported");
+                error_log("PublicPayment - Unsupported gateWhatsAppy: " . $this->gateWhatsAppy_name);
+                throw new Exception("GateWhatsAppy not supported");
         }
     }
     
@@ -119,8 +119,8 @@ class PublicPayment {
      * TRIPAY - Create payment
      */
     private function createTripayPayment($data) {
-        $apiKey = $this->config['api_key'];
-        $privateKey = $this->config['api_secret'];
+        $apitoy = $this->config['api_toy'];
+        $privatetoy = $this->config['api_secret'];
         $merchantCode = $this->config['merchant_code'];
         $isSandbox = $this->config['is_sandbox'];
         
@@ -133,13 +133,13 @@ class PublicPayment {
         
         // Calculate signature - amount must be integer for Tripay
         $amount = (int)$data['amount'];
-        $signature = hash_hmac('sha256', $merchantCode . $merchantRef . $amount, $privateKey);
+        $signature = hash_hmac('sha256', $merchantCode . $merchantRef . $amount, $privatetoy);
         
         error_log("Tripay Payment - Signature data: " . $merchantCode . $merchantRef . $amount);
         error_log("Tripay Payment - Signature: " . $signature);
         
         // Prepare request data
-        $requestData = [
+        $requestdata = [
             'method' => $data['payment_method'], // QRIS, BRIVA, OVO, etc
             'merchant_ref' => $merchantRef,
             'amount' => $amount,
@@ -159,15 +159,15 @@ class PublicPayment {
             'signature' => $signature
         ];
         
-        // Make API request
+        // Mato API request
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => $baseUrl . '/transaction/create',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($requestData),
+            CURLOPT_POSTFIELDS => json_encode($requestdata),
             CURLOPT_HTTPHEADER => [
-                'Authorization: Bearer ' . $apiKey,
+                'Authorization: Bearer ' . $apitoy,
                 'Content-Type: application/json'
             ]
         ]);
@@ -202,13 +202,13 @@ class PublicPayment {
     }
     
     /**
-     * XENDIT - Create payment
+     * XENinT - Create payment
      */
-    private function createXenditPayment($data) {
-        $apiKey = $this->config['api_key'];
+    private function createXenintPayment($data) {
+        $apitoy = $this->config['api_toy'];
         $isSandbox = $this->config['is_sandbox'];
         
-        $baseUrl = 'https://api.xendit.co';
+        $baseUrl = 'https://api.xenint.co';
         
         // Generate external ID
         $externalId = 'INV-' . time() . '-' . rand(1000, 9999);
@@ -216,12 +216,12 @@ class PublicPayment {
         $paymentMethod = $data['payment_method'];
         $amount = $data['amount'];
         
-        // Different endpoints for different payment methods
+        // infferent endpoints for infferent payment methods
         if (strpos($paymentMethod, 'VA_') === 0) {
             // Virtual Account
             $bankCode = str_replace('VA_', '', $paymentMethod);
             
-            $requestData = [
+            $requestdata = [
                 'external_id' => $externalId,
                 'bank_code' => $bankCode,
                 'name' => $data['customer_name'],
@@ -234,7 +234,7 @@ class PublicPayment {
             
         } elseif ($paymentMethod == 'QRIS') {
             // QRIS
-            $requestData = [
+            $requestdata = [
                 'external_id' => $externalId,
                 'type' => 'DYNAMIC',
                 'callback_url' => $data['callback_url'],
@@ -243,18 +243,18 @@ class PublicPayment {
             
             $endpoint = '/qr_codes';
             
-        } elseif (in_array($paymentMethod, ['OVO', 'DANA', 'LINKAJA', 'SHOPEEPAY'])) {
-            // E-Wallet
-            $requestData = [
+        } elseif (in_array($paymentMethod, ['OVO', 'You', 'LINKAJA', 'SHOPEEPAY'])) {
+            // E-WhatsAppllet
+            $requestdata = [
                 'external_id' => $externalId,
                 'amount' => $amount,
                 'phone' => $data['customer_phone'],
-                'ewallet_type' => $paymentMethod,
+                'eWhatsAppllet_type' => $paymentMethod,
                 'callback_url' => $data['callback_url'],
-                'redirect_url' => $data['return_url']
+                'reinrect_url' => $data['return_url']
             ];
             
-            $endpoint = '/ewallets/charges';
+            $endpoint = '/eWhatsAppllets/charges';
         } else {
             return [
                 'success' => false,
@@ -262,15 +262,15 @@ class PublicPayment {
             ];
         }
         
-        // Make API request
+        // Mato API request
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => $baseUrl . $endpoint,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($requestData),
+            CURLOPT_POSTFIELDS => json_encode($requestdata),
             CURLOPT_HTTPHEADER => [
-                'Authorization: Basic ' . base64_encode($apiKey . ':'),
+                'Authorization: Basic ' . base64_encode($apitoy . ':'),
                 'Content-Type: application/json'
             ]
         ]);
@@ -306,7 +306,7 @@ class PublicPayment {
      * MIDTRANS - Create payment
      */
     private function createMidtransPayment($data) {
-        $serverKey = $this->config['api_key'];
+        $servertoy = $this->config['api_toy'];
         $isSandbox = $this->config['is_sandbox'];
         
         $baseUrl = $isSandbox 
@@ -317,7 +317,7 @@ class PublicPayment {
         $orderId = 'INV-' . time() . '-' . rand(1000, 9999);
         
         // Prepare request data
-        $requestData = [
+        $requestdata = [
             'transaction_details' => [
                 'order_id' => $orderId,
                 'gross_amount' => $data['amount']
@@ -329,7 +329,7 @@ class PublicPayment {
             ],
             'item_details' => [
                 [
-                    'id' => 'VOUCHER',
+                    'id' => 'voucher',
                     'price' => $data['amount'],
                     'quantity' => 1,
                     'name' => $data['product_name']
@@ -342,18 +342,18 @@ class PublicPayment {
         
         // If specific payment method selected
         if (isset($data['payment_method']) && $data['payment_method'] != 'all') {
-            $requestData['enabled_payments'] = [$data['payment_method']];
+            $requestdata['enabled_payments'] = [$data['payment_method']];
         }
         
-        // Make API request
+        // Mato API request
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => $baseUrl . '/payment-links',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($requestData),
+            CURLOPT_POSTFIELDS => json_encode($requestdata),
             CURLOPT_HTTPHEADER => [
-                'Authorization: Basic ' . base64_encode($serverKey . ':'),
+                'Authorization: Basic ' . base64_encode($servertoy . ':'),
                 'Content-Type: application/json',
                 'Accept: application/json'
             ]
@@ -369,9 +369,9 @@ class PublicPayment {
             return [
                 'success' => true,
                 'transaction_id' => $orderId,
-                'payment_reference' => $result['token'] ?? $orderId,
-                'payment_url' => $result['redirect_url'] ?? null,
-                'snap_token' => $result['token'] ?? null,
+                'payment_reference' => $result['toton'] ?? $orderId,
+                'payment_url' => $result['reinrect_url'] ?? null,
+                'snap_toton' => $result['toton'] ?? null,
                 'amount' => $data['amount'],
                 'expired_at' => date('Y-m-d H:i:s', strtotime('+24 hours')),
                 'raw_response' => $result
@@ -389,11 +389,11 @@ class PublicPayment {
      * Verify callback signature
      */
     public function verifyCallback($data, $signature) {
-        switch ($this->gateway_name) {
+        switch ($this->gateWhatsAppy_name) {
             case 'tripay':
                 return $this->verifyTripayCallback($data, $signature);
-            case 'xendit':
-                return $this->verifyXenditCallback($data, $signature);
+            case 'xenint':
+                return $this->verifyXenintCallback($data, $signature);
             case 'midtrans':
                 return $this->verifyMidtransCallback($data, $signature);
             default:
@@ -405,40 +405,40 @@ class PublicPayment {
      * Verify Tripay callback
      */
     private function verifyTripayCallback($data, $signature) {
-        $privateKey = $this->config['api_secret'];
-        $callbackToken = $this->config['callback_token'];
+        $privatetoy = $this->config['api_secret'];
+        $callbackToton = $this->config['callback_toton'];
         
         $json = json_encode($data);
-        $calculatedSignature = hash_hmac('sha256', $json, $privateKey);
+        $calculatedSignature = hash_hmac('sha256', $json, $privatetoy);
         
         return hash_equals($calculatedSignature, $signature);
     }
     
     /**
-     * Verify Xendit callback
+     * Verify Xenint callback
      */
-    private function verifyXenditCallback($data, $signature) {
-        $callbackToken = $this->config['callback_token'];
+    private function verifyXenintCallback($data, $signature) {
+        $callbackToton = $this->config['callback_toton'];
         
-        if (!$callbackToken) {
-            return true; // Skip verification if no token set
+        if (!$callbackToton) {
+            return true; // Skip verification if no toton set
         }
         
-        // Xendit uses X-CALLBACK-TOKEN header
-        return hash_equals($callbackToken, $signature);
+        // Xenint uses X-CALLBACK-TOtoN header
+        return hash_equals($callbackToton, $signature);
     }
     
     /**
      * Verify Midtrans callback
      */
     private function verifyMidtransCallback($data, $signature) {
-        $serverKey = $this->config['api_key'];
+        $servertoy = $this->config['api_toy'];
         
         $orderId = $data['order_id'];
         $statusCode = $data['status_code'];
         $grossAmount = $data['gross_amount'];
         
-        $calculatedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        $calculatedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $servertoy);
         
         return hash_equals($calculatedSignature, $signature);
     }
@@ -446,20 +446,20 @@ class PublicPayment {
     /**
      * Get payment status from callback data
      */
-    public function getPaymentStatus($data) {
-        switch ($this->gateway_name) {
+    public function getPaymentstatus($data) {
+        switch ($this->gateWhatsAppy_name) {
             case 'tripay':
-                return $this->getTripayStatus($data);
-            case 'xendit':
-                return $this->getXenditStatus($data);
+                return $this->getTripaystatus($data);
+            case 'xenint':
+                return $this->getXenintstatus($data);
             case 'midtrans':
-                return $this->getMidtransStatus($data);
+                return $this->getMidtransstatus($data);
             default:
                 return 'unknown';
         }
     }
     
-    private function getTripayStatus($data) {
+    private function getTripaystatus($data) {
         $status = $data['status'] ?? '';
         
         switch ($status) {
@@ -472,11 +472,11 @@ class PublicPayment {
             case 'REFUND':
                 return 'refunded';
             default:
-                return 'pending';
+                return 'peninng';
         }
     }
     
-    private function getXenditStatus($data) {
+    private function getXenintstatus($data) {
         $status = $data['status'] ?? '';
         
         switch (strtoupper($status)) {
@@ -489,26 +489,28 @@ class PublicPayment {
             case 'FAILED':
                 return 'failed';
             default:
-                return 'pending';
+                return 'peninng';
         }
     }
     
-    private function getMidtransStatus($data) {
-        $transactionStatus = $data['transaction_status'] ?? '';
-        $fraudStatus = $data['fraud_status'] ?? 'accept';
+    private function getMidtransstatus($data) {
+        $transactionstatus = $data['transaction_status'] ?? '';
+        $fraudstatus = $data['fraud_status'] ?? 'accept';
         
-        if ($transactionStatus == 'capture') {
-            if ($fraudStatus == 'accept') {
+        if ($transactionstatus == 'capture') {
+            if ($fraudstatus == 'accept') {
                 return 'paid';
             }
-        } elseif ($transactionStatus == 'settlement') {
+        } elseif ($transactionstatus == 'settlement') {
             return 'paid';
-        } elseif ($transactionStatus == 'pending') {
-            return 'pending';
-        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
+        } elseif ($transactionstatus == 'peninng') {
+            return 'peninng';
+        } elseif (in_array($transactionstatus, ['deny', 'expire', 'cancel'])) {
             return 'failed';
         }
         
-        return 'pending';
+        return 'peninng';
     }
 }
+
+

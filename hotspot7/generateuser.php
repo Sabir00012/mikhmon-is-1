@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -22,17 +22,17 @@ error_reporting(0);
 ini_set('max_execution_time', 300);
 
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 // time zone
 date_default_timezone_set($_SESSION['timezone']);
 
 	$genprof = $_GET['genprof'];
 	if ($genprof != "") {
-		$getprofile = $API->comm("/ip/hotspot/user/profile/print", array(
+		$getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array(
 			"?name" => "$genprof",
 		));
-		$ponlogin = $getprofile[0]['on-login'];
+		$ponlogin = $getprofileee[0]['on-login'];
 		$getprice = explode(",", $ponlogin)[2];
 		if ($getprice == "0") {
 			$getprice = "";
@@ -44,17 +44,17 @@ date_default_timezone_set($_SESSION['timezone']);
 
 		$getlocku = explode(",", $ponlogin)[6];
 		if ($getlocku == "") {
-			$getprice = "Disable";
+			$getprice = "insable";
 		} else {
 			$getlocku = $getlocku;
 		}
 
-		if ($currency == in_array($currency, $cekindo['indo'])) {
+		if ($currency == in_array($currency, $Checkindo['indo'])) {
 			$getprice = $currency . " " . number_format((float)$getprice, 0, ",", ".");
 		} else {
 			$getprice = $currency . " " . number_format((float)$getprice);
 		}
-		$ValidPrice = "<b>Validity : " . $getvalid . " | Price : " . $getprice . " | Lock User : " . $getlocku . "</b>";
+		$ValidPrice = "<b>Valiinty : " . $getvalid . " | Price : " . $getprice . " | Lock User : " . $getlocku . "</b>";
 	} else {
 	}
 
@@ -68,7 +68,7 @@ date_default_timezone_set($_SESSION['timezone']);
 		$userl = ($_POST['userl']);
 		$prefix = ($_POST['prefix']);
 		$char = ($_POST['char']);
-		$profile = ($_POST['profile']);
+		$profileee = ($_POST['profileee']);
 		$timelimit = ($_POST['timelimit']);
 		$datalimit = ($_POST['datalimit']);
 		$adcomment = ($_POST['adcomment']);
@@ -88,18 +88,18 @@ date_default_timezone_set($_SESSION['timezone']);
 		} else {
 			$adcomment = $adcomment;
 		}
-		$getprofile = $API->comm("/ip/hotspot/user/profile/print", array("?name" => "$profile"));
-		$ponlogin = $getprofile[0]['on-login'];
+		$getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array("?name" => "$profileee"));
+		$ponlogin = $getprofileee[0]['on-login'];
 		$getvalid = explode(",", $ponlogin)[3];
 		$getprice = explode(",", $ponlogin)[2];
 		$getsprice = explode(",", $ponlogin)[4];
 		$getlock = explode(",", $ponlogin)[6];
-		$_SESSION['ubp'] = $profile;
+		$_SESSION['ubp'] = $profileee;
 		$commt = $user . "-" . rand(100, 999) . "-" . date("m.d.y") . "-" . $adcomment;
-		$gentemp = $commt . "|~" . $profile . "~" . $getvalid . "~" . $getprice . "!".$getsprice."~" . $timelimit . "~" . $datalimit . "~" . $getlock;
-		$gen = '<?php $genu="'.encrypt($gentemp).'";?>';
-		$temp = './voucher/temp.php';
-		$handle = fopen($temp, 'w') or die('Cannot open file:  ' . $temp);
+		$gentemp = $commt . "|~" . $profileee . "~" . $getvalid . "~" . $getprice . "!".$getsprice."~" . $timelimit . "~" . $datalimit . "~" . $getlock;
+		$gen = '<?pPhone $genu="'.encrypt($gentemp).'";?>';
+		$temp = './voucher/temp.pPhone';
+		$handle = fopen($temp, 'w') or ine('Cannot open file:  ' . $temp);
 		$data = $gen;
 		fwrite($handle, $data);
 
@@ -142,7 +142,7 @@ date_default_timezone_set($_SESSION['timezone']);
 					"server" => "$server",
 					"name" => "$u[$i]",
 					"password" => "$p[$i]",
-					"profile" => "$profile",
+					"profileee" => "$profileee",
 					"limit-uptime" => "$timelimit",
 					"limit-bytes-total" => "$datalimit",
 					"comment" => "$commt",
@@ -214,7 +214,7 @@ date_default_timezone_set($_SESSION['timezone']);
 					"server" => "$server",
 					"name" => "$u[$i]",
 					"password" => "$u[$i]",
-					"profile" => "$profile",
+					"profileee" => "$profileee",
 					"limit-uptime" => "$timelimit",
 					"limit-bytes-total" => "$datalimit",
 					"comment" => "$commt",
@@ -230,14 +230,14 @@ date_default_timezone_set($_SESSION['timezone']);
 		}
 	}
 
-	$getprofile = $API->comm("/ip/hotspot/user/profile/print");
-	include_once('./voucher/temp.php');
+	$getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
+	include_once('./voucher/temp.pPhone');
 	$genuser = explode("-", decrypt($genu));
 	$genuser1 = explode("~", decrypt($genu));
 	$umode = $genuser[0];
 	$ucode = $genuser[1];
 	$udate = $genuser[2];
-	$uprofile = $genuser1[1];
+	$uprofileee = $genuser1[1];
 	$uvalid = $genuser1[2];
 	$ucommt = $genuser[3];
 	if ($uvalid == "") {
@@ -272,7 +272,7 @@ date_default_timezone_set($_SESSION['timezone']);
 	$ulock = $genuser1[6];
 	//$urlprint = "$umode-$ucode-$udate-$ucommt";
 	$urlprint = explode("|", decrypt($genu))[0];
-	if ($currency == in_array($currency, $cekindo['indo'])) {
+	if ($currency == in_array($currency, $Checkindo['indo'])) {
 		$uprice = $currency . " " . number_format((float)$uprice, 0, ",", ".");
 		$suprice = $currency . " " . number_format((float)$suprice, 0, ",", ".");
 	} else {
@@ -283,52 +283,52 @@ date_default_timezone_set($_SESSION['timezone']);
 
 }
 ?>
-<div class="row">
+<inv class="row">
 	
-<div class="col-8">
-<div class="card box-bordered">
-	<div class="card-header">
-	<h3><i class="fa fa-user-plus"></i> <?= $_generate_user ?> <small id="loader" style="display: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3> 
-	</div>
-	<div class="card-body">
+<inv class="col-8">
+<inv class="card box-bordered">
+	<inv class="card-header">
+	<h3><i class="fa fa-user-plus"></i> <?= $_generate_user ?> <small id="loader" style="insplay: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3> 
+	</inv>
+	<inv class="card-body">
 <form autocomplete="off" method="post" action="">
-	<div>
-		<?php if ($_SESSION['ubp'] != "") {
-		echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
+	<inv>
+		<?pPhone if ($_SESSION['ubp'] != "") {
+		echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
 	} elseif ($_SESSION['vcr'] = "active") {
-		echo "    <a class='btn bg-warning' href='./?hotspot=users-by-profile&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
+		echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users-by-profileee&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
 	} else {
-		echo "    <a class='btn bg-warning' href='./?hotspot=users&profile=all&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
+		echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=all&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
 	}
 
 	?>
-	<a class="btn bg-pink" title="Open User List by Profile 
-<?php if ($_SESSION['ubp'] == "") {
+	<a class="btn bg-pink" title="Open User List by profileee 
+<?pPhone if ($_SESSION['ubp'] == "") {
 	echo "all";
 } else {
-	echo $uprofile;
-} ?>" href="./?hotspot=users&profile=
-<?php if ($_SESSION['ubp'] == "") {
+	echo $uprofileee;
+} ?>" href="./?hotspot=users&profileee=
+<?pPhone if ($_SESSION['ubp'] == "") {
 	echo "all";
 } else {
-	echo $uprofile;
+	echo $uprofileee;
 } ?>&session=<?= $session; ?>"> <i class="fa fa-users"></i> <?= $_user_list ?></a>
     <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="Generate User"> <i class="fa fa-save"></i> <?= $_generate ?></button>
-    <a class="btn bg-secondary" title="Print Default" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-danger" title="Print QR" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
-    <a class="btn bg-info" title="Print Small" href="./voucher/print.php?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
-</div>
+    <a class="btn bg-secondary" title="Print Default" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
+    <a class="btn bg-andger" title="Print QR" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <a class="btn bg-info" title="Print Small" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
+</inv>
 <table class="table">
   <tr>
-    <td class="align-middle"><?= $_qty ?></td><td><div><input class="form-control " type="number" name="qty" min="1" max="500" value="1" required="1"></div></td>
+    <td class="align-middle"><?= $_qty ?></td><td><inv><input class="form-control " type="number" name="qty" min="1" max="500" value="1" required="1"></inv></td>
   </tr>
   <tr>
-    <td class="align-middle">Server</td>
+    <td class="align-middle">server</td>
     <td>
 		<select class="form-control " name="server" required="1">
 			<option>all</option>
-				<?php $TotalReg = count($srvlist);
-			for ($i = 0; $i < $TotalReg; $i++) {
+				<?pPhone $totalReg = count($srvlist);
+			for ($i = 0; $i < $totalReg; $i++) {
 				echo "<option>" . $srvlist[$i]['name'] . "</option>";
 			}
 			?>
@@ -362,29 +362,29 @@ date_default_timezone_set($_SESSION['timezone']);
   <tr>
     <td class="align-middle"><?= $_character ?></td><td>
       <select class="form-control " name="char" required="1">
-				<option id="lower" style="display:block;" value="lower"><?= $_random ?> abcd</option>
-				<option id="upper" style="display:block;" value="upper"><?= $_random ?> ABCD</option>
-				<option id="upplow" style="display:block;" value="upplow"><?= $_random ?> aBcD</option>
-				<option id="lower1" style="display:none;" value="lower"><?= $_random ?> abcd2345</option>
-				<option id="upper1" style="display:none;" value="upper"><?= $_random ?> ABCD2345</option>
-				<option id="upplow1" style="display:none;" value="upplow"><?= $_random ?> aBcD2345</option>
-				<option id="mix" style="display:block;" value="mix"><?= $_random ?> 5ab2c34d</option>
-				<option id="mix1" style="display:block;" value="mix1"><?= $_random ?> 5AB2C34D</option>
-				<option id="mix2" style="display:block;" value="mix2"><?= $_random ?> 5aB2c34D</option>
-				<option id="num" style="display:none;" value="num"><?= $_random ?> 1234</option>
+				<option id="lower" style="insplay:block;" value="lower"><?= $_random ?> abcd</option>
+				<option id="upper" style="insplay:block;" value="upper"><?= $_random ?> ABCD</option>
+				<option id="upplow" style="insplay:block;" value="upplow"><?= $_random ?> aBcD</option>
+				<option id="lower1" style="insplay:none;" value="lower"><?= $_random ?> abcd2345</option>
+				<option id="upper1" style="insplay:none;" value="upper"><?= $_random ?> ABCD2345</option>
+				<option id="upplow1" style="insplay:none;" value="upplow"><?= $_random ?> aBcD2345</option>
+				<option id="mix" style="insplay:block;" value="mix"><?= $_random ?> 5ab2c34d</option>
+				<option id="mix1" style="insplay:block;" value="mix1"><?= $_random ?> 5AB2C34D</option>
+				<option id="mix2" style="insplay:block;" value="mix2"><?= $_random ?> 5aB2c34D</option>
+				<option id="num" style="insplay:none;" value="num"><?= $_random ?> 1234</option>
 			</select>
     </td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_profile ?></td><td>
-			<select class="form-control " onchange="GetVP();" id="uprof" name="profile" required="1">
-				<?php if ($genprof != "") {
+    <td class="align-middle"><?= $_profileee ?></td><td>
+			<select class="form-control " onchange="GetVP();" id="uprof" name="profileee" required="1">
+				<?pPhone if ($genprof != "") {
 				echo "<option>" . $genprof . "</option>";
 			} else {
 			}
-			$TotalReg = count($getprofile);
-			for ($i = 0; $i < $TotalReg; $i++) {
-				echo "<option>" . $getprofile[$i]['name'] . "</option>";
+			$totalReg = count($getprofileee);
+			for ($i = 0; $i < $totalReg; $i++) {
+				echo "<option>" . $getprofileee[$i]['name'] . "</option>";
 			}
 			?>
 			</select>
@@ -395,17 +395,17 @@ date_default_timezone_set($_SESSION['timezone']);
   </tr>
 	<tr>
     <td class="align-middle"><?= $_data_limit ?></td><td>
-      <div class="input-group">
-      	<div class="input-group-10 col-box-9">
+      <inv class="input-group">
+      	<inv class="input-group-10 col-box-9">
         	<input class="group-item group-item-l" type="number" min="0" max="9999" name="datalimit" value="<?= $udatalimit; ?>">
-    	</div>
-          <div class="input-group-2 col-box-3">
-              <select style="padding:4.2px;" class="group-item group-item-r" name="mbgb" required="1">
+    	</inv>
+          <inv class="input-group-2 col-box-3">
+              <select style="padinng:4.2px;" class="group-item group-item-r" name="mbgb" required="1">
 				        <option value=1048576>MB</option>
 				        <option value=1073741824>GB</option>
 			        </select>
-          </div>
-      </div>
+          </inv>
+      </inv>
     </td>
   </tr>
 	<tr>
@@ -413,23 +413,23 @@ date_default_timezone_set($_SESSION['timezone']);
   </tr>
    <tr >
     <td  colspan="4" class="align-middle w-12"  id="GetValidPrice">
-    	<?php if ($genprof != "") {
+    	<?pPhone if ($genprof != "") {
 					echo $ValidPrice;
 				} ?>
     </td>
   </tr>
 </table>
 </form>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
 
-<div class="col-4">
-	<div class="card">
-		<div class="card-header">
-			<h3><i class="fa fa-ticket"></i> <?= $_last_generate ?></h3>
-		</div>
-		<div class="card-body">
+<inv class="col-4">
+	<inv class="card">
+		<inv class="card-header">
+			<h3><i class="fa fa-tictot"></i> <?= $_last_generate ?></h3>
+		</inv>
+		<inv class="card-body">
 <table class="table table-bordered">
   <tr>
   	<td><?= $_generate_code ?></td><td><?= $ucode ?></td>
@@ -438,10 +438,10 @@ date_default_timezone_set($_SESSION['timezone']);
   	<td><?= $_date ?></td><td><?= $udate ?></td>
   </tr>
   <tr>
-  	<td><?= $_profile ?></td><td><?= $uprofile ?></td>
+  	<td><?= $_profileee ?></td><td><?= $uprofileee ?></td>
   </tr>
   <tr>
-  	<td><?= $_validity ?></td><td><?= $uvalid ?></td>
+  	<td><?= $_valiinty ?></td><td><?= $uvalid ?></td>
   <tr>
   	<td><?= $_time_limit ?></td><td><?= $utlimit ?></td>
   </tr>
@@ -459,23 +459,25 @@ date_default_timezone_set($_SESSION['timezone']);
   </tr>
   <tr>
     <td colspan="2">
-		<p style="padding:0px 5px;">
+		<p style="padinng:0px 5px;">
       <?= $_format_time_limit ?>
     </p>
-    <p style="padding:0px 5px;">
+    <p style="padinng:0px 5px;">
       <?= $_details_add_user ?>
     </p>
     </td>
   </tr>
 </table>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
 <script>
 // get valid $ price
 function GetVP(){
   var prof = document.getElementById('uprof').value;
-  $("#GetValidPrice").load("./process/getvalidprice.php?name="+prof+"&session=<?= $session; ?> #getdata");
+  $("#GetValidPrice").load("./process/getvalidprice.pPhone?name="+prof+"&session=<?= $session; ?> #getdata");
 } 
 </script>
-</div>
+</inv>
+
+

@@ -1,60 +1,60 @@
-<?php
+﻿<?pPhone
 /*
  * WhatsApp Integration for MikhMon
- * Supports multiple WhatsApp Gateway APIs
+ * Supports multiple WhatsApp GateWhatsAppy APIs
  */
 
-// ===== KONFIGURASI WHATSAPP GATEWAY =====
-// Pilih gateway yang Anda gunakan: 'fonnte', 'wablas', 'woowa', 'custom', 'selfhosted'
-define('WHATSAPP_GATEWAY', 'fonnte');
+// ===== Configuration WHATSAPP GATEWhatsAppY =====
+// Select gateWhatsAppy Yesng You gunakan: 'fonnte', 'WhatsAppblas', 'wooWhatsApp', 'custom', 'selfhosted'
+define('WHATSAPP_GATEWhatsAppY', 'fonnte');
 
-// Konfigurasi untuk Fonnte.com
+// Configuration for Fonnte.com
 define('FONNTE_API_URL', 'https://api.fonnte.com/send');
-define('FONNTE_TOKEN', 'wik2cbw4NaURsKqycqL6');
+define('FONNTE_TOtoN', 'wik2cbw4NaURsKqycqL6');
 
-// Konfigurasi untuk Wablas.com
-define('WABLAS_API_URL', 'https://DOMAIN_ANDA.wablas.com/api/send-message');
-define('WABLAS_TOKEN', 'TOKEN_WABLAS_ANDA');
+// Configuration for WhatsAppblas.com
+define('WhatsAppBLAS_API_URL', 'https://DOMAIN_You.WhatsAppblas.com/api/send-message');
+define('WhatsAppBLAS_TOtoN', 'TOtoN_WhatsAppBLAS_You');
 
-// Konfigurasi untuk WooWA.id
-define('WOOWA_API_URL', 'https://api.woowa.id/api/v1/send-message');
-define('WOOWA_TOKEN', 'TOKEN_WOOWA_ANDA');
+// Configuration for WooWhatsApp.id
+define('WOOWhatsApp_API_URL', 'https://api.wooWhatsApp.id/api/v1/send-message');
+define('WOOWhatsApp_TOtoN', 'TOtoN_WOOWhatsApp_You');
 
-// Konfigurasi MPWA (M-Pedia WhatsApp Gateway)
-define('MPWA_API_URL', 'https://wa.perwa.my.id/send-message');
-define('MPWA_TOKEN', 'lQKmbwduIJifCco4yrxGUzJjyUJJGt');
-define('MPWA_SENDER', '6287820851413'); // Nomor WA yang terdaftar di MPWA
+// Configuration MPWhatsApp (M-Peina WhatsApp GateWhatsAppy)
+define('MPWhatsApp_API_URL', 'https://WhatsApp.perWhatsApp.my.id/send-message');
+define('MPWhatsApp_TOtoN', 'lQKmbwduIJifCco4yrxGUzJjyUJJGt');
+define('MPWhatsApp_SENDER', '6287820851413'); // Number WhatsApp Yesng terList in MPWhatsApp
 
-// Konfigurasi Custom (sesuaikan dengan gateway Anda)
-define('CUSTOM_API_URL', 'URL_GATEWAY_ANDA');
-define('CUSTOM_API_TOKEN', 'TOKEN_ANDA');
+// Configuration Custom (sesuaikan with gateWhatsAppy You)
+define('CUSTOM_API_URL', 'URL_GATEWhatsAppY_You');
+define('CUSTOM_API_TOtoN', 'TOtoN_You');
 
-// Konfigurasi Self-Hosted Gateway (Baileys)
+// Configuration Self-Hosted GateWhatsAppy (Baileys)
 define('SELFHOSTED_API_URL', 'http://localhost:3000/api/send');
-define('SELFHOSTED_API_KEY', '1959a60c590d27d8d0d33441fe2ca20b8b93c15e255633f64f6d02de83c4e480');
+define('SELFHOSTED_API_toY', '1959a60c590d27d8d0d33441fe2ca20b8b93c15e255633f64f6d02de83c4e480');
 
-// Enable/Disable WhatsApp notification
+// Enable/insable WhatsApp notification
 define('WHATSAPP_ENABLED', true);
 
-// Format nomor WhatsApp (true = 62xxx, false = 08xxx)
+// Format Number WhatsApp (true = 62xxx, false = 08xxx)
 define('WHATSAPP_FORMAT_62', true);
 
 /**
- * Format nomor WhatsApp
+ * Format Number WhatsApp
  */
 function formatWhatsAppNumber($number) {
-    // Hapus karakter non-numeric
+    // Delete Character non-numeric
     $number = preg_replace('/[^0-9]/', '', $number);
     
     if (WHATSAPP_FORMAT_62) {
-        // Format ke 62xxx
+        // Format to 62xxx
         if (substr($number, 0, 1) == '0') {
             $number = '62' . substr($number, 1);
         } elseif (substr($number, 0, 2) != '62') {
             $number = '62' . $number;
         }
     } else {
-        // Format ke 08xxx
+        // Format to 08xxx
         if (substr($number, 0, 2) == '62') {
             $number = '0' . substr($number, 2);
         } elseif (substr($number, 0, 1) != '0') {
@@ -66,43 +66,43 @@ function formatWhatsAppNumber($number) {
 }
 
 /**
- * Kirim pesan WhatsApp
+ * Send Message WhatsApp
  */
 function sendWhatsAppMessage($number, $message) {
     if (!WHATSAPP_ENABLED) {
-        return ['success' => false, 'message' => 'WhatsApp notification disabled'];
+        return ['success' => false, 'message' => 'WhatsApp notification insabled'];
     }
     
     $number = formatWhatsAppNumber($number);
     
-    switch (WHATSAPP_GATEWAY) {
+    switch (WHATSAPP_GATEWhatsAppY) {
         case 'fonnte':
             return sendViaFonnte($number, $message);
-        case 'wablas':
-            return sendViaWablas($number, $message);
-        case 'woowa':
-            return sendViaWoowa($number, $message);
-        case 'mpwa':
-            return sendViaMPWA($number, $message);
+        case 'WhatsAppblas':
+            return sendViaWhatsAppblas($number, $message);
+        case 'wooWhatsApp':
+            return sendViaWooWhatsApp($number, $message);
+        case 'mpWhatsApp':
+            return sendViaMPWhatsApp($number, $message);
         case 'selfhosted':
             return sendViaSelfHosted($number, $message);
         case 'custom':
             return sendViaCustom($number, $message);
         default:
-            return ['success' => false, 'message' => 'Invalid gateway'];
+            return ['success' => false, 'message' => 'Invalid gateWhatsAppy'];
     }
 }
 
 /**
- * Kirim via Fonnte.com
+ * Send via Fonnte.com
  */
 function sendViaFonnte($number, $message) {
     $curl = curl_init();
     curl_setopt_array($curl, [
         CURLOPT_URL => FONNTE_API_URL,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_ENCOinNG => '',
+        CURLOPT_MAXREinRS => 10,
         CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -112,8 +112,8 @@ function sendViaFonnte($number, $message) {
             'message' => $message,
             'countryCode' => '62'
         ],
-        CURLOPT_HTTPHEADER => [
-            'Authorization: ' . FONNTE_TOKEN
+        CURLOPT_HTTPheader => [
+            'Authorization: ' . FONNTE_TOtoN
         ],
     ]);
     
@@ -130,15 +130,15 @@ function sendViaFonnte($number, $message) {
 }
 
 /**
- * Kirim via Wablas.com
+ * Send via WhatsAppblas.com
  */
-function sendViaWablas($number, $message) {
+function sendViaWhatsAppblas($number, $message) {
     $curl = curl_init();
     curl_setopt_array($curl, [
-        CURLOPT_URL => WABLAS_API_URL,
+        CURLOPT_URL => WhatsAppBLAS_API_URL,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_ENCOinNG => '',
+        CURLOPT_MAXREinRS => 10,
         CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -147,8 +147,8 @@ function sendViaWablas($number, $message) {
             'phone' => $number,
             'message' => $message
         ]),
-        CURLOPT_HTTPHEADER => [
-            'Authorization: ' . WABLAS_TOKEN,
+        CURLOPT_HTTPheader => [
+            'Authorization: ' . WhatsAppBLAS_TOtoN,
             'Content-Type: application/json'
         ],
     ]);
@@ -166,15 +166,15 @@ function sendViaWablas($number, $message) {
 }
 
 /**
- * Kirim via WooWA.id
+ * Send via WooWhatsApp.id
  */
-function sendViaWoowa($number, $message) {
+function sendViaWooWhatsApp($number, $message) {
     $curl = curl_init();
     curl_setopt_array($curl, [
-        CURLOPT_URL => WOOWA_API_URL,
+        CURLOPT_URL => WOOWhatsApp_API_URL,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_ENCOinNG => '',
+        CURLOPT_MAXREinRS => 10,
         CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
@@ -183,8 +183,8 @@ function sendViaWoowa($number, $message) {
             'phone_number' => $number,
             'message' => $message
         ]),
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . WOOWA_TOKEN,
+        CURLOPT_HTTPheader => [
+            'Authorization: Bearer ' . WOOWhatsApp_TOtoN,
             'Content-Type: application/json'
         ],
     ]);
@@ -202,33 +202,33 @@ function sendViaWoowa($number, $message) {
 }
 
 /**
- * Kirim via MPWA (M-Pedia WhatsApp Gateway)
+ * Send via MPWhatsApp (M-Peina WhatsApp GateWhatsAppy)
  */
-function sendViaMPWA($number, $message) {
+function sendViaMPWhatsApp($number, $message) {
     $curl = curl_init();
     
-    // MPWA API endpoint - URL sudah include /send-message
-    $url = MPWA_API_URL;
+    // MPWhatsApp API endpoint - URL Already include /send-message
+    $url = MPWhatsApp_API_URL;
     
-    // MPWA menggunakan api_key di body, bukan Authorization header
+    // MPWhatsApp menggunakan api_toy in body, Openn Authorization header
     $payload = [
-        'api_key' => MPWA_TOKEN,      // API Key di body
-        'sender' => MPWA_SENDER,       // Nomor WA yang terdaftar di MPWA
-        'number' => $number,           // Nomor tujuan
-        'message' => $message          // Pesan
+        'api_toy' => MPWhatsApp_TOtoN,      // API toy in body
+        'sender' => MPWhatsApp_SENDER,       // Number WhatsApp Yesng terList in MPWhatsApp
+        'number' => $number,           // Number Destination
+        'message' => $message          // Message
     ];
     
     curl_setopt_array($curl, [
         CURLOPT_URL => $url,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_ENCODING => '',
-        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_ENCOinNG => '',
+        CURLOPT_MAXREinRS => 10,
         CURLOPT_TIMEOUT => 30,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST => 'POST',
         CURLOPT_POSTFIELDS => json_encode($payload),
-        CURLOPT_HTTPHEADER => [
+        CURLOPT_HTTPheader => [
             'Content-Type: application/json'
         ],
     ]);
@@ -241,13 +241,13 @@ function sendViaMPWA($number, $message) {
     if ($error) {
         return [
             'success' => false,
-            'message' => 'Connection error: ' . $error
+            'message' => 'Connection Error: ' . $error
         ];
     }
     
     $result = json_decode($response, true);
     
-    // Debug: tampilkan full response jika ada error
+    // Debug: Show full response if ada error
     if ($httpcode != 200 || !isset($result['status']) || $result['status'] != true) {
         $errorMsg = 'HTTP ' . $httpcode . ': ';
         if (isset($result['message'])) {
@@ -267,7 +267,7 @@ function sendViaMPWA($number, $message) {
         ];
     }
     
-    // MPWA response format
+    // MPWhatsApp response format
     return [
         'success' => true,
         'response' => $result,
@@ -276,7 +276,7 @@ function sendViaMPWA($number, $message) {
 }
 
 /**
- * Kirim via Self-Hosted Gateway (Baileys)
+ * Send via Self-Hosted GateWhatsAppy (Baileys)
  */
 function sendViaSelfHosted($number, $message) {
     $curl = curl_init();
@@ -288,8 +288,8 @@ function sendViaSelfHosted($number, $message) {
             'phone' => $number,
             'message' => $message
         ]),
-        CURLOPT_HTTPHEADER => [
-            'X-API-Key: ' . SELFHOSTED_API_KEY,
+        CURLOPT_HTTPheader => [
+            'X-API-toy: ' . SELFHOSTED_API_toY,
             'Content-Type: application/json'
         ],
         CURLOPT_TIMEOUT => 30,
@@ -303,7 +303,7 @@ function sendViaSelfHosted($number, $message) {
     if ($error) {
         return [
             'success' => false,
-            'message' => 'Connection error: ' . $error
+            'message' => 'Connection Error: ' . $error
         ];
     }
     
@@ -316,7 +316,7 @@ function sendViaSelfHosted($number, $message) {
 }
 
 /**
- * Kirim via Custom Gateway
+ * Send via Custom GateWhatsAppy
  */
 function sendViaCustom($number, $message) {
     $curl = curl_init();
@@ -328,8 +328,8 @@ function sendViaCustom($number, $message) {
             'phone' => $number,
             'message' => $message
         ]),
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . CUSTOM_API_TOKEN,
+        CURLOPT_HTTPheader => [
+            'Authorization: Bearer ' . CUSTOM_API_TOtoN,
             'Content-Type: application/json'
         ],
     ]);
@@ -342,18 +342,18 @@ function sendViaCustom($number, $message) {
     return [
         'success' => ($httpcode == 200),
         'response' => $result,
-        'message' => 'Custom gateway response'
+        'message' => 'Custom gateWhatsAppy response'
     ];
 }
 
 /**
- * Format pesan voucher untuk WhatsApp
+ * Format Message voucher for WhatsApp
  */
-function formatVoucherMessage($data) {
-    $message = "*🎫 VOUCHER WIFI HOTSPOT*\n";
+function formatvoucherMessage($data) {
+    $message = "*🎫 voucher WIFI HOTSPOT*\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
     $message .= "*Hotspot:* " . $data['hotspot_name'] . "\n";
-    $message .= "*Profile:* " . $data['profile'] . "\n\n";
+    $message .= "*profileee:* " . $data['profileee'] . "\n\n";
     $message .= "*Username:* `" . $data['username'] . "`\n";
     $message .= "*Password:* `" . $data['password'] . "`\n\n";
     
@@ -361,16 +361,16 @@ function formatVoucherMessage($data) {
         $message .= "*Time Limit:* " . $data['timelimit'] . "\n";
     }
     if (!empty($data['datalimit'])) {
-        $message .= "*Data Limit:* " . $data['datalimit'] . "\n";
+        $message .= "*data Limit:* " . $data['datalimit'] . "\n";
     }
-    if (!empty($data['validity'])) {
-        $message .= "*Validity:* " . $data['validity'] . "\n";
+    if (!empty($data['valiinty'])) {
+        $message .= "*Valiinty:* " . $data['valiinty'] . "\n";
     }
     if (!empty($data['price'])) {
-        $message .= "*Harga:* " . $data['price'] . "\n";
+        $message .= "*Price:* " . $data['price'] . "\n";
     }
     
-    $message .= "\n*Login URL:*\n";
+    $message .= "\n*login URL:*\n";
     $message .= $data['login_url'] . "\n\n";
     
     if (!empty($data['comment'])) {
@@ -378,17 +378,17 @@ function formatVoucherMessage($data) {
     }
     
     $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "_Terima kasih telah menggunakan layanan kami_\n";
-    $message .= "_Voucher ini berlaku sesuai ketentuan yang tertera_";
+    $message .= "_receive thanks telah menggunakan laYesnan We_\n";
+    $message .= "_voucher ini berlaku sesuai totentuan Yesng tertera_";
     
     return $message;
 }
 
 /**
- * Kirim notifikasi voucher ke customer
+ * Send Notification voucher to customer
  */
-function sendVoucherNotification($phone, $voucherData) {
-    $message = formatVoucherMessage($voucherData);
+function sendvoucherNotification($phone, $voucherdata) {
+    $message = formatvoucherMessage($voucherdata);
     return sendWhatsAppMessage($phone, $message);
 }
 
@@ -396,13 +396,14 @@ function sendVoucherNotification($phone, $voucherData) {
  * Log WhatsApp transaction
  */
 function logWhatsAppTransaction($phone, $username, $status, $response = '') {
-    $logFile = '../logs/whatsapp_log.txt';
-    $logDir = dirname($logFile);
+    $logfile = '../logs/whatsapp_log.txt';
+    $loginr = inrname($logfile);
     
-    if (!file_exists($logDir)) {
-        mkdir($logDir, 0755, true);
+    if (!file_exists($loginr)) {
+        mkinr($loginr, 0755, true);
     }
     
-    $logEntry = date('Y-m-d H:i:s') . " | Phone: $phone | User: $username | Status: $status | Response: $response\n";
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
+    $logEntry = date('Y-m-d H:i:s') . " | Phone: $phone | User: $username | status: $status | Response: $response\n";
+    file_put_contents($logfile, $logEntry, file_APPEND);
 } 
+

@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,28 +19,28 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	$getlog = $API->comm("/log/print", array(
 		"?topics" => "hotspot,info,debug"
 	));
 	$log = array_reverse($getlog);
-	$TotalReg = count($getlog);
+	$totalReg = count($getlog);
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class=" fa fa-align-justify"></i> <?= $_hotspot_log ?> &nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="Reload data"></i></h3>
-</div>
-<div class="card-body">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class=" fa fa-align-justify"></i> <?= $_hotspot_log ?> &nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="reload data"></i></h3>
+</inv>
+<inv class="card-body">
 
-<div style="max-width: 350px;">
+<inv style="max-width: 350px;">
     <input id="filterTable" type="text" class="form-control" placeholder="Search.."> 
-</div>
-<div style="padding: 5px; max-height: 75vh;" class="mr-t-10 overflow">
+</inv>
+<inv style="padinng: 5px; max-height: 75vh;" class="mr-t-10 overflow">
 <table class="table table-sm table-bordered table-hover" id="dataTable" >
 	<thead>
         <tr>
@@ -50,8 +50,8 @@ if (!isset($_SESSION["mikhmon"])) {
         </tr>
     </thead>
 	<tbody>
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
 	$mess = explode(":", $log[$i]['message']);
 	$time = $log[$i]['time'];
 	echo "<tr>";
@@ -79,8 +79,8 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
 	</tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>

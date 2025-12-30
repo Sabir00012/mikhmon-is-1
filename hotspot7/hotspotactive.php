@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 // load session MikroTik
@@ -27,23 +27,23 @@ if (!isset($_SESSION["mikhmon"])) {
 	$serveractive = $_GET['server'];
 
 // load config
-	include('../include/config.php');
-	include('../include/readcfg.php');
+	include('../include/config.pPhone');
+	include('../include/readcfg.pPhone');
 	
 // lang
-  include('../include/lang.php');
-  include('../lang/'.$langid.'.php');
+  include('../include/lang.pPhone');
+  include('../lang/'.$langid.'.pPhone');
 
 // routeros api
-	include_once('../lib/routeros_api.class.php');
-	include_once('../lib/formatbytesbites.php');
+	include_once('../lib/routeros_api.class.pPhone');
+	include_once('../lib/formatbytesbites.pPhone');
 	$API = new RouterosAPI();
 	$API->debug = false;
 	$API->connect($iphost, $userhost, decrypt($passwdhost));
 
 	if ($serveractive != "") {
 		$gethotspotactive = $API->comm("/ip/hotspot/active/print", array("?server" => "" . $serveractive . ""));
-		$TotalReg = count($gethotspotactive);
+		$totalReg = count($gethotspotactive);
 
 		$counthotspotactive = $API->comm("/ip/hotspot/active/print", array(
 			"count-only" => "", "?server" => "" . $serveractive . ""
@@ -51,7 +51,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
 	} else {
 		$gethotspotactive = $API->comm("/ip/hotspot/active/print");
-		$TotalReg = count($gethotspotactive);
+		$totalReg = count($gethotspotactive);
 
 		$counthotspotactive = $API->comm("/ip/hotspot/active/print", array(
 			"count-only" => "",
@@ -59,12 +59,12 @@ if (!isset($_SESSION["mikhmon"])) {
 	}
 }
 ?>
-<div class="row">
-<div id="reloadHotspotActive">
-<div class="col-12">
-	<div class="card">
-		<div class="card-header">
-    		<h3><i class="fa fa-wifi"></i> <?= $_hotspot_active ?> <?php
+<inv class="row">
+<inv id="reloadHotspotActive">
+<inv class="col-12">
+	<inv class="card">
+		<inv class="card-header">
+    		<h3><i class="fa fa-wifi"></i> <?= $_hotspot_active ?> <?pPhone
 				if ($serveractive == "") {
 				} else {
 					echo $serveractive . " ";
@@ -79,8 +79,8 @@ if (!isset($_SESSION["mikhmon"])) {
 					echo " | <a href='./?hotspot=active&session=" . $session . "'> <i class='fa fa-search'></i> Show all</a>";
 				}
 				?>			</h3>
-        </div>
-         <div class="card-body overflow">
+        </inv>
+         <inv class="card-body overflow">
 <table id="tFilter" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr>
@@ -98,8 +98,8 @@ if (!isset($_SESSION["mikhmon"])) {
   </tr>
   </thead>
   <tbody>
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
 	$hotspotactive = $gethotspotactive[$i];
 	$id = $hotspotactive['.id'];
 	$server = $hotspotactive['server'];
@@ -114,9 +114,9 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	$comment = $hotspotactive['comment'];
 	$uriprocess = "'./?remove-user-active=" . $id . "&session=" . $session . "'";
 	echo "<tr>";
-	echo "<td style='text-align:center;'><span class='pointer'  title='Remove " . $user . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-minus-square text-danger'></i></span></td>";
+	echo "<td style='text-align:center;'><span class='pointer'  title='Remove " . $user . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-minus-square text-andger'></i></span></td>";
 	echo "<td><a  title='filter " . $server . "' href='./?hotspot=active&server=" . $server . "&session=" . $session . "'><i class='fa fa-server'></i> " . $server . "</a></td>";
-	echo "<td><a title='Open User " . $user . "' href=./?hotspot-user=" . $user . "&session=" . $session . "><i class='fa fa-edit'></i> " . $user . "</a></td>";
+	echo "<td><a title='Open User " . $user . "' href=./?hotspot-user=" . $user . "&session=" . $session . "><i class='fa fa-eint'></i> " . $user . "</a></td>";
 	echo "<td>" . $address . "</td>";
 	echo "<td>" . $mac . "</td>";
 	echo "<td style='text-align:right;'>" . $uptime . "</td>";
@@ -130,8 +130,8 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
   </tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>

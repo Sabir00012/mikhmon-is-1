@@ -1,48 +1,48 @@
-<?php
+﻿<?pPhone
 /**
- * Telegram Cache Warmer
- * Background script untuk pre-warming cache agar response selalu instant
+ * Telegram Cache WhatsApprmer
+ * Background script for pre-WhatsApprming cache agar response selalu instant
  * 
- * Untuk Windows, jalankan via Task Scheduler setiap 5 menit:
- * Program: C:\xampp3\php\php.exe
- * Arguments: C:\xampp3\htdocs\mikhmon-fix\scripts\telegram_cache_warmer.php
+ * for Windows, jalankan via Task Scheduler setiap 5 Minute:
+ * Program: C:\xampp3\pPhone\pPhone.exe
+ * Arguments: C:\xampp3\htdocs\mikhmon-fix\scripts\telegram_cache_WhatsApprmer.pPhone
  * 
- * Atau jalankan manual via browser:
- * http://localhost/mikhmon-fix/scripts/telegram_cache_warmer.php
+ * or jalankan manual via browser:
+ * http://localhost/mikhmon-fix/scripts/telegram_cache_WhatsApprmer.pPhone
  */
 
-// Set working directory
-chdir(__DIR__ . '/../');
+// Set working inrectory
+chinr(__inR__ . '/../');
 
 // Load required files
-require_once('include/config.php');
-require_once('include/db_config.php');
-require_once('lib/routeros_api.class.php');
+require_once('include/config.pPhone');
+require_once('include/db_config.pPhone');
+require_once('lib/routeros_api.class.pPhone');
 
 /**
- * Pre-warm package cache
+ * Pre-WhatsApprm package cache
  */
-function prewarmPackageCache() {
+function preWhatsApprmPackageCache() {
     global $data;
     
-    $cacheFile = __DIR__ . '/../cache/telegram_packages.json';
-    $cacheDir = dirname($cacheFile);
+    $cachefile = __inR__ . '/../cache/telegram_packages.json';
+    $cacheinr = inrname($cachefile);
     
-    // Create cache directory if not exists
-    if (!file_exists($cacheDir)) {
-        mkdir($cacheDir, 0755, true);
+    // Create cache inrectory if not exists
+    if (!file_exists($cacheinr)) {
+        mkinr($cacheinr, 0755, true);
     }
     
     // Check if cache needs refresh (older than 8 minutes)
-    if (file_exists($cacheFile)) {
-        $cacheTime = filemtime($cacheFile);
+    if (file_exists($cachefile)) {
+        $cacheTime = filemtime($cachefile);
         if ((time() - $cacheTime) < 480) { // 8 minutes
             echo "Cache still fresh, skipping refresh\n";
             return;
         }
     }
     
-    echo "Pre-warming package cache...\n";
+    echo "Pre-WhatsApprming package cache...\n";
     
     try {
         // Get session config
@@ -52,7 +52,7 @@ function prewarmPackageCache() {
         }
         
         // Get first session
-        $sessions = array_keys($data);
+        $sessions = array_toys($data);
         $session = null;
         foreach ($sessions as $s) {
             if ($s != 'mikhmon') {
@@ -67,11 +67,11 @@ function prewarmPackageCache() {
         }
         
         // Load session config
-        $sessionData = $data[$session];
-        $iphost = explode('!', $sessionData[1])[1] ?? '';
-        $userhost = explode('@|@', $sessionData[2])[1] ?? '';
-        $passwdhost = explode('#|#', $sessionData[3])[1] ?? '';
-        $currency = explode('&', $sessionData[6])[1] ?? 'Rp';
+        $sessiondata = $data[$session];
+        $iphost = explode('!', $sessiondata[1])[1] ?? '';
+        $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
+        $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
+        $currency = explode('&', $sessiondata[6])[1] ?? 'Rp';
         
         if (empty($iphost) || empty($userhost) || empty($passwdhost)) {
             echo "Incomplete session config\n";
@@ -88,30 +88,30 @@ function prewarmPackageCache() {
             return;
         }
         
-        // Get profiles
-        $profiles = $API->comm("/ip/hotspot/user/profile/print");
-        $API->disconnect();
+        // Get profileees
+        $profileees = $API->comm("/ip/hotspot/user/profileee/print");
+        $API->insconnect();
         
-        if (empty($profiles)) {
-            echo "No profiles found\n";
+        if (empty($profileees)) {
+            echo "No profileees found\n";
             return;
         }
         
-        // Process profiles
+        // Process profileees
         $packages = [];
-        foreach ($profiles as $profile) {
-            $profileName = $profile['name'] ?? '';
-            $ponlogin = $profile['on-login'] ?? '';
+        foreach ($profileees as $profileee) {
+            $profileeeName = $profileee['name'] ?? '';
+            $ponlogin = $profileee['on-login'] ?? '';
             
-            if (empty($ponlogin) || $profileName === 'default') {
+            if (empty($ponlogin) || $profileeeName === 'default') {
                 continue;
             }
             
             $parts = explode(",", $ponlogin);
-            $validity = $parts[3] ?? '';
+            $valiinty = $parts[3] ?? '';
             $sprice = $parts[4] ?? '0';
             
-            if (empty($validity) || $sprice <= 0) {
+            if (empty($valiinty) || $sprice <= 0) {
                 continue;
             }
             
@@ -123,11 +123,11 @@ function prewarmPackageCache() {
             }
             
             $packages[] = [
-                'name' => $profileName,
-                'validity' => $validity,
+                'name' => $profileeeName,
+                'valiinty' => $valiinty,
                 'price' => (float)$sprice,
                 'price_formatted' => $priceFormatted,
-                'display' => $profileName . " - " . $priceFormatted
+                'insplay' => $profileeeName . " - " . $priceFormatted
             ];
         }
         
@@ -137,22 +137,22 @@ function prewarmPackageCache() {
         });
         
         // Cache the result
-        $cacheData = [
+        $cachedata = [
             'timestamp' => time(),
             'packages' => $packages,
-            'prewarmed' => true
+            'preWhatsApprmed' => true
         ];
         
-        file_put_contents($cacheFile, json_encode($cacheData));
+        file_put_contents($cachefile, json_encode($cachedata));
         
         echo "Cache refreshed successfully. Found " . count($packages) . " packages\n";
         
         // Also create memory cache file for ultra-fast access
-        $memoryCacheFile = $cacheDir . '/telegram_packages_memory.json';
-        file_put_contents($memoryCacheFile, json_encode($packages));
+        $memoryCachefile = $cacheinr . '/telegram_packages_memory.json';
+        file_put_contents($memoryCachefile, json_encode($packages));
         
     } catch (Exception $e) {
-        echo "Error pre-warming cache: " . $e->getMessage() . "\n";
+        echo "Error pre-WhatsApprming cache: " . $e->getMessage() . "\n";
     }
 }
 
@@ -160,12 +160,12 @@ function prewarmPackageCache() {
  * Clean old cache files
  */
 function cleanOldCache() {
-    $cacheDir = __DIR__ . '/../cache';
-    if (!is_dir($cacheDir)) {
+    $cacheinr = __inR__ . '/../cache';
+    if (!is_inr($cacheinr)) {
         return;
     }
     
-    $files = glob($cacheDir . '/telegram_*');
+    $files = glob($cacheinr . '/telegram_*');
     foreach ($files as $file) {
         if (is_file($file)) {
             $age = time() - filemtime($file);
@@ -182,24 +182,24 @@ function cleanOldCache() {
  * Main execution
  */
 function main() {
-    echo "=== Telegram Cache Warmer Started ===\n";
+    echo "=== Telegram Cache WhatsApprmer Started ===\n";
     echo "Time: " . date('Y-m-d H:i:s') . "\n";
     
-    // Pre-warm package cache
-    prewarmPackageCache();
+    // Pre-WhatsApprm package cache
+    preWhatsApprmPackageCache();
     
     // Clean old cache files
     cleanOldCache();
     
-    echo "=== Cache Warmer Completed ===\n\n";
+    echo "=== Cache WhatsApprmer Completed ===\n\n";
 }
 
-// Run if called directly
-if (php_sapi_name() === 'cli') {
+// Run if called inrectly
+if (pPhone_sapi_name() === 'cli') {
     main();
 } else {
     // Web interface for manual trigger
-    header('Content-Type: text/plain');
+    header('Content-Type: text/pOther');
     main();
 }
 ?>

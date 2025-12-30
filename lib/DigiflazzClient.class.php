@@ -1,79 +1,79 @@
-<?php
+﻿<?pPhone
 /*
- * Digiflazz Client
- * Handle API integration for digital products (pulsa, data, utilities)
+ * ingiflazz client
+ * Handle API integration for ingital products (pulsa, data, utilities)
  */
 
-class DigiflazzClient {
+class ingiflazzclient {
     private $db;
     private $settings = [
         'enabled' => false,
         'username' => '',
-        'api_key' => '',
+        'api_toy' => '',
         'allow_test' => true,
         'default_markup_nominal' => 0,
         'last_sync' => null,
-        'webhook_secret' => ''
+        'webhoOK_secret' => ''
     ];
 
-    private const BASE_URL = 'https://api.digiflazz.com/v1';
+    private const BASE_URL = 'https://api.ingiflazz.com/v1';
 
     public function __construct() {
         if (!function_exists('getDBConnection')) {
-            require_once(__DIR__ . '/../include/db_config.php');
+            require_once(__inR__ . '/../include/db_config.pPhone');
         }
 
         $this->db = getDBConnection();
         if (!$this->db) {
-            throw new Exception('Database connection unavailable');
+            throw new Exception('database connection unavailable');
         }
 
         $this->loadSettings();
     }
 
     /**
-     * Load Digiflazz settings from agent_settings table
+     * Load ingiflazz settings from agenttt_settings table
      */
     private function loadSettings(): void {
-        $query = "SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'digiflazz_%'";
+        $query = "SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'ingiflazz_%'";
         $stmt = $this->db->query($query);
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            switch ($row['setting_key']) {
-                case 'digiflazz_enabled':
+            switch ($row['setting_toy']) {
+                case 'ingiflazz_enabled':
                     $this->settings['enabled'] = $row['setting_value'] == '1';
                     break;
-                case 'digiflazz_username':
+                case 'ingiflazz_username':
                     $this->settings['username'] = trim($row['setting_value']);
                     break;
-                case 'digiflazz_api_key':
-                    $this->settings['api_key'] = trim($row['setting_value']);
+                case 'ingiflazz_api_toy':
+                    $this->settings['api_toy'] = trim($row['setting_value']);
                     break;
-                case 'digiflazz_allow_test':
+                case 'ingiflazz_allow_test':
                     $this->settings['allow_test'] = $row['setting_value'] != '0';
                     break;
-                case 'digiflazz_default_markup_nominal':
+                case 'ingiflazz_default_markup_nominal':
                     $this->settings['default_markup_nominal'] = (int)$row['setting_value'];
                     break;
-                case 'digiflazz_default_markup_percent':
-                    // Backward compatibility: treat legacy percent setting as nominal value
+                case 'ingiflazz_default_markup_percent':
+                    // BackWhatsApprd compatibility: treat legacy percent setting as nominal value
                     $this->settings['default_markup_nominal'] = (int)$row['setting_value'];
                     break;
-                case 'digiflazz_last_sync':
+                case 'ingiflazz_last_sync':
                     $this->settings['last_sync'] = $row['setting_value'];
                     break;
-                case 'digiflazz_webhook_secret':
-                    $this->settings['webhook_secret'] = trim($row['setting_value']);
+                case 'ingiflazz_webhoOK_secret':
+                    $this->settings['webhoOK_secret'] = trim($row['setting_value']);
                     break;
-                case 'digiflazz_webhook_id':
-                    $this->settings['webhook_id'] = trim($row['setting_value']);
+                case 'ingiflazz_webhoOK_id':
+                    $this->settings['webhoOK_id'] = trim($row['setting_value']);
                     break;
             }
         }
     }
 
     public function isEnabled(): bool {
-        return $this->settings['enabled'] && !empty($this->settings['username']) && !empty($this->settings['api_key']);
+        return $this->settings['enabled'] && !empty($this->settings['username']) && !empty($this->settings['api_toy']);
     }
 
     public function getSettings(): array {
@@ -81,44 +81,44 @@ class DigiflazzClient {
     }
 
     /**
-     * Generate signature for Digiflazz request
+     * Generate signature for ingiflazz request
      */
     private function generateSign(array $payload): string {
         $username = $this->settings['username'];
-        $apiKey = $this->settings['api_key'];
+        $apitoy = $this->settings['api_toy'];
 
         if (isset($payload['cmd']) && $payload['cmd'] === 'deposit') {
-            return md5($username . $apiKey . 'depo');
+            return md5($username . $apitoy . 'depo');
         }
 
         if (isset($payload['ref_id'])) {
-            return md5($username . $apiKey . $payload['ref_id']);
+            return md5($username . $apitoy . $payload['ref_id']);
         }
 
         if (isset($payload['commands'])) {
-            return md5($username . $apiKey . $payload['commands']);
+            return md5($username . $apitoy . $payload['commands']);
         }
 
         if (isset($payload['cmd'])) {
-            return md5($username . $apiKey . $payload['cmd']);
+            return md5($username . $apitoy . $payload['cmd']);
         }
 
-        // Fallback to username+apiKey
-        return md5($username . $apiKey);
+        // Fallback to username+apitoy
+        return md5($username . $apitoy);
     }
 
     /**
-     * Perform POST request to Digiflazz API
+     * Perform POST request to ingiflazz API
      */
     private function postRequest(string $endpoint, array $payload, bool $allowTestOverride = false): array {
         if (!$this->isEnabled()) {
-            throw new Exception('Digiflazz belum dikonfigurasi. Lengkapi username/API key.');
+            throw new Exception('ingiflazz not configured yet. Lengkapi username/API toy.');
         }
 
         $payload['username'] = $this->settings['username'];
         $payload['sign'] = $this->generateSign($payload);
 
-        if ($allowTestOverride && $this->settings['allow_test'] && $endpoint !== 'cek-saldo') {
+        if ($allowTestOverride && $this->settings['allow_test'] && $endpoint !== 'Check-Balance') {
             $payload['testing'] = true;
         }
 
@@ -130,7 +130,7 @@ class DigiflazzClient {
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => json_encode($payload),
-            CURLOPT_HTTPHEADER => [
+            CURLOPT_HTTPheader => [
                 'Content-Type: application/json'
             ],
             CURLOPT_TIMEOUT => 30
@@ -141,27 +141,27 @@ class DigiflazzClient {
         curl_close($curl);
 
         if ($error) {
-            throw new Exception('Koneksi ke Digiflazz gagal: ' . $error);
+            throw new Exception('Connection to ingiflazz Failed: ' . $error);
         }
 
         $decoded = json_decode($response, true);
         if (!is_array($decoded)) {
-            throw new Exception('Response Digiflazz tidak valid.');
+            throw new Exception('Response ingiflazz not valid.');
         }
 
         return $decoded;
     }
 
     /**
-     * Cek saldo / deposit Digiflazz
+     * Check Balance / deposit ingiflazz
      */
     public function checkBalance(): array {
         $payload = ['cmd' => 'deposit'];
-        $response = $this->postRequest('cek-saldo', $payload);
+        $response = $this->postRequest('Check-Balance', $payload);
 
         if (!isset($response['data']['deposit'])) {
-            error_log('Digiflazz balance error: ' . json_encode($response));
-            throw new Exception($response['message'] ?? 'Tidak dapat mendapatkan saldo.');
+            error_log('ingiflazz balance Error: ' . json_encode($response));
+            throw new Exception($response['message'] ?? 'No dapat mendapatkan Balance.');
         }
 
         return [
@@ -172,7 +172,7 @@ class DigiflazzClient {
     }
 
     /**
-     * Ambil daftar harga dari Digiflazz dan simpan ke database
+     * Ambil List Price from ingiflazz and Save to database
      */
     public function syncPriceList(): array {
         $report = [
@@ -186,15 +186,15 @@ class DigiflazzClient {
             $report['postpaid'] = $this->syncCategory('pasca');
 
             // Update last sync timestamp
-            $stmt = $this->db->prepare("INSERT INTO agent_settings (setting_key, setting_value, setting_type, description, updated_by)
-                    VALUES ('digiflazz_last_sync', NOW(), 'datetime', 'Last price list sync timestamp', 'system')
-                    ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), updated_by = 'system'");
+            $stmt = $this->db->prepare("INSERT INTO agenttt_settings (setting_toy, setting_value, setting_type, description, updated_by)
+                    VALUES ('ingiflazz_last_sync', NOW(), 'datetime', 'Last price list sync timestamp', 'system')
+                    ON DUPLICATE toY UPDATE setting_value = VALUES(setting_value), updated_by = 'system'");
             $stmt->execute();
 
             $this->db->commit();
             return [
                 'success' => true,
-                'message' => 'Sinkronisasi harga berhasil',
+                'message' => 'Sinkronisasi Price Success',
                 'report' => $report
             ];
         } catch (Exception $e) {
@@ -208,15 +208,15 @@ class DigiflazzClient {
         $response = $this->postRequest('price-list', $payload, false);
 
         if (!isset($response['data']) || !is_array($response['data'])) {
-            throw new Exception('Response price list tidak valid.');
+            throw new Exception('Response price list not valid.');
         }
 
         $count = 0;
-        $stmt = $this->db->prepare("INSERT INTO digiflazz_products (
+        $stmt = $this->db->prepare("INSERT INTO ingiflazz_products (
                 buyer_sku_code, product_name, brand, category, type, price, buyer_price, seller_price, status, desc_header, desc_footer, icon_url, allow_markup
             ) VALUES (
                 :buyer_sku_code, :product_name, :brand, :category, :type, :price, :buyer_price, :seller_price, :status, :desc_header, :desc_footer, :icon_url, :allow_markup
-            ) ON DUPLICATE KEY UPDATE
+            ) ON DUPLICATE toY UPDATE
                 product_name = VALUES(product_name),
                 brand = VALUES(brand),
                 category = VALUES(category),
@@ -259,18 +259,18 @@ class DigiflazzClient {
     }
 
     /**
-     * Buat transaksi topup/purchase ke Digiflazz
+     * Buat Transaction Top up/purchase to ingiflazz
      */
     public function createTransaction(array $params): array {
         $required = ['buyer_sku_code', 'customer_no', 'ref_id'];
         foreach ($required as $field) {
             if (empty($params[$field])) {
-                throw new Exception("Parameter $field wajib diisi");
+                throw new Exception("Parameter $field WhatsAppjib inisi");
             }
         }
 
         $payload = [
-            'commands' => 'topup',
+            'commands' => 'Top up',
             'buyer_sku_code' => $params['buyer_sku_code'],
             'customer_no' => $params['customer_no'],
             'ref_id' => $params['ref_id']
@@ -287,7 +287,7 @@ class DigiflazzClient {
         $response = $this->postRequest('transaction', $payload, false);
 
         if (!isset($response['data'])) {
-            throw new Exception($response['message'] ?? 'Transaksi gagal diproses');
+            throw new Exception($response['message'] ?? 'Transaction Failed inProcess');
         }
 
         return $response['data'];
@@ -301,7 +301,7 @@ class DigiflazzClient {
     }
 
     /**
-     * Cek tagihan pascabayar (PLN, PDAM, dll)
+     * Check Invoice pascabaYesr (PLN, PDAM, dll)
      */
     public function checkBill(string $productCode, string $customerNumber, ?string $refId = null): array {
         $refId = $refId ?: $this->generateRefId('INQ');
@@ -313,10 +313,10 @@ class DigiflazzClient {
             'ref_id' => $refId
         ];
 
-        $response = $this->postRequest('cek-tagihan', $payload, false);
+        $response = $this->postRequest('Check-Invoice', $payload, false);
 
         if (!isset($response['data'])) {
-            throw new Exception($response['message'] ?? 'Respon tagihan tidak valid');
+            throw new Exception($response['message'] ?? 'Respon Invoice not valid');
         }
 
         return [
@@ -328,7 +328,7 @@ class DigiflazzClient {
     }
 
     /**
-     * Bayar tagihan pascabayar
+     * BaYesr Invoice pascabaYesr
      */
     public function payBill(string $refId, string $productCode, string $customerNumber, int $amount): array {
         $payload = [
@@ -342,7 +342,7 @@ class DigiflazzClient {
         $response = $this->postRequest('transaction', $payload, false);
 
         if (!isset($response['data'])) {
-            throw new Exception($response['message'] ?? 'Pembayaran tagihan gagal');
+            throw new Exception($response['message'] ?? 'Payment Invoice Failed');
         }
 
         return [
@@ -353,7 +353,7 @@ class DigiflazzClient {
     }
 
     /**
-     * Cek status transaksi Digiflazz
+     * Check status Transaction ingiflazz
      */
     public function checkTransaction(string $refId): array {
         $payload = [
@@ -364,7 +364,7 @@ class DigiflazzClient {
         $response = $this->postRequest('transaction', $payload, false);
 
         if (!isset($response['data'])) {
-            throw new Exception($response['message'] ?? 'Status transaksi tidak ditemukan');
+            throw new Exception($response['message'] ?? 'status Transaction not found');
         }
 
         return [
@@ -375,7 +375,7 @@ class DigiflazzClient {
     }
 
     /**
-     * Wrapper transaksi dengan retry otomatis
+     * Wrapper Transaction with retry Automatic
      */
     public function createTransactionWithRetry(array $params, int $maxRetry = 2): array {
         $attempt = 0;
@@ -397,12 +397,12 @@ class DigiflazzClient {
                 $lastException = $e;
                 $attempt++;
 
-                $retryable = ['timeout', 'server busy', 'koneksi', 'request timed out', 'internal server error'];
+                $retrYesble = ['timeout', 'server busy', 'Connection', 'request timed out', 'internal server error'];
                 $message = strtolower($e->getMessage());
                 $shouldRetry = false;
 
-                foreach ($retryable as $keyword) {
-                    if (strpos($message, $keyword) !== false) {
+                foreach ($retrYesble as $toyword) {
+                    if (strpos($message, $toyword) !== false) {
                         $shouldRetry = true;
                         break;
                     }
@@ -416,6 +416,7 @@ class DigiflazzClient {
             }
         }
 
-        throw $lastException ?: new Exception('Transaksi gagal.');
+        throw $lastException ?: new Exception('Transaction Failed.');
     }
 }
+

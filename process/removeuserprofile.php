@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 
-$pid = $removeuserprofile;
+$pid = $removeuserprofileee;
 $pname = $_GET['pname'];
 
 $getmonid = $API->comm("/system/scheduler/print", array(
@@ -27,11 +27,11 @@ $getmonid = $API->comm("/system/scheduler/print", array(
 ));
 $monid = $getmonid[0]['.id'];
 
-$API->comm("/ip/hotspot/user/profile/remove", array(
+$API->comm("/ip/hotspot/user/profileee/remove", array(
     ".id" => "$pid",
 ));
 $API->comm("/system/scheduler/remove", array(
     ".id" => "$monid",
 ));
-echo "<script>window.location='./?hotspot=user-profiles&session=" . $session . "'</script>";
+echo "<script>window.location='./?hotspot=user-profileees&session=" . $session . "'</script>";
 ?>

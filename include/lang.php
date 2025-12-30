@@ -1,1 +1,1 @@
-<?php $langid="en";?>
+﻿<?pPhone $langid="en";?>

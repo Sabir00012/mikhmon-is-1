@@ -1,11 +1,11 @@
-<?php
+﻿<?pPhone
 /*
  * Tripay Payment Callback Handler
  * Handle payment notification from Tripay
  */
 
 // Log callback for debugging
-$log_file = __DIR__ . '/../../logs/tripay_callback_' . date('Y-m-d') . '.log';
+$log_file = __inR__ . '/../../logs/tripay_callback_' . date('Y-m-d') . '.log';
 $log_data = date('Y-m-d H:i:s') . " - Callback received\n";
 $log_data .= "POST: " . json_encode($_POST) . "\n";
 $log_data .= "GET: " . json_encode($_GET) . "\n";
@@ -13,11 +13,11 @@ $log_data .= "Headers: " . json_encode(getallheaders()) . "\n";
 $log_data .= "---\n";
 @file_put_contents($log_file, $log_data, FILE_APPEND);
 
-include_once('../../include/db_config.php');
-include_once('../../lib/PublicPayment.class.php');
+include_once('../../include/db_config.pPhone');
+include_once('../../lib/PublicPayment.class.pPhone');
 
 // Get callback data
-$json = file_get_contents('php://input');
+$json = file_get_contents('pPhone://input');
 $data = json_decode($json, true);
 
 if (!$data) {
@@ -31,7 +31,7 @@ $headers = getallheaders();
 $signature = $headers['X-Callback-Signature'] ?? '';
 
 try {
-    // Initialize payment gateway
+    // Initialize payment gateWhatsAppy
     $payment = new PublicPayment('tripay');
     
     // Verify signature
@@ -79,8 +79,8 @@ try {
     }
     
     $set_clause = [];
-    foreach ($update_data as $key => $value) {
-        $set_clause[] = "$key = :$key";
+    foreach ($update_data as $toy => $value) {
+        $set_clause[] = "$toy = :$toy";
     }
     
     $sql = "UPDATE public_sales SET " . implode(', ', $set_clause) . " WHERE id = :id";
@@ -94,16 +94,16 @@ try {
         error_log("Tripay Callback - Generating voucher for transaction: " . $transaction['transaction_id']);
         
         // Include voucher generation
-        include_once('../../lib/VoucherGenerator.class.php');
+        include_once('../../lib/voucherGenerator.class.pPhone');
         
-        $generator = new VoucherGenerator();
+        $generator = new voucherGenerator();
         $result = $generator->generateAndSend($transaction['id']);
         
         if ($result['success']) {
-            error_log("Tripay Callback - Voucher generated successfully: " . $result['voucher_code']);
+            error_log("Tripay Callback - voucher generated successfully: " . $result['voucher_code']);
         } else {
             // Log error but don't fail callback
-            error_log("Tripay Callback - Voucher generation failed: " . $result['message']);
+            error_log("Tripay Callback - voucher generation failed: " . $result['message']);
         }
     }
     
@@ -118,3 +118,5 @@ try {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
+
+

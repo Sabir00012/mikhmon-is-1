@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,31 +19,31 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 // array color
-  $color = array('1' => 'bg-blue', 'bg-indigo', 'bg-purple', 'bg-pink', 'bg-red', 'bg-yellow', 'bg-green', 'bg-teal', 'bg-cyan', 'bg-grey', 'bg-light-blue');
+  $color = array('1' => 'bg-blue', 'bg-iningo', 'bg-purple', 'bg-pink', 'bg-red', 'bg-yellow', 'bg-green', 'bg-teal', 'bg-cYesn', 'bg-grey', 'bg-light-blue');
 
   ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-	<h3><i class=" fa fa-users"></i> <?= $_vouchers ?> &nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i></h3>
-</div>
-<div class="card-body">
-<div class="overflow" style="max-height: 80vh">	
-<div class="row">	
-      <div class="col-4">
-        <div class="box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>">
-          <div class="box-group">
-            <div class="box-group-icon">
-              <a title='Open User by profile <?= $pname; ?>'  href='./?hotspot=users&profile=all&session=<?= $session; ?>'>
-              <i class="fa fa-ticket"></i></a>
-            </div>
-              <div class="box-group-area">
-                <h3 >Profile : all<br>
-                <?php $countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => ""));
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+	<h3><i class=" fa fa-users"></i> <?= $_vouchers ?> &nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="reload data"></i></h3>
+</inv>
+<inv class="card-body">
+<inv class="overflow" style="max-height: 80vh">	
+<inv class="row">	
+      <inv class="col-4">
+        <inv class="box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>">
+          <inv class="box-group">
+            <inv class="box-group-icon">
+              <a title='Open User by profileee <?= $pname; ?>'  href='./?hotspot=users&profileee=all&session=<?= $session; ?>'>
+              <i class="fa fa-tictot"></i></a>
+            </inv>
+              <inv class="box-group-area">
+                <h3 >profileee : all<br>
+                <?pPhone $countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => ""));
                 if ($countuser < 2) {
                   echo $countuser . " Item";
                 } elseif ($countuser > 1) {
@@ -51,31 +51,31 @@ if (!isset($_SESSION["mikhmon"])) {
                 }
                 ?></h3>
 
-              <a title="Open User by profile all" href="./?hotspot=users&profile=all&session=<?= $session; ?>"><i class="fa fa-external-link"></i> <?= $_open ?></a>&nbsp;
-              <a title="Generate User by profile <?= $pname; ?>" href="./?hotspot-user=generate&session=<?= $session; ?>"><i class="fa fa-users"></i> <?= $_generate ?></a>&nbsp;
-              </div>
-            </div>
+              <a title="Open User by profileee all" href="./?hotspot=users&profileee=all&session=<?= $session; ?>"><i class="fa fa-external-link"></i> <?= $_open ?></a>&nbsp;
+              <a title="Generate User by profileee <?= $pname; ?>" href="./?hotspot-user=generate&session=<?= $session; ?>"><i class="fa fa-users"></i> <?= $_generate ?></a>&nbsp;
+              </inv>
+            </inv>
             
-          </div>
-        </div>
-<?php
-// get user profile
-$getprofile = $API->comm("/ip/hotspot/user/profile/print");
-$TotalReg = count($getprofile);
-for ($i = 0; $i < $TotalReg; $i++) {
-  $profiledetalis = $getprofile[$i];
-  $pname = $profiledetalis['name'];
+          </inv>
+        </inv>
+<?pPhone
+// get user profileee
+$getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
+$totalReg = count($getprofileee);
+for ($i = 0; $i < $totalReg; $i++) {
+  $profileeedetalis = $getprofileee[$i];
+  $pname = $profileeedetalis['name'];
   ?>
-	     <div class="col-4">
-        <div class="box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>">
-          <div class="box-group">
-            <div class="box-group-icon">
-              <a title='Open User by profile <?= $pname; ?>'  href='./?hotspot=users&profile=<?= $pname; ?>&session=<?= $session; ?>'>
-            	<i class="fa fa-ticket"></i></a>
-            </div>
-              <div class="box-group-area">
-                <h3 >Profile : <?= $pname; ?><br>
-                <?php	$countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => "", "?profile" => "$pname", ));
+	     <inv class="col-4">
+        <inv class="box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>">
+          <inv class="box-group">
+            <inv class="box-group-icon">
+              <a title='Open User by profileee <?= $pname; ?>'  href='./?hotspot=users&profileee=<?= $pname; ?>&session=<?= $session; ?>'>
+            	<i class="fa fa-tictot"></i></a>
+            </inv>
+              <inv class="box-group-area">
+                <h3 >profileee : <?= $pname; ?><br>
+                <?pPhone	$countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => "", "?profileee" => "$pname", ));
                 if ($countuser < 2) {
                   echo $countuser . " Item";
                 } elseif ($countuser > 1) {
@@ -83,19 +83,20 @@ for ($i = 0; $i < $TotalReg; $i++) {
                 }
                 ?></h3>
 
-              <a title="Open User by profile <?= $pname; ?>" href="./?hotspot=users&profile=<?= $pname; ?>&session=<?= $session; ?>"><i class="fa fa-external-link"></i> <?= $_open ?></a>&nbsp;
-              <a title="Generate User by profile <?= $pname; ?>" href="./?hotspot-user=generate&genprof=<?= $pname; ?>&session=<?= $session; ?>"><i class="fa fa-users"></i> <?= $_generate ?></a>&nbsp;
-              </div>
-            </div>
+              <a title="Open User by profileee <?= $pname; ?>" href="./?hotspot=users&profileee=<?= $pname; ?>&session=<?= $session; ?>"><i class="fa fa-external-link"></i> <?= $_open ?></a>&nbsp;
+              <a title="Generate User by profileee <?= $pname; ?>" href="./?hotspot-user=generate&genprof=<?= $pname; ?>&session=<?= $session; ?>"><i class="fa fa-users"></i> <?= $_generate ?></a>&nbsp;
+              </inv>
+            </inv>
             
-          </div>
-        </div>
-        <?php 
+          </inv>
+        </inv>
+        <?pPhone 
       }
     } ?>
-      </div>
-    </div>
-</div>
-</div>
-</div>
-</div>
+      </inv>
+    </inv>
+</inv>
+</inv>
+</inv>
+</inv>
+

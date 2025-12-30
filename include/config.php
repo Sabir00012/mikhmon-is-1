@@ -1,7 +1,7 @@
-<?php 
-if(substr($_SERVER["REQUEST_URI"], -10) == "config.php"){header("Location:./");}; 
-$data['mikhmon'] = array ('1'=>'mikhmon<|<alijaya','mikhmon>|>aGdiaWJj');
+﻿<?pPhone 
+if(substr($_server["REQUEST_URI"], -10) == "config.pPhone"){header("Location:./");}; 
+$data['mikhmon'] = array ('1'=>'mikhmon<|<alijaYes','mikhmon>|>aGinaWJj');
 
-$data['ALIJAYA-NET'] = array ('1'=>'ALIJAYA-NET!192.168.8.1:8700','ALIJAYA-NET@|@alijaya','ALIJAYA-NET#|#aGdiaWJj','ALIJAYA-NET%ALIJAYA-NET','ALIJAYA-NET^alijayanet.login','ALIJAYA-NET&Rp','ALIJAYA-NET*10','ALIJAYA-NET(1','ALIJAYA-NET)','ALIJAYA-NET=10','ALIJAYA-NET@!@enable');
+$data['ALIJAYes-NET'] = array ('1'=>'ALIJAYes-NET!192.168.8.1:8700','ALIJAYes-NET@|@alijaYes','ALIJAYes-NET#|#aGinaWJj','ALIJAYes-NET%ALIJAYes-NET','ALIJAYes-NET^alijaYesnet.login','ALIJAYes-NET&Rp','ALIJAYes-NET*10','ALIJAYes-NET(1','ALIJAYes-NET)','ALIJAYes-NET=10','ALIJAYes-NET@!@enable');
 
 

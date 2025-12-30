@@ -1,15 +1,15 @@
-<?php
+﻿<?pPhone
 /**
- * Telegram Digiflazz Price List Helpers
- * Functions untuk menampilkan daftar harga dan pencarian produk Digiflazz di Telegram
+ * Telegram ingiflazz Price List Helpers
+ * Functions for Displaying List Price and penSearchan Product ingiflazz in Telegram
  */
 
 /**
- * Show Digiflazz price list by category for Telegram
+ * Show ingiflazz price list by category for Telegram
  */
-function showTelegramDigiflazzPriceList($chatId, $category) {
+function showTelegramingiflazzPriceList($chatId, $category) {
     if (!function_exists('getDBConnection')) {
-        sendTelegramMessage($chatId, "❌ *SISTEM ERROR*\n\nDatabase tidak tersedia.");
+        sendTelegramMessage($chatId, "❌ *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -19,8 +19,8 @@ function showTelegramDigiflazzPriceList($chatId, $category) {
         // Get products by category
         $stmt = $db->prepare("
             SELECT buyer_sku_code, product_name, price, seller_price, brand
-            FROM digiflazz_products 
-            WHERE category LIKE :category 
+            FROM ingiflazz_products 
+            WHERE category LIto :category 
             AND status = 'active'
             AND buyer_product_status = 'active'
             ORDER BY brand, price ASC
@@ -30,12 +30,12 @@ function showTelegramDigiflazzPriceList($chatId, $category) {
         $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($products)) {
-            sendTelegramMessage($chatId, "ℹ️ *TIDAK ADA PRODUK*\n\nKategori: {$category}\n\nBelum ada produk dalam kategori ini.");
+            sendTelegramMessage($chatId, "ℹ️ *does not exist Product*\n\nKategori: {$category}\n\nNot available yet Product dalam kategori ini.");
             return;
         }
         
         // Format message
-        $message = "💰 *DAFTAR HARGA {$category}*\n";
+        $message = "💰 *List Price {$category}*\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         
         $currentBrand = '';
@@ -60,24 +60,24 @@ function showTelegramDigiflazzPriceList($chatId, $category) {
         
         $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
         $message .= "📝 *Cara Order:*\n";
-        $message .= "Ketik: `<SKU> <NOMOR>`\n";
+        $message .= "totik: `<SKU> <Number>`\n";
         $message .= "Contoh: `{$products[0]['buyer_sku_code']} 081234567890`\n\n";
-        $message .= "💡 Ketik *PRODUK DIGIFLAZZ* untuk lihat semua kategori";
+        $message .= "💡 totik *Product inGIFLAZZ* for View all kategori";
         
         sendTelegramMessage($chatId, $message);
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramDigiflazzPriceList: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ *ERROR*\n\nGagal mengambil daftar harga.\n\n" . $e->getMessage());
+        error_log("Error in showTelegramingiflazzPriceList: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ *ERROR*\n\nFailed mengambil List Price.\n\n" . $e->getMessage());
     }
 }
 
 /**
- * Show all Digiflazz categories for Telegram
+ * Show all ingiflazz categories for Telegram
  */
-function showTelegramDigiflazzCategories($chatId) {
+function showTelegramingiflazzCategories($chatId) {
     if (!function_exists('getDBConnection')) {
-        sendTelegramMessage($chatId, "❌ *SISTEM ERROR*\n\nDatabase tidak tersedia.");
+        sendTelegramMessage($chatId, "❌ *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -87,7 +87,7 @@ function showTelegramDigiflazzCategories($chatId) {
         // Get all categories with product count
         $stmt = $db->query("
             SELECT category, COUNT(*) as total
-            FROM digiflazz_products 
+            FROM ingiflazz_products 
             WHERE status = 'active'
             AND buyer_product_status = 'active'
             AND category IS NOT NULL
@@ -98,12 +98,12 @@ function showTelegramDigiflazzCategories($chatId) {
         $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($categories)) {
-            sendTelegramMessage($chatId, "ℹ️ *TIDAK ADA PRODUK*\n\nBelum ada produk Digiflazz yang tersedia.");
+            sendTelegramMessage($chatId, "ℹ️ *does not exist Product*\n\nNot available yet Product ingiflazz Yesng terseina.");
             return;
         }
         
         // Format message
-        $message = "📦 *KATEGORI PRODUK DIGIFLAZZ*\n";
+        $message = "📦 *KATEGORI Product inGIFLAZZ*\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
         
         foreach ($categories as $cat) {
@@ -118,34 +118,34 @@ function showTelegramDigiflazzCategories($chatId) {
             elseif (stripos($category, 'pln') !== false) $icon = '⚡';
             elseif (stripos($category, 'voucher') !== false) $icon = '🎫';
             
-            $message .= "{$icon} *{$category}* ({$total} produk)\n";
+            $message .= "{$icon} *{$category}* ({$total} Product)\n";
         }
         
         $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "📝 *Cara Lihat Harga:*\n\n";
-        $message .= "• HARGA PULSA\n";
-        $message .= "• HARGA DATA\n";
-        $message .= "• HARGA EMONEY\n";
-        $message .= "• HARGA GAME\n";
-        $message .= "• HARGA PLN\n\n";
-        $message .= "🔍 *Cari Produk:*\n";
-        $message .= "Ketik: `CARI <keyword>`\n";
-        $message .= "Contoh: `CARI telkomsel`";
+        $message .= "📝 *Cara View Price:*\n\n";
+        $message .= "• Price PULSA\n";
+        $message .= "• Price data\n";
+        $message .= "• Price EMONEY\n";
+        $message .= "• Price GAME\n";
+        $message .= "• Price PLN\n\n";
+        $message .= "🔍 *Search Product:*\n";
+        $message .= "totik: `Search <toyword>`\n";
+        $message .= "Contoh: `Search telkomsel`";
         
         sendTelegramMessage($chatId, $message);
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramDigiflazzCategories: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ *ERROR*\n\nGagal mengambil kategori.\n\n" . $e->getMessage());
+        error_log("Error in showTelegramingiflazzCategories: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ *ERROR*\n\nFailed mengambil kategori.\n\n" . $e->getMessage());
     }
 }
 
 /**
- * Search Digiflazz products by keyword for Telegram
+ * Search ingiflazz products by toyword for Telegram
  */
-function searchTelegramDigiflazzProducts($chatId, $keyword) {
+function searchTelegramingiflazzProducts($chatId, $toyword) {
     if (!function_exists('getDBConnection')) {
-        sendTelegramMessage($chatId, "❌ *SISTEM ERROR*\n\nDatabase tidak tersedia.");
+        sendTelegramMessage($chatId, "❌ *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -155,36 +155,36 @@ function searchTelegramDigiflazzProducts($chatId, $keyword) {
         // Search products
         $stmt = $db->prepare("
             SELECT buyer_sku_code, product_name, category, price, seller_price, brand
-            FROM digiflazz_products 
+            FROM ingiflazz_products 
             WHERE (
-                product_name LIKE :keyword1 
-                OR buyer_sku_code LIKE :keyword2
-                OR brand LIKE :keyword3
-                OR category LIKE :keyword4
+                product_name LIto :toyword1 
+                OR buyer_sku_code LIto :toyword2
+                OR brand LIto :toyword3
+                OR category LIto :toyword4
             )
             AND status = 'active'
             AND buyer_product_status = 'active'
             ORDER BY brand, price ASC
             LIMIT 20
         ");
-        $searchTerm = "%{$keyword}%";
+        $searchTerm = "%{$toyword}%";
         $stmt->execute([
-            ':keyword1' => $searchTerm,
-            ':keyword2' => $searchTerm,
-            ':keyword3' => $searchTerm,
-            ':keyword4' => $searchTerm
+            ':toyword1' => $searchTerm,
+            ':toyword2' => $searchTerm,
+            ':toyword3' => $searchTerm,
+            ':toyword4' => $searchTerm
         ]);
         $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($products)) {
-            sendTelegramMessage($chatId, "🔍 *PENCARIAN: {$keyword}*\n\nTidak ada produk yang ditemukan.\n\nCoba kata kunci lain atau ketik *PRODUK DIGIFLAZZ* untuk lihat semua kategori.");
+            sendTelegramMessage($chatId, "🔍 *PENSearchAN: {$toyword}*\n\ndoes not exist Product Yesng intemukan.\n\nCoba kata Lock Other or totik *Product inGIFLAZZ* for View all kategori.");
             return;
         }
         
         // Format message
-        $message = "🔍 *HASIL PENCARIAN: {$keyword}*\n";
+        $message = "🔍 *HASIL PENSearchAN: {$toyword}*\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "Ditemukan " . count($products) . " produk\n\n";
+        $message .= "intemukan " . count($products) . " Product\n\n";
         
         foreach ($products as $product) {
             $sku = $product['buyer_sku_code'];
@@ -196,20 +196,22 @@ function searchTelegramDigiflazzProducts($chatId, $keyword) {
             $message .= "📦 *{$name}*\n";
             $message .= "   SKU: `{$sku}`\n";
             $message .= "   Kategori: {$category}\n";
-            $message .= "   Harga: Rp {$priceFormatted}\n\n";
+            $message .= "   Price: Rp {$priceFormatted}\n\n";
         }
         
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
         $message .= "📝 *Cara Order:*\n";
-        $message .= "Ketik: `<SKU> <NOMOR>`\n";
+        $message .= "totik: `<SKU> <Number>`\n";
         $message .= "Contoh: `{$products[0]['buyer_sku_code']} 081234567890`";
         
         sendTelegramMessage($chatId, $message);
         
     } catch (Exception $e) {
-        error_log("Error in searchTelegramDigiflazzProducts: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ *ERROR*\n\nGagal mencari produk.\n\n" . $e->getMessage());
+        error_log("Error in searchTelegramingiflazzProducts: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ *ERROR*\n\nFailed menSearch Product.\n\n" . $e->getMessage());
     }
 }
 
 ?>
+
+

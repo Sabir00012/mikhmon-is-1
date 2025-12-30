@@ -1,16 +1,16 @@
-<?php
+﻿<?pPhone
 /*
- * Database Configuration for Agent System
+ * database Configuration for agenttt System
  * MikhMon WhatsApp Integration
  */
 
-// Database credentials untuk HOSTING
-// PENTING: Ganti dengan kredensial database hosting Anda
-// Format biasanya: namauser_namadb
-define('DB_HOST', 'localhost'); // atau IP hosting
-define('DB_USER', 'root'); // <-- GANTI dengan username database hosting
-define('DB_PASS', ''); // <-- GANTI dengan password database hosting
-define('DB_NAME', 'mikhmon-server'); // <-- GANTI dengan nama database di hosting
+// database credentials for HOSTING
+// importttant: Ganti with kredensial database hosting You
+// Format biasanYes: Nameuser_Namedb
+define('DB_HOST', 'localhost'); // or IP hosting
+define('DB_USER', 'root'); // <-- GANTI with username database hosting
+define('DB_PASS', ''); // <-- GANTI with password database hosting
+define('DB_NAME', 'mikhmon-server'); // <-- GANTI with Name database in hosting
 define('DB_CHARSET', 'utf8mb4');
 
 // Create database connection
@@ -28,7 +28,7 @@ function getDBConnection() {
             $conn = new PDO($dsn, DB_USER, DB_PASS, $options);
         } catch (PDOException $e) {
             // Log error
-            error_log("Database connection failed: " . $e->getMessage());
+            error_log("database connection failed: " . $e->getMessage());
             return false;
         }
     }
@@ -37,23 +37,23 @@ function getDBConnection() {
 }
 
 // Check if database exists, if not create it
-function initializeDatabase() {
+function initializedatabase() {
     try {
         // Connect without database name
         $conn = new PDO("mysql:host=" . DB_HOST, DB_USER, DB_PASS);
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
         // Create database if not exists
-        $sql = "CREATE DATABASE IF NOT EXISTS " . DB_NAME . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
+        $sql = "CREATE dataBASE IF NOT EXISTS " . DB_NAME . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
         $conn->exec($sql);
         
         // Use the database
         $conn->exec("USE " . DB_NAME);
         
         // Read and execute SQL file
-        $sqlFile = __DIR__ . '/../database/agent_system.sql';
-        if (file_exists($sqlFile)) {
-            $sql = file_get_contents($sqlFile);
+        $sqlfile = __inR__ . '/../database/agenttt_system.sql';
+        if (file_exists($sqlfile)) {
+            $sql = file_get_contents($sqlfile);
             
             // Split by delimiter and execute
             $statements = explode(';', $sql);
@@ -76,7 +76,7 @@ function initializeDatabase() {
         
         return false;
     } catch (PDOException $e) {
-        error_log("Database initialization failed: " . $e->getMessage());
+        error_log("database initialization failed: " . $e->getMessage());
         return false;
     }
 }
@@ -85,8 +85,8 @@ function initializeDatabase() {
 function testDBConnection() {
     $conn = getDBConnection();
     if ($conn) {
-        return ['success' => true, 'message' => 'Database connected successfully'];
+        return ['success' => true, 'message' => 'database connected successfully'];
     } else {
-        return ['success' => false, 'message' => 'Database connection failed'];
+        return ['success' => false, 'message' => 'database connection failed'];
     }
 }

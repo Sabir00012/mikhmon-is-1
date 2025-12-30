@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,11 +19,11 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	$getsch = $API->comm("/system/scheduler/print");
-	$TotalReg = count($getsch);
+	$totalReg = count($getsch);
 
 	$countsch = $API->comm("/system/scheduler/print", array(
 		"count-only" => "",
@@ -31,12 +31,12 @@ if (!isset($_SESSION["mikhmon"])) {
 
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
 	<h3><i class=" fa fa-clock-o"></i> System Scheduler 
-<?php
+<?pPhone
 if ($countsch < 2) {
 	echo "$countsch item";
 } elseif ($countsch > 1) {
@@ -44,14 +44,14 @@ if ($countsch < 2) {
 };
 echo "</th>";
 ?>
-&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="Reload data"></i>
+&nbsp;&nbsp; | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer" title="reload data"></i>
     </h3>
-</div>
-<div class="card-body">	   
-<div class="w-6">
+</inv>
+<inv class="card-body">	   
+<inv class="w-6">
     <input id="filterTable" type="text" class="form-control" placeholder="Search..">
-  </div>
-<div class="overflow box-bordered mr-t-10" style="max-height: 75vh">   	   
+  </inv>
+<inv class="overflow box-bordered mr-t-10" style="max-height: 75vh">   	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr>
@@ -66,8 +66,8 @@ echo "</th>";
   </tr>
   </thead>
   <tbody> 
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
 	$sch = $getsch[$i];
 	$id = $sch['.id'];
 	$name = $sch['name'];
@@ -77,19 +77,19 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	$nextrun = $sch['next-run'];
 	$runcount = $sch['run-count'];
 	$comment = $sch['comment'];
-	$disabled = $sch['disabled'];
+	$insabled = $sch['insabled'];
 
 	echo "<tr>";
 	?>
-  	<td style='text-align:center;'><i class='fa fa-minus-square text-danger pointer' onclick="if(confirm('Are you sure to delete scheduler (<?= $name; ?>)?')){loadpage('./?remove-scheduler=<?= $id; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $name; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  	<?php
+  	<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete scheduler (<?= $name; ?>)?')){loadpage('./?remove-scheduler=<?= $id; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $name; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+  	<?pPhone
 
-		if ($disabled == "true") {
+		if ($insabled == "true") {
 			$uriprocess = "'./?enable-scheduler=" . $id . "&session=" . $session . "'";
-			echo "<span class='text-warning pointer' title='Enable Scheduler " . $name . "'  onclick=loadpage(".$uriprocess.")><i class='fa fa-lock '></i></span></td>";
+			echo "<span class='text-WhatsApprning pointer' title='Enable Scheduler " . $name . "'  onclick=loadpage(".$uriprocess.")><i class='fa fa-lock '></i></span></td>";
 		} else {
-			$uriprocess = "'./?disable-scheduler=" . $id . "&session=" . $session . "'";
-			echo "<span  class='pointer' title='Disable Scheduler " . $name . "'  onclick=loadpage(".$uriprocess.")><i class='fa fa-unlock '></i></span></td>";
+			$uriprocess = "'./?insable-scheduler=" . $id . "&session=" . $session . "'";
+			echo "<span  class='pointer' title='insable Scheduler " . $name . "'  onclick=loadpage(".$uriprocess.")><i class='fa fa-unlock '></i></span></td>";
 		}
 		echo "<td>" . $name . "</td>";
 		echo "<td>" . $startd . "</td>";
@@ -103,9 +103,9 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	?>
   </tbody>
 </table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>
+</inv>

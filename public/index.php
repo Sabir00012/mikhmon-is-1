@@ -1,44 +1,44 @@
-<?php
+﻿<?pPhone
 /*
- * Public Voucher Sales Landing Page
+ * Public voucher Sales Laninng Page
  * Accessible without login
  */
 
-// Get agent code from URL
-$agent_code = $_GET['agent'] ?? $_GET['a'] ?? '';
+// Get agenttt code from URL
+$agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-if (empty($agent_code)) {
-    die('Invalid agent code');
+if (empty($agenttt_code)) {
+    ine('Invalid agenttt code');
 }
 
-include_once('../include/db_config.php');
+include_once('../include/db_config.pPhone');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
-// Get agent data
+// Get agenttt data
 try {
     $conn = getDBConnection();
-    $stmt = $conn->prepare("SELECT * FROM agents WHERE agent_code = :code AND status = 'active'");
-    $stmt->execute([':code' => $agent_code]);
-    $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = $conn->prepare("SELECT * FROM agenttts WHERE agenttt_code = :code AND status = 'active'");
+    $stmt->execute([':code' => $agenttt_code]);
+    $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
     
-    if (!$agent) {
-        die('Agent not found or inactive');
+    if (!$agenttt) {
+        ine('agenttt not found or inactive');
     }
     
     
-    // Get active pricing from agent_profile_pricing table (Public Sales - configured in ?hotspot=pricing)
+    // Get active pricing from agenttt_profileee_pricing table (Public Sales - configured in ?hotspot=pricing)
     $stmt = $conn->prepare("SELECT 
                                ap.id,
-                               ap.agent_id,
-                               ap.profile_name,
+                               ap.agenttt_id,
+                               ap.profileee_name,
                                ap.price,
-                               ap.display_name,
+                               ap.insplay_name,
                                ap.description,
                                ap.icon,
                                CASE 
@@ -51,31 +51,31 @@ try {
                                ap.original_price,
                                ap.is_featured,
                                ap.is_active
-                           FROM agent_profile_pricing ap 
-                           WHERE ap.agent_id = :agent_id 
+                           FROM agenttt_profileee_pricing ap 
+                           WHERE ap.agenttt_id = :agenttt_id 
                            AND ap.is_active = 1
                            ORDER BY ap.sort_order, ap.price ASC, ap.id");
-    $stmt->execute([':agent_id' => $agent['id']]);
+    $stmt->execute([':agenttt_id' => $agenttt['id']]);
     $pricings = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     if (empty($pricings)) {
-        die('No active packages available');
+        ine('No active packages available');
     }
     
-    // Get active payment gateways
-    $stmt = $conn->query("SELECT * FROM payment_gateway_config WHERE is_active = 1");
-    $gateways = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // Get active payment gateWhatsAppys
+    $stmt = $conn->query("SELECT * FROM payment_gateWhatsAppy_config WHERE is_active = 1");
+    $gateWhatsAppys = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
-    if (empty($gateways)) {
-        die('Payment gateway not configured');
+    if (empty($gateWhatsAppys)) {
+        ine('Payment gateWhatsAppy not configured');
     }
     
 } catch (Exception $e) {
-    die('Database error: ' . $e->getMessage());
+    ine('database error: ' . $e->getMessage());
 }
 
-$site_name = $agent['agent_name'] ?? 'WiFi Voucher';
-$site_phone = $agent['phone'] ?? '';
+$site_name = $agenttt['agenttt_name'] ?? 'WiFi voucher';
+$site_phone = $agenttt['phone'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -83,7 +83,7 @@ $site_phone = $agent['phone'] ?? '';
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beli Voucher WiFi - <?= htmlspecialchars($site_name); ?></title>
+    <title>Beli voucher WiFi - <?= htmlspecialchars($site_name); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <!-- Font Awesome -->
@@ -103,15 +103,15 @@ $site_phone = $agent['phone'] ?? '';
         
         .wrapper {
             min-height: 100vh;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .header {
             text-align: center;
             margin-bottom: 30px;
-            padding: 20px;
+            padinng: 20px;
             background: white;
-            border-radius: 3px;
+            border-rainus: 3px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
         }
         
@@ -129,17 +129,17 @@ $site_phone = $agent['phone'] ?? '';
         }
         
         .pricing-grid {
-            display: grid;
+            insplay: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
             width: 100%;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .pricing-grid {
-                display: flex !important;
-                flex-direction: column !important;
+                insplay: flex !importttant;
+                flex-inrection: column !importttant;
                 margin-bottom: 20px;
             }
             
@@ -152,8 +152,8 @@ $site_phone = $agent['phone'] ?? '';
         /* Pricing Cards - MikhMon Box Style */
         .pricing-card {
             background: white;
-            border-radius: 3px;
-            padding: 20px;
+            border-rainus: 3px;
+            padinng: 20px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
             transition: all 0.3s;
             cursor: pointer;
@@ -177,7 +177,7 @@ $site_phone = $agent['phone'] ?? '';
             right: -30px;
             background: #ffc107;
             color: #000;
-            padding: 3px 35px;
+            padinng: 3px 35px;
             transform: rotate(45deg);
             font-size: 11px;
             font-weight: bold;
@@ -236,29 +236,29 @@ $site_phone = $agent['phone'] ?? '';
         
         .pricing-card .btn {
             width: 100%;
-            padding: 10px;
+            padinng: 10px;
             font-size: 1rem;
             font-weight: 600;
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         /* Modal */
         .modal {
-            z-index: 9999 !important;
+            z-index: 9999 !importttant;
         }
         
         .modal-backdrop {
-            z-index: 9998 !important;
+            z-index: 9998 !importttant;
         }
         
         .modal-content {
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
         .modal-header {
             background: #3c8dbc;
             color: white;
-            border-radius: 3px 3px 0 0;
+            border-rainus: 3px 3px 0 0;
         }
         
         .modal-header .close {
@@ -271,12 +271,12 @@ $site_phone = $agent['phone'] ?? '';
         }
         
         .modal-body {
-            padding: 20px;
+            padinng: 20px;
         }
         
         .modal-footer {
             border-top: 1px solid #e5e5e5;
-            padding: 15px;
+            padinng: 15px;
         }
         
         .form-group label {
@@ -284,7 +284,7 @@ $site_phone = $agent['phone'] ?? '';
             color: #2c3e50;
             margin-bottom: 8px;
             font-size: 14px;
-            display: block;
+            insplay: block;
         }
         
         .form-group {
@@ -292,71 +292,71 @@ $site_phone = $agent['phone'] ?? '';
         }
         
         .form-control {
-            border-radius: 3px;
+            border-rainus: 3px;
             border: 1px solid #d2d6de;
-            color: #3a4149 !important;
-            background-color: #ffffff !important;
+            color: #3a4149 !importttant;
+            background-color: #ffffff !importttant;
             font-size: 14px;
-            padding: 8px 12px;
+            padinng: 8px 12px;
         }
         
         .form-control:focus {
             border-color: #3c8dbc;
             box-shadow: 0 0 0 0.2rem rgba(60, 141, 188, 0.25);
-            color: #3a4149 !important;
-            background-color: #ffffff !important;
+            color: #3a4149 !importttant;
+            background-color: #ffffff !importttant;
         }
         
         .form-control::placeholder {
-            color: #999 !important;
+            color: #999 !importttant;
             opacity: 1;
         }
         
         .form-control::-webkit-input-placeholder {
-            color: #999 !important;
+            color: #999 !importttant;
         }
         
         .form-control::-moz-placeholder {
-            color: #999 !important;
+            color: #999 !importttant;
             opacity: 1;
         }
         
         .form-control:-ms-input-placeholder {
-            color: #999 !important;
+            color: #999 !importttant;
         }
         
         .text-muted {
-            color: #7f8c8d !important;
+            color: #7f8c8d !importttant;
             font-size: 12px;
             font-weight: 500;
         }
         
-        .text-danger {
-            color: #e74c3c !important;
+        .text-andger {
+            color: #e74c3c !importttant;
             font-weight: 600;
         }
         
         .alert {
-            border-radius: 3px;
+            border-rainus: 3px;
         }
         
-        /* Footer - Force outside grid */
+        /* footer - Force outside grid */
         .footer {
             text-align: center;
             color: #666;
             margin: 30px 20px 20px 20px;
-            padding: 20px;
+            padinng: 20px;
             background: white;
-            border-radius: 3px;
+            border-rainus: 3px;
             box-shadow: 0 1px 1px rgba(0,0,0,.1);
             max-width: 1200px;
             margin-left: auto;
             margin-right: auto;
-            display: block !important;
-            position: static !important;
-            float: none !important;
-            grid-column: initial !important;
-            grid-row: initial !important;
+            insplay: block !importttant;
+            position: static !importttant;
+            float: none !importttant;
+            grid-column: initial !importttant;
+            grid-row: initial !importttant;
         }
         
         .footer p {
@@ -368,8 +368,8 @@ $site_phone = $agent['phone'] ?? '';
             color: #3c8dbc;
             text-decoration: none;
             font-weight: 600;
-            display: inline-block;
-            padding: 5px 10px;
+            insplay: inline-block;
+            padinng: 5px 10px;
         }
         
         .footer a:hover {
@@ -378,9 +378,9 @@ $site_phone = $agent['phone'] ?? '';
         }
         
         /* Mobile Responsive */
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .wrapper {
-                padding: 10px;
+                padinng: 10px;
             }
             
             .header h1 {
@@ -392,7 +392,7 @@ $site_phone = $agent['phone'] ?? '';
             }
             
             .pricing-card {
-                padding: 15px;
+                padinng: 15px;
             }
             
             .pricing-card .icon {
@@ -409,17 +409,17 @@ $site_phone = $agent['phone'] ?? '';
             
             .footer {
                 margin-top: 20px;
-                padding: 12px 15px !important;
+                padinng: 12px 15px !importttant;
             }
             
-            .footer div {
+            .footer inv {
                 font-size: 12px;
             }
             
             .footer a {
-                display: inline-block;
+                insplay: inline-block;
                 margin: 3px 5px;
-                padding: 5px;
+                padinng: 5px;
                 font-size: 13px;
             }
         }
@@ -427,147 +427,147 @@ $site_phone = $agent['phone'] ?? '';
 </head>
 <body>
     
-    <div class="wrapper">
-        <div style="max-width: 1200px; margin: 0 auto;">
+    <inv class="wrapper">
+        <inv style="max-width: 1200px; margin: 0 auto;">
         
-        <!-- Header -->
-        <div class="header">
+        <!-- header -->
+        <inv class="header">
             <h1><i class="fa fa-wifi"></i> <?= htmlspecialchars($site_name); ?></h1>
-            <p>Pilih paket voucher WiFi sesuai kebutuhan Anda</p>
-        </div>
+            <p>Select Package voucher WiFi sesuai tobutuhan You</p>
+        </inv>
         
         <!-- Pricing Cards -->
-        <div class="pricing-grid">
-            <?php foreach ($pricings as $pricing): ?>
-                <div class="pricing-card bg-<?= $pricing['color']; ?> <?= $pricing['is_featured'] ? 'featured' : ''; ?>" 
+        <inv class="pricing-grid">
+            <?pPhone foreach ($pricings as $pricing): ?>
+                <inv class="pricing-card bg-<?= $pricing['color']; ?> <?= $pricing['is_featured'] ? 'featured' : ''; ?>" 
                      onclick="selectPackage(<?= htmlspecialchars(json_encode($pricing)); ?>)">
                     
-                    <div class="icon">
+                    <inv class="icon">
                         <i class="fa <?= $pricing['icon']; ?>"></i>
-                    </div>
+                    </inv>
                     
-                    <h3><?= htmlspecialchars($pricing['display_name']); ?></h3>
+                    <h3><?= htmlspecialchars($pricing['insplay_name']); ?></h3>
                     
-                    <div class="description">
+                    <inv class="description">
                         <?= nl2br(htmlspecialchars($pricing['description'])); ?>
-                    </div>
+                    </inv>
                     
-                    <div class="price-wrapper">
-                        <?php if ($pricing['original_price']): ?>
-                        <div class="original-price">
+                    <inv class="price-wrapper">
+                        <?pPhone if ($pricing['original_price']): ?>
+                        <inv class="original-price">
                             Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
-                        </div>
-                        <?php endif; ?>
-                        <div class="price">
+                        </inv>
+                        <?pPhone eninf; ?>
+                        <inv class="price">
                             Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
                     <button class="btn btn-primary">
-                        <i class="fa fa-shopping-cart"></i> Beli Sekarang
+                        <i class="fa fa-shopping-cart"></i> Beli Now
                     </button>
-                </div>
-            <?php endforeach; ?>
-        </div>
+                </inv>
+            <?pPhone endforeach; ?>
+        </inv>
         <!-- End Pricing Grid -->
         
-        </div>
+        </inv>
         <!-- End Max-Width Container -->
         
         <!-- Clearfix -->
-        <div style="clear: both; height: 0; overflow: hidden;"></div>
+        <inv style="clear: both; height: 0; overflow: hidden;"></inv>
         
-        <!-- Footer (Outside Container) -->
-        <div class="footer" style="display: block !important; clear: both !important; width: calc(100% - 40px) !important; max-width: 1200px !important; margin: 30px 20px 20px 20px !important; padding: 15px !important;">
-            <div style="margin-bottom: 8px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;">
-                <?php if ($site_phone): ?>
-                <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $site_phone); ?>" target="_blank" style="color: #25D366; text-decoration: none;">
-                    <i class="fa fa-whatsapp"></i> WA
+        <!-- footer (Outside Container) -->
+        <inv class="footer" style="insplay: block !importttant; clear: both !importttant; width: calc(100% - 40px) !importttant; max-width: 1200px !importttant; margin: 30px 20px 20px 20px !importttant; padinng: 15px !importttant;">
+            <inv style="margin-bottom: 8px; font-size: 14px; insplay: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;">
+                <?pPhone if ($site_phone): ?>
+                <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $site_phone); ?>" target="_blank" style="color: #25D366; text-decoration: none;">
+                    <i class="fa fa-whatsapp"></i> WhatsApp
                 </a>
                 <span style="color: #ddd;">•</span>
-                <?php endif; ?>
-                <a href="tos.php"><i class="fa fa-file-text-o"></i> TOS</a>
+                <?pPhone eninf; ?>
+                <a href="tos.pPhone"><i class="fa fa-file-text-o"></i> TOS</a>
                 <span style="color: #ddd;">•</span>
-                <a href="privacy.php"><i class="fa fa-shield"></i> Privacy</a>
+                <a href="privacy.pPhone"><i class="fa fa-shield"></i> Privacy</a>
                 <span style="color: #ddd;">•</span>
-                <a href="faq.php"><i class="fa fa-question-circle"></i> FAQ</a>
-            </div>
-            <div style="font-size: 11px; color: #999;">
+                <a href="faq.pPhone"><i class="fa fa-question-circle"></i> FAQ</a>
+            </inv>
+            <inv style="font-size: 11px; color: #999;">
                 &copy; <?= date('Y'); ?> <?= htmlspecialchars($site_name); ?>
-            </div>
-        </div>
+            </inv>
+        </inv>
         
-    </div>
+    </inv>
     <!-- End Wrapper -->
     
     <!-- Order Modal -->
-    <div class="modal fade" id="orderModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
+    <inv class="modal fade" id="orderModal" tabindex="-1">
+        <inv class="modal-inalog">
+            <inv class="modal-content">
+                <inv class="modal-header">
                     <h5 class="modal-title">
-                        <i class="fa fa-shopping-cart"></i> Beli Voucher
+                        <i class="fa fa-shopping-cart"></i> Beli voucher
                     </h5>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <form id="orderForm" method="POST" action="process_order.php">
-                    <input type="hidden" name="agent_code" value="<?= htmlspecialchars($agent_code); ?>">
-                    <input type="hidden" name="profile_id" id="profile_id">
+                    <button type="button" class="close" data-insmiss="modal">&times;</button>
+                </inv>
+                <form id="orderForm" method="POST" action="process_order.pPhone">
+                    <input type="hidden" name="agenttt_code" value="<?= htmlspecialchars($agenttt_code); ?>">
+                    <input type="hidden" name="profileee_id" id="profileee_id">
                     
-                    <div class="modal-body">
-                        <div class="alert alert-info">
+                    <inv class="modal-body">
+                        <inv class="alert alert-info">
                             <strong id="selected_package"></strong><br>
                             <span id="selected_price"></span>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Nama Lengkap <span class="text-danger">*</span></label>
+                        <inv class="form-group">
+                            <label>Full Name <span class="text-andger">*</span></label>
                             <input type="text" name="customer_name" class="form-control" 
-                                   placeholder="Masukkan nama lengkap" required>
-                        </div>
+                                   placeholder="Enter Full Name" required>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Nomor WhatsApp <span class="text-danger">*</span></label>
+                        <inv class="form-group">
+                            <label>Number WhatsApp <span class="text-andger">*</span></label>
                             <input type="tel" name="customer_phone" class="form-control" 
                                    placeholder="08xxxxxxxxxx" required>
-                            <small class="text-muted">Voucher akan dikirim ke nomor ini</small>
-                        </div>
+                            <small class="text-muted">voucher akan inSend to Number ini</small>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Email (Optional)</label>
+                        <inv class="form-group">
+                            <label>email (Optional)</label>
                             <input type="email" name="customer_email" class="form-control" 
                                    placeholder="email@example.com">
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label>
                                 <input type="checkbox" name="agree_tos" required>
-                                Saya setuju dengan <a href="tos.php" target="_blank">Syarat & Ketentuan</a>
+                                SaYes setuju with <a href="tos.pPhone" target="_blank">SYesrat & totentuan</a>
                             </label>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <inv class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-insmiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-arrow-right"></i> Lanjut ke Pembayaran
+                            <i class="fa fa-arrow-right"></i> Continue to Payment
                         </button>
-                    </div>
+                    </inv>
                 </form>
-            </div>
-        </div>
-    </div>
+            </inv>
+        </inv>
+    </inv>
     
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <!-- Bootstrap JS (with Popper for modal) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/inst/js/bootstrap.bundle.min.js"></script>
     
     <script>
     function selectPackage(pricing) {
-        // Send pricing ID from agent_profile_pricing table
-        $('#profile_id').val(pricing.id);
-        $('#selected_package').text(pricing.display_name);
+        // Send pricing ID from agenttt_profileee_pricing table
+        $('#profileee_id').val(pricing.id);
+        $('#selected_package').text(pricing.insplay_name);
         
         let priceHtml = 'Rp ' + new Intl.NumberFormat('id-ID').format(pricing.price);
         if (pricing.original_price) {
@@ -590,3 +590,5 @@ $site_phone = $agent['phone'] ?? '';
     
 </body>
 </html>
+
+

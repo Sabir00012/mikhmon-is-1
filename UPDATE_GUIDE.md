@@ -1,22 +1,22 @@
-# Auto-Update System
+﻿# Auto-Update System
 
-## 📥 Fitur Auto-Update dari GitHub
+## 📥 Auto-Update Feature from GitHub
 
-Sistem MikhMon Agent sekarang dilengkapi dengan fitur **Auto-Update** yang memudahkan Anda untuk mendapatkan versi terbaru langsung dari GitHub repository.
+The MikhMon Agent system is now equipped with an **Auto-Update** feature that makes it easy for you to get the latest version directly from the GitHub repository.
 
 ---
 
-## 🚀 Cara Menggunakan
+## 🚀 How to Use
 
-### **Metode 1: Via Browser (Recommended)**
+### **Method 1: Via Browser (Recommended)**
 
-1. **Login sebagai Admin** di sistem MikhMon
-2. **Akses URL**: `http://your-domain.com/update.php`
-3. **Klik tombol "Mulai Update"**
-4. **Tunggu proses selesai** (otomatis download, backup, dan update)
-5. **Selesai!** Sistem akan redirect ke dashboard
+1. **Login as Admin** in the MikhMon system
+2. **Access URL**: `http://your-domain.com/update.php`
+3. **Click the "Start Update" button**
+4. **Wait for the process to complete** (automatic download, backup, and update)
+5. **Done!** The system will redirect to the dashboard
 
-### **Metode 2: Via Command Line** *(Coming Soon)*
+### **Method 2: Via Command Line** *(Coming Soon)*
 
 ```bash
 php update.php --auto
@@ -24,88 +24,88 @@ php update.php --auto
 
 ---
 
-## 🛡️ File yang Dilindungi
+## 🛡️ Protected Files
 
-File berikut **TIDAK AKAN DI-UPDATE** (konfigurasi Anda tetap aman):
+The following files **WILL NOT BE UPDATED** (your configuration remains safe):
 
-- ✅ `include/db_config.php` - Konfigurasi database
-- ✅ `update.php` - Script update itu sendiri
-- ✅ `.git/` - Git folder (jika ada)
-- ✅ `backups/` - Folder backup
-- ✅ `logs/` - Folder log
-- ✅ `cache/` - Folder cache
+- ✅ `include/db_config.php` - Database configuration
+- ✅ `update.php` - The update script itself
+- ✅ `.git/` - Git folder (if any)
+- ✅ `backups/` - Backup folder
+- ✅ `logs/` - Log folder
+- ✅ `cache/` - Cache folder
 
 ---
 
-## 📦 Apa yang Dilakukan Saat Update
+## 📦 What Happens During Update
 
-### **Proses Otomatis:**
+### **Automatic Process:**
 
-1. **📋 Backup Otomatis**
-   - Semua file sistem di-backup ke folder `backups/`
+1. **📋 Automatic Backup**
+   - All system files are backed up to the `backups/` folder
    - Format: `backup_YYYY-MM-DD_HH-MM-SS.zip`
    
-2. **📥 Download dari GitHub**
-   - Download ZIP dari repository: `alijayanet/mikhmon-agent`
+2. **📥 Download from GitHub**
+   - Download ZIP from repository: `alijayanet/mikhmon-agent`
    - Branch: `main`
    
 3. **📦 Extract Files**
-   - Extract file ZIP ke temporary folder
+   - Extract ZIP file to temporary folder
    
 4. **🔄 Update Files**
-   - Copy semua file baru
-   - **Skip** file yang dilindungi
+   - Copy all new files
+   - **Skip** protected files
    
 5. **🧹 Cleanup**
-   - Hapus temporary files
-   - Hapus ZIP download
+   - Delete temporary files
+   - Delete downloaded ZIP
 
 ---
 
-## ⚠️ Hal yang Perlu Diperhatikan
+## ⚠️ Important Notes
 
-### **Sebelum Update:**
+### **Before Update:**
 
-- ✅ Pastikan tidak ada user yang sedang menggunakan sistem
-- ✅ Pastikan koneksi internet stabil
-- ✅ Pastikan disk space cukup untuk backup
+- ✅ Ensure no users are currently using the system
+- ✅ Ensure stable internet connection
+- ✅ Ensure sufficient disk space for backup
 
-### **Jika Update Gagal:**
+### **If Update Fails:**
 
-1. **Backup tersimpan di** `backups/backup_YYYY-MM-DD_HH-MM-SS.zip`
-2. **Restore manual:**
-   - Extract file backup
-   - Copy ke root folder
-   - Overwrite semua file
-3. **Coba update lagi** atau hubungi support
+1. **Backup saved in** `backups/backup_YYYY-MM-DD_HH-MM-SS.zip`
+2. **Manual restore:**
+   - Extract backup file
+   - Copy to root folder
+   - Overwrite all files
+3. **Try updating again** or contact support
 
 ---
 
-## 🔧 Konfigurasi
+## 🔧 Configuration
 
-Edit file `update.php` untuk mengubah:
+Edit file `update.php` to change:
 
 ```php
-// Repository GitHub
+// GitHub Repository
 define('GITHUB_REPO', 'alijayanet/mikhmon-agent');
 
-// Branch yang digunakan
-define('GITHUB_BRANCH', 'main'); // atau 'master'
+// Branch to use
+define('GITHUB_BRANCH', 'main'); // or 'master'
 
-// File yang dikecualikan
+// Excluded files
 $excludedFiles = [
     'include/db_config.php',
-    // tambahkan file lain jika perlu
+    // add other files if needed
 ];
 ```
 
 ---
 
-## 📊 Monitoring Update
+## 📊 Update Monitoring
 
-### **Log Update:**
+### **Update Log:**
 
-Semua proses update ditampilkan real-time di browser:
+All update processes are displayed in real-time in the browser:
 
 ```
 🚀 Starting update process...
@@ -129,32 +129,32 @@ Semua proses update ditampilkan real-time di browser:
 
 ### **Error: "Failed to download update"**
 
-**Penyebab:**
-- Koneksi internet bermasalah
-- GitHub repository tidak accessible
-- Firewall memblokir
+**Causes:**
+- Internet connection issues
+- GitHub repository not accessible
+- Firewall blocking
 
-**Solusi:**
-- Cek koneksi internet
-- Coba lagi beberapa saat
-- Pastikan firewall allow akses GitHub
+**Solutions:**
+- Check internet connection
+- Try again later
+- Ensure firewall allows GitHub access
 
 ### **Error: "Failed to create backup ZIP"**
 
-**Penyebab:**
-- Disk space penuh
-- Permission folder tidak cukup
+**Causes:**
+- Disk space full
+- Insufficient folder permissions
 
-**Solusi:**
-- Bersihkan disk space
-- Set permission folder `backups/` ke 755
+**Solutions:**
+- Free up disk space
+- Set `backups/` folder permission to 755
 
 ### **Error: "Permission denied"**
 
-**Penyebab:**
-- Permission file/folder tidak cukup
+**Causes:**
+- Insufficient file/folder permissions
 
-**Solusi:**
+**Solutions:**
 ```bash
 chmod 755 -R /path/to/mikhmon-15
 chown www-data:www-data -R /path/to/mikhmon-15
@@ -162,11 +162,11 @@ chown www-data:www-data -R /path/to/mikhmon-15
 
 ---
 
-## 📱 Akses Cepat
+## 📱 Quick Access
 
-### **Tambahkan Link di Menu Admin:**
+### **Add Link in Admin Menu:**
 
-Edit file sidebar/menu admin Anda:
+Edit your admin sidebar/menu file:
 
 ```php
 <a href="update.php">
@@ -174,7 +174,7 @@ Edit file sidebar/menu admin Anda:
 </a>
 ```
 
-### **Atau buat shortcut:**
+### **Or create a shortcut:**
 
 ```html
 <a href="/update.php" class="btn btn-primary">
@@ -188,9 +188,9 @@ Edit file sidebar/menu admin Anda:
 
 ### **Version 1.0.0** (2025-12-15)
 
-- ✅ Auto-download dari GitHub
-- ✅ Backup otomatis sebelum update
-- ✅ Proteksi file konfigurasi
+- ✅ Auto-download from GitHub
+- ✅ Automatic backup before update
+- ✅ Configuration file protection
 - ✅ Real-time update progress
 - ✅ Rollback support via backup
 
@@ -198,11 +198,11 @@ Edit file sidebar/menu admin Anda:
 
 ## 📞 Support
 
-Jika mengalami masalah saat update:
+If you experience problems during update:
 
 - **GitHub Issues**: https://github.com/alijayanet/mikhmon-agent/issues
-- **Email Support**: (masukkan email support)
-- **Telegram**: (masukkan channel/group)
+- **Email Support**: (insert support email)
+- **Telegram**: (insert channel/group)
 
 ---
 
@@ -213,3 +213,5 @@ Same as MikhMon Agent main license.
 ---
 
 **Developed with ❤️ by MikhMon Team**
+
+

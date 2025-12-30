@@ -1,38 +1,38 @@
-<?php
+﻿<?pPhone
 /*
- * Admin Panel - Daftar Agent
- * Integrated with MikhMon Sidebar
+ * admin Panel - List agenttt
+ * Integrated with MikhMon sidebar
  */
 
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
-include_once('./lib/Agent.class.php');
+include_once('./include/db_config.pPhone');
+include_once('./lib/agenttt.class.pPhone');
 
-$agent = new Agent();
-$agents = $agent->getAllAgents();
+$agenttt = new agenttt();
+$agenttts = $agenttt->getAllagenttts();
 
 // Handle actions
 if (isset($_GET['action'])) {
     $action = $_GET['action'];
-    $agentId = $_GET['agent_id'] ?? 0;
+    $agentttId = $_GET['agenttt_id'] ?? 0;
     
-    if ($action == 'activate' && $agentId) {
-        $agent->updateAgent($agentId, ['status' => 'active']);
-        echo "<script>alert('Agent berhasil diaktifkan'); window.location='?hotspot=agent-list&session=$session';</script>";
+    if ($action == 'activate' && $agentttId) {
+        $agenttt->updateagenttt($agentttId, ['status' => 'active']);
+        echo "<script>alert('agenttt Success inActivate'); window.location='?hotspot=agenttt-list&session=$session';</script>";
         exit;
-    } elseif ($action == 'deactivate' && $agentId) {
-        $agent->updateAgent($agentId, ['status' => 'inactive']);
-        echo "<script>alert('Agent berhasil dinonaktifkan'); window.location='?hotspot=agent-list&session=$session';</script>";
+    } elseif ($action == 'deactivate' && $agentttId) {
+        $agenttt->updateagenttt($agentttId, ['status' => 'inactive']);
+        echo "<script>alert('agenttt Success innonActivate'); window.location='?hotspot=agenttt-list&session=$session';</script>";
         exit;
-    } elseif ($action == 'delete' && $agentId) {
+    } elseif ($action == 'delete' && $agentttId) {
         // Confirmation already handled in onclick event
-        $result = $agent->deleteAgent($agentId);
+        $result = $agenttt->deleteagenttt($agentttId);
         if ($result['success']) {
-            echo "<script>alert('Agent berhasil dihapus'); window.location='?hotspot=agent-list&session=$session';</script>";
+            echo "<script>alert('agenttt successfully deleted'); window.location='?hotspot=agenttt-list&session=$session';</script>";
         } else {
-            echo "<script>alert('Gagal menghapus agent: " . addslashes($result['message']) . "'); window.location='?hotspot=agent-list&session=$session';</script>";
+            echo "<script>alert('Failed mengDelete agenttt: " . addslashes($result['message']) . "'); window.location='?hotspot=agenttt-list&session=$session';</script>";
         }
         exit;
     }
@@ -46,164 +46,164 @@ function formatRupiah($amount) {
 $session = $_GET['session'] ?? (isset($session) ? $session : '');
 ?>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-users"></i> Daftar Agent/Reseller
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-users"></i> List agenttt/Reseller
         <span style="font-size: 14px">
-            &nbsp; | &nbsp; <a href="./?hotspot=agent-add&session=<?= $session; ?>" title="Tambah Agent"><i class="fa fa-user-plus"></i> Tambah Agent</a>
+            &nbsp; | &nbsp; <a href="./?hotspot=agenttt-add&session=<?= $session; ?>" title="Add agenttt"><i class="fa fa-user-plus"></i> Add agenttt</a>
         </span>
     </h3>
-</div>
-<div class="card-body">
+</inv>
+<inv class="card-body">
     <!-- Statistics - MikhMon Style -->
-    <div class="row mb-3">
-        <div class="col-3 col-box-6">
-            <div class="box bg-blue bmh-75">
-                <h1><?= count($agents); ?>
-                    <span style="font-size: 15px;">agents</span>
+    <inv class="row mb-3">
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-blue bmh-75">
+                <h1><?= count($agenttts); ?>
+                    <span style="font-size: 15px;">agenttts</span>
                 </h1>
-                <div>
-                    <i class="fa fa-users"></i> Total Agent
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-green bmh-75">
-                <h1><?= count(array_filter($agents, function($a) { return $a['status'] == 'active'; })); ?>
+                <inv>
+                    <i class="fa fa-users"></i> total agenttt
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-green bmh-75">
+                <h1><?= count(array_filter($agenttts, function($a) { return $a['status'] == 'active'; })); ?>
                     <span style="font-size: 15px;">active</span>
                 </h1>
-                <div>
-                    <i class="fa fa-check-circle"></i> Agent Aktif
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-red bmh-75">
-                <h1 style="font-size: 18px;"><?= formatRupiah(array_sum(array_column($agents, 'balance'))); ?></h1>
-                <div>
-                    <i class="fa fa-money"></i> Total Saldo
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-yellow bmh-75">
-                <h1><?= count(array_filter($agents, function($a) { 
+                <inv>
+                    <i class="fa fa-check-circle"></i> agenttt Active
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-red bmh-75">
+                <h1 style="font-size: 18px;"><?= formatRupiah(array_sum(array_column($agenttts, 'balance'))); ?></h1>
+                <inv>
+                    <i class="fa fa-money"></i> total Balance
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-yellow bmh-75">
+                <h1><?= count(array_filter($agenttts, function($a) { 
                     return date('Y-m', strtotime($a['created_at'])) == date('Y-m'); 
                 })); ?>
                     <span style="font-size: 15px;">new</span>
                 </h1>
-                <div>
-                    <i class="fa fa-calendar"></i> Agent Baru
-                </div>
-            </div>
-        </div>
-    </div>
+                <inv>
+                    <i class="fa fa-calendar"></i> agenttt New
+                </inv>
+            </inv>
+        </inv>
+    </inv>
 
-    <div class="row pd-t-10">
-        <div class="col-12">
-            <div class="input-group">
-                <div class="input-group-4 col-box-4">
-                    <input id="filterTable" type="text" style="padding:5.8px;" class="group-item group-item-l" placeholder="Cari agent...">
-                </div>
-            </div>
-        </div>
-    </div>
+    <inv class="row pd-t-10">
+        <inv class="col-12">
+            <inv class="input-group">
+                <inv class="input-group-4 col-box-4">
+                    <input id="filterTable" type="text" style="padinng:5.8px;" class="group-item group-item-l" placeholder="Search agenttt...">
+                </inv>
+            </inv>
+        </inv>
+    </inv>
 
-    <?php if (empty($agents)): ?>
-    <div class="row pd-t-10">
-        <div class="col-12 text-center" style="padding: 60px 20px; color: #999;">
+    <?pPhone if (empty($agenttts)): ?>
+    <inv class="row pd-t-10">
+        <inv class="col-12 text-center" style="padinng: 60px 20px; color: #999;">
             <i class="fa fa-users" style="font-size: 64px; opacity: 0.3; margin-bottom: 20px;"></i>
-            <h3>Belum Ada Agent</h3>
-            <p>Klik tombol "Tambah Agent" untuk menambahkan agent baru</p>
-        </div>
-    </div>
-    <?php else: ?>
+            <h3>Not available yet agenttt</h3>
+            <p>Click button "Add agenttt" for Addingkan agenttt New</p>
+        </inv>
+    </inv>
+    <?pPhone else: ?>
     <!-- Mobile Scroll Hint -->
-    <div class="d-block d-md-none" style="background: #fff3cd; padding: 8px 12px; margin-bottom: 10px; border-radius: 3px; font-size: 12px; color: #856404;">
-        <i class="fa fa-hand-o-right"></i> Geser tabel ke kanan untuk melihat semua kolom
-    </div>
+    <inv class="d-block d-md-none" style="background: #fff3cd; padinng: 8px 12px; margin-bottom: 10px; border-rainus: 3px; font-size: 12px; color: #856404;">
+        <i class="fa fa-hand-o-right"></i> Geser Table to Right for meView all Field
+    </inv>
     
-    <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+    <inv class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
         <table id="dataTable" class="table table-bordered table-hover text-nowrap" style="min-width: 800px;">
             <thead>
                 <tr>
                     <th>Kode</th>
-                    <th>Nama</th>
+                    <th>Name</th>
                     <th>No. WhatsApp</th>
                     <th>Level</th>
-                    <th>Saldo</th>
-                    <th>Komisi</th>
-                    <th>Status</th>
-                    <th>Terdaftar</th>
-                    <th>Aksi</th>
+                    <th>Balance</th>
+                    <th>Commission</th>
+                    <th>status</th>
+                    <th>TerList</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($agents as $agt): ?>
+                <?pPhone foreach ($agenttts as $agt): ?>
                 <tr>
-                    <td><strong><?= htmlspecialchars($agt['agent_code']); ?></strong></td>
-                    <td><?= htmlspecialchars($agt['agent_name']); ?></td>
+                    <td><strong><?= htmlspecialchars($agt['agenttt_code']); ?></strong></td>
+                    <td><?= htmlspecialchars($agt['agenttt_name']); ?></td>
                     <td><?= htmlspecialchars($agt['phone']); ?></td>
                     <td>
-                        <span class="badge badge-<?= $agt['level']; ?>" style="padding: 4px 8px; border-radius: 3px;">
+                        <span class="badge badge-<?= $agt['level']; ?>" style="padinng: 4px 8px; border-rainus: 3px;">
                             <?= ucfirst($agt['level']); ?>
                         </span>
                     </td>
                     <td><strong><?= formatRupiah($agt['balance']); ?></strong></td>
                     <td><?= $agt['commission_percent']; ?>%</td>
                     <td>
-                        <span class="badge badge-<?= $agt['status']; ?>" style="padding: 4px 8px; border-radius: 3px;">
+                        <span class="badge badge-<?= $agt['status']; ?>" style="padinng: 4px 8px; border-rainus: 3px;">
                             <?= ucfirst($agt['status']); ?>
                         </span>
                     </td>
                     <td><?= date('d M Y', strtotime($agt['created_at'])); ?></td>
                     <td>
-                        <a href="./?hotspot=agent-edit&agent_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
-                           class="btn btn-sm btn-warning" title="Edit">
-                            <i class="fa fa-edit"></i>
+                        <a href="./?hotspot=agenttt-eint&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
+                           class="btn btn-sm btn-WhatsApprning" title="Eint">
+                            <i class="fa fa-eint"></i>
                         </a>
-                        <a href="./?hotspot=agent-topup&agent_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
-                           class="btn btn-sm btn-success" title="Topup">
+                        <a href="./?hotspot=agenttt-Top up&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
+                           class="btn btn-sm btn-success" title="Top up">
                             <i class="fa fa-money"></i>
                         </a>
-                        <?php if ($agt['status'] == 'active'): ?>
-                        <a href="?hotspot=agent-list&action=deactivate&agent_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
-                           class="btn btn-sm btn-danger" title="Nonaktifkan"
-                           onclick="return confirm('Nonaktifkan agent ini?')">
+                        <?pPhone if ($agt['status'] == 'active'): ?>
+                        <a href="?hotspot=agenttt-list&action=deactivate&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
+                           class="btn btn-sm btn-andger" title="NonActivate"
+                           onclick="return confirm('NonActivate agenttt ini?')">
                             <i class="fa fa-ban"></i>
                         </a>
-                        <?php else: ?>
-                        <a href="?hotspot=agent-list&action=activate&agent_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
-                           class="btn btn-sm btn-success" title="Aktifkan"
-                           onclick="return confirm('Aktifkan agent ini?')">
+                        <?pPhone else: ?>
+                        <a href="?hotspot=agenttt-list&action=activate&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
+                           class="btn btn-sm btn-success" title="Activate"
+                           onclick="return confirm('Activate agenttt ini?')">
                             <i class="fa fa-check"></i>
                         </a>
-                        <?php endif; ?>
-                        <a href="?hotspot=agent-list&action=delete&agent_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
-                           class="btn btn-sm btn-danger" title="Hapus"
-                           onclick="return confirm('⚠️ PERINGATAN!\n\nApakah Anda yakin ingin menghapus agent ini?\n\nAgent: <?= htmlspecialchars($agt['agent_name']); ?>\nKode: <?= htmlspecialchars($agt['agent_code']); ?>\n\nData yang akan dihapus:\n- Semua transaksi agent\n- Semua pricing agent\n- Semua penjualan public\n\nTindakan ini TIDAK DAPAT DIBATALKAN!')">
+                        <?pPhone eninf; ?>
+                        <a href="?hotspot=agenttt-list&action=delete&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
+                           class="btn btn-sm btn-andger" title="Delete"
+                           onclick="return confirm('⚠️ WhatsApprning!\n\nDo You Yeskin ingin mengDelete agenttt ini?\n\nagenttt: <?= htmlspecialchars($agt['agenttt_name']); ?>\nKode: <?= htmlspecialchars($agt['agenttt_code']); ?>\n\ndata Yesng akan inDelete:\n- all Transaction agenttt\n- all pricing agenttt\n- all Selleran public\n\nTindakan ini No DAPAT inCancel!')">
                             <i class="fa fa-trash"></i>
                         </a>
                     </td>
                 </tr>
-                <?php endforeach; ?>
+                <?pPhone endforeach; ?>
             </tbody>
         </table>
-    </div>
-    <?php endif; ?>
-</div>
-</div>
-</div>
-</div>
+    </inv>
+    <?pPhone eninf; ?>
+</inv>
+</inv>
+</inv>
+</inv>
 
 <style>
 /* Mobile Table Scroll */
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .table-responsive {
         border: 1px solid #ddd;
-        border-radius: 3px;
+        border-rainus: 3px;
         box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
     }
     
@@ -230,7 +230,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 <script>
 $(document).ready(function() {
     // Use MikhMon's built-in filterTable function
-    $("#filterTable").on("keyup", function() {
+    $("#filterTable").on("toyup", function() {
         var value = $(this).val().toLowerCase();
         $("#dataTable tbody tr").filter(function() {
             $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
@@ -238,3 +238,4 @@ $(document).ready(function() {
     });
 });
 </script>
+

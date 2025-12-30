@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -29,8 +29,8 @@ if (!isset($_SESSION["mikhmon"])) {
 </html>
 ';
 } else {
-	// Save current profile to session for redirect purposes
-	$_SESSION['ppp_profile'] = $prof;
+	// Save current profileee to session for reinrect purposes
+	$_SESSION['ppp_profileee'] = $prof;
 
 	// Check if offline filter is requested
 	$filter = isset($_GET['filter']) ? $_GET['filter'] : '';
@@ -48,7 +48,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			$activeUsers[] = $active['name'];
 		}
 		
-		// Filter secrets to only show offline users
+		// filter secrets to only show offline users
 		$getsecret = array();
 		foreach ($allsecrets as $secret) {
 			if (!in_array($secret['name'], $activeUsers)) {
@@ -56,31 +56,31 @@ if (!isset($_SESSION["mikhmon"])) {
 			}
 		}
 		
-		$TotalReg = count($getsecret);
-		$countsecret = $TotalReg;
+		$totalReg = count($getsecret);
+		$countsecret = $totalReg;
 	} elseif ($prof == "all") {
 		$getsecret = $API->comm("/ppp/secret/print");
-		$TotalReg = count($getsecret);
+		$totalReg = count($getsecret);
 
 		$countsecret = $API->comm("/ppp/secret/print", array(
 			"count-only" => ""
 		));
 	} elseif ($prof == "") {
 		$getsecret = $API->comm("/ppp/secret/print");
-		$TotalReg = count($getsecret);
+		$totalReg = count($getsecret);
 
 		$countsecret = $API->comm("/ppp/secret/print", array(
 			"count-only" => ""
 		));
 	} elseif ($prof != "all") {
 		$getsecret = $API->comm("/ppp/secret/print", array(
-			"?profile" => "$prof",
+			"?profileee" => "$prof",
 		));
-		$TotalReg = count($getsecret);
+		$totalReg = count($getsecret);
 
 		$countsecret = $API->comm("/ppp/secret/print", array(
 			"count-only" => "",
-			"?profile" => "$prof",
+			"?profileee" => "$prof",
 		));
 	}
 	if ($comm != "") {
@@ -88,71 +88,71 @@ if (!isset($_SESSION["mikhmon"])) {
 			"?comment" => "$comm",
 			//"?uptime" => "00:00:00"
 		));
-		$TotalReg = count($getsecret);
+		$totalReg = count($getsecret);
 
 		$countsecret = $API->comm("/ppp/secret/print", array(
 			"count-only" => "",
 			"?comment" => "$comm",
 		));
 	}
-	$getprofile = $API->comm("/ppp/profile/print");
-	$TotalReg2 = count($getprofile);
+	$getprofileee = $API->comm("/ppp/profileee/print");
+	$totalReg2 = count($getprofileee);
 
 
 	// // get user secret
 	// $getsecret = $API->comm("/ppp/secret/print");
-	// $TotalReg = count($getsecret);
+	// $totalReg = count($getsecret);
 	// // count user secret
 	// $countsecret = $API->comm("/ppp/secret/print", array(
 	// 	"count-only" => "",
 	// ));
 }
 ?>
-<div class="row">
-	<div class="col-12">
-		<div class="card">
-			<div class="card-header align-middle">
+<inv class="row">
+	<inv class="col-12">
+		<inv class="card">
+			<inv class="card-header align-middle">
 				<h3><i class=" fa fa-pie-chart"></i> PPP Secrets
 					&nbsp; | &nbsp; <a href="./?ppp=addsecret&session=<?= $session; ?>" title="Add Secrets"><i class="fa fa-user-plus"></i> Add</a>
 				</h3>
-				<?php if ($filter == "offline"): ?>
-				<div class="alert alert-info" style="margin-top: 10px; padding: 5px 10px;">
-					<i class="fa fa-info-circle"></i> Menampilkan hanya user PPP yang sedang offline
-				</div>
-				<?php endif; ?>
-			</div>
+				<?pPhone if ($filter == "offline"): ?>
+				<inv class="alert alert-info" style="margin-top: 10px; padinng: 5px 10px;">
+					<i class="fa fa-info-circle"></i> Displaying hanYes user PPP Yesng seandg offline
+				</inv>
+				<?pPhone eninf; ?>
+			</inv>
 			<!-- /.card-header -->
-			<div class="card-body">
-				<div class="row">
-					<div class="col-6 pd-t-5 pd-b-5">
-						<div class="input-group">
-							<div class="input-group-4 col-box-4">
-								<input id="filterTable" type="text" style="padding:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
-							</div>
-							<div class="input-group-4 col-box-4">
-								<select style="padding:5px;" class="group-item group-item-m" onchange="location = this.value; loader()" title="Filter by Profile">
-									<option><?= $_profile ?> </option>
-									<option value="./?ppp=secrets&profile=all&session=<?= $session; ?>">
+			<inv class="card-body">
+				<inv class="row">
+					<inv class="col-6 pd-t-5 pd-b-5">
+						<inv class="input-group">
+							<inv class="input-group-4 col-box-4">
+								<input id="filterTable" type="text" style="padinng:5.8px;" class="group-item group-item-l" placeholder="<?= $_search ?>">
+							</inv>
+							<inv class="input-group-4 col-box-4">
+								<select style="padinng:5px;" class="group-item group-item-m" onchange="location = this.value; loader()" title="filter by profileee">
+									<option><?= $_profileee ?> </option>
+									<option value="./?ppp=secrets&profileee=all&session=<?= $session; ?>">
 										<?= $_show_all ?></option>
-									<?php
-									for ($i = 0; $i < $TotalReg2; $i++) {
-										$profile = $getprofile[$i];
-										echo "<option value='./?ppp=secrets&profile=" . $profile['name'] . "&session=" . $session . "'>" . $profile['name'] . "</option>";
+									<?pPhone
+									for ($i = 0; $i < $totalReg2; $i++) {
+										$profileee = $getprofileee[$i];
+										echo "<option value='./?ppp=secrets&profileee=" . $profileee['name'] . "&session=" . $session . "'>" . $profileee['name'] . "</option>";
 									}
 									?>
 								</select>
-							</div>
-						</div>
-					</div>
+							</inv>
+						</inv>
+					</inv>
 
-				</div>
+				</inv>
 				<br>
-				<div class="overflow box-bordered" style="max-height: 75vh">
+				<inv class="overflow box-bordered" style="max-height: 75vh">
 					<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 						<thead>
 							<tr>
 								<th style="min-width:50px;" class="text-center">
-									<?php
+									<?pPhone
 									if ($countsecret < 2) {
 										echo "$countsecret item  ";
 									} elseif ($countsecret > 1) {
@@ -163,7 +163,7 @@ if (!isset($_SESSION["mikhmon"])) {
 								<th class="align-middle">Password</th>
 								<th class="align-middle">Service</th>
 								<th class="align-middle">Caller Id</th>
-								<th class="align-middle">Profile</th>
+								<th class="align-middle">profileee</th>
 								<th class="align-middle">Local Address</th>
 								<th class="align-middle">Remote Address</th>
 								<th class="align-middle">Last<br>Logged<br>Out</th>
@@ -171,9 +171,9 @@ if (!isset($_SESSION["mikhmon"])) {
 						</thead>
 						<tbody>
 							<tr>
-								<?php
+								<?pPhone
 
-								for ($i = 0; $i < $TotalReg; $i++) {
+								for ($i = 0; $i < $totalReg; $i++) {
 
 									$secretdetail = $getsecret[$i];
 									$sid = $secretdetail['.id'];
@@ -181,35 +181,35 @@ if (!isset($_SESSION["mikhmon"])) {
 									$password = $secretdetail['password'];
 									$service = $secretdetail['service'];
 									$callerid = $secretdetail['caller-id'];
-									$profile = $secretdetail['profile'];
+									$profileee = $secretdetail['profileee'];
 									$localaddress = $secretdetail['local-address'];
 									$remoteaddress = $secretdetail['remote-address'];
 									$lastloggedout = $secretdetail['last-logged-out'];
 
-									$sdisabled = $secretdetail['disabled'];
+									$sinsabled = $secretdetail['insabled'];
 								?>
-									<td style='text-align:center;'><i class='fa fa-minus-square text-danger pointer' onclick="if(confirm('Are you sure to delete secret (<?= $sname; ?>)?')){loadpage('./?remove-pppsecret=<?= $sid; ?>&rempname=<?= $sname; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $sname; ?>'></i>&nbsp&nbsp&nbsp
-										<?php
-										echo "<a title='Open secret by profil " . $sname . "'  href='./?ppp=profiles&profile=" . $profile . "&session=" . $session . "'><i class='fa fa-users'></i></a>&nbsp&nbsp&nbsp";
-										if ($sdisabled == "true") {
+									<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete secret (<?= $sname; ?>)?')){loadpage('./?remove-pppsecret=<?= $sid; ?>&rempname=<?= $sname; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $sname; ?>'></i>&nbsp&nbsp&nbsp
+										<?pPhone
+										echo "<a title='Open secret by profilee " . $sname . "'  href='./?ppp=profileees&profileee=" . $profileee . "&session=" . $session . "'><i class='fa fa-users'></i></a>&nbsp&nbsp&nbsp";
+										if ($sinsabled == "true") {
 											$sprocess = "'./?enable-pppsecret=" . $sid . "&secretsheduler=" . $sname . "&session=" . $session . "'";
-											echo '<span class="text-warning pointer" title="Enable User ' . $sname . '"  onclick="loadpage(' . $sprocess . ')"><i class="fa fa-lock "></i></span></td>';
+											echo '<span class="text-WhatsApprning pointer" title="Enable User ' . $sname . '"  onclick="loadpage(' . $sprocess . ')"><i class="fa fa-lock "></i></span></td>';
 										} else {
-											$sprocess = "'./?disable-pppsecret=" . $sid . "&secretsheduler=" . $sname . "&session=" . $session . "'";
-											echo '<span class="pointer" title="Disable User ' . $sname . '"  onclick="loadpage(' . $sprocess . ')"><i class="fa fa-unlock "></i></span></td>';
+											$sprocess = "'./?insable-pppsecret=" . $sid . "&secretsheduler=" . $sname . "&session=" . $session . "'";
+											echo '<span class="pointer" title="insable User ' . $sname . '"  onclick="loadpage(' . $sprocess . ')"><i class="fa fa-unlock "></i></span></td>';
 										}
 										?>
 									</td>
-								<?php
-									echo "<td><a title='Open User secret " . $sname . "' href='./?secret=" . $sid . "&schedulerbyname=" . $sname . "&session=" . $session . "'><i class='fa fa-edit'></i> $sname</a></td>";
-									//$profiledetalis = $ARRAY[$i];echo "<td>" . $profiledetalis['name'];echo "</td>";
+								<?pPhone
+									echo "<td><a title='Open User secret " . $sname . "' href='./?secret=" . $sid . "&schedulerbyname=" . $sname . "&session=" . $session . "'><i class='fa fa-eint'></i> $sname</a></td>";
+									//$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";
 									echo "<td>" . $password;
 									echo "</td>";
 									echo "<td>" . $service;
 									echo "</td>";
 									echo "<td>" . $callerid;
 									echo "</td>";
-									echo "<td>" . $profile;
+									echo "<td>" . $profileee;
 									echo "</td>";
 									echo "<td>" . $localaddress;
 									echo "</td>";
@@ -222,8 +222,8 @@ if (!isset($_SESSION["mikhmon"])) {
 								?>
 						</tbody>
 					</table>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+				</inv>
+			</inv>
+		</inv>
+	</inv>
+</inv>

@@ -1,9 +1,9 @@
-<?php
+﻿<?pPhone
 /**
- * Optimized GenieACS Parser for Mikhmon Agent
- * Based on GenieACS_Fast.php - 10x faster than traditional parsing
+ * Optimized GenieACS Parser for Mikhmon agenttt
+ * Based on GenieACS_Fast.pPhone - 10x faster than traintional parsing
  * 
- * @author Mikhmon Agent Team
+ * @author Mikhmon agenttt Team
  * @version 1.0
  */
 
@@ -11,39 +11,39 @@ class GenieACS_Fast {
 
     /**
      * Fast device data parser - optimized for performance
-     * Uses direct array access instead of complex string parsing
+     * Uses inrect array access instead of complex string parsing
      * 
      * @param array $device Raw device data from GenieACS API
      * @return array Parsed device data
      */
-    public static function parseDeviceDataFast($device) {
+    public static function parseDevicedataFast($device) {
         $data = [];
 
-        // Basic info - direct access
+        // Basic info - inrect access
         $data['device_id'] = $device['_id'] ?? 'N/A';
 
-        // Serial number - _deviceId uses DIRECT values (no _value field)
+        // Serial number - _deviceId uses inRECT values (no _value field)
         $data['serial_number'] =
-            $device['_deviceId']['_SerialNumber'] ?? // Direct value, not ['_value']
-            $device['InternetGatewayDevice']['DeviceInfo']['SerialNumber']['_value'] ??
+            $device['_deviceId']['_SerialNumber'] ?? // inrect value, not ['_value']
+            $device['InternetGateWhatsAppyDevice']['DeviceInfo']['SerialNumber']['_value'] ??
             'N/A';
 
         // MAC Address - check multiple common paths
         $macAddress =
-            $device['InternetGatewayDevice']['LANDevice']['1']['LANEthernetInterfaceConfig']['1']['MACAddress']['_value'] ??
-            $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice']['1']['WANIPConnection']['1']['MACAddress']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['BSSID']['_value'] ??
-            $device['_deviceId']['_MACAddress'] ?? // Direct value
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['LANEthernetInterfaceConfig']['1']['MACAddress']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice']['1']['WhatsAppNIPConnection']['1']['MACAddress']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['BSSID']['_value'] ??
+            $device['_deviceId']['_MACAddress'] ?? // inrect value
             null;
 
         // If MAC still not found, construct from OUI and serial number
         if (empty($macAddress)) {
-            $oui = $device['_deviceId']['_OUI'] ?? null; // Direct value
-            $serial = $device['_deviceId']['_SerialNumber'] ?? null; // Direct value
+            $oui = $device['_deviceId']['_OUI'] ?? null; // inrect value
+            $serial = $device['_deviceId']['_SerialNumber'] ?? null; // inrect value
 
             if ($oui && $serial && strlen($serial) >= 6) {
                 $lastSixChars = substr($serial, -6);
-                if (ctype_xdigit($lastSixChars)) {
+                if (ctype_xingit($lastSixChars)) {
                     $ouiFormatted = strtoupper(substr($oui, 0, 2) . ':' .
                                                substr($oui, 2, 2) . ':' .
                                                substr($oui, 4, 2));
@@ -57,14 +57,14 @@ class GenieACS_Fast {
 
         $data['mac_address'] = $macAddress ?? 'N/A';
 
-        // Basic device info - _deviceId uses DIRECT values (no _value field)
+        // Basic device info - _deviceId uses inRECT values (no _value field)
         $data['manufacturer'] = $device['_deviceId']['_Manufacturer'] ?? 'N/A';
         $data['oui'] = $device['_deviceId']['_OUI'] ?? 'N/A';
         $data['product_class'] = $device['_deviceId']['_ProductClass'] ?? 'N/A';
-        $data['hardware_version'] = $device['InternetGatewayDevice']['DeviceInfo']['HardwareVersion']['_value'] ?? 'N/A';
-        $data['software_version'] = $device['InternetGatewayDevice']['DeviceInfo']['SoftwareVersion']['_value'] ?? 'N/A';
+        $data['hardWhatsAppre_version'] = $device['InternetGateWhatsAppyDevice']['DeviceInfo']['HardWhatsAppreVersion']['_value'] ?? 'N/A';
+        $data['softWhatsAppre_version'] = $device['InternetGateWhatsAppyDevice']['DeviceInfo']['SoftWhatsAppreVersion']['_value'] ?? 'N/A';
 
-        // Status
+        // status
         $lastInform = $device['_lastInform'] ?? null;
         $lastInformTimestamp = null;
 
@@ -101,8 +101,8 @@ class GenieACS_Fast {
 
         // IP Address - multiple paths
         $connectionUrl =
-            $device['InternetGatewayDevice']['ManagementServer']['ConnectionRequestURL']['_value'] ??
-            $device['Device']['ManagementServer']['ConnectionRequestURL']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['Managementserver']['ConnectionRequestURL']['_value'] ??
+            $device['Device']['Managementserver']['ConnectionRequestURL']['_value'] ??
             null;
 
         $data['ip_tr069'] = $connectionUrl ?? 'N/A';
@@ -115,11 +115,11 @@ class GenieACS_Fast {
             }
         }
 
-        // Try WAN IP if not found
+        // Try WhatsAppN IP if not found
         if ($ipAddress === 'N/A') {
             $ipAddress =
-                $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice']['1']['WANIPConnection']['1']['ExternalIPAddress']['_value'] ??
-                $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice']['1']['WANPPPConnection']['1']['ExternalIPAddress']['_value'] ??
+                $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice']['1']['WhatsAppNIPConnection']['1']['ExternalIPAddress']['_value'] ??
+                $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice']['1']['WhatsAppNPPPConnection']['1']['ExternalIPAddress']['_value'] ??
                 'N/A';
         }
 
@@ -127,27 +127,27 @@ class GenieACS_Fast {
 
         // Connection uptime
         $data['uptime'] =
-            $device['InternetGatewayDevice']['DeviceInfo']['UpTime']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['DeviceInfo']['UpTime']['_value'] ??
             $device['Device']['DeviceInfo']['UpTime']['_value'] ??
             0;
 
-        // WiFi SSID - use standard TR-069 path only (more reliable)
+        // WiFi SSID - use Defaultd TR-069 path only (more reliable)
         $data['wifi_ssid'] =
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['SSID']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['2']['SSID']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['3']['SSID']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['4']['SSID']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['SSID']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['2']['SSID']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['3']['SSID']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['4']['SSID']['_value'] ??
             $device['Device']['WiFi']['SSID']['1']['SSID']['_value'] ??
             'N/A';
 
-        // WiFi Password - use standard TR-069 path only (more reliable)
+        // WiFi Password - use Defaultd TR-069 path only (more reliable)
         $wifiPassword =
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['KeyPassphrase']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['PreSharedKey']['1']['KeyPassphrase']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['PreSharedKey']['1']['PreSharedKey']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['2']['KeyPassphrase']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['3']['KeyPassphrase']['_value'] ??
-            $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['4']['KeyPassphrase']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['toyPassphrase']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['PreSharedtoy']['1']['toyPassphrase']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['PreSharedtoy']['1']['PreSharedtoy']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['2']['toyPassphrase']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['3']['toyPassphrase']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['4']['toyPassphrase']['_value'] ??
             null;
 
         $data['wifi_password'] = $wifiPassword !== null ? (string)$wifiPassword : 'N/A';
@@ -155,7 +155,7 @@ class GenieACS_Fast {
         // Optical RX Power
         $rxPower =
             $device['VirtualParameters']['RXPower']['_value'] ??
-            $device['InternetGatewayDevice']['WANDevice']['1']['X_CT-COM_EponInterfaceConfig']['RXPower']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['X_CT-COM_EponInterfaceConfig']['RXPower']['_value'] ??
             $device['Device']['Optical']['Interface']['1']['RxPower']['_value'] ??
             null;
 
@@ -172,9 +172,9 @@ class GenieACS_Fast {
         // Temperature
         $temperature =
             $device['VirtualParameters']['gettemp']['_value'] ??
-            $device['InternetGatewayDevice']['WANDevice']['1']['X_CT-COM_EponInterfaceConfig']['TransceiverTemperature']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['X_CT-COM_EponInterfaceConfig']['TransceiverTemperature']['_value'] ??
             $device['VirtualParameters']['Temperature']['_value'] ??
-            $device['InternetGatewayDevice']['DeviceInfo']['Temperature']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['DeviceInfo']['Temperature']['_value'] ??
             null;
 
         if ($temperature !== null && is_numeric($temperature)) {
@@ -187,7 +187,7 @@ class GenieACS_Fast {
             $data['temperature'] = 'N/A';
         }
 
-        // PPPoE Username - check multiple WAN connection devices
+        // PPPoE Username - check multiple WhatsAppN connection devices
         $pppoeUsername = 'N/A';
         
         // Try Virtual Parameters first (fastest)
@@ -196,10 +196,10 @@ class GenieACS_Fast {
             $device['VirtualParameters']['pppoeUsername2']['_value'] ??
             null;
         
-        // If not found in Virtual Parameters, try WAN connections
+        // If not found in Virtual Parameters, try WhatsAppN connections
         if ($pppoeUsername === null || $pppoeUsername === '' || $pppoeUsername === 'N/A') {
             for ($i = 1; $i <= 8; $i++) {
-                $username = $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice'][$i]['WANPPPConnection']['1']['Username']['_value'] ?? null;
+                $username = $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice'][$i]['WhatsAppNPPPConnection']['1']['Username']['_value'] ?? null;
                 if ($username && $username !== '' && $username !== 'N/A') {
                     $pppoeUsername = $username;
                     break;
@@ -212,13 +212,13 @@ class GenieACS_Fast {
         // PPPoE IP Address
         $data['pppoe_ip'] = 
             $device['VirtualParameters']['pppoeIP']['_value'] ??
-            $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice']['1']['WANPPPConnection']['1']['ExternalIPAddress']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice']['1']['WhatsAppNPPPConnection']['1']['ExternalIPAddress']['_value'] ??
             'N/A';
 
         // PPPoE MAC Address
         $data['pppoe_mac'] = 
             $device['VirtualParameters']['pppoeMac']['_value'] ??
-            $device['InternetGatewayDevice']['WANDevice']['1']['WANConnectionDevice']['1']['WANPPPConnection']['1']['MACAddress']['_value'] ??
+            $device['InternetGateWhatsAppyDevice']['WhatsAppNDevice']['1']['WhatsAppNConnectionDevice']['1']['WhatsAppNPPPConnection']['1']['MACAddress']['_value'] ??
             $data['mac_address']; // Fallback to device MAC
 
         // PON Mode
@@ -229,8 +229,8 @@ class GenieACS_Fast {
         // Connected Devices Count
         $connectedDevices = 0;
         
-        // Priority 1: TotalAssociations (most accurate from GenieACS)
-        $totalAssoc = $device['InternetGatewayDevice']['LANDevice']['1']['WLANConfiguration']['1']['TotalAssociations']['_value'] ?? null;
+        // Priority 1: totalAssociations (most accurate from GenieACS)
+        $totalAssoc = $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['WLANConfiguration']['1']['totalAssociations']['_value'] ?? null;
         if ($totalAssoc !== null && is_numeric($totalAssoc)) {
             $connectedDevices = (int)$totalAssoc;
         } else {
@@ -240,33 +240,33 @@ class GenieACS_Fast {
                 $connectedDevices = (int)$activeDevices;
             } else {
                 // Priority 3: Count from Hosts table (fallback)
-                if (isset($device['InternetGatewayDevice']['LANDevice']['1']['Hosts']['Host'])) {
-                    $hosts = $device['InternetGatewayDevice']['LANDevice']['1']['Hosts']['Host'];
+                if (isset($device['InternetGateWhatsAppyDevice']['LANDevice']['1']['Hosts']['Host'])) {
+                    $hosts = $device['InternetGateWhatsAppyDevice']['LANDevice']['1']['Hosts']['Host'];
                     $deviceLastInformTime = $lastInformTimestamp;
 
-                    foreach ($hosts as $hostId => $hostData) {
+                    foreach ($hosts as $hostId => $hostdata) {
                         // Skip metadata fields
                         if (strpos($hostId, '_') === 0) {
                             continue;
                         }
 
-                        $ipAddress = $hostData['IPAddress']['_value'] ?? null;
-                        $macAddress = $hostData['MACAddress']['_value'] ?? null;
-                        $timestamp = $hostData['_timestamp'] ?? null;
+                        $ipAddress = $hostdata['IPAddress']['_value'] ?? null;
+                        $macAddress = $hostdata['MACAddress']['_value'] ?? null;
+                        $timestamp = $hostdata['_timestamp'] ?? null;
 
                         if ($ipAddress && $macAddress) {
-                            $isRecentlyActive = true;
+                            $isRecentlYesctive = true;
 
                             if ($timestamp && $deviceLastInformTime) {
                                 $hostTimestamp = strtotime($timestamp);
                                 if ($hostTimestamp !== false) {
                                     $threeHoursBefore = $deviceLastInformTime - (3 * 3600);
                                     $threeHoursAfter = $deviceLastInformTime + (3 * 3600);
-                                    $isRecentlyActive = ($hostTimestamp >= $threeHoursBefore && $hostTimestamp <= $threeHoursAfter);
+                                    $isRecentlYesctive = ($hostTimestamp >= $threeHoursBefore && $hostTimestamp <= $threeHoursAfter);
                                 }
                             }
 
-                            if ($isRecentlyActive) {
+                            if ($isRecentlYesctive) {
                                 $connectedDevices++;
                             }
                         }
@@ -297,7 +297,7 @@ class GenieACS_Fast {
         $parsedDevices = [];
         
         foreach ($devices as $device) {
-            $parsedDevices[] = self::parseDeviceDataFast($device);
+            $parsedDevices[] = self::parseDevicedataFast($device);
         }
         
         return $parsedDevices;
@@ -395,10 +395,10 @@ class GenieACS_Fast {
     /**
      * Get status badge HTML
      * 
-     * @param string $status Status (online/offline)
+     * @param string $status status (online/offline)
      * @return string HTML badge
      */
-    public static function getStatusBadge($status) {
+    public static function getstatusBadge($status) {
         if ($status === 'online') {
             return '<span style="color: green; font-weight: bold;">● Online</span>';
         } else {
@@ -407,7 +407,7 @@ class GenieACS_Fast {
     }
 
     /**
-     * Get ping badge HTML with color coding
+     * Get ping badge HTML with color coinng
      * 
      * @param int|null $ping Ping in ms
      * @return string HTML badge
@@ -422,9 +422,9 @@ class GenieACS_Fast {
         } elseif ($ping < 50) {
             return '<span class="badge badge-info">' . $ping . ' ms</span>';
         } elseif ($ping < 100) {
-            return '<span class="badge badge-warning">' . $ping . ' ms</span>';
+            return '<span class="badge badge-WhatsApprning">' . $ping . ' ms</span>';
         } else {
-            return '<span class="badge badge-danger">' . $ping . ' ms</span>';
+            return '<span class="badge badge-andger">' . $ping . ' ms</span>';
         }
     }
 }

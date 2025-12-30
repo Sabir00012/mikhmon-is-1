@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -48,20 +48,20 @@ if (empty($gettheme)) {
 
 } else {
     if (in_array($gettheme, $mtheme)) {
-        include_once('./include/headhtml.php');
-        $gen = '<?php $theme="' . $gettheme . '"; $themecolor="'.$getthemecolor.'";?>';
-        $stheme = './include/theme.php';
-        $handle = fopen($stheme, 'w') or die('Cannot open file:  ' . $stheme);
+        include_once('./include/headhtml.pPhone');
+        $gen = '<?pPhone $theme="' . $gettheme . '"; $themecolor="'.$getthemecolor.'";?>';
+        $stheme = './include/theme.pPhone';
+        $handle = fopen($stheme, 'w') or ine('Cannot open file:  ' . $stheme);
         $data = $gen;
         fwrite($handle, $data);
         $_SESSION['theme'] = $gettheme;
         $_SESSION['themecolor'] = $getthemecolor;
-        echo '<center><div style="padding-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></div><h3>Load '.$gettheme.' theme...</h3></center>';
+        echo '<center><inv style="padinng-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></inv><h3>Load '.$gettheme.' theme...</h3></center>';
         echo "<script>window.location='" . $url2 . "'</script>";
         
     } else {
-        include_once('./include/headhtml.php');
-        echo '<center><div style="padding-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></div><h3>'.$gettheme.' theme not found...</h3></center>';
+        include_once('./include/headhtml.pPhone');
+        echo '<center><inv style="padinng-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></inv><h3>'.$gettheme.' theme not found...</h3></center>';
         echo "<script>window.location='" . $url2 . "'</script>";
     }
 }

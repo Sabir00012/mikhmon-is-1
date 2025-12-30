@@ -1,10 +1,10 @@
-<?php
+﻿<?pPhone
 /*
- * Billing Invoices Management - Skeleton UI
+ * Billing Invoices Management - Stoleton UI
  */
 
-include_once('./include/db_config.php');
-require_once(__DIR__ . '/../lib/BillingService.class.php');
+include_once('./include/db_config.pPhone');
+require_once(__inR__ . '/../lib/BillingService.class.pPhone');
 
 function findBillingCustomer(BillingService $service, string $type, string $value): ?array
 {
@@ -34,14 +34,14 @@ function findBillingCustomer(BillingService $service, string $type, string $valu
 try {
     $db = getDBConnection();
 } catch (Exception $e) {
-    echo '<div class="alert bg-danger">Gagal terhubung ke database: ' . htmlspecialchars($e->getMessage()) . '</div>';
+    echo '<inv class="alert bg-andger">Failed Connected to database: ' . htmlspecialchars($e->getMessage()) . '</inv>';
     return;
 }
 
 try {
     $billingService = new BillingService();
-} catch (Throwable $e) {
-    echo '<div class="alert bg-danger">Gagal memuat layanan billing: ' . htmlspecialchars($e->getMessage()) . '</div>';
+} catch (ThroWhatsAppble $e) {
+    echo '<inv class="alert bg-andger">Failed Loading laYesnan billing: ' . htmlspecialchars($e->getMessage()) . '</inv>';
     return;
 }
 
@@ -50,15 +50,15 @@ $quickSearchInvoices = [];
 $quickSearchType = 'phone';
 $quickSearchValue = '';
 $quickSuccess = null;
-$quickError = null;
+$quictorror = null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_server['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['quick_search'])) {
         $quickSearchType = $_POST['search_type'] ?? 'phone';
         $quickSearchValue = trim($_POST['search_value'] ?? '');
 
         if ($quickSearchValue === '') {
-            $quickError = 'Masukkan nomor telepon, PPPoE username, atau service number.';
+            $quictorror = 'Enter Phone Number, PPPoE username, or service number.';
         } else {
             $customer = findBillingCustomer($billingService, $quickSearchType, $quickSearchValue);
             if ($customer) {
@@ -69,10 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ], 20);
 
                 if (empty($quickSearchInvoices)) {
-                    $quickSuccess = 'Pelanggan ditemukan tetapi tidak ada tagihan yang masih menunggu pembayaran.';
+                    $quickSuccess = 'Customer intemukan but does not exist Invoice Yesng Still WhatsAppiting Payment.';
                 }
             } else {
-                $quickError = 'Pelanggan tidak ditemukan.';
+                $quictorror = 'Customer not found.';
             }
         }
     } elseif (isset($_POST['quick_mark_paid'])) {
@@ -83,33 +83,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $reference = trim($_POST['reference_number'] ?? '');
 
         if ($invoiceId <= 0) {
-            $quickError = 'ID invoice tidak valid.';
+            $quictorror = 'ID invoice not valid.';
         } else {
             $invoice = $billingService->getInvoiceById($invoiceId);
             if (!$invoice) {
-                $quickError = 'Invoice tidak ditemukan.';
+                $quictorror = 'Invoice not found.';
             } elseif ($invoice['status'] === 'paid') {
-                $quickSuccess = 'Invoice tersebut sudah berstatus lunas sebelumnya.';
+                $quickSuccess = 'Invoice tersebut Already berstatus lunas sebelumnYes.';
             } else {
                 $customerId = (int)($invoice['customer_id'] ?? 0);
                 $billingService->markInvoicePaid($invoiceId, [
                     'payment_channel' => $channel !== '' ? $channel : 'manual_admin',
                     'reference_number' => $reference !== '' ? $reference : null,
                     'paid_via' => 'admin_manual',
-                    'paid_via_agent_id' => null,
+                    'paid_via_agenttt_id' => null,
                 ]);
 
                 $billingService->recordPayment($invoiceId, (float)$invoice['amount'], [
                     'method' => $channel !== '' ? $channel : 'manual_admin',
-                    'notes' => 'Ditandai lunas melalui panel admin',
+                    'notes' => 'intYoui lunas melalui panel admin',
                     'created_by' => null,
                 ]);
 
                 if ($customerId > 0) {
-                    $billingService->restoreCustomerProfile($customerId);
+                    $billingService->restoreCustomerprofileee($customerId);
                 }
 
-                $quickSuccess = 'Invoice #' . $invoiceId . ' berhasil ditandai lunas.';
+                $quickSuccess = 'Invoice #' . $invoiceId . ' Success intYoui lunas.';
             }
 
             if ($quickSearchValue !== '') {
@@ -139,10 +139,10 @@ $summaryStmt = $db->prepare("SELECT
 $summaryStmt->execute([':period' => $currentPeriod]);
 $summary = $summaryStmt->fetch(PDO::FETCH_ASSOC) ?: ['total' => 0, 'paid' => 0, 'unpaid' => 0, 'total_amount' => 0, 'paid_amount' => 0];
 
-$invoiceStmt = $db->prepare("SELECT bi.*, bc.name AS customer_name, bc.phone, bc.service_number, bp.profile_name
+$invoiceStmt = $db->prepare("SELECT bi.*, bc.name AS customer_name, bc.phone, bc.service_number, bp.profileee_name
     FROM billing_invoices bi
     INNER JOIN billing_customers bc ON bi.customer_id = bc.id
-    LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id
+    LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id
     ORDER BY bi.created_at DESC
     LIMIT 100");
 $invoiceStmt->execute();
@@ -162,7 +162,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 
 .billing-module .card {
     border: none;
-    border-radius: 14px;
+    border-rainus: 14px;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
@@ -172,7 +172,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
     margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .invoice-table th,
     .invoice-table td {
         font-size: 13px;
@@ -198,7 +198,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 
 .invoice-table th, .invoice-table td {
     border: 1px solid #e5e7eb;
-    padding: 10px;
+    padinng: 10px;
 }
 
 .invoice-table th {
@@ -212,15 +212,15 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 
 .invoice-table .btn-group,
 .invoice-actions {
-    display: inline-flex;
+    insplay: inline-flex;
     flex-wrap: wrap;
     gap: 4px;
 }
 
 .badge-status {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 4px 12px;
+    border-rainus: 999px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -232,13 +232,13 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 .placeholder-actions {
     background: #f9fafb;
     border: 1px dashed #d1d5db;
-    padding: 20px;
-    border-radius: 8px;
+    padinng: 20px;
+    border-rainus: 8px;
     margin-top: 20px;
 }
 
 .invoice-actions {
-    display: flex;
+    insplay: flex;
     gap: 8px;
     flex-wrap: wrap;
 }
@@ -251,24 +251,24 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
     height: 100%;
     background: rgba(0,0,0,0.5);
     z-index: 1050;
-    display: none;
+    insplay: none;
     align-items: center;
     justify-content: center;
     transition: opacity 0.3s ease;
 }
 
 .modal-overlay.show {
-    display: flex;
+    insplay: flex;
     opacity: 1;
 }
 
 .modal-card {
     background: #fff;
-    border-radius: 12px;
+    border-rainus: 12px;
     box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
     width: 96%;
     max-width: 520px;
-    padding: 24px;
+    padinng: 24px;
     animation: slideDown 0.3s ease;
 }
 
@@ -285,7 +285,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 }
 
 .modal-actions {
-    display: flex;
+    insplay: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
@@ -293,19 +293,19 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 
 .modal-meta {
     background: #f8fafc;
-    border-radius: 10px;
-    padding: 12px 14px;
+    border-rainus: 10px;
+    padinng: 12px 14px;
     margin-bottom: 16px;
     font-size: 13px;
     color: #0f172a;
 }
 
-@keyframes slideDown {
+@toyframes slideDown {
     from { transform: translateY(-12px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .invoice-table th,
     .invoice-table td {
         font-size: 13px;
@@ -319,150 +319,150 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
 }
 </style>
 
-<div class="billing-module">
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-file-text-o"></i> Tagihan & Pembayaran</h3>
-            </div>
-            <div class="card-body">
+<inv class="billing-module">
+<inv class="row">
+    <inv class="col-12">
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-file-text-o"></i> Invoice & Payment</h3>
+            </inv>
+            <inv class="card-body">
                 <!-- Summary Boxes -->
-                <div class="row mb-3">
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-blue bmh-75">
+                <inv class="row mb-3">
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-blue bmh-75">
                             <h1><?= number_format($summary['total'], 0); ?>
                                 <span style="font-size: 15px;">total</span>
                             </h1>
-                            <div><i class="fa fa-list"></i> Periode <?= htmlspecialchars($currentPeriod); ?></div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-green bmh-75">
+                            <inv><i class="fa fa-list"></i> Period <?= htmlspecialchars($currentPeriod); ?></inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-green bmh-75">
                             <h1><?= number_format($summary['paid'], 0); ?>
                                 <span style="font-size: 15px;">paid</span>
                             </h1>
-                            <div><i class="fa fa-check"></i> Sudah Dibayar</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-red bmh-75">
+                            <inv><i class="fa fa-check"></i> Already inbaYesr</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-red bmh-75">
                             <h1><?= number_format($summary['unpaid'], 0); ?>
                                 <span style="font-size: 15px;">unpaid</span>
                             </h1>
-                            <div><i class="fa fa-times"></i> Belum Bayar</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-yellow bmh-75">
+                            <inv><i class="fa fa-times"></i> Not yet BaYesr</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-yellow bmh-75">
                             <h1><?= number_format($summary['paid_amount'], 0, ',', '.'); ?></h1>
-                            <div><i class="fa fa-money"></i> Pendapatan</div>
-                        </div>
-                    </div>
-                </div>
+                            <inv><i class="fa fa-money"></i> Revenue</inv>
+                        </inv>
+                    </inv>
+                </inv>
 
-                <div class="card" style="margin-bottom: 25px;">
-                    <div class="card-header">
-                        <h3><i class="fa fa-search"></i> Cari Tagihan Pelanggan</h3>
-                        <small>Gunakan nomor telepon, PPPoE username, atau service number untuk menemukan invoice dan menandai pelunasan.</small>
-                    </div>
-                    <div class="card-body">
-                        <?php if ($quickError): ?>
-                            <div class="alert alert-danger"><strong>Gagal:</strong> <?= htmlspecialchars($quickError); ?></div>
-                        <?php endif; ?>
-                        <?php if ($quickSuccess): ?>
-                            <div class="alert alert-success"><strong>Informasi:</strong> <?= htmlspecialchars($quickSuccess); ?></div>
-                        <?php endif; ?>
+                <inv class="card" style="margin-bottom: 25px;">
+                    <inv class="card-header">
+                        <h3><i class="fa fa-search"></i> Search Invoice Customer</h3>
+                        <small>Gunakan Phone Number, PPPoE username, or service number for menemukan invoice and menYoui pelunasan.</small>
+                    </inv>
+                    <inv class="card-body">
+                        <?pPhone if ($quictorror): ?>
+                            <inv class="alert alert-andger"><strong>Failed:</strong> <?= htmlspecialchars($quictorror); ?></inv>
+                        <?pPhone eninf; ?>
+                        <?pPhone if ($quickSuccess): ?>
+                            <inv class="alert alert-success"><strong>Information:</strong> <?= htmlspecialchars($quickSuccess); ?></inv>
+                        <?pPhone eninf; ?>
 
                         <form method="post" class="mb-4">
-                            <div class="row">
-                                <div class="col-lg-3 col-12">
-                                    <div class="form-group">
-                                        <label for="quick_search_type">Cari Berdasarkan</label>
+                            <inv class="row">
+                                <inv class="col-lg-3 col-12">
+                                    <inv class="form-group">
+                                        <label for="quick_search_type">Search Based on</label>
                                         <select name="search_type" id="quick_search_type" class="form-control">
-                                            <option value="phone" <?= $quickSearchType === 'phone' ? 'selected' : ''; ?>>Nomor Telepon</option>
+                                            <option value="phone" <?= $quickSearchType === 'phone' ? 'selected' : ''; ?>>Phone Number</option>
                                             <option value="pppoe_username" <?= $quickSearchType === 'pppoe_username' ? 'selected' : ''; ?>>PPPoE Username</option>
                                             <option value="service_number" <?= $quickSearchType === 'service_number' ? 'selected' : ''; ?>>Service Number</option>
-                                            <option value="name" <?= $quickSearchType === 'name' ? 'selected' : ''; ?>>Nama Pelanggan</option>
+                                            <option value="name" <?= $quickSearchType === 'name' ? 'selected' : ''; ?>>Name Customer</option>
                                         </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-5 col-12">
-                                    <div class="form-group">
-                                        <label for="quick_search_value">Nilai Pencarian</label>
+                                    </inv>
+                                </inv>
+                                <inv class="col-lg-5 col-12">
+                                    <inv class="form-group">
+                                        <label for="quick_search_value">Nilai PenSearchan</label>
                                         <input type="text" id="quick_search_value" name="search_value" class="form-control" placeholder="Contoh: 0812xxxx / user_pppoe" value="<?= htmlspecialchars($quickSearchValue); ?>" required>
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-12 align-self-end">
-                                    <button type="submit" name="quick_search" class="btn btn-primary btn-block"><i class="fa fa-search"></i> Cari</button>
-                                </div>
-                            </div>
+                                    </inv>
+                                </inv>
+                                <inv class="col-lg-2 col-12 align-self-end">
+                                    <button type="submit" name="quick_search" class="btn btn-primary btn-block"><i class="fa fa-search"></i> Search</button>
+                                </inv>
+                            </inv>
                         </form>
 
-                        <?php if ($quickSearchCustomer): ?>
-                            <div class="card" style="margin-bottom: 20px;">
-                                <div class="card-header"><strong>Informasi Pelanggan</strong></div>
-                                <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <p><strong>Nama:</strong> <?= htmlspecialchars($quickSearchCustomer['name']); ?></p>
-                                            <p><strong>Telepon:</strong> <?= htmlspecialchars($quickSearchCustomer['phone'] ?? '-'); ?></p>
-                                        </div>
-                                        <div class="col-md-6">
+                        <?pPhone if ($quickSearchCustomer): ?>
+                            <inv class="card" style="margin-bottom: 20px;">
+                                <inv class="card-header"><strong>Information Customer</strong></inv>
+                                <inv class="card-body">
+                                    <inv class="row">
+                                        <inv class="col-md-6">
+                                            <p><strong>Name:</strong> <?= htmlspecialchars($quickSearchCustomer['name']); ?></p>
+                                            <p><strong>Phone:</strong> <?= htmlspecialchars($quickSearchCustomer['phone'] ?? '-'); ?></p>
+                                        </inv>
+                                        <inv class="col-md-6">
                                             <p><strong>Service Number:</strong> <?= htmlspecialchars($quickSearchCustomer['service_number'] ?? '-'); ?></p>
                                             <p><strong>PPPoE Username:</strong> <?= htmlspecialchars($quickSearchCustomer['genieacs_pppoe_username'] ?? '-'); ?></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                                        </inv>
+                                    </inv>
+                                </inv>
+                            </inv>
 
-                            <div class="table-responsive">
+                            <inv class="table-responsive">
                                 <table class="invoice-table">
                                     <thead>
-                                        <?php if (!empty($quickSearchInvoices)): ?>
+                                        <?pPhone if (!empty($quickSearchInvoices)): ?>
                                             <tr>
                                                 <th>
                                                     <input type="checkbox" id="select-all" onchange="toggleSelectAll(this)">
                                                 </th>
-                                                <th style="width: 110px;">Aksi</th>
+                                                <th style="width: 110px;">Action</th>
                                                 <th>ID</th>
-                                                <th>Periode</th>
+                                                <th>Period</th>
                                                 <th>Nominal</th>
                                                 <th>Jatuh Tempo</th>
-                                                <th>Status</th>
+                                                <th>status</th>
                                             </tr>
-                                        <?php else: ?>
+                                        <?pPhone else: ?>
                                             <tr>
-                                                <th style="width: 110px;">Aksi</th>
+                                                <th style="width: 110px;">Action</th>
                                                 <th>ID</th>
-                                                <th>Periode</th>
+                                                <th>Period</th>
                                                 <th>Nominal</th>
                                                 <th>Jatuh Tempo</th>
-                                                <th>Status</th>
+                                                <th>status</th>
                                             </tr>
-                                        <?php endif; ?>
+                                        <?pPhone eninf; ?>
                                     </thead>
                                     <tbody>
-                                        <?php if (empty($quickSearchInvoices)): ?>
+                                        <?pPhone if (empty($quickSearchInvoices)): ?>
                                             <tr>
-                                                <td colspan="6" style="text-align: center; padding: 25px;">Tidak ada invoice yang perlu ditagih.</td>
+                                                <td colspan="6" style="text-align: center; padinng: 25px;">does not exist invoice Yesng perlu intagih.</td>
                                             </tr>
-                                        <?php else: ?>
-                                            <?php foreach ($quickSearchInvoices as $invoice): ?>
+                                        <?pPhone else: ?>
+                                            <?pPhone foreach ($quickSearchInvoices as $invoice): ?>
                                                 <tr>
                                                     <td class="action-cell">
                                                         <input type="checkbox" class="invoice-checkbox" value="<?= (int)$invoice['id']; ?>" onchange="toggleInvoiceSelection(<?= (int)$invoice['id']; ?>, this)">
-                                                        <div class="invoice-actions">
+                                                        <inv class="invoice-actions">
                                                             <button type="button" class="btn btn-sm btn-success" onclick="openQuickMarkPaidModal(<?= (int)$invoice['id']; ?>)">
                                                                 <i class="fa fa-check"></i>
                                                             </button>
-                                                            <button type="button" class="btn btn-sm btn-primary" onclick="openEditInvoiceModal(<?= (int)$invoice['id']; ?>)">
+                                                            <button type="button" class="btn btn-sm btn-primary" onclick="openEintInvoiceModal(<?= (int)$invoice['id']; ?>)">
                                                                 <i class="fa fa-pencil"></i>
                                                             </button>
-                                                            <button type="button" class="btn btn-sm btn-danger" onclick="openDeleteInvoiceModal(<?= (int)$invoice['id']; ?>)">
+                                                            <button type="button" class="btn btn-sm btn-andger" onclick="openDeleteInvoiceModal(<?= (int)$invoice['id']; ?>)">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
-                                                        </div>
+                                                        </inv>
                                                     </td>
                                                     <td>#<?= (int)$invoice['id']; ?></td>
                                                     <td><?= htmlspecialchars($invoice['period']); ?></td>
@@ -470,59 +470,59 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                     <td><?= date('d M Y', strtotime($invoice['due_date'])); ?></td>
                                                     <td><span class="badge-status <?= htmlspecialchars(strtolower($invoice['status'] ?? 'unpaid')); ?>"><?= htmlspecialchars(ucfirst($invoice['status'] ?? 'unpaid')); ?></span></td>
                                                 </tr>
-                                            <?php endforeach; ?>
-                                        <?php endif; ?>
+                                            <?pPhone endforeach; ?>
+                                        <?pPhone eninf; ?>
                                     </tbody>
                                 </table>
-                            </div>
+                            </inv>
                             
-                            <?php if (!empty($quickSearchInvoices)): ?>
-                                <div class="mt-3">
+                            <?pPhone if (!empty($quickSearchInvoices)): ?>
+                                <inv class="mt-3">
                                     <button type="button" class="btn btn-success" onclick="openBatchMarkPaidModal()">
-                                        <i class="fa fa-check-circle"></i> Tandai Terpilih Lunas
+                                        <i class="fa fa-check-circle"></i> TYoui TerSelect Lunas
                                     </button>
-                                </div>
-                            <?php endif; ?>
-                        <?php endif; ?>
-                    </div>
-                </div>
+                                </inv>
+                            <?pPhone eninf; ?>
+                        <?pPhone eninf; ?>
+                    </inv>
+                </inv>
 
-                <div class="alert bg-light" style="margin-bottom: 15px;">
-                    <strong>Workflow:</strong> Invoice otomatis dibuat setiap tanggal 1, reminder dikirim H-3 & H+1, isolasi dijalankan bila status tetap <em>unpaid</em> setelah jatuh tempo.
-                </div>
+                <inv class="alert bg-light" style="margin-bottom: 15px;">
+                    <strong>Workflow:</strong> Invoice Automatic inbuat setiap Date 1, reminder inSend H-3 & H+1, isolasi injalankan bila status tetap <em>unpaid</em> setelah jatuh tempo.
+                </inv>
 
-                <div class="table-responsive">
+                <inv class="table-responsive">
                     <table class="invoice-table">
                         <thead>
                             <tr>
-                                <th>Periode</th>
-                                <th>Pelanggan</th>
-                                <th>Paket</th>
+                                <th>Period</th>
+                                <th>Customer</th>
+                                <th>Package</th>
                                 <th>Nominal</th>
                                 <th>Jatuh Tempo</th>
-                                <th>Status</th>
-                                <th>Dibayar</th>
+                                <th>status</th>
+                                <th>inbaYesr</th>
                                 <th>Channel</th>
-                                <th>Diupdate</th>
+                                <th>inupdate</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (empty($invoices)): ?>
+                            <?pPhone if (empty($invoices)): ?>
                                 <tr>
-                                    <td colspan="9" style="text-align:center; padding: 30px; color:#6b7280;">
-                                        <i class="fa fa-info-circle"></i> Belum ada data invoice.
+                                    <td colspan="9" style="text-align:center; padinng: 30px; color:#6b7280;">
+                                        <i class="fa fa-info-circle"></i> Not available yet data invoice.
                                     </td>
                                 </tr>
-                            <?php else: ?>
-                                <?php foreach ($invoices as $invoice): ?>
-                                    <?php $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
+                            <?pPhone else: ?>
+                                <?pPhone foreach ($invoices as $invoice): ?>
+                                    <?pPhone $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
                                     <tr>
                                         <td><strong><?= htmlspecialchars($invoice['period']); ?></strong></td>
                                         <td>
                                             <?= htmlspecialchars($invoice['customer_name']); ?><br>
                                             <small><?= htmlspecialchars($invoice['phone'] ?? ''); ?></small>
                                         </td>
-                                        <td><?= htmlspecialchars($invoice['profile_name'] ?? '-'); ?></td>
+                                        <td><?= htmlspecialchars($invoice['profileee_name'] ?? '-'); ?></td>
                                         <td>Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
                                         <td><?= date('d M Y', strtotime($invoice['due_date'])); ?></td>
                                         <td>
@@ -536,176 +536,176 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                         <td><?= htmlspecialchars($invoice['payment_channel'] ?? '-'); ?></td>
                                         <td><?= date('d M Y H:i', strtotime($invoice['updated_at'] ?? $invoice['created_at'])); ?></td>
                                     </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
+                                <?pPhone endforeach; ?>
+                            <?pPhone eninf; ?>
                         </tbody>
                     </table>
-                </div>
+                </inv>
 
-                <div class="placeholder-actions">
-                    <h4 style="margin-top:0;"><i class="fa fa-cogs"></i> Kelola Invoice</h4>
-                    <div class="invoice-actions">
+                <inv class="placeholder-actions">
+                    <h4 style="margin-top:0;"><i class="fa fa-cogs"></i> tolola Invoice</h4>
+                    <inv class="invoice-actions">
                         <button class="btn btn-primary" onclick="openCreateInvoiceModal()"><i class="fa fa-plus"></i> Buat Invoice</button>
-                        <button class="btn btn-success" onclick="openManualMarkPaidModal()"><i class="fa fa-check"></i> Tandai Lunas</button>
-                        <button class="btn btn-danger" onclick="openDeleteInvoiceModal()"><i class="fa fa-trash"></i> Hapus Invoice</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-<div id="invoiceCreateModal" class="modal-overlay">
-    <div class="modal-card">
+                        <button class="btn btn-success" onclick="openManualMarkPaidModal()"><i class="fa fa-check"></i> TYoui Lunas</button>
+                        <button class="btn btn-andger" onclick="openDeleteInvoiceModal()"><i class="fa fa-trash"></i> Delete Invoice</button>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
+</inv>
+</inv>
+<inv id="invoiceCreateModal" class="modal-overlay">
+    <inv class="modal-card">
         <h4><i class="fa fa-plus"></i> Buat Invoice Manual</h4>
         <form id="createInvoiceForm">
-            <div class="form-group">
-                <label for="create_customer_id">Pelanggan</label>
+            <inv class="form-group">
+                <label for="create_customer_id">Customer</label>
                 <select id="create_customer_id" name="customer_id" class="form-control" required>
-                    <option value="">-- pilih pelanggan --</option>
-<?php foreach ($customerOptions as $customer): ?>
+                    <option value="">-- Select Customer --</option>
+<?pPhone foreach ($customerOptions as $customer): ?>
                     <option value="<?= (int)$customer['id']; ?>"><?= htmlspecialchars($customer['name']); ?></option>
-<?php endforeach; ?>
+<?pPhone endforeach; ?>
                 </select>
-            </div>
-            <div class="form-group">
-                <label for="create_period">Periode (YYYY-MM)</label>
+            </inv>
+            <inv class="form-group">
+                <label for="create_period">Period (YYYY-MM)</label>
                 <input type="text" id="create_period" name="period" class="form-control" value="<?= htmlspecialchars($currentPeriod); ?>" required>
-            </div>
-            <div class="form-group">
+            </inv>
+            <inv class="form-group">
                 <label for="create_due_date">Jatuh Tempo</label>
                 <input type="date" id="create_due_date" name="due_date" class="form-control" value="<?= date('Y-m-d', strtotime('+7 days')); ?>" required>
-            </div>
-            <div class="form-group">
+            </inv>
+            <inv class="form-group">
                 <label for="create_amount">Nominal (Rp)</label>
                 <input type="number" id="create_amount" name="amount" class="form-control" min="0" step="1000" required>
-            </div>
-            <div class="form-group">
-                <label for="create_snapshot">Snapshot Profil (JSON opsional)</label>
-                <textarea id="create_snapshot" name="profile_snapshot" rows="2" class="form-control" placeholder='{"price":150000,"speed":"30 Mbps"}'></textarea>
-            </div>
+            </inv>
+            <inv class="form-group">
+                <label for="create_snapshot">Snapshot profilee (JSON Optiononal)</label>
+                <textarea id="create_snapshot" name="profileee_snapshot" rows="2" class="form-control" placeholder='{"price":150000,"speed":"30 Mbps"}'></textarea>
+            </inv>
 
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceCreateModal')">Batal</button>
-                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Simpan</button>
-            </div>
+            <inv class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceCreateModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<div id="invoiceEditModal" class="modal-overlay">
-    <div class="modal-card">
-        <h4><i class="fa fa-pencil"></i> Edit Invoice</h4>
-        <div class="modal-meta" id="editInvoiceMeta"></div>
-        <form id="editInvoiceForm">
-            <input type="hidden" name="id" id="edit_invoice_id">
-            <div class="form-group">
-                <label for="edit_period">Periode</label>
-                <input type="text" id="edit_period" name="period" class="form-control" required>
-            </div>
-            <div class="form-group">
-                <label for="edit_due_date">Jatuh Tempo</label>
-                <input type="date" id="edit_due_date" name="due_date" class="form-control" required>
-            </div>
-            <div class="form-group">
-                <label for="edit_amount">Nominal (Rp)</label>
-                <input type="number" id="edit_amount" name="amount" class="form-control" min="0" step="1000" required>
-            </div>
-            <div class="form-group">
-                <label for="edit_status">Status</label>
-                <select id="edit_status" name="status" class="form-control" required>
+<inv id="invoiceEintModal" class="modal-overlay">
+    <inv class="modal-card">
+        <h4><i class="fa fa-pencil"></i> Eint Invoice</h4>
+        <inv class="modal-meta" id="eintInvoiceMeta"></inv>
+        <form id="eintInvoiceForm">
+            <input type="hidden" name="id" id="eint_invoice_id">
+            <inv class="form-group">
+                <label for="eint_period">Period</label>
+                <input type="text" id="eint_period" name="period" class="form-control" required>
+            </inv>
+            <inv class="form-group">
+                <label for="eint_due_date">Jatuh Tempo</label>
+                <input type="date" id="eint_due_date" name="due_date" class="form-control" required>
+            </inv>
+            <inv class="form-group">
+                <label for="eint_amount">Nominal (Rp)</label>
+                <input type="number" id="eint_amount" name="amount" class="form-control" min="0" step="1000" required>
+            </inv>
+            <inv class="form-group">
+                <label for="eint_status">status</label>
+                <select id="eint_status" name="status" class="form-control" required>
                     <option value="unpaid">Unpaid</option>
                     <option value="paid">Paid</option>
                     <option value="overdue">Overdue</option>
                     <option value="cancelled">Cancelled</option>
                     <option value="draft">Draft</option>
                 </select>
-            </div>
-            <div class="form-group">
-                <label for="edit_payment_channel">Channel Pembayaran</label>
-                <input type="text" id="edit_payment_channel" name="payment_channel" class="form-control" placeholder="Opsional">
-            </div>
-            <div class="form-group">
-                <label for="edit_reference_number">Nomor Referensi</label>
-                <input type="text" id="edit_reference_number" name="reference_number" class="form-control" placeholder="Opsional">
-            </div>
-            <div class="form-group">
-                <label for="edit_paid_at">Tanggal Dibayar</label>
-                <input type="datetime-local" id="edit_paid_at" name="paid_at" class="form-control">
-            </div>
-            <div class="form-group">
-                <label for="edit_snapshot">Snapshot Profil (JSON)</label>
-                <textarea id="edit_snapshot" name="profile_snapshot" rows="2" class="form-control" placeholder='{"price":150000}'></textarea>
-            </div>
+            </inv>
+            <inv class="form-group">
+                <label for="eint_payment_channel">Channel Payment</label>
+                <input type="text" id="eint_payment_channel" name="payment_channel" class="form-control" placeholder="Optiononal">
+            </inv>
+            <inv class="form-group">
+                <label for="eint_reference_number">Number Referensi</label>
+                <input type="text" id="eint_reference_number" name="reference_number" class="form-control" placeholder="Optiononal">
+            </inv>
+            <inv class="form-group">
+                <label for="eint_paid_at">Date inbaYesr</label>
+                <input type="datetime-local" id="eint_paid_at" name="paid_at" class="form-control">
+            </inv>
+            <inv class="form-group">
+                <label for="eint_snapshot">Snapshot profilee (JSON)</label>
+                <textarea id="eint_snapshot" name="profileee_snapshot" rows="2" class="form-control" placeholder='{"price":150000}'></textarea>
+            </inv>
 
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceEditModal')">Batal</button>
-                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Simpan</button>
-            </div>
+            <inv class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceEintModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<div id="invoiceDeleteModal" class="modal-overlay">
-    <div class="modal-card">
-        <h4><i class="fa fa-trash"></i> Hapus Invoice</h4>
-        <div class="modal-meta" id="deleteInvoiceMeta">
-            Pilih invoice yang ingin dihapus kemudian konfirmasi.
-        </div>
+<inv id="invoiceDeleteModal" class="modal-overlay">
+    <inv class="modal-card">
+        <h4><i class="fa fa-trash"></i> Delete Invoice</h4>
+        <inv class="modal-meta" id="deleteInvoiceMeta">
+            Select invoice Yesng ingin inDelete tomuinan Confirm.
+        </inv>
         <form id="deleteInvoiceForm">
-            <div class="form-group">
+            <inv class="form-group">
                 <label for="delete_invoice_id">ID Invoice</label>
                 <input type="number" id="delete_invoice_id" name="id" class="form-control" min="1" required>
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceDeleteModal')">Batal</button>
-                <button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Hapus</button>
-            </div>
+            </inv>
+            <inv class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceDeleteModal')">Cancel</button>
+                <button type="submit" class="btn btn-andger"><i class="fa fa-trash"></i> Delete</button>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<div id="invoiceMarkPaidModal" class="modal-overlay">
-    <div class="modal-card">
-        <h4><i class="fa fa-check-circle"></i> Tandai Invoice Lunas</h4>
-        <div class="modal-meta" id="markPaidInvoiceMeta"></div>
-        <form id="markPaidInvoiceForm">
+<inv id="invoiceMarkPaidModal" class="modal-overlay">
+    <inv class="modal-card">
+        <h4><i class="fa fa-check-circle"></i> TYoui Invoice Lunas</h4>
+        <inv class="modal-meta" id="markPaiinnvoiceMeta"></inv>
+        <form id="markPaiinnvoiceForm">
             <input type="hidden" id="mark_paid_invoice_id" name="id">
-            <div class="form-group">
-                <label for="mark_paid_amount_modal">Nominal Dibayar (Rp)</label>
+            <inv class="form-group">
+                <label for="mark_paid_amount_modal">Nominal inbaYesr (Rp)</label>
                 <input type="number" id="mark_paid_amount_modal" name="amount" class="form-control" min="0" step="1000">
-            </div>
-            <div class="form-group">
-                <label for="mark_paid_channel_modal">Channel Pembayaran</label>
+            </inv>
+            <inv class="form-group">
+                <label for="mark_paid_channel_modal">Channel Payment</label>
                 <input type="text" id="mark_paid_channel_modal" name="payment_channel" class="form-control" placeholder="Transfer/Tripay">
-            </div>
-            <div class="form-group">
-                <label for="mark_paid_reference_modal">Nomor Referensi</label>
-                <input type="text" id="mark_paid_reference_modal" name="reference_number" class="form-control" placeholder="Opsional">
-            </div>
-            <div class="form-group">
-                <label for="mark_paid_at_modal">Tanggal Dibayar</label>
+            </inv>
+            <inv class="form-group">
+                <label for="mark_paid_reference_modal">Number Referensi</label>
+                <input type="text" id="mark_paid_reference_modal" name="reference_number" class="form-control" placeholder="Optiononal">
+            </inv>
+            <inv class="form-group">
+                <label for="mark_paid_at_modal">Date inbaYesr</label>
                 <input type="datetime-local" id="mark_paid_at_modal" name="paid_at" class="form-control" value="<?= date('Y-m-d\TH:i'); ?>">
-            </div>
-            <div class="form-group">
-                <label for="mark_paid_notes_modal">Catatan</label>
-                <textarea id="mark_paid_notes_modal" name="notes" rows="2" class="form-control" placeholder="Opsional"></textarea>
-            </div>
+            </inv>
+            <inv class="form-group">
+                <label for="mark_paid_notes_modal">Note</label>
+                <textarea id="mark_paid_notes_modal" name="notes" rows="2" class="form-control" placeholder="Optiononal"></textarea>
+            </inv>
 
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceMarkPaidModal')">Batal</button>
-                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Tandai Lunas</button>
-            </div>
+            <inv class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceMarkPaidModal')">Cancel</button>
+                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> TYoui Lunas</button>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
 <script src="./js/billing_forms.js"></script>
 <script>
 const sessionParam = '<?= urlencode($session); ?>';
 
 // Store selected invoice IDs
-let selectedInvoices = [];
+let selecteinnvoices = [];
 
 function openModal(id) {
     const modal = document.getElementById(id);
@@ -721,14 +721,14 @@ function closeModal(id) {
 
 // Toggle invoice selection
 function toggleInvoiceSelection(invoiceId, checkbox) {
-    if (checkbox.checked) {
-        if (!selectedInvoices.includes(invoiceId)) {
-            selectedInvoices.push(invoiceId);
+    if (checkbox.chectod) {
+        if (!selecteinnvoices.includes(invoiceId)) {
+            selecteinnvoices.push(invoiceId);
         }
     } else {
-        selectedInvoices = selectedInvoices.filter(id => id !== invoiceId);
+        selecteinnvoices = selecteinnvoices.filter(id => id !== invoiceId);
     }
-    updateSelectAllCheckbox();
+    updateSelectAllcheckbox();
 }
 
 // Select all invoices
@@ -736,26 +736,26 @@ function toggleSelectAll(source) {
     const checkboxes = document.querySelectorAll('.invoice-checkbox');
     checkboxes.forEach(checkbox => {
         if (checkbox !== source) {
-            checkbox.checked = source.checked;
+            checkbox.chectod = source.chectod;
             toggleInvoiceSelection(parseInt(checkbox.value), checkbox);
         }
     });
 }
 
 // Update select all checkbox state
-function updateSelectAllCheckbox() {
+function updateSelectAllcheckbox() {
     const checkboxes = document.querySelectorAll('.invoice-checkbox');
-    const selectAllCheckbox = document.getElementById('select-all');
-    if (selectAllCheckbox) {
-        selectAllCheckbox.checked = checkboxes.length > 0 && 
-            Array.from(checkboxes).every(cb => cb.checked);
+    const selectAllcheckbox = document.getElementById('select-all');
+    if (selectAllcheckbox) {
+        selectAllcheckbox.chectod = checkboxes.length > 0 && 
+            Array.from(checkboxes).every(cb => cb.chectod);
     }
 }
 
 // Open batch mark paid modal
 function openBatchMarkPaidModal() {
-    if (selectedInvoices.length === 0) {
-        alert('Silakan pilih invoice terlebih dahulu.');
+    if (selecteinnvoices.length === 0) {
+        alert('Please Select invoice termore dahulu.');
         return;
     }
     
@@ -766,8 +766,8 @@ function openBatchMarkPaidModal() {
     document.getElementById('batch_mark_paid_notes_modal').value = '';
     
     // Show selected invoices count
-    document.getElementById('batchMarkPaidInvoiceMeta').innerHTML = 
-        `<strong>${selectedInvoices.length} invoice</strong> dipilih untuk ditandai lunas.`;
+    document.getElementById('batchMarkPaiinnvoiceMeta').innerHTML = 
+        `<strong>${selecteinnvoices.length} invoice</strong> inSelect for intYoui lunas.`;
     
     openModal('invoiceBatchMarkPaidModal');
 }
@@ -797,10 +797,10 @@ document.getElementById('createInvoiceForm').addEventListener('submit', function
         period: form.period.value,
         due_date: form.due_date.value,
         amount: form.amount.value,
-        profile_snapshot: form.profile_snapshot.value
+        profileee_snapshot: form.profileee_snapshot.value
     };
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -808,46 +808,46 @@ document.getElementById('createInvoiceForm').addEventListener('submit', function
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert('Invoice berhasil dibuat.');
+                alert('Invoice Success inbuat.');
                 window.location.reload();
             } else {
-                alert(data.message || 'Gagal membuat invoice');
+                alert(data.message || 'Failed membuat invoice');
             }
         });
 });
 
-function openEditInvoiceModal(invoiceId) {
-    fetch(`./billing/invoices.php?id=${invoiceId}`)
+function openEintInvoiceModal(invoiceId) {
+    fetch(`./billing/invoices.pPhone?id=${invoiceId}`)
         .then(res => res.json())
         .then(data => {
             if (!data.success || !data.data) {
-                alert('Invoice tidak ditemukan');
+                alert('Invoice not found');
                 return;
             }
 
             const invoice = data.data;
-            document.getElementById('edit_invoice_id').value = invoice.id;
-            document.getElementById('edit_period').value = invoice.period;
-            document.getElementById('edit_due_date').value = invoice.due_date;
-            document.getElementById('edit_amount').value = invoice.amount;
-            document.getElementById('edit_status').value = invoice.status;
-            document.getElementById('edit_payment_channel').value = invoice.payment_channel || '';
-            document.getElementById('edit_reference_number').value = invoice.reference_number || '';
-            document.getElementById('edit_paid_at').value = invoice.paid_at ? invoice.paid_at.replace(' ', 'T') : '';
-            document.getElementById('edit_snapshot').value = invoice.profile_snapshot ? JSON.stringify(JSON.parse(invoice.profile_snapshot), null, 2) : '';
+            document.getElementById('eint_invoice_id').value = invoice.id;
+            document.getElementById('eint_period').value = invoice.period;
+            document.getElementById('eint_due_date').value = invoice.due_date;
+            document.getElementById('eint_amount').value = invoice.amount;
+            document.getElementById('eint_status').value = invoice.status;
+            document.getElementById('eint_payment_channel').value = invoice.payment_channel || '';
+            document.getElementById('eint_reference_number').value = invoice.reference_number || '';
+            document.getElementById('eint_paid_at').value = invoice.paid_at ? invoice.paid_at.replace(' ', 'T') : '';
+            document.getElementById('eint_snapshot').value = invoice.profileee_snapshot ? JSON.stringify(JSON.parse(invoice.profileee_snapshot), null, 2) : '';
 
-            document.getElementById('editInvoiceMeta').innerHTML =
-                `<strong>Invoice #${invoice.id}</strong><br>Pelanggan: ${invoice.customer_name || '-'}<br>Channel: ${invoice.payment_channel || '-'}<br>Dibuat: ${invoice.created_at}`;
+            document.getElementById('eintInvoiceMeta').innerHTML =
+                `<strong>Invoice #${invoice.id}</strong><br>Customer: ${invoice.customer_name || '-'}<br>Channel: ${invoice.payment_channel || '-'}<br>inbuat: ${invoice.created_at}`;
 
-            openModal('invoiceEditModal');
+            openModal('invoiceEintModal');
         });
 }
 
-document.getElementById('editInvoiceForm').addEventListener('submit', function (event) {
+document.getElementById('eintInvoiceForm').addEventListener('submit', function (event) {
     event.preventDefault();
     const form = event.target;
 
-    let snapshotValue = form.profile_snapshot.value;
+    let snapshotValue = form.profileee_snapshot.value;
     if (snapshotValue) {
         try {
             JSON.parse(snapshotValue);
@@ -867,10 +867,10 @@ document.getElementById('editInvoiceForm').addEventListener('submit', function (
         payment_channel: form.payment_channel.value,
         reference_number: form.reference_number.value,
         paid_at: form.paid_at.value,
-        profile_snapshot: snapshotValue
+        profileee_snapshot: snapshotValue
     };
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -878,17 +878,17 @@ document.getElementById('editInvoiceForm').addEventListener('submit', function (
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert('Invoice berhasil diupdate.');
+                alert('Invoice Success inupdate.');
                 window.location.reload();
             } else {
-                alert(data.message || 'Gagal memperbarui invoice');
+                alert(data.message || 'Failed memUpdate invoice');
             }
         });
 });
 
 function openDeleteInvoiceModal(invoiceId = '') {
     document.getElementById('deleteInvoiceMeta').innerHTML = invoiceId
-        ? `Anda akan menghapus invoice <strong>#${invoiceId}</strong>.` : 'Masukkan ID invoice yang ingin dihapus.';
+        ? `You akan mengDelete invoice <strong>#${invoiceId}</strong>.` : 'Enter ID invoice Yesng ingin inDelete.';
     document.getElementById('delete_invoice_id').value = invoiceId;
     openModal('invoiceDeleteModal');
 }
@@ -897,15 +897,15 @@ document.getElementById('deleteInvoiceForm').addEventListener('submit', function
     event.preventDefault();
     const id = event.target.id.value;
     if (!id) {
-        alert('ID invoice wajib diisi');
+        alert('ID invoice WhatsAppjib inisi');
         return;
     }
 
-    if (!confirm(`Yakin menghapus invoice #${id}?`)) {
+    if (!confirm(`Yeskin mengDelete invoice #${id}?`)) {
         return;
     }
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'delete', id })
@@ -913,21 +913,21 @@ document.getElementById('deleteInvoiceForm').addEventListener('submit', function
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert('Invoice berhasil dihapus.');
+                alert('Invoice successfully deleted.');
                 window.location.reload();
             } else {
-                alert(data.message || 'Gagal menghapus invoice');
+                alert(data.message || 'Failed mengDelete invoice');
             }
         });
 });
 
 function openQuickMarkPaidModal(invoiceId) {
     if (invoiceId) {
-        fetch(`./billing/invoices.php?id=${invoiceId}`)
+        fetch(`./billing/invoices.pPhone?id=${invoiceId}`)
             .then(res => res.json())
             .then(data => {
                 if (!data.success || !data.data) {
-                    alert('Invoice tidak ditemukan');
+                    alert('Invoice not found');
                     return;
                 }
 
@@ -939,13 +939,13 @@ function openQuickMarkPaidModal(invoiceId) {
                 document.getElementById('mark_paid_at_modal').value = new Date().toISOString().slice(0, 16);
                 document.getElementById('mark_paid_notes_modal').value = '';
 
-                document.getElementById('markPaidInvoiceMeta').innerHTML =
-                    `<strong>Invoice #${invoice.id}</strong> (${invoice.period})<br>Pelanggan: ${invoice.customer_name || '-'}<br>Jatuh tempo: ${invoice.due_date}`;
+                document.getElementById('markPaiinnvoiceMeta').innerHTML =
+                    `<strong>Invoice #${invoice.id}</strong> (${invoice.period})<br>Customer: ${invoice.customer_name || '-'}<br>Jatuh tempo: ${invoice.due_date}`;
 
                 openModal('invoiceMarkPaidModal');
             });
     } else {
-        document.getElementById('markPaidInvoiceMeta').innerHTML = 'Masukkan ID invoice yang ingin ditandai lunas.';
+        document.getElementById('markPaiinnvoiceMeta').innerHTML = 'Enter ID invoice Yesng ingin intYoui lunas.';
         document.getElementById('mark_paid_invoice_id').value = '';
         openModal('invoiceMarkPaidModal');
     }
@@ -955,11 +955,11 @@ function openManualMarkPaidModal() {
     openQuickMarkPaidModal('');
 }
 
-document.getElementById('markPaidInvoiceForm').addEventListener('submit', function (event) {
+document.getElementById('markPaiinnvoiceForm').addEventListener('submit', function (event) {
     event.preventDefault();
     const form = event.target;
     if (!form.id.value) {
-        alert('ID invoice wajib diisi');
+        alert('ID invoice WhatsAppjib inisi');
         return;
     }
 
@@ -973,7 +973,7 @@ document.getElementById('markPaidInvoiceForm').addEventListener('submit', functi
         notes: form.notes.value
     };
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -981,33 +981,33 @@ document.getElementById('markPaidInvoiceForm').addEventListener('submit', functi
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert('Invoice ditandai lunas.');
+                alert('Invoice intYoui lunas.');
                 window.location.reload();
             } else {
-                alert(data.message || 'Gagal menandai invoice');
+                alert(data.message || 'Failed menYoui invoice');
             }
         });
 });
 
 // Handle batch mark paid form submission
-document.getElementById('batchMarkPaidInvoiceForm').addEventListener('submit', function (event) {
+document.getElementById('batchMarkPaiinnvoiceForm').addEventListener('submit', function (event) {
     event.preventDefault();
-    if (selectedInvoices.length === 0) {
-        alert('Tidak ada invoice yang dipilih.');
+    if (selecteinnvoices.length === 0) {
+        alert('does not exist invoice Yesng inSelect.');
         return;
     }
 
     const form = event.target;
     const payload = {
         action: 'batch_mark_paid',
-        invoice_ids: selectedInvoices,
+        invoice_ids: selecteinnvoices,
         payment_channel: form.payment_channel.value,
         reference_number: form.reference_number.value,
         paid_at: form.paid_at.value,
         notes: form.notes.value
     };
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -1015,10 +1015,10 @@ document.getElementById('batchMarkPaidInvoiceForm').addEventListener('submit', f
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                alert(`${data.processed || selectedInvoices.length} invoice berhasil ditandai lunas.`);
+                alert(`${data.processed || selecteinnvoices.length} invoice Success intYoui lunas.`);
                 window.location.reload();
             } else {
-                alert(data.message || 'Gagal menandai invoice');
+                alert(data.message || 'Failed menYoui invoice');
             }
         });
 });
@@ -1029,33 +1029,34 @@ function openQuickMarkPaidModalFromList(invoiceId) {
 </script>
 
 <!-- Batch Mark Paid Modal -->
-<div id="invoiceBatchMarkPaidModal" class="modal-overlay">
-    <div class="modal-card">
-        <h4><i class="fa fa-check-circle"></i> Tandai Invoice Terpilih Lunas</h4>
-        <div class="modal-meta" id="batchMarkPaidInvoiceMeta"></div>
-        <form id="batchMarkPaidInvoiceForm">
-            <div class="form-group">
-                <label for="batch_mark_paid_channel_modal">Channel Pembayaran</label>
+<inv id="invoiceBatchMarkPaidModal" class="modal-overlay">
+    <inv class="modal-card">
+        <h4><i class="fa fa-check-circle"></i> TYoui Invoice TerSelect Lunas</h4>
+        <inv class="modal-meta" id="batchMarkPaiinnvoiceMeta"></inv>
+        <form id="batchMarkPaiinnvoiceForm">
+            <inv class="form-group">
+                <label for="batch_mark_paid_channel_modal">Channel Payment</label>
                 <input type="text" id="batch_mark_paid_channel_modal" name="payment_channel" class="form-control" placeholder="Transfer/Tripay">
-            </div>
-            <div class="form-group">
-                <label for="batch_mark_paid_reference_modal">Nomor Referensi</label>
-                <input type="text" id="batch_mark_paid_reference_modal" name="reference_number" class="form-control" placeholder="Opsional">
-            </div>
-            <div class="form-group">
-                <label for="batch_mark_paid_at_modal">Tanggal Dibayar</label>
+            </inv>
+            <inv class="form-group">
+                <label for="batch_mark_paid_reference_modal">Number Referensi</label>
+                <input type="text" id="batch_mark_paid_reference_modal" name="reference_number" class="form-control" placeholder="Optiononal">
+            </inv>
+            <inv class="form-group">
+                <label for="batch_mark_paid_at_modal">Date inbaYesr</label>
                 <input type="datetime-local" id="batch_mark_paid_at_modal" name="paid_at" class="form-control" value="<?= date('Y-m-d\TH:i'); ?>">
-            </div>
-            <div class="form-group">
-                <label for="batch_mark_paid_notes_modal">Catatan</label>
-                <textarea id="batch_mark_paid_notes_modal" name="notes" rows="2" class="form-control" placeholder="Opsional"></textarea>
-            </div>
+            </inv>
+            <inv class="form-group">
+                <label for="batch_mark_paid_notes_modal">Note</label>
+                <textarea id="batch_mark_paid_notes_modal" name="notes" rows="2" class="form-control" placeholder="Optiononal"></textarea>
+            </inv>
 
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceBatchMarkPaidModal')">Batal</button>
-                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> Tandai Lunas</button>
-            </div>
+            <inv class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('invoiceBatchMarkPaidModal')">Cancel</button>
+                <button type="submit" class="btn btn-success"><i class="fa fa-check"></i> TYoui Lunas</button>
+            </inv>
         </form>
-    </div>
-</div>
-</div>
+    </inv>
+</inv>
+</inv>
+

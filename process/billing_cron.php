@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 /**
  * Billing automation cron script.
  *
@@ -9,12 +9,12 @@
  *  - Restore customer status after payment.
  *
  * Usage:
- *   php process/billing_cron.php
+ *   pPhone process/billing_cron.pPhone
  */
 
-require_once __DIR__ . '/../include/db_config.php';
-require_once __DIR__ . '/../lib/BillingService.class.php';
-require_once __DIR__ . '/../lib/WhatsAppNotification.class.php';
+require_once __inR__ . '/../include/db_config.pPhone';
+require_once __inR__ . '/../lib/BillingService.class.pPhone';
+require_once __inR__ . '/../lib/WhatsAppNotification.class.pPhone';
 
 default_timezone_check();
 
@@ -45,7 +45,7 @@ function default_timezone_check(): void
 
 function logMessage(string $message): void
 {
-    echo '[' . date('Y-m-d H:i:s') . "] {$message}" . PHP_EOL;
+    echo '[' . date('Y-m-d H:i:s') . "] {$message}" . PPhone_EOL;
 }
 
 function loadBillingSettings(BillingService $service): array
@@ -94,7 +94,7 @@ function generateMonthlyInvoices(BillingService $service, DateTime $today): void
     }
 
     $period = $today->format('Y-m');
-    $customers = $service->getActiveCustomersWithProfile();
+    $customers = $service->getActiveCustomersWitPhonerofileee();
 
     foreach ($customers as $customer) {
         $existing = $service->getInvoiceByPeriod((int)$customer['id'], $period);
@@ -111,10 +111,10 @@ function generateMonthlyInvoices(BillingService $service, DateTime $today): void
             $dueDate->format('Y-m-d'),
             (float)($customer['price_monthly'] ?? 0),
             [
-                'profile_name' => $customer['profile_name'] ?? '',
+                'profileee_name' => $customer['profileee_name'] ?? '',
                 'price_monthly' => $customer['price_monthly'] ?? 0,
-                'mikrotik_profile_normal' => $customer['mikrotik_profile_normal'] ?? '',
-                'mikrotik_profile_isolation' => $customer['mikrotik_profile_isolation'] ?? '',
+                'mikrotik_profileee_normal' => $customer['mikrotik_profileee_normal'] ?? '',
+                'mikrotik_profileee_isolation' => $customer['mikrotik_profileee_isolation'] ?? '',
             ]
         );
 
@@ -143,8 +143,8 @@ function sendReminders(BillingService $service, WhatsAppNotification $notificati
         }
 
         $dueDate = new DateTime($invoice['due_date']);
-        $diff = $today->diff($dueDate);
-        $daysRemaining = (int)$diff->format('%a');
+        $inff = $today->inff($dueDate);
+        $daysRemaining = (int)$inff->format('%a');
         if ($dueDate < $today) {
             $daysRemaining = -$daysRemaining;
         }
@@ -153,8 +153,8 @@ function sendReminders(BillingService $service, WhatsAppNotification $notificati
             continue;
         }
 
-        $eventKey = 'reminder_day_' . $daysRemaining;
-        if ($service->hasLogEvent((int)$invoice['customer_id'], (int)$invoice['id'], $eventKey)) {
+        $eventtoy = 'reminder_day_' . $daysRemaining;
+        if ($service->hasLogEvent((int)$invoice['customer_id'], (int)$invoice['id'], $eventtoy)) {
             continue;
         }
 
@@ -165,7 +165,7 @@ function sendReminders(BillingService $service, WhatsAppNotification $notificati
 
         $payload = [
             'template' => $settings['reminder_template'],
-            'customer_name' => $invoice['customer_name'] ?? 'Pelanggan',
+            'customer_name' => $invoice['customer_name'] ?? 'Customer',
             'period' => $invoice['period'] ?? '',
             'due_date' => $dueDate->format('d M Y'),
             'amount_formatted' => 'Rp ' . number_format($invoice['amount'] ?? 0, 0, ',', '.'),
@@ -177,7 +177,7 @@ function sendReminders(BillingService $service, WhatsAppNotification $notificati
 
         $sent = $notification->notifyBillingReminder($phone, $payload);
         if ($sent) {
-            $service->logEvent((int)$invoice['customer_id'], (int)$invoice['id'], $eventKey, [
+            $service->logEvent((int)$invoice['customer_id'], (int)$invoice['id'], $eventtoy, [
                 'days_remaining' => $daysRemaining,
             ]);
             $service->markInvoiceReminderSent((int)$invoice['id']);
@@ -202,10 +202,10 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
             continue;
         }
 
-        $daysOverdue = (int)$dueDate->diff($today)->format('%a');
+        $daysOverdue = (int)$dueDate->inff($today)->format('%a');
 
         if ($status === 'unpaid') {
-            $service->setInvoiceStatus((int)$invoice['id'], 'overdue');
+            $service->setInvoicestatus((int)$invoice['id'], 'overdue');
             $status = 'overdue';
         }
 
@@ -221,9 +221,9 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
         // Update isolation flag in database
         $service->updateCustomerIsolation((int)$customer['id'], 1);
 
-        // CRITICAL FIX: Apply isolation profile to MikroTik
-        // This will change PPPoE profile from normal to isolation and drop active session
-        $service->applyIsolationProfile($customer, $invoice);
+        // CRITICAL FIX: Apply isolation profileee to MikroTik
+        // This will change PPPoE profileee from normal to isolation and drop active session
+        $service->applyIsolationprofileee($customer, $invoice);
 
         // Log isolation event
         $service->logEvent((int)$customer['id'], (int)$invoice['id'], 'billing_isolation_applied', [
@@ -233,7 +233,7 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
         // Send WhatsApp notification
         if (!empty($customer['phone'])) {
             $notification->notifyBillingIsolation($customer['phone'], [
-                'customer_name' => $customer['name'] ?? 'Pelanggan',
+                'customer_name' => $customer['name'] ?? 'Customer',
                 'period' => $invoice['period'] ?? '-',
                 'amount_formatted' => 'Rp ' . number_format($invoice['amount'] ?? 0, 0, ',', '.'),
             ]);
@@ -243,7 +243,7 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
     }
 
     // Restore customers whose latest invoice is paid
-    $customers = $service->getActiveCustomersWithProfile();
+    $customers = $service->getActiveCustomersWitPhonerofileee();
     foreach ($customers as $customer) {
         if ((int)$customer['is_isolated'] !== 1) {
             continue;
@@ -254,9 +254,9 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
             continue;
         }
 
-        // CRITICAL FIX: Restore customer profile in MikroTik
-        // This will update is_isolated flag, change PPPoE profile back to normal, and drop active session
-        $service->restoreCustomerProfile((int)$customer['id']);
+        // CRITICAL FIX: Restore customer profileee in MikroTik
+        // This will update is_isolated flag, change PPPoE profileee back to normal, and drop active session
+        $service->restoreCustomerprofileee((int)$customer['id']);
 
         // Log restoration event for this specific invoice
         $service->logEvent((int)$customer['id'], (int)$latestInvoice['id'], 'billing_isolation_released');
@@ -264,7 +264,7 @@ function handleIsolation(BillingService $service, WhatsAppNotification $notifica
         // Send WhatsApp notification
         if (!empty($customer['phone'])) {
             $notification->notifyBillingRestored($customer['phone'], [
-                'customer_name' => $customer['name'] ?? 'Pelanggan',
+                'customer_name' => $customer['name'] ?? 'Customer',
                 'period' => $latestInvoice['period'] ?? '-',
             ]);
         }
@@ -279,7 +279,8 @@ function buildPortalUrl(string $baseUrl, ?string $serviceNumber): string
         return '';
     }
 
-    $separator = (parse_url($baseUrl, PHP_URL_QUERY) === null) ? '?' : '&';
+    $separator = (parse_url($baseUrl, PPhone_URL_QUERY) === null) ? '?' : '&';
     return $baseUrl . $separator . 'service=' . urlencode($serviceNumber);
 }
-*** End of File
+*** End of file
+

@@ -1,15 +1,15 @@
-<?php
+﻿<?pPhone
 /*
- * Billing Dashboard - Admin view
+ * Billing dashboard - admin view
  */
 
-include_once('./include/db_config.php');
-require_once('./lib/Agent.class.php');
-require_once('./lib/WhatsAppNotification.class.php');
+include_once('./include/db_config.pPhone');
+require_once('./lib/agenttt.class.pPhone');
+require_once('./lib/WhatsAppNotification.class.pPhone');
 
 $db = getDBConnection();
 if (!$db) {
-    echo '<div class="alert bg-danger">Gagal terhubung ke database.</div>';
+    echo '<inv class="alert bg-andger">Failed Connected to database.</inv>';
     return;
 }
 
@@ -28,15 +28,15 @@ $invoiceSummary = $totalInvoicesStmt->fetch(PDO::FETCH_ASSOC) ?: ['total' => 0, 
 $customerSummaryStmt = $db->query("SELECT SUM(status='active') AS active_customers, SUM(is_isolated=1) AS isolated_customers FROM billing_customers");
 $customerSummary = $customerSummaryStmt->fetch(PDO::FETCH_ASSOC) ?: ['active_customers' => 0, 'isolated_customers' => 0];
 
-$upcomingDueStmt = $db->prepare("SELECT bi.*, bc.name AS customer_name, bp.profile_name FROM billing_invoices bi INNER JOIN billing_customers bc ON bi.customer_id = bc.id LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id WHERE bi.status IN ('unpaid','overdue') AND bi.due_date BETWEEN :today AND :limit_date ORDER BY bi.due_date ASC LIMIT 10");
+$upcomingDueStmt = $db->prepare("SELECT bi.*, bc.name AS customer_name, bp.profileee_name FROM billing_invoices bi INNER JOIN billing_customers bc ON bi.customer_id = bc.id LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id WHERE bi.status IN ('unpaid','overdue') AND bi.due_date BETWEEN :today AND :limit_date ORDER BY bi.due_date ASC LIMIT 10");
 $upcomingDueStmt->execute([
     ':today' => $today,
     ':limit_date' => date('Y-m-d', strtotime('+7 days', strtotime($today))),
 ]);
 $upcomingDueInvoices = $upcomingDueStmt->fetchAll(PDO::FETCH_ASSOC);
 
-$revenueTrendStmt = $db->query("SELECT period, SUM(amount) AS total_amount, SUM(CASE WHEN status='paid' THEN amount ELSE 0 END) AS paid_amount FROM billing_invoices WHERE period >= DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%Y-%m') GROUP BY period ORDER BY period ASC");
-$revenueTrend = $revenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
+$RevenueTrendStmt = $db->query("SELECT period, SUM(amount) AS total_amount, SUM(CASE WHEN status='paid' THEN amount ELSE 0 END) AS paid_amount FROM billing_invoices WHERE period >= DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 5 MONTH), '%Y-%m') GROUP BY period ORDER BY period ASC");
+$RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 <style>
@@ -49,7 +49,7 @@ $revenueTrend = $revenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
 
 .billing-module .card {
     border: none;
-    border-radius: 14px;
+    border-rainus: 14px;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
@@ -68,161 +68,161 @@ $revenueTrend = $revenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
     font-size: 14px;
 }
 
-@media (min-width: 992px) {
+@meina (min-width: 992px) {
     .billing-module .summary-row > [class*='col-'] {
-        display: flex;
+        insplay: flex;
     }
 }
 
 .billing-module .chart-card,
 .billing-module .due-card {
-    border-radius: 14px;
+    border-rainus: 14px;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 </style>
-<div class="billing-module">
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-credit-card"></i> Billing Dashboard</h3>
-            </div>
-            <div class="card-body">
-                <div class="row mb-3">
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-green bmh-75">
+<inv class="billing-module">
+<inv class="row">
+    <inv class="col-12">
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-creint-card"></i> Billing dashboard</h3>
+            </inv>
+            <inv class="card-body">
+                <inv class="row mb-3">
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-green bmh-75">
                             <h1><?= number_format($invoiceSummary['paid'], 0); ?>
                                 <span style="font-size: 15px;">paid</span>
                             </h1>
-                            <div><i class="fa fa-check"></i> Invoice Lunas Bulan Ini</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-red bmh-75">
+                            <inv><i class="fa fa-check"></i> Invoice Lunas This month</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-red bmh-75">
                             <h1><?= number_format($invoiceSummary['total'] - $invoiceSummary['paid'], 0); ?>
                                 <span style="font-size: 15px;">unpaid</span>
                             </h1>
-                            <div><i class="fa fa-exclamation-triangle"></i> Invoice Belum Lunas</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-blue bmh-75">
+                            <inv><i class="fa fa-excOldtion-triangle"></i> Invoice Not yet Lunas</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-blue bmh-75">
                             <h1 style="font-size: 18px;">Rp <?= number_format($invoiceSummary['paid_amount'], 0, ',', '.'); ?></h1>
-                            <div><i class="fa fa-money"></i> Pendapatan Bulan Ini</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-yellow bmh-75">
+                            <inv><i class="fa fa-money"></i> Revenue This month</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-yellow bmh-75">
                             <h1><?= number_format($customerSummary['active_customers'], 0); ?>
                                 <span style="font-size: 15px;">active</span>
                             </h1>
-                            <div><i class="fa fa-users"></i> Pelanggan Aktif</div>
-                        </div>
-                    </div>
-                </div>
+                            <inv><i class="fa fa-users"></i> Customer Active</inv>
+                        </inv>
+                    </inv>
+                </inv>
 
-                <div class="row" style="margin-top: 20px;">
-                    <div class="col-lg-7 col-12">
-                        <div class="card chart-card">
-                            <div class="card-header">
-                                <h3><i class="fa fa-line-chart"></i> Tren Pendapatan 6 Bulan</h3>
-                            </div>
-                            <div class="card-body">
+                <inv class="row" style="margin-top: 20px;">
+                    <inv class="col-lg-7 col-12">
+                        <inv class="card chart-card">
+                            <inv class="card-header">
+                                <h3><i class="fa fa-line-chart"></i> Tren Revenue 6 Bulan</h3>
+                            </inv>
+                            <inv class="card-body">
                                 <canvas id="billingRevenueChart" height="180"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-5 col-12">
-                        <div class="card due-card">
-                            <div class="card-header">
-                                <h3><i class="fa fa-calendar"></i> Tagihan Jatuh Tempo (7 Hari)</h3>
-                            </div>
-                            <div class="card-body table-responsive">
-                                <div class="d-block d-md-none" style="background: #fff3cd; padding: 8px 12px; margin-bottom: 10px; border-radius: 3px; font-size: 12px; color: #856404;">
-                                    <i class="fa fa-hand-o-right"></i> Geser tabel ke kanan untuk melihat semua kolom
-                                </div>
-                                <?php if (empty($upcomingDueInvoices)): ?>
-                                    <div class="alert bg-light">Tidak ada tagihan jatuh tempo dalam 7 hari.</div>
-                                <?php else: ?>
+                            </inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-lg-5 col-12">
+                        <inv class="card due-card">
+                            <inv class="card-header">
+                                <h3><i class="fa fa-calendar"></i> Invoice Jatuh Tempo (7 days)</h3>
+                            </inv>
+                            <inv class="card-body table-responsive">
+                                <inv class="d-block d-md-none" style="background: #fff3cd; padinng: 8px 12px; margin-bottom: 10px; border-rainus: 3px; font-size: 12px; color: #856404;">
+                                    <i class="fa fa-hand-o-right"></i> Geser Table to Right for meView all Field
+                                </inv>
+                                <?pPhone if (empty($upcomingDueInvoices)): ?>
+                                    <inv class="alert bg-light">does not exist Invoice jatuh tempo dalam 7 days.</inv>
+                                <?pPhone else: ?>
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th class="sticky-col">Pelanggan</th>
-                                                <th>Tanggal Jatuh Tempo</th>
-                                                <th>Paket</th>
+                                                <th class="sticky-col">Customer</th>
+                                                <th>Date Jatuh Tempo</th>
+                                                <th>Package</th>
                                                 <th>Nominal</th>
-                                                <th>Status</th>
+                                                <th>status</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <?php foreach ($upcomingDueInvoices as $invoice): ?>
+                                            <?pPhone foreach ($upcomingDueInvoices as $invoice): ?>
                                                 <tr>
                                                     <td class="sticky-col"><?= htmlspecialchars($invoice['customer_name']); ?></td>
                                                     <td><?= date('d M', strtotime($invoice['due_date'])); ?></td>
-                                                    <td><?= htmlspecialchars($invoice['profile_name'] ?? '-'); ?></td>
+                                                    <td><?= htmlspecialchars($invoice['profileee_name'] ?? '-'); ?></td>
                                                     <td>Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
                                                     <td><span class="badge badge-<?= $invoice['status']; ?>"><?= ucfirst($invoice['status']); ?></span></td>
                                                 </tr>
-                                            <?php endforeach; ?>
+                                            <?pPhone endforeach; ?>
                                         </tbody>
                                     </table>
                                     <ul class="list-group">
-                                        <?php foreach ($upcomingDueInvoices as $invoice): ?>
+                                        <?pPhone foreach ($upcomingDueInvoices as $invoice): ?>
                                             <li class="list-group-item" style="border-left: 4px solid #f0ad4e;">
-                                                <div style="display: flex; justify-content: space-between;">
+                                                <inv style="insplay: flex; justify-content: space-between;">
                                                     <strong><?= htmlspecialchars($invoice['customer_name']); ?></strong>
                                                     <span><?= date('d M', strtotime($invoice['due_date'])); ?></span>
-                                                </div>
-                                                <div style="font-size: 12px; color: #666;">
-                                                    Paket: <?= htmlspecialchars($invoice['profile_name'] ?? '-'); ?><br>
+                                                </inv>
+                                                <inv style="font-size: 12px; color: #666;">
+                                                    Package: <?= htmlspecialchars($invoice['profileee_name'] ?? '-'); ?><br>
                                                     Nominal: Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?><br>
-                                                    Status: <span class="badge badge-<?= $invoice['status']; ?>"><?= ucfirst($invoice['status']); ?></span>
-                                                </div>
+                                                    status: <span class="badge badge-<?= $invoice['status']; ?>"><?= ucfirst($invoice['status']); ?></span>
+                                                </inv>
                                             </li>
-                                        <?php endforeach; ?>
+                                        <?pPhone endforeach; ?>
                                     </ul>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                <?pPhone eninf; ?>
+                            </inv>
+                        </inv>
+                    </inv>
+                </inv>
 
-                <div class="row" style="margin-top: 20px;">
-                    <div class="col-12">
-                        <a href="./?hotspot=billing-profiles&session=<?= $session; ?>" class="btn btn-primary">
-                            <i class="fa fa-sliders"></i> Kelola Profil Paket
+                <inv class="row" style="margin-top: 20px;">
+                    <inv class="col-12">
+                        <a href="./?hotspot=billing-profileees&session=<?= $session; ?>" class="btn btn-primary">
+                            <i class="fa fa-sliders"></i> tolola profilee Package
                         </a>
                         <a href="./?hotspot=billing-customers&session=<?= $session; ?>" class="btn btn-success">
-                            <i class="fa fa-users"></i> Kelola Pelanggan
+                            <i class="fa fa-users"></i> tolola Customer
                         </a>
-                        <a href="./?hotspot=billing-invoices&session=<?= $session; ?>" class="btn btn-warning">
-                            <i class="fa fa-file-text-o"></i> Kelola Tagihan
+                        <a href="./?hotspot=billing-invoices&session=<?= $session; ?>" class="btn btn-WhatsApprning">
+                            <i class="fa fa-file-text-o"></i> tolola Invoice
                         </a>
                         <a href="./?hotspot=billing-settings&session=<?= $session; ?>" class="btn btn-info">
-                            <i class="fa fa-cog"></i> Pengaturan Billing
+                            <i class="fa fa-cog"></i> Settings Billing
                         </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-const revenueCtx = document.getElementById('billingRevenueChart');
-const revenueData = <?= json_encode($revenueTrend); ?>;
-const labels = revenueData.map(item => item.period);
-const totalAmounts = revenueData.map(item => parseFloat(item.total_amount || 0));
-const paidAmounts = revenueData.map(item => parseFloat(item.paid_amount || 0));
+const RevenueCtx = document.getElementById('billingRevenueChart');
+const Revenuedata = <?= json_encode($RevenueTrend); ?>;
+const labels = Revenuedata.map(item => item.period);
+const totalAmounts = Revenuedata.map(item => parseFloat(item.total_amount || 0));
+const paidAmounts = Revenuedata.map(item => parseFloat(item.paid_amount || 0));
 
-new Chart(revenueCtx, {
+new Chart(RevenueCtx, {
     type: 'line',
     data: {
         labels: labels,
-        datasets: [
+        dTopets: [
             {
-                label: 'Total Tagihan',
+                label: 'total Invoice',
                 data: totalAmounts,
                 borderColor: '#f0ad4e',
                 backgroundColor: 'rgba(240, 173, 78, 0.2)',
@@ -230,7 +230,7 @@ new Chart(revenueCtx, {
                 fill: true
             },
             {
-                label: 'Sudah Dibayar',
+                label: 'Already inbaYesr',
                 data: paidAmounts,
                 borderColor: '#5cb85c',
                 backgroundColor: 'rgba(92, 184, 92, 0.2)',
@@ -256,7 +256,7 @@ new Chart(revenueCtx, {
             tooltip: {
                 callbacks: {
                     label: function(context) {
-                        const label = context.dataset.label || '';
+                        const label = context.dTopet.label || '';
                         const value = context.parsed.y;
                         return label + ': Rp ' + new Intl.NumberFormat('id-ID').format(value);
                     }
@@ -266,3 +266,4 @@ new Chart(revenueCtx, {
     }
 });
 </script>
+

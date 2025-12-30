@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,35 +19,35 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 
 
-  if (substr($userprofile, 0, 1) == "*") {
-    $userprofile = $userprofile;
-  } elseif (substr($userprofile, 0, 1) != "") {
-    $getprofile = $API->comm("/ip/hotspot/user/profile/print", array(
-      "?name" => "$userprofile",
+  if (substr($userprofileee, 0, 1) == "*") {
+    $userprofileee = $userprofileee;
+  } elseif (substr($userprofileee, 0, 1) != "") {
+    $getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array(
+      "?name" => "$userprofileee",
     ));
-    $userprofile = $getprofile[0]['.id'];
-    if ($userprofile == "") {
-      echo "<b>User Profile not found</b>";
+    $userprofileee = $getprofileee[0]['.id'];
+    if ($userprofileee == "") {
+      echo "<b>User profileee not found</b>";
     }
   }
 
   $getpool = $API->comm("/ip/pool/print");
 
-  $getprofile = $API->comm("/ip/hotspot/user/profile/print", array(
-    "?.id" => "$userprofile"
+  $getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array(
+    "?.id" => "$userprofileee"
   ));
-  $profiledetalis = $getprofile[0];
-  $pid = $profiledetalis['.id'];
-  $pname = $profiledetalis['name'];
-  $psharedu = $profiledetalis['shared-users'];
-  $pratelimit = $profiledetalis['rate-limit'];
-  $ponlogin = $profiledetalis['on-login'];
-  $ppool = $profiledetalis['address-pool'];
-  $sparent = $profiledetalis['parent-queue'];
+  $profileeedetalis = $getprofileee[0];
+  $pid = $profileeedetalis['.id'];
+  $pname = $profileeedetalis['name'];
+  $psharedu = $profileeedetalis['shared-users'];
+  $pratelimit = $profileeedetalis['rate-limit'];
+  $ponlogin = $profileeedetalis['on-login'];
+  $ppool = $profileeedetalis['address-pool'];
+  $sparent = $profileeedetalis['parent-queue'];
 
   if(empty($ppool)){$ppool = "none";}
   if(empty($sparent)){$sparent = "none";}
@@ -87,7 +87,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
   $getlocku = explode(",", $ponlogin)[6];
   if ($getlocku == "") {
-    $getlocku = "Disable";
+    $getlocku = "insable";
   } else {
     $getlocku = $getlocku;
   }
@@ -102,7 +102,7 @@ if (!isset($_SESSION["mikhmon"])) {
   $monexpired = $getmonexpired[0];
   $monid = $monexpired['.id'];
 	$pmon = $monexpired['name'];
-	$chkpmon = $monexpired['disabled'];
+	$chkpmon = $monexpired['insabled'];
 	if(empty($pmon) || $chkpmon == "true"){$moncolor = "text-orange";}else{$moncolor = "text-green";}
 
   if (isset($_POST['name'])) {
@@ -110,7 +110,7 @@ if (!isset($_SESSION["mikhmon"])) {
     $sharedusers = ($_POST['sharedusers']);
     $ratelimit = ($_POST['ratelimit']);
     $expmode = ($_POST['expmode']);
-    $validity = ($_POST['validity']);
+    $valiinty = ($_POST['valiinty']);
     $graceperiod = ($_POST['graceperiod']);
     $getprice = ($_POST['price']);
     $getsprice = ($_POST['sprice']);
@@ -133,13 +133,13 @@ if (!isset($_SESSION["mikhmon"])) {
     }
 
     $randstarttime = "0".rand(1,5).":".rand(10,59).":".rand(10,59);
-    $randinterval = "00:02:".rand(10,59);
+    $raninnterval = "00:02:".rand(10,59);
 
     $parent = ($_POST['parent']);
 
-    $record = '; :local mac $"mac-address"; :local time [/system clock get time ]; /system script add name="$date-|-$time-|-$user-|-'.$price.'-|-$address-|-$mac-|-' . $validity . '-|-'.$name.'-|-$comment" owner="$month$year" source="$date" comment="mikhmon"';
+    $record = '; :local mac $"mac-address"; :local time [/system clock get time ]; /system script add name="$date-|-$time-|-$user-|-'.$price.'-|-$address-|-$mac-|-' . $valiinty . '-|-'.$name.'-|-$comment" owner="$month$year" source="$date" comment="mikhmon"';
     
-    $onlogin = ':put (",'.$expmode.',' . $price . ',' . $validity . ','.$sprice.',,' . $getlock . ',"); {:local comment [ /ip hotspot user get [/ip hotspot user find where name="$user"] comment]; :local ucode [:pic $comment 0 2]; :if ($ucode = "vc" or $ucode = "up" or $comment = "") do={ :local date [ /system clock get date ];:local year [ :pick $date 0 4 ];:local month [ :pick $date 5 7 ]; /sys sch add name="$user" disable=no start-date=$date interval="' . $validity . '"; :delay 5s; :local exp [ /sys sch get [ /sys sch find where name="$user" ] next-run]; :local getxp [len $exp]; :if ($getxp = 15) do={ :local d [:pic $exp 0 6]; :local t [:pic $exp 7 16]; :local s ("/"); :local exp ("$d$s$year $t"); /ip hotspot user set comment="$exp" [find where name="$user"];}; :if ($getxp = 8) do={ /ip hotspot user set comment="$date $exp" [find where name="$user"];}; :if ($getxp > 15) do={ /ip hotspot user set comment="$exp" [find where name="$user"];};:delay 5s; /sys sch remove [find where name="$user"]';
+    $onlogin = ':put (",'.$expmode.',' . $price . ',' . $valiinty . ','.$sprice.',,' . $getlock . ',"); {:local comment [ /ip hotspot user get [/ip hotspot user find where name="$user"] comment]; :local ucode [:pic $comment 0 2]; :if ($ucode = "vc" or $ucode = "up" or $comment = "") do={ :local date [ /system clock get date ];:local year [ :pick $date 0 4 ];:local month [ :pick $date 5 7 ]; /sys sch add name="$user" insable=no start-date=$date interval="' . $valiinty . '"; :delay 5s; :local exp [ /sys sch get [ /sys sch find where name="$user" ] next-run]; :local getxp [len $exp]; :if ($getxp = 15) do={ :local d [:pic $exp 0 6]; :local t [:pic $exp 7 16]; :local s ("/"); :local exp ("$d$s$year $t"); /ip hotspot user set comment="$exp" [find where name="$user"];}; :if ($getxp = 8) do={ /ip hotspot user set comment="$date $exp" [find where name="$user"];}; :if ($getxp > 15) do={ /ip hotspot user set comment="$exp" [find where name="$user"];};:delay 5s; /sys sch remove [find where name="$user"]';
     
 
     if ($expmode == "rem") {
@@ -160,11 +160,11 @@ if (!isset($_SESSION["mikhmon"])) {
       $onlogin = "";
     }
 
-    $bgservice = ':local dateint do={:local montharray ( "01","02","03","04","05","06","07","08","09","10","11","12" );:local days [ :pick $d 8 10 ];:local month [ :pick $d 5 7 ];:local year [ :pick $d 0 4 ];:local monthint ([ :find $montharray $month]);:local month ($monthint + 1);:if ( [len $month] = 1) do={:local zero ("0");:return [:tonum ("$year$zero$month$days")];} else={:return [:tonum ("$year$month$days")];}}; :local timeint do={ :local hours [ :pick $t 0 2 ]; :local minutes [ :pick $t 3 5 ]; :return ($hours * 60 + $minutes) ; }; :local date [ /system clock get date ]; :local time [ /system clock get time ]; :local today [$dateint d=$date] ; :local curtime [$timeint t=$time] ; :foreach i in [ /ip hotspot user find where profile="'.$name.'" ] do={ :local comment [ /ip hotspot user get $i comment]; :local name [ /ip hotspot user get $i name]; :local gettime [:pic $comment 11 19]; :if ([:pic $comment 4] = "-" and [:pic $comment 7] = "-") do={:local expd [$dateint d=$comment] ; :local expt [$timeint t=$gettime] ; :if (($expd < $today and $expt < $curtime) or ($expd < $today and $expt > $curtime) or ($expd = $today and $expt < $curtime)) do={ [ /ip hotspot user '.$mode.' $i ]; [ /ip hotspot active remove [find where user=$name] ];}}}';
+    $bgservice = ':local dateint do={:local montharray ( "01","02","03","04","05","06","07","08","09","10","11","12" );:local days [ :pick $d 8 10 ];:local month [ :pick $d 5 7 ];:local year [ :pick $d 0 4 ];:local monthint ([ :find $montharray $month]);:local month ($monthint + 1);:if ( [len $month] = 1) do={:local zero ("0");:return [:tonum ("$year$zero$month$days")];} else={:return [:tonum ("$year$month$days")];}}; :local timeint do={ :local hours [ :pick $t 0 2 ]; :local minutes [ :pick $t 3 5 ]; :return ($hours * 60 + $minutes) ; }; :local date [ /system clock get date ]; :local time [ /system clock get time ]; :local today [$dateint d=$date] ; :local curtime [$timeint t=$time] ; :foreach i in [ /ip hotspot user find where profileee="'.$name.'" ] do={ :local comment [ /ip hotspot user get $i comment]; :local name [ /ip hotspot user get $i name]; :local gettime [:pic $comment 11 19]; :if ([:pic $comment 4] = "-" and [:pic $comment 7] = "-") do={:local expd [$dateint d=$comment] ; :local expt [$timeint t=$gettime] ; :if (($expd < $today and $expt < $curtime) or ($expd < $today and $expt > $curtime) or ($expd = $today and $expt < $curtime)) do={ [ /ip hotspot user '.$mode.' $i ]; [ /ip hotspot active remove [find where user=$name] ];}}}';
     
 
-    $API->comm("/ip/hotspot/user/profile/set", array(
-			  		  /*"add-mac-cookie" => "yes",*/
+    $API->comm("/ip/hotspot/user/profileee/set", array(
+			  		  /*"add-mac-coOKie" => "yes",*/
       ".id" => "$pid",
       "name" => "$name",
       "address-pool" => "$addrpool",
@@ -180,42 +180,42 @@ if (!isset($_SESSION["mikhmon"])) {
       $API->comm("/system/scheduler/add", array(
         "name" => "$name",
         "start-time" => "$randstarttime",
-        "interval" => "$randinterval",
+        "interval" => "$raninnterval",
         "on-event" => "$bgservice",
-        "disabled" => "no",
-        "comment" => "Monitor Profile $name",
+        "insabled" => "no",
+        "comment" => "Monitor profileee $name",
         ));
     }else{
     $API->comm("/system/scheduler/set", array(
       ".id" => "$monid",
       "name" => "$name",
       "start-time" => "$randstarttime",
-      "interval" => "$randinterval",
+      "interval" => "$raninnterval",
       "on-event" => "$bgservice",
-      "disabled" => "no",
-      "comment" => "Monitor Profile $name",
+      "insabled" => "no",
+      "comment" => "Monitor profileee $name",
       ));
     }}else{
       $API->comm("/system/scheduler/remove", array(
         ".id" => "$monid"));
     }
 
-    echo "<script>window.location='./?user-profile=" . $pid . "&session=" . $session . "'</script>";
+    echo "<script>window.location='./?user-profileee=" . $pid . "&session=" . $session . "'</script>";
   }
 }
 ?>
-<div class="row">
-<div class="col-8">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-edit"></i> <?= $_edit." ".$_user_profile ?> </h3>
-</div>
-<div class="card-body">
+<inv class="row">
+<inv class="col-8">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-eint"></i> <?= $_eint." ".$_user_profileee ?> </h3>
+</inv>
+<inv class="card-body">
 <form autocomplete="off" method="post" action="">
-  <div>
-    <a class="btn bg-warning" href="./?hotspot=user-profiles&session=<?= $session; ?>"> <i class="fa fa-close"></i> <?= $_close?></a>
+  <inv>
+    <a class="btn bg-WhatsApprning" href="./?hotspot=user-profileees&session=<?= $session; ?>"> <i class="fa fa-close"></i> <?= $_close?></a>
     <button type="submit" name="save" class="btn bg-primary" ><i class="fa fa-save"></i> <?= $_save ?></button>
-  </div>
+  </inv>
 <table class="table">
   <tr>
     <td><?= $_name ?> <i class="fa fa-ci fa-circle <?= $moncolor ?>"></i></td><td><input class="form-control" type="text" onchange="remSpace();" autocomplete="off" name="name" value="<?= $pname; ?>" required="1" autofocus></td>
@@ -226,8 +226,8 @@ if (!isset($_SESSION["mikhmon"])) {
     <select class="form-control " name="ppool">
       <option><?= $ppool; ?></option>
       <option>none</option>
-        <?php $TotalReg = count($getpool);
-        for ($i = 0; $i < $TotalReg; $i++) {
+        <?pPhone $totalReg = count($getpool);
+        for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getpool[$i]['name'] . "</option>";
         }
@@ -253,8 +253,8 @@ if (!isset($_SESSION["mikhmon"])) {
       </select>
     </td>
   </tr>
-  <tr id="validity" <?php if ($getexpmodet == "None") {echo 'style="display:none;"';}?>>
-    <td><?= $_validity ?></td><td><input class="form-control" type="text" id="validi" size="4" autocomplete="off" name="validity" value="<?= $getvalid; ?>" required="1"></td>
+  <tr id="valiinty" <?pPhone if ($getexpmodet == "None") {echo 'style="insplay:none;"';}?>>
+    <td><?= $_valiinty ?></td><td><input class="form-control" type="text" id="valiin" size="4" autocomplete="off" name="valiinty" value="<?= $getvalid; ?>" required="1"></td>
   </tr>
   <tr>
     <td><?= $_price." ". $currency; ?></td><td><input class="form-control" type="text" min="0" name="price" value="<?= $getprice; ?>" ></td>
@@ -267,7 +267,7 @@ if (!isset($_SESSION["mikhmon"])) {
       <select class="form-control" id="lockunlock" name="lockunlock" required="1">
         <option value="<?= $getlocku; ?>"><?= $getlocku; ?></option>
         <option value="Enable">Enable</option>
-        <option value="Disable">Disable</option>
+        <option value="insable">insable</option>
       </select>
     </td>
   </tr>
@@ -277,8 +277,8 @@ if (!isset($_SESSION["mikhmon"])) {
     <select class="form-control " name="parent">
       <option><?= $sparent; ?></option>
       <option>none</option>
-        <?php $TotalReg = count($getallqueue);
-        for ($i = 0; $i < $TotalReg; $i++) {
+        <?pPhone $totalReg = count($getallqueue);
+        for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getallqueue[$i]['name'] . "</option>";
         }
@@ -288,28 +288,28 @@ if (!isset($_SESSION["mikhmon"])) {
   </tr>
 </table>
 </form>
-</div>
-</div>
-</div>
-<div class="col-4">
-  <div class="card">
-    <div class="card-header">
-      <h3><i class="fa fa-book"></i> <?= $_readme ?></h3>
-    </div>
-    <div class="card-body">
+</inv>
+</inv>
+</inv>
+<inv class="col-4">
+  <inv class="card">
+    <inv class="card-header">
+      <h3><i class="fa fa-boOK"></i> <?= $_readme ?></h3>
+    </inv>
+    <inv class="card-body">
 <table class="table">
     <tr>
     <td colspan="2">
-      <p style="padding:0px 5px;">
-        <?= $_details_user_profile ?>
+      <p style="padinng:0px 5px;">
+        <?= $_details_user_profileee ?>
       </p>
-      <p style="padding:0px 5px;">
-        <?= $_format_validity ?>
+      <p style="padinng:0px 5px;">
+        <?= $_format_valiinty ?>
       </p>
     </td>
   </tr>
 </table>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>

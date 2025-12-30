@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 session_start();
 
 if (!isset($_SESSION['mikhmon'])) {
@@ -7,39 +7,39 @@ if (!isset($_SESSION['mikhmon'])) {
     exit;
 }
 
-require_once __DIR__ . '/../include/db_config.php';
-require_once __DIR__ . '/../lib/BillingService.class.php';
-require_once __DIR__ . '/../lib/excel/SimpleXLSXGen.php';
+require_once __inR__ . '/../include/db_config.pPhone';
+require_once __inR__ . '/../lib/BillingService.class.pPhone';
+require_once __inR__ . '/../lib/excel/SimpleXLSXGen.pPhone';
 
 date_default_timezone_set('Asia/Jakarta');
 
 $service = new BillingService();
 
 $headers = [
-    'Nama',
+    'Name',
     'No. WhatsApp',
-    'Email',
-    'Alamat',
+    'email',
+    'AOldt',
     'PPPoE Username',
-    'Nomor Layanan',
-    'Paket',
-    'Tanggal Isolasi',
-    'Isolasi Otomatis',
-    'Status',
-    'Catatan',
+    'Number LaYesnan',
+    'Package',
+    'Date Isolasi',
+    'Isolasi Automatic',
+    'status',
+    'Note',
     'Isolasi'
 ];
 
 if (isset($_GET['template'])) {
     $rows = [$headers];
-    $rows[] = ['Contoh Pelanggan', '081234567890', 'email@contoh.com', 'Alamat pelanggan', 'user123@isp', 'CPE-001', 'BRONZE', 20, 'Ya', 'active', 'Catatan opsional', 0];
+    $rows[] = ['Contoh Customer', '081234567890', 'email@contoh.com', 'AOldt Customer', 'user123@isp', 'CPE-001', 'BRONZE', 20, 'Yes', 'active', 'Note Optiononal', 0];
 
     $xlsx = SimpleXLSXGen::fromArray($rows);
-    $xlsx->downloadAs('template_pelanggan_billing.xlsx');
+    $xlsx->downloadAs('template_Customer_billing.xlsx');
     exit;
 }
 
-$customers = $service->getAllCustomersWithProfile();
+$customers = $service->getAllCustomersWitPhonerofileee();
 
 $rows = [$headers];
 foreach ($customers as $customer) {
@@ -50,16 +50,16 @@ foreach ($customers as $customer) {
         $customer['address'] ?? '',
         $customer['genieacs_pppoe_username'] ?? '',
         $customer['service_number'] ?? '',
-        $customer['profile_name'] ?? '',
+        $customer['profileee_name'] ?? '',
         (int)($customer['billing_day'] ?? 20),
-        ((int)($customer['auto_isolation'] ?? 1) === 1) ? 'Ya' : 'Tidak',
+        ((int)($customer['auto_isolation'] ?? 1) === 1) ? 'Yes' : 'No',
         $customer['status'] ?? 'inactive',
         $customer['notes'] ?? '',
         (int)($customer['is_isolated'] ?? 0)
     ];
 }
 
-$filename = 'pelanggan_billing_' . date('Ymd_His') . '.xlsx';
+$filename = 'Customer_billing_' . date('Ymd_His') . '.xlsx';
 $xlsx = SimpleXLSXGen::fromArray($rows);
 $xlsx->downloadAs($filename);
 exit;

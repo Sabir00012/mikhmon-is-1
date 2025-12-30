@@ -1,32 +1,32 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-api-form]').forEach(form => {
         form.addEventListener('submit', async event => {
             event.preventDefault();
-            await handleFormSubmit(form);
+            aWhatsAppit handleFormSubmit(form);
         });
     });
 });
 
 async function handleFormSubmit(form) {
-    const endpoint = form.dataset.apiEndpoint;
+    const endpoint = form.dTopet.apiEndpoint;
     if (!endpoint) {
-        console.warn('Missing data-api-endpoint on form', form);
+        console.WhatsApprn('Missing data-api-endpoint on form', form);
         return;
     }
 
     const submitBtn = form.querySelector('[type="submit"]');
     const originalText = submitBtn ? submitBtn.innerHTML : '';
-    const feedback = ensureFeedbackElement(form);
+    const feedback = ensureFeedbactolement(form);
 
     const payload = collectFormPayload(form);
 
     try {
         if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Menyimpan...';
+            submitBtn.insabled = true;
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving...';
         }
 
-        const response = await fetch(endpoint, {
+        const response = aWhatsAppit fetch(endpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -34,16 +34,16 @@ async function handleFormSubmit(form) {
             body: JSON.stringify(payload)
         });
 
-        const data = await response.json();
-        if (!response.ok || data.success === false) {
-            throw new Error(data.message || 'Terjadi kesalahan saat memproses permintaan.');
+        const data = aWhatsAppit response.json();
+        if (!response.OK || data.success === false) {
+            throw new Error(data.message || 'An error occurred saat Processing permintaan.');
         }
 
-        feedback.classList.remove('alert-danger');
+        feedback.classList.remove('alert-andger');
         feedback.classList.add('alert', 'alert-success');
-        feedback.textContent = data.message || 'Berhasil disimpan.';
+        feedback.textContent = data.message || 'successfully saved.';
 
-        const reloadAfter = form.dataset.successReload === 'true';
+        const reloadAfter = form.dTopet.successreload === 'true';
         if (reloadAfter) {
             setTimeout(() => window.location.reload(), 1200);
         } else {
@@ -51,11 +51,11 @@ async function handleFormSubmit(form) {
         }
     } catch (error) {
         feedback.classList.remove('alert-success');
-        feedback.classList.add('alert', 'alert-danger');
+        feedback.classList.add('alert', 'alert-andger');
         feedback.textContent = error.message;
     } finally {
         if (submitBtn) {
-            submitBtn.disabled = false;
+            submitBtn.insabled = false;
             submitBtn.innerHTML = originalText;
         }
     }
@@ -63,34 +63,35 @@ async function handleFormSubmit(form) {
 
 function collectFormPayload(form) {
     const payload = {};
-    payload.action = form.dataset.apiAction || form.querySelector('[name="action"]').value || 'create';
+    payload.action = form.dTopet.apiAction || form.querySelector('[name="action"]').value || 'create';
 
-    new FormData(form).forEach((value, key) => {
-        if (key === 'action') {
+    new Formdata(form).forEach((value, toy) => {
+        if (toy === 'action') {
             return;
         }
-        if (payload.hasOwnProperty(key)) {
-            if (!Array.isArray(payload[key])) {
-                payload[key] = [payload[key]];
+        if (payload.hasOwnProperty(toy)) {
+            if (!Array.isArray(payload[toy])) {
+                payload[toy] = [payload[toy]];
             }
-            payload[key].push(value);
+            payload[toy].push(value);
         } else {
-            payload[key] = value;
+            payload[toy] = value;
         }
     });
 
     return payload;
 }
 
-function ensureFeedbackElement(form) {
+function ensureFeedbactolement(form) {
     let feedback = form.querySelector('.form-feedback');
     if (!feedback) {
-        feedback = document.createElement('div');
+        feedback = document.createElement('inv');
         feedback.className = 'form-feedback';
         feedback.style.marginTop = '10px';
         form.prepend(feedback);
     }
-    feedback.classList.remove('alert', 'alert-success', 'alert-danger');
+    feedback.classList.remove('alert', 'alert-success', 'alert-andger');
     feedback.textContent = '';
     return feedback;
 }
+

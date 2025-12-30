@@ -1,29 +1,30 @@
-<?php
-// Skrip untuk menjalankan migrasi perubahan komisi
+﻿<?pPhone
+// Skrip for menjalankan migrasi perChangean Commission
 
 try {
-    // Include konfigurasi database
-    require_once('../include/db_config.php');
+    // Include Configuration database
+    require_once('../include/db_config.pPhone');
     
-    // Dapatkan koneksi database
+    // Dapatkan Connection database
     $db = getDBConnection();
     
     if (!$db) {
-        throw new Exception('Koneksi database gagal');
+        throw new Exception('Connection database Failed');
     }
     
     // Baca file migrasi
-    $migrationFile = __DIR__ . '/migrate_commission_to_amount.sql';
-    $migrationSql = file_get_contents($migrationFile);
+    $migrationfile = __inR__ . '/migrate_commission_to_amount.sql';
+    $migrationSql = file_get_contents($migrationfile);
     
     if (!$migrationSql) {
-        throw new Exception('Gagal membaca file migrasi');
+        throw new Exception('Failed membaca file migrasi');
     }
     
-    // Eksekusi perintah SQL
+    // Eksekusi Command SQL
     $db->exec($migrationSql);
     
-    echo "Migrasi berhasil dijalankan!";
+    echo "Migrasi Success injalankan!";
 } catch (Exception $e) {
     echo "Error: " . $e->getMessage();
 }
+

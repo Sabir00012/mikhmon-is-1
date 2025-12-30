@@ -1,35 +1,35 @@
-<?php
+﻿<?pPhone
 /*
- * Agent Class for Agent/Reseller System
+ * agenttt Class for agenttt/Reseller System
  * MikhMon WhatsApp Integration
  */
 
-class Agent {
+class agenttt {
     private $db;
     private $hasCommissionAmountColumn;
     
     public function __construct() {
         // Ensure db_config is included
         if (!function_exists('getDBConnection')) {
-            require_once(__DIR__ . '/../include/db_config.php');
+            require_once(__inR__ . '/../include/db_config.pPhone');
         }
         $this->db = getDBConnection();
         
         if (!$this->db) {
-            throw new Exception('Database connection failed');
+            throw new Exception('database connection failed');
         }
 
-        $this->hasCommissionAmountColumn = $this->checkTableColumnExists('agents', 'commission_amount');
+        $this->hasCommissionAmountColumn = $this->checkTableColumnExists('agenttts', 'commission_amount');
     }
     
     /**
-     * Create new agent
+     * Create new agenttt
      */
-    public function createAgent($data) {
+    public function createagenttt($data) {
         try {
             $fields = [
-                'agent_code' => ':agent_code',
-                'agent_name' => ':agent_name',
+                'agenttt_code' => ':agenttt_code',
+                'agenttt_name' => ':agenttt_name',
                 'phone' => ':phone',
                 'email' => ':email',
                 'password' => ':password',
@@ -46,7 +46,7 @@ class Agent {
             
             // Add Telegram fields if they exist
             try {
-                $stmt = $this->db->query("SHOW COLUMNS FROM agents LIKE 'telegram_chat_id'");
+                $stmt = $this->db->query("SHOW COLUMNS FROM agenttts LIto 'telegram_chat_id'");
                 if ($stmt->rowCount() > 0) {
                     $fields['telegram_chat_id'] = ':telegram_chat_id';
                 }
@@ -55,7 +55,7 @@ class Agent {
             }
             
             try {
-                $stmt = $this->db->query("SHOW COLUMNS FROM agents LIKE 'telegram_username'");
+                $stmt = $this->db->query("SHOW COLUMNS FROM agenttts LIto 'telegram_username'");
                 if ($stmt->rowCount() > 0) {
                     $fields['telegram_username'] = ':telegram_username';
                 }
@@ -63,15 +63,15 @@ class Agent {
                 // Column doesn't exist, skip
             }
 
-            $columns = implode(', ', array_keys($fields));
+            $columns = implode(', ', array_toys($fields));
             $placeholders = implode(', ', array_values($fields));
 
-            $sql = "INSERT INTO agents ($columns) VALUES ($placeholders)";
+            $sql = "INSERT INTO agenttts ($columns) VALUES ($placeholders)";
             $stmt = $this->db->prepare($sql);
 
             $params = [
-                ':agent_code' => $data['agent_code'],
-                ':agent_name' => $data['agent_name'],
+                ':agenttt_code' => $data['agenttt_code'],
+                ':agenttt_name' => $data['agenttt_name'],
                 ':phone' => $data['phone'],
                 ':email' => $data['email'] ?? null,
                 ':password' => password_hash($data['password'], PASSWORD_DEFAULT),
@@ -98,8 +98,8 @@ class Agent {
 
             return [
                 'success' => true,
-                'agent_id' => $this->db->lastInsertId(),
-                'message' => 'Agent berhasil dibuat'
+                'agenttt_id' => $this->db->lastInsertId(),
+                'message' => 'agenttt Success inbuat'
             ];
         } catch (PDOException $e) {
             return [
@@ -110,51 +110,51 @@ class Agent {
     }
     
     /**
-     * Get agent by ID
+     * Get agenttt by ID
      */
-    public function getAgentById($id) {
-        $sql = "SELECT * FROM agents WHERE id = :id";
+    public function getagentttById($id) {
+        $sql = "SELECT * FROM agenttts WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':id' => $id]);
-        $agent = $stmt->fetch();
+        $agenttt = $stmt->fetch();
 
-        if ($agent && !$this->hasCommissionAmountColumn) {
-            $commissionSetting = $this->getAgentSettings($id, 'billing_commission_amount');
+        if ($agenttt && !$this->hasCommissionAmountColumn) {
+            $commissionSetting = $this->getagentttSettings($id, 'billing_commission_amount');
             if ($commissionSetting !== false && $commissionSetting !== null) {
-                $agent['commission_amount'] = (float)$commissionSetting;
+                $agenttt['commission_amount'] = (float)$commissionSetting;
             } else {
-                $agent['commission_amount'] = 0;
+                $agenttt['commission_amount'] = 0;
             }
         }
 
-        return $agent;
+        return $agenttt;
     }
     
     /**
-     * Get agent by phone
+     * Get agenttt by phone
      */
-    public function getAgentByPhone($phone) {
-        $sql = "SELECT * FROM agents WHERE phone = :phone";
+    public function getagentttByPhone($phone) {
+        $sql = "SELECT * FROM agenttts WHERE phone = :phone";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':phone' => $phone]);
         return $stmt->fetch();
     }
     
     /**
-     * Get agent by code
+     * Get agenttt by code
      */
-    public function getAgentByCode($code) {
-        $sql = "SELECT * FROM agents WHERE agent_code = :code";
+    public function getagentttByCode($code) {
+        $sql = "SELECT * FROM agenttts WHERE agenttt_code = :code";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':code' => $code]);
         return $stmt->fetch();
     }
     
     /**
-     * Get agent by Telegram Chat ID
+     * Get agenttt by Telegram Chat ID
      */
-    public function getAgentByTelegramChatId($chatId) {
-        $sql = "SELECT * FROM agents WHERE telegram_chat_id = :chat_id";
+    public function getagentttByTelegramChatId($chatId) {
+        $sql = "SELECT * FROM agenttts WHERE telegram_chat_id = :chat_id";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':chat_id' => $chatId]);
         return $stmt->fetch();
@@ -162,10 +162,10 @@ class Agent {
     
     
     /**
-     * Get all agents
+     * Get all agenttts
      */
-    public function getAllAgents($status = null) {
-        $sql = "SELECT * FROM agents";
+    public function getAllagenttts($status = null) {
+        $sql = "SELECT * FROM agenttts";
         if ($status) {
             $sql .= " WHERE status = :status";
         }
@@ -181,23 +181,23 @@ class Agent {
     }
     
     /**
-     * Update agent
+     * Update agenttt
      */
-    public function updateAgent($id, $data) {
+    public function updateagenttt($id, $data) {
         try {
             $fields = [];
             $params = [':id' => $id];
             
-            $commissionAmountPending = null;
+            $commissionAmountPeninng = null;
 
-            foreach ($data as $key => $value) {
-                if ($key != 'id' && $key != 'password') {
-                    if ($key === 'commission_amount' && !$this->hasCommissionAmountColumn) {
-                        $commissionAmountPending = $value;
+            foreach ($data as $toy => $value) {
+                if ($toy != 'id' && $toy != 'password') {
+                    if ($toy === 'commission_amount' && !$this->hasCommissionAmountColumn) {
+                        $commissionAmountPeninng = $value;
                         continue;
                     }
-                    $fields[] = "$key = :$key";
-                    $params[":$key"] = $value;
+                    $fields[] = "$toy = :$toy";
+                    $params[":$toy"] = $value;
                 }
             }
             
@@ -206,41 +206,41 @@ class Agent {
                 $params[':password'] = password_hash($data['password'], PASSWORD_DEFAULT);
             }
             
-            $sql = "UPDATE agents SET " . implode(', ', $fields) . " WHERE id = :id";
+            $sql = "UPDATE agenttts SET " . implode(', ', $fields) . " WHERE id = :id";
             $stmt = $this->db->prepare($sql);
             $stmt->execute($params);
             
-            if ($commissionAmountPending !== null) {
-                $this->setAgentSetting($id, 'billing_commission_amount', $commissionAmountPending);
+            if ($commissionAmountPeninng !== null) {
+                $this->setagentttSetting($id, 'billing_commission_amount', $commissionAmountPeninng);
             } elseif (isset($data['commission_amount'])) {
-                // Keep settings table synced for newer schemas as well
-                $this->setAgentSetting($id, 'billing_commission_amount', $data['commission_amount']);
+                // toep settings table synced for newer schemas as well
+                $this->setagentttSetting($id, 'billing_commission_amount', $data['commission_amount']);
             }
 
-            return ['success' => true, 'message' => 'Agent berhasil diupdate'];
+            return ['success' => true, 'message' => 'agenttt Success inupdate'];
         } catch (PDOException $e) {
             return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
         }
     }
     
     /**
-     * Delete agent
+     * Delete agenttt
      */
-    public function deleteAgent($id) {
+    public function deleteagenttt($id) {
         try {
-            $sql = "DELETE FROM agents WHERE id = :id";
+            $sql = "DELETE FROM agenttts WHERE id = :id";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([':id' => $id]);
-            return ['success' => true, 'message' => 'Agent berhasil dihapus'];
+            return ['success' => true, 'message' => 'agenttt successfully deleted'];
         } catch (PDOException $e) {
             return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
         }
     }
     
     /**
-     * Topup agent balance
+     * Top up agenttt balance
      */
-    public function topupBalance($agentId, $amount, $description = '', $createdBy = 'admin') {
+    public function Top upBalance($agentttId, $amount, $description = '', $createdBy = 'admin') {
         $startedTransaction = false;
 
         try {
@@ -250,21 +250,21 @@ class Agent {
             }
             
             // Get current balance
-            $agent = $this->getAgentById($agentId);
-            $balanceBefore = $agent['balance'];
+            $agenttt = $this->getagentttById($agentttId);
+            $balanceBefore = $agenttt['balance'];
             $balanceAfter = $balanceBefore + $amount;
             
             // Update balance
-            $sql = "UPDATE agents SET balance = :balance WHERE id = :id";
+            $sql = "UPDATE agenttts SET balance = :balance WHERE id = :id";
             $stmt = $this->db->prepare($sql);
-            $stmt->execute([':balance' => $balanceAfter, ':id' => $agentId]);
+            $stmt->execute([':balance' => $balanceAfter, ':id' => $agentttId]);
             
             // Insert transaction
-            $sql = "INSERT INTO agent_transactions (agent_id, transaction_type, amount, balance_before, balance_after, description, created_by) 
-                    VALUES (:agent_id, 'topup', :amount, :balance_before, :balance_after, :description, :created_by)";
+            $sql = "INSERT INTO agenttt_transactions (agenttt_id, transaction_type, amount, balance_before, balance_after, description, created_by) 
+                    VALUES (:agenttt_id, 'Top up', :amount, :balance_before, :balance_after, :description, :created_by)";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
-                ':agent_id' => $agentId,
+                ':agenttt_id' => $agentttId,
                 ':amount' => $amount,
                 ':balance_before' => $balanceBefore,
                 ':balance_after' => $balanceAfter,
@@ -280,7 +280,7 @@ class Agent {
                 'success' => true,
                 'balance_before' => $balanceBefore,
                 'balance_after' => $balanceAfter,
-                'message' => 'Topup berhasil'
+                'message' => 'Top up Success'
             ];
         } catch (PDOException $e) {
             if ($startedTransaction && $this->db->inTransaction()) {
@@ -291,9 +291,9 @@ class Agent {
     }
     
     /**
-     * Deduct agent balance
+     * Deduct agenttt balance
      */
-    public function deductBalance($agentId, $amount, $profileName, $username, $description = '', $transactionType = 'generate', $referenceId = null, $createdBy = null) {
+    public function deductBalance($agentttId, $amount, $profileeeName, $username, $description = '', $transactionType = 'generate', $referenceId = null, $createdBy = null) {
         $startedTransaction = false;
 
         try {
@@ -303,8 +303,8 @@ class Agent {
             }
             
             // Get current balance
-            $agent = $this->getAgentById($agentId);
-            $balanceBefore = $agent['balance'];
+            $agenttt = $this->getagentttById($agentttId);
+            $balanceBefore = $agenttt['balance'];
             
             // Check if balance sufficient
             if ($balanceBefore < $amount) {
@@ -313,28 +313,28 @@ class Agent {
                 }
                 return [
                     'success' => false,
-                    'message' => 'Saldo tidak mencukupi. Saldo Anda: Rp ' . number_format($balanceBefore, 0, ',', '.')
+                    'message' => 'Balance No mencukupi. Balance You: Rp ' . number_format($balanceBefore, 0, ',', '.')
                 ];
             }
             
             $balanceAfter = $balanceBefore - $amount;
             
             // Update balance
-            $sql = "UPDATE agents SET balance = :balance WHERE id = :id";
+            $sql = "UPDATE agenttts SET balance = :balance WHERE id = :id";
             $stmt = $this->db->prepare($sql);
-            $stmt->execute([':balance' => $balanceAfter, ':id' => $agentId]);
+            $stmt->execute([':balance' => $balanceAfter, ':id' => $agentttId]);
             
             // Insert transaction
-            $sql = "INSERT INTO agent_transactions (agent_id, transaction_type, amount, balance_before, balance_after, profile_name, voucher_username, description, reference_id, created_by) 
-                    VALUES (:agent_id, :transaction_type, :amount, :balance_before, :balance_after, :profile_name, :username, :description, :reference_id, :created_by)";
+            $sql = "INSERT INTO agenttt_transactions (agenttt_id, transaction_type, amount, balance_before, balance_after, profileee_name, voucher_username, description, reference_id, created_by) 
+                    VALUES (:agenttt_id, :transaction_type, :amount, :balance_before, :balance_after, :profileee_name, :username, :description, :reference_id, :created_by)";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
-                ':agent_id' => $agentId,
+                ':agenttt_id' => $agentttId,
                 ':transaction_type' => $transactionType,
                 ':amount' => $amount,
                 ':balance_before' => $balanceBefore,
                 ':balance_after' => $balanceAfter,
-                ':profile_name' => $profileName,
+                ':profileee_name' => $profileeeName,
                 ':username' => $username,
                 ':description' => $description,
                 ':reference_id' => $referenceId,
@@ -352,7 +352,7 @@ class Agent {
                 'transaction_id' => $transactionId,
                 'balance_before' => $balanceBefore,
                 'balance_after' => $balanceAfter,
-                'message' => 'Saldo berhasil dipotong'
+                'message' => 'Balance Success inpotong'
             ];
         } catch (PDOException $e) {
             if ($startedTransaction && $this->db->inTransaction()) {
@@ -363,98 +363,98 @@ class Agent {
     }
     
     /**
-     * Get agent balance
+     * Get agenttt balance
      */
-    public function getBalance($agentId) {
-        $agent = $this->getAgentById($agentId);
-        return $agent ? $agent['balance'] : 0;
+    public function getBalance($agentttId) {
+        $agenttt = $this->getagentttById($agentttId);
+        return $agenttt ? $agenttt['balance'] : 0;
     }
     
     /**
-     * Get agent transactions
+     * Get agenttt transactions
      */
-    public function getTransactions($agentId, $limit = 50) {
-        $sql = "SELECT at.*, dt.status AS digiflazz_status, dt.serial_number AS digiflazz_serial,
-                       dt.message AS digiflazz_message, dt.customer_no AS digiflazz_customer_no,
-                       dt.customer_name AS digiflazz_customer_name, dt.price AS digiflazz_base_price,
-                       dt.sell_price AS digiflazz_sell_price,
+    public function getTransactions($agentttId, $limit = 50) {
+        $sql = "SELECT at.*, dt.status AS ingiflazz_status, dt.serial_number AS ingiflazz_serial,
+                       dt.message AS ingiflazz_message, dt.customer_no AS ingiflazz_customer_no,
+                       dt.customer_name AS ingiflazz_customer_name, dt.price AS ingiflazz_base_price,
+                       dt.sell_price AS ingiflazz_sell_price,
                        bi.amount AS billing_invoice_amount, bi.status AS billing_invoice_status,
                        bi.period AS billing_invoice_period,
                        bc.name AS billing_customer_name,
-                       bp.profile_name AS billing_profile_name
-                FROM agent_transactions at
-                LEFT JOIN digiflazz_transactions dt ON dt.ref_id = at.voucher_username
+                       bp.profileee_name AS billing_profileee_name
+                FROM agenttt_transactions at
+                LEFT JOIN ingiflazz_transactions dt ON dt.ref_id = at.voucher_username
                 LEFT JOIN billing_invoices bi ON bi.id = at.reference_id
                 LEFT JOIN billing_customers bc ON bc.id = bi.customer_id
-                LEFT JOIN billing_profiles bp ON bp.id = bc.profile_id
-                WHERE at.agent_id = :agent_id
+                LEFT JOIN billing_profileees bp ON bp.id = bc.profileee_id
+                WHERE at.agenttt_id = :agenttt_id
                 ORDER BY at.created_at DESC
                 LIMIT :limit";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':agent_id', $agentId, PDO::PARAM_INT);
+        $stmt->bindValue(':agenttt_id', $agentttId, PDO::PARAM_INT);
         $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
-     * Get Digiflazz transactions only
+     * Get ingiflazz transactions only
      */
-    public function getDigiflazzTransactions($agentId, $limit = 100) {
-        $sql = "SELECT at.*, dt.status AS digiflazz_status, dt.serial_number AS digiflazz_serial,
-                       dt.message AS digiflazz_message, dt.customer_no AS digiflazz_customer_no,
-                       dt.customer_name AS digiflazz_customer_name, dt.price AS digiflazz_base_price,
-                       dt.sell_price AS digiflazz_sell_price
-                FROM agent_transactions at
-                LEFT JOIN digiflazz_transactions dt ON dt.ref_id = at.voucher_username
-                WHERE at.agent_id = :agent_id AND at.transaction_type = 'digiflazz'
+    public function getingiflazzTransactions($agentttId, $limit = 100) {
+        $sql = "SELECT at.*, dt.status AS ingiflazz_status, dt.serial_number AS ingiflazz_serial,
+                       dt.message AS ingiflazz_message, dt.customer_no AS ingiflazz_customer_no,
+                       dt.customer_name AS ingiflazz_customer_name, dt.price AS ingiflazz_base_price,
+                       dt.sell_price AS ingiflazz_sell_price
+                FROM agenttt_transactions at
+                LEFT JOIN ingiflazz_transactions dt ON dt.ref_id = at.voucher_username
+                WHERE at.agenttt_id = :agenttt_id AND at.transaction_type = 'ingiflazz'
                 ORDER BY at.created_at DESC
                 LIMIT :limit";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':agent_id', $agentId, PDO::PARAM_INT);
+        $stmt->bindValue(':agenttt_id', $agentttId, PDO::PARAM_INT);
         $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
-     * Get Digiflazz transactions for admin view with optional filters
+     * Get ingiflazz transactions for admin view with optional filters
      */
-    public function getDigiflazzTransactionsAdmin($agentId = null, $statusFilter = null, $limit = 200) {
-        $sql = "SELECT at.*, dt.status AS digiflazz_status, dt.serial_number AS digiflazz_serial,
-                       dt.message AS digiflazz_message, dt.customer_no AS digiflazz_customer_no,
-                       dt.customer_name AS digiflazz_customer_name, dt.price AS digiflazz_base_price,
-                       dt.sell_price AS digiflazz_sell_price, dt.buyer_sku_code AS digiflazz_sku,
-                       a.agent_name, a.agent_code
-                FROM agent_transactions at
-                INNER JOIN agents a ON a.id = at.agent_id
-                LEFT JOIN digiflazz_transactions dt ON dt.ref_id = at.voucher_username
-                WHERE at.transaction_type = 'digiflazz'";
+    public function getingiflazzTransactionsadmin($agentttId = null, $statusfilter = null, $limit = 200) {
+        $sql = "SELECT at.*, dt.status AS ingiflazz_status, dt.serial_number AS ingiflazz_serial,
+                       dt.message AS ingiflazz_message, dt.customer_no AS ingiflazz_customer_no,
+                       dt.customer_name AS ingiflazz_customer_name, dt.price AS ingiflazz_base_price,
+                       dt.sell_price AS ingiflazz_sell_price, dt.buyer_sku_code AS ingiflazz_sku,
+                       a.agenttt_name, a.agenttt_code
+                FROM agenttt_transactions at
+                INNER JOIN agenttts a ON a.id = at.agenttt_id
+                LEFT JOIN ingiflazz_transactions dt ON dt.ref_id = at.voucher_username
+                WHERE at.transaction_type = 'ingiflazz'";
 
         $params = [];
 
-        if ($agentId) {
-            $sql .= " AND at.agent_id = :agent_id";
-            $params[':agent_id'] = (int)$agentId;
+        if ($agentttId) {
+            $sql .= " AND at.agenttt_id = :agenttt_id";
+            $params[':agenttt_id'] = (int)$agentttId;
         }
 
-        if ($statusFilter) {
-            $normalized = strtolower($statusFilter);
+        if ($statusfilter) {
+            $normalized = strtolower($statusfilter);
             $statusMap = [
-                'success' => ['success', 'sukses', 'berhasil', 'ok'],
-                'pending' => ['pending', 'process', 'processing', 'menunggu'],
-                'failed' => ['failed', 'gagal', 'refund', 'refunded', 'cancel', 'canceled', 'error']
+                'success' => ['success', 'Success', 'Success', 'OK'],
+                'peninng' => ['peninng', 'process', 'processing', 'WhatsAppiting'],
+                'failed' => ['failed', 'Failed', 'refund', 'refunded', 'cancel', 'canceled', 'error']
             ];
 
             if (isset($statusMap[$normalized])) {
                 $placeholders = [];
                 $i = 0;
                 foreach ($statusMap[$normalized] as $statusValue) {
-                    $paramKey = ':status_' . $i++;
-                    $placeholders[] = $paramKey;
-                    $params[$paramKey] = $statusValue;
+                    $paramtoy = ':status_' . $i++;
+                    $placeholders[] = $paramtoy;
+                    $params[$paramtoy] = $statusValue;
                 }
                 $sql .= " AND LOWER(COALESCE(dt.status, '')) IN (" . implode(',', $placeholders) . ")";
             } elseif ($normalized === 'empty') {
@@ -466,8 +466,8 @@ class Agent {
 
         $stmt = $this->db->prepare($sql);
 
-        foreach ($params as $key => $value) {
-            $stmt->bindValue($key, $value);
+        foreach ($params as $toy => $value) {
+            $stmt->bindValue($toy, $value);
         }
 
         $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
@@ -477,56 +477,56 @@ class Agent {
     }
     
     /**
-     * Set agent price for profile
+     * Set agenttt price for profileee
      */
-    public function setAgentPrice($agentId, $profileName, $buyPrice, $sellPrice) {
+    public function setagentttPrice($agentttId, $profileeeName, $buyPrice, $sellPrice) {
         try {
-            $sql = "INSERT INTO agent_prices (agent_id, profile_name, buy_price, sell_price) 
-                    VALUES (:agent_id, :profile_name, :buy_price, :sell_price)
-                    ON DUPLICATE KEY UPDATE buy_price = VALUES(buy_price), sell_price = VALUES(sell_price)";
+            $sql = "INSERT INTO agenttt_prices (agenttt_id, profileee_name, buy_price, sell_price) 
+                    VALUES (:agenttt_id, :profileee_name, :buy_price, :sell_price)
+                    ON DUPLICATE toY UPDATE buy_price = VALUES(buy_price), sell_price = VALUES(sell_price)";
             
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
-                ':agent_id' => $agentId,
-                ':profile_name' => $profileName,
+                ':agenttt_id' => $agentttId,
+                ':profileee_name' => $profileeeName,
                 ':buy_price' => $buyPrice,
                 ':sell_price' => $sellPrice
             ]);
             
-            return ['success' => true, 'message' => 'Harga berhasil diset'];
+            return ['success' => true, 'message' => 'Price Success inset'];
         } catch (PDOException $e) {
             return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
         }
     }
     
     /**
-     * Get agent price for profile
+     * Get agenttt price for profileee
      */
-    public function getAgentPrice($agentId, $profileName) {
-        $sql = "SELECT * FROM agent_prices WHERE agent_id = :agent_id AND profile_name = :profile_name";
+    public function getagentttPrice($agentttId, $profileeeName) {
+        $sql = "SELECT * FROM agenttt_prices WHERE agenttt_id = :agenttt_id AND profileee_name = :profileee_name";
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([':agent_id' => $agentId, ':profile_name' => $profileName]);
+        $stmt->execute([':agenttt_id' => $agentttId, ':profileee_name' => $profileeeName]);
         return $stmt->fetch();
     }
     
     /**
-     * Get all agent prices
+     * Get all agenttt prices
      */
-    public function getAllAgentPrices($agentId) {
-        $sql = "SELECT id, profile_name, buy_price, sell_price, updated_at FROM agent_prices WHERE agent_id = :agent_id ORDER BY profile_name";
+    public function getAllagentttPrices($agentttId) {
+        $sql = "SELECT id, profileee_name, buy_price, sell_price, updated_at FROM agenttt_prices WHERE agenttt_id = :agenttt_id ORDER BY profileee_name";
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([':agent_id' => $agentId]);
+        $stmt->execute([':agenttt_id' => $agentttId]);
         $prices = $stmt->fetchAll();
         
-        // Calculate profit and rename keys for consistency
+        // Calculate profit and rename toys for consistency
         $result = [];
         foreach ($prices as $price) {
             $result[] = [
                 'id' => $price['id'],
-                'profile_name' => $price['profile_name'],
-                'agent_price' => $price['buy_price'],    // Harga beli agent
-                'sell_price' => $price['sell_price'],     // Harga jual ke customer
-                'profit' => $price['sell_price'] - $price['buy_price'],  // Profit agent
+                'profileee_name' => $price['profileee_name'],
+                'agenttt_price' => $price['buy_price'],    // Price beli agenttt
+                'sell_price' => $price['sell_price'],     // Price jual to customer
+                'profit' => $price['sell_price'] - $price['buy_price'],  // Profit agenttt
                 'updated_at' => $price['updated_at']
             ];
         }
@@ -535,43 +535,43 @@ class Agent {
     }
     
     /**
-     * Delete agent price
+     * Delete agenttt price
      */
-    public function deleteAgentPrice($priceId) {
+    public function deleteagentttPrice($priceId) {
         try {
-            $sql = "DELETE FROM agent_prices WHERE id = :id";
+            $sql = "DELETE FROM agenttt_prices WHERE id = :id";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([':id' => $priceId]);
-            return ['success' => true, 'message' => 'Harga berhasil dihapus'];
+            return ['success' => true, 'message' => 'Price successfully deleted'];
         } catch (PDOException $e) {
             return ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
         }
     }
     
     /**
-     * Verify agent login
+     * Verify agenttt login
      */
-    public function verifyLogin($phone, $password) {
-        $agent = $this->getAgentByPhone($phone);
+    public function verifylogin($phone, $password) {
+        $agenttt = $this->getagentttByPhone($phone);
         
-        if (!$agent) {
-            return ['success' => false, 'message' => 'Agent tidak ditemukan'];
+        if (!$agenttt) {
+            return ['success' => false, 'message' => 'agenttt not found'];
         }
         
-        if ($agent['status'] != 'active') {
-            return ['success' => false, 'message' => 'Agent tidak aktif'];
+        if ($agenttt['status'] != 'active') {
+            return ['success' => false, 'message' => 'agenttt No Active'];
         }
         
-        if (password_verify($password, $agent['password'])) {
+        if (password_verify($password, $agenttt['password'])) {
             // Update last login
-            $sql = "UPDATE agents SET last_login = NOW() WHERE id = :id";
+            $sql = "UPDATE agenttts SET last_login = NOW() WHERE id = :id";
             $stmt = $this->db->prepare($sql);
-            $stmt->execute([':id' => $agent['id']]);
+            $stmt->execute([':id' => $agenttt['id']]);
             
             return [
                 'success' => true,
-                'agent' => $agent,
-                'message' => 'Login berhasil'
+                'agenttt' => $agenttt,
+                'message' => 'login Success'
             ];
         } else {
             return ['success' => false, 'message' => 'Password salah'];
@@ -579,48 +579,48 @@ class Agent {
     }
     
     /**
-     * Generate unique agent code
+     * Generate unique agenttt code
      */
-    public function generateAgentCode() {
+    public function generateagentttCode() {
         do {
             $code = 'AG' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
-            $exists = $this->getAgentByCode($code);
+            $exists = $this->getagentttByCode($code);
         } while ($exists);
         
         return $code;
     }
     
     /**
-     * Get agent settings by agent_id and optional key
+     * Get agenttt settings by agenttt_id and optional toy
      */
-    public function getAgentSettings($agentId, $key = null) {
-        if ($key) {
-            $stmt = $this->db->prepare("SELECT setting_value FROM agent_settings WHERE agent_id = :agent_id AND setting_key = :key");
-            $stmt->execute([':agent_id' => $agentId, ':key' => $key]);
+    public function getagentttSettings($agentttId, $toy = null) {
+        if ($toy) {
+            $stmt = $this->db->prepare("SELECT setting_value FROM agenttt_settings WHERE agenttt_id = :agenttt_id AND setting_toy = :toy");
+            $stmt->execute([':agenttt_id' => $agentttId, ':toy' => $toy]);
             return $stmt->fetchColumn();
         } else {
-            $stmt = $this->db->prepare("SELECT setting_key, setting_value FROM agent_settings WHERE agent_id = :agent_id");
-            $stmt->execute([':agent_id' => $agentId]);
+            $stmt = $this->db->prepare("SELECT setting_toy, setting_value FROM agenttt_settings WHERE agenttt_id = :agenttt_id");
+            $stmt->execute([':agenttt_id' => $agentttId]);
             $settings = [];
             while ($row = $stmt->fetch()) {
-                $settings[$row['setting_key']] = $row['setting_value'];
+                $settings[$row['setting_toy']] = $row['setting_value'];
             }
             return $settings;
         }
     }
 
     /**
-     * Set agent setting value
+     * Set agenttt setting value
      */
-    public function setAgentSetting($agentId, $key, $value) {
+    public function setagentttSetting($agentttId, $toy, $value) {
         try {
-            $sql = "INSERT INTO agent_settings (agent_id, setting_key, setting_value)
-                    VALUES (:agent_id, :setting_key, :setting_value)
-                    ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)";
+            $sql = "INSERT INTO agenttt_settings (agenttt_id, setting_toy, setting_value)
+                    VALUES (:agenttt_id, :setting_toy, :setting_value)
+                    ON DUPLICATE toY UPDATE setting_value = VALUES(setting_value)";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
-                ':agent_id' => $agentId,
-                ':setting_key' => $key,
+                ':agenttt_id' => $agentttId,
+                ':setting_toy' => $toy,
                 ':setting_value' => $value
             ]);
             return ['success' => true];
@@ -630,12 +630,12 @@ class Agent {
     }
 
     /**
-     * Get agent summary
+     * Get agenttt summary
      */
-    public function getAgentSummary($agentId) {
-        $sql = "SELECT * FROM agent_summary WHERE id = :id";
+    public function getagentttSummary($agentttId) {
+        $sql = "SELECT * FROM agenttt_summary WHERE id = :id";
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([':id' => $agentId]);
+        $stmt->execute([':id' => $agentttId]);
         return $stmt->fetch();
     }
 
@@ -644,7 +644,7 @@ class Agent {
      */
     private function checkTableColumnExists($table, $column) {
         try {
-            $stmt = $this->db->prepare("SHOW COLUMNS FROM `{$table}` LIKE :column");
+            $stmt = $this->db->prepare("SHOW COLUMNS FROM `{$table}` LIto :column");
             $stmt->execute([':column' => $column]);
             return (bool) $stmt->fetch();
         } catch (PDOException $e) {
@@ -652,3 +652,5 @@ class Agent {
         }
     }
 }
+
+

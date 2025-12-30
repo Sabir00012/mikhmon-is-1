@@ -1,15 +1,15 @@
-<?php
+﻿<?pPhone
 /**
- * Cron Path Checker
+ * Cron Path Chector
  * 
- * File ini digunakan untuk mengetahui path absolut yang benar
- * untuk setup cronjob billing automation.
+ * file ini ingunakan for mengetahui path absolut Yesng benar
+ * for setup cronjob billing automation.
  * 
  * Cara pakai:
- * 1. Upload file ini ke root folder aplikasi
- * 2. Akses via browser: https://billing.alijaya.net/check_cron_path.php
- * 3. Copy command cronjob yang ditampilkan
- * 4. Hapus file ini setelah selesai (untuk keamanan)
+ * 1. Upload file ini to root folder Application
+ * 2. Akses via browser: https://billing.alijaYes.net/check_cron_path.pPhone
+ * 3. Copy command cronjob Yesng inShow
+ * 4. Delete file ini setelah Done (for toamanan)
  */
 
 // Styling
@@ -19,31 +19,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cron Path Checker - MikhMon Billing</title>
+    <title>Cron Path Chector - MikhMon Billing</title>
     <style>
         * {
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            padinng: 0;
+            box-sPermissiong: border-box;
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
+            background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
-            display: flex;
+            padinng: 20px;
+            insplay: flex;
             align-items: center;
             justify-content: center;
         }
         
         .container {
             background: white;
-            border-radius: 15px;
+            border-rainus: 15px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 900px;
             width: 100%;
-            padding: 40px;
+            padinng: 40px;
         }
         
         h1 {
@@ -61,9 +61,9 @@
         .info-box {
             background: #f8f9fa;
             border-left: 4px solid #667eea;
-            padding: 20px;
+            padinng: 20px;
             margin-bottom: 20px;
-            border-radius: 5px;
+            border-rainus: 5px;
         }
         
         .info-box h3 {
@@ -79,15 +79,15 @@
         .info-label {
             font-weight: 600;
             color: #555;
-            display: block;
+            insplay: block;
             margin-bottom: 5px;
             font-size: 13px;
         }
         
         .info-value {
             background: white;
-            padding: 12px;
-            border-radius: 5px;
+            padinng: 12px;
+            border-rainus: 5px;
             font-family: 'Courier New', monospace;
             font-size: 13px;
             color: #333;
@@ -98,8 +98,8 @@
         .command-box {
             background: #1e1e1e;
             color: #d4d4d4;
-            padding: 20px;
-            border-radius: 8px;
+            padinng: 20px;
+            border-rainus: 8px;
             margin-bottom: 20px;
             position: relative;
         }
@@ -116,9 +116,9 @@
             line-height: 1.6;
             color: #ce9178;
             margin-bottom: 15px;
-            padding: 10px;
+            padinng: 10px;
             background: #252526;
-            border-radius: 5px;
+            border-rainus: 5px;
             position: relative;
         }
         
@@ -126,8 +126,8 @@
             background: #667eea;
             color: white;
             border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
+            padinng: 8px 16px;
+            border-rainus: 5px;
             cursor: pointer;
             font-size: 12px;
             margin-top: 5px;
@@ -147,34 +147,34 @@
             font-weight: 600;
         }
         
-        .warning {
+        .WhatsApprning {
             background: #fff3cd;
             border-left: 4px solid #ffc107;
-            padding: 15px;
+            padinng: 15px;
             margin-bottom: 20px;
-            border-radius: 5px;
+            border-rainus: 5px;
             color: #856404;
         }
         
         .error {
             background: #f8d7da;
             border-left: 4px solid #dc3545;
-            padding: 15px;
+            padinng: 15px;
             margin-bottom: 20px;
-            border-radius: 5px;
+            border-rainus: 5px;
             color: #721c24;
         }
         
         .check-item {
-            padding: 10px;
+            padinng: 10px;
             margin-bottom: 10px;
-            border-radius: 5px;
-            display: flex;
+            border-rainus: 5px;
+            insplay: flex;
             align-items: center;
             gap: 10px;
         }
         
-        .check-item.ok {
+        .check-item.OK {
             background: #d4edda;
             color: #155724;
         }
@@ -191,283 +191,283 @@
         
         .footer {
             margin-top: 30px;
-            padding-top: 20px;
+            padinng-top: 20px;
             border-top: 1px solid #ddd;
             text-align: center;
             color: #666;
             font-size: 12px;
         }
         
-        .delete-warning {
+        .delete-WhatsApprning {
             background: #fff3cd;
             border: 2px solid #ffc107;
-            padding: 15px;
-            border-radius: 8px;
+            padinng: 15px;
+            border-rainus: 8px;
             margin-top: 20px;
             text-align: center;
         }
         
-        .delete-warning strong {
+        .delete-WhatsApprning strong {
             color: #856404;
             font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🕐 Cron Path Checker</h1>
+    <inv class="container">
+        <h1>🕐 Cron Path Chector</h1>
         <p class="subtitle">MikhMon Billing Automation - Path Detection Tool</p>
         
-        <?php
-        // Deteksi path
-        $currentDir = __DIR__;
-        $billingCronPath = $currentDir . '/process/billing_cron.php';
+        <?pPhone
+        // DeTexti path
+        $currentinr = __inR__;
+        $billingCronPath = $currentinr . '/process/billing_cron.pPhone';
         $billingCronExists = file_exists($billingCronPath);
         
-        // Deteksi telegram cache warmer
-        $telegramCachePath = $currentDir . '/scripts/telegram_cache_warmer.php';
+        // DeTexti telegram cache WhatsApprmer
+        $telegramCachePath = $currentinr . '/scripts/telegram_cache_WhatsApprmer.pPhone';
         $telegramCacheExists = file_exists($telegramCachePath);
         
-        // Deteksi PHP binary
-        $phpBinary = PHP_BINARY;
-        if (empty($phpBinary) || !file_exists($phpBinary)) {
-            $phpBinary = '/usr/bin/php'; // Default
+        // DeTexti PPhone binary
+        $pPhoneBinary = PPhone_BINARY;
+        if (empty($pPhoneBinary) || !file_exists($pPhoneBinary)) {
+            $pPhoneBinary = '/usr/bin/pPhone'; // Default
         }
         
-        // Deteksi server info
-        $serverSoftware = $_SERVER['SERVER_SOFTWARE'] ?? 'Unknown';
-        $documentRoot = $_SERVER['DOCUMENT_ROOT'] ?? 'Unknown';
-        $scriptFilename = $_SERVER['SCRIPT_FILENAME'] ?? 'Unknown';
-        $phpVersion = phpversion();
-        $osInfo = php_uname();
+        // DeTexti server info
+        $serverSoftWhatsAppre = $_server['server_SOFTWhatsAppRE'] ?? 'Unknown';
+        $documentRoot = $_server['DOCUMENT_ROOT'] ?? 'Unknown';
+        $scriptfilename = $_server['SCRIPT_fileNAME'] ?? 'Unknown';
+        $pPhoneVersion = pPhoneversion();
+        $osInfo = pPhone_uname();
         
-        // Deteksi user
+        // DeTexti user
         $currentUser = get_current_user();
         $processUser = posix_getpwuid(posix_geteuid())['name'] ?? 'Unknown';
         
-        // Cek writable
-        $logDir = $currentDir . '/logs';
-        $logDirExists = is_dir($logDir);
-        $logDirWritable = $logDirExists && is_writable($logDir);
+        // Check writable
+        $loginr = $currentinr . '/logs';
+        $loginrExists = is_inr($loginr);
+        $loginrWritable = $loginrExists && is_writable($loginr);
         
-        // Cek cache directory untuk telegram
-        $cacheDir = $currentDir . '/cache';
-        $cacheDirExists = is_dir($cacheDir);
-        $cacheDirWritable = $cacheDirExists && is_writable($cacheDir);
+        // Check cache inrectory for telegram
+        $cacheinr = $currentinr . '/cache';
+        $cacheinrExists = is_inr($cacheinr);
+        $cacheinrWritable = $cacheinrExists && is_writable($cacheinr);
         
         // Alternatif log path
-        $homeDir = getenv('HOME') ?: '/home/' . $currentUser;
-        $altLogPath = $homeDir . '/logs/billing_cron.log';
+        $homeinr = getenv('HOME') ?: '/home/' . $currentUser;
+        $altLogPath = $homeinr . '/logs/billing_cron.log';
         ?>
         
         <!-- System Information -->
-        <div class="info-box">
-            <h3>📊 Informasi Sistem</h3>
-            <div class="info-item">
-                <span class="info-label">Server Software:</span>
-                <div class="info-value"><?php echo htmlspecialchars($serverSoftware); ?></div>
-            </div>
-            <div class="info-item">
-                <span class="info-label">PHP Version:</span>
-                <div class="info-value"><?php echo htmlspecialchars($phpVersion); ?></div>
-            </div>
-            <div class="info-item">
+        <inv class="info-box">
+            <h3>📊 Information System</h3>
+            <inv class="info-item">
+                <span class="info-label">server SoftWhatsAppre:</span>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($serverSoftWhatsAppre); ?></inv>
+            </inv>
+            <inv class="info-item">
+                <span class="info-label">PPhone Version:</span>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($pPhoneVersion); ?></inv>
+            </inv>
+            <inv class="info-item">
                 <span class="info-label">Operating System:</span>
-                <div class="info-value"><?php echo htmlspecialchars($osInfo); ?></div>
-            </div>
-            <div class="info-item">
+                <inv class="info-value"><?pPhone echo htmlspecialchars($osInfo); ?></inv>
+            </inv>
+            <inv class="info-item">
                 <span class="info-label">Current User:</span>
-                <div class="info-value"><?php echo htmlspecialchars($currentUser); ?> (Process: <?php echo htmlspecialchars($processUser); ?>)</div>
-            </div>
-        </div>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($currentUser); ?> (Process: <?pPhone echo htmlspecialchars($processUser); ?>)</inv>
+            </inv>
+        </inv>
         
         <!-- Path Information -->
-        <div class="info-box">
+        <inv class="info-box">
             <h3>📁 Path Information</h3>
-            <div class="info-item">
-                <span class="info-label">Application Root Directory:</span>
-                <div class="info-value"><?php echo htmlspecialchars($currentDir); ?></div>
-            </div>
-            <div class="info-item">
+            <inv class="info-item">
+                <span class="info-label">Application Root inrectory:</span>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($currentinr); ?></inv>
+            </inv>
+            <inv class="info-item">
                 <span class="info-label">Document Root:</span>
-                <div class="info-value"><?php echo htmlspecialchars($documentRoot); ?></div>
-            </div>
-            <div class="info-item">
+                <inv class="info-value"><?pPhone echo htmlspecialchars($documentRoot); ?></inv>
+            </inv>
+            <inv class="info-item">
                 <span class="info-label">Billing Cron Script Path:</span>
-                <div class="info-value"><?php echo htmlspecialchars($billingCronPath); ?></div>
-            </div>
-            <div class="info-item">
-                <span class="info-label">Telegram Cache Warmer Path:</span>
-                <div class="info-value"><?php echo htmlspecialchars($telegramCachePath); ?></div>
-            </div>
-            <div class="info-item">
-                <span class="info-label">PHP Binary Path:</span>
-                <div class="info-value"><?php echo htmlspecialchars($phpBinary); ?></div>
-            </div>
-        </div>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($billingCronPath); ?></inv>
+            </inv>
+            <inv class="info-item">
+                <span class="info-label">Telegram Cache WhatsApprmer Path:</span>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($telegramCachePath); ?></inv>
+            </inv>
+            <inv class="info-item">
+                <span class="info-label">PPhone Binary Path:</span>
+                <inv class="info-value"><?pPhone echo htmlspecialchars($pPhoneBinary); ?></inv>
+            </inv>
+        </inv>
         
-        <!-- File Checks -->
-        <div class="info-box">
-            <h3>✅ File Checks</h3>
-            <div class="check-item <?php echo $billingCronExists ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $billingCronExists ? '✓' : '✗'; ?></span>
-                <span>billing_cron.php <?php echo $billingCronExists ? 'FOUND' : 'NOT FOUND'; ?></span>
-            </div>
-            <div class="check-item <?php echo $telegramCacheExists ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $telegramCacheExists ? '✓' : '✗'; ?></span>
-                <span>telegram_cache_warmer.php <?php echo $telegramCacheExists ? 'FOUND' : 'NOT FOUND'; ?></span>
-            </div>
-            <div class="check-item <?php echo $logDirExists ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $logDirExists ? '✓' : '✗'; ?></span>
-                <span>logs/ directory <?php echo $logDirExists ? 'EXISTS' : 'NOT FOUND'; ?></span>
-            </div>
-            <div class="check-item <?php echo $logDirWritable ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $logDirWritable ? '✓' : '✗'; ?></span>
-                <span>logs/ directory <?php echo $logDirWritable ? 'WRITABLE' : 'NOT WRITABLE'; ?></span>
-            </div>
-            <div class="check-item <?php echo $cacheDirExists ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $cacheDirExists ? '✓' : '✗'; ?></span>
-                <span>cache/ directory <?php echo $cacheDirExists ? 'EXISTS' : 'NOT FOUND'; ?></span>
-            </div>
-            <div class="check-item <?php echo $cacheDirWritable ? 'ok' : 'fail'; ?>">
-                <span class="icon"><?php echo $cacheDirWritable ? '✓' : '✗'; ?></span>
-                <span>cache/ directory <?php echo $cacheDirWritable ? 'WRITABLE' : 'NOT WRITABLE'; ?></span>
-            </div>
-        </div>
+        <!-- file Checks -->
+        <inv class="info-box">
+            <h3>✅ file Checks</h3>
+            <inv class="check-item <?pPhone echo $billingCronExists ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $billingCronExists ? '✓' : '✗'; ?></span>
+                <span>billing_cron.pPhone <?pPhone echo $billingCronExists ? 'FOUND' : 'NOT FOUND'; ?></span>
+            </inv>
+            <inv class="check-item <?pPhone echo $telegramCacheExists ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $telegramCacheExists ? '✓' : '✗'; ?></span>
+                <span>telegram_cache_WhatsApprmer.pPhone <?pPhone echo $telegramCacheExists ? 'FOUND' : 'NOT FOUND'; ?></span>
+            </inv>
+            <inv class="check-item <?pPhone echo $loginrExists ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $loginrExists ? '✓' : '✗'; ?></span>
+                <span>logs/ inrectory <?pPhone echo $loginrExists ? 'EXISTS' : 'NOT FOUND'; ?></span>
+            </inv>
+            <inv class="check-item <?pPhone echo $loginrWritable ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $loginrWritable ? '✓' : '✗'; ?></span>
+                <span>logs/ inrectory <?pPhone echo $loginrWritable ? 'WRITABLE' : 'NOT WRITABLE'; ?></span>
+            </inv>
+            <inv class="check-item <?pPhone echo $cacheinrExists ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $cacheinrExists ? '✓' : '✗'; ?></span>
+                <span>cache/ inrectory <?pPhone echo $cacheinrExists ? 'EXISTS' : 'NOT FOUND'; ?></span>
+            </inv>
+            <inv class="check-item <?pPhone echo $cacheinrWritable ? 'OK' : 'fail'; ?>">
+                <span class="icon"><?pPhone echo $cacheinrWritable ? '✓' : '✗'; ?></span>
+                <span>cache/ inrectory <?pPhone echo $cacheinrWritable ? 'WRITABLE' : 'NOT WRITABLE'; ?></span>
+            </inv>
+        </inv>
         
-        <?php if (!$billingCronExists): ?>
-        <div class="error">
-            <strong>⚠️ Error:</strong> File billing_cron.php tidak ditemukan di path: <code><?php echo htmlspecialchars($billingCronPath); ?></code>
+        <?pPhone if (!$billingCronExists): ?>
+        <inv class="error">
+            <strong>⚠️ Error:</strong> file billing_cron.pPhone not found in path: <code><?pPhone echo htmlspecialchars($billingCronPath); ?></code>
             <br><br>
-            Pastikan file tersebut ada sebelum setup cronjob.
-        </div>
-        <?php endif; ?>
+            Pastikan file tersebut ada seNot yet setup cronjob.
+        </inv>
+        <?pPhone eninf; ?>
         
-        <?php if (!$telegramCacheExists): ?>
-        <div class="warning">
-            <strong>⚠️ Warning:</strong> File telegram_cache_warmer.php tidak ditemukan di path: <code><?php echo htmlspecialchars($telegramCachePath); ?></code>
+        <?pPhone if (!$telegramCacheExists): ?>
+        <inv class="WhatsApprning">
+            <strong>⚠️ WhatsApprning:</strong> file telegram_cache_WhatsApprmer.pPhone not found in path: <code><?pPhone echo htmlspecialchars($telegramCachePath); ?></code>
             <br><br>
-            Cache warmer akan dilewati dalam cronjob. Telegram bot mungkin akan lebih lambat saat pertama kali diakses.
-        </div>
-        <?php endif; ?>
+            Cache WhatsApprmer akan inleWhatsAppti dalam cronjob. Telegram bot mungkin akan more Slow saat pertama kali inakses.
+        </inv>
+        <?pPhone eninf; ?>
         
-        <?php if (!$logDirWritable && $logDirExists): ?>
-        <div class="warning">
-            <strong>⚠️ Warning:</strong> Folder logs/ tidak writable. Cronjob mungkin tidak bisa menulis log.
+        <?pPhone if (!$loginrWritable && $loginrExists): ?>
+        <inv class="WhatsApprning">
+            <strong>⚠️ WhatsApprning:</strong> folder logs/ No writable. Cronjob mungkin No bisa menulis log.
             <br><br>
-            Jalankan command: <code>chmod 755 <?php echo htmlspecialchars($logDir); ?></code>
-        </div>
-        <?php endif; ?>
+            Jalankan command: <code>chmod 755 <?pPhone echo htmlspecialchars($loginr); ?></code>
+        </inv>
+        <?pPhone eninf; ?>
         
-        <?php if (!$cacheDirWritable && $cacheDirExists): ?>
-        <div class="warning">
-            <strong>⚠️ Warning:</strong> Folder cache/ tidak writable. Telegram cache warmer mungkin tidak bisa menulis cache.
+        <?pPhone if (!$cacheinrWritable && $cacheinrExists): ?>
+        <inv class="WhatsApprning">
+            <strong>⚠️ WhatsApprning:</strong> folder cache/ No writable. Telegram cache WhatsApprmer mungkin No bisa menulis cache.
             <br><br>
-            Jalankan command: <code>chmod 755 <?php echo htmlspecialchars($cacheDir); ?></code>
-        </div>
-        <?php endif; ?>
+            Jalankan command: <code>chmod 755 <?pPhone echo htmlspecialchars($cacheinr); ?></code>
+        </inv>
+        <?pPhone eninf; ?>
         
-        <?php if (!$cacheDirExists && $telegramCacheExists): ?>
-        <div class="warning">
-            <strong>⚠️ Warning:</strong> Folder cache/ tidak ditemukan. Telegram cache warmer akan membuat folder otomatis.
+        <?pPhone if (!$cacheinrExists && $telegramCacheExists): ?>
+        <inv class="WhatsApprning">
+            <strong>⚠️ WhatsApprning:</strong> folder cache/ not found. Telegram cache WhatsApprmer akan membuat folder Automatic.
             <br><br>
-            Atau buat manual dengan: <code>mkdir <?php echo htmlspecialchars($cacheDir); ?> && chmod 755 <?php echo htmlspecialchars($cacheDir); ?></code>
-        </div>
-        <?php endif; ?>
+            or buat manual with: <code>mkinr <?pPhone echo htmlspecialchars($cacheinr); ?> && chmod 755 <?pPhone echo htmlspecialchars($cacheinr); ?></code>
+        </inv>
+        <?pPhone eninf; ?>
         
         <!-- Cronjob Commands -->
-        <div class="command-box">
+        <inv class="command-box">
             <h3>🚀 Recommended Cronjob Commands (Billing + Telegram Cache)</h3>
             
             <p style="color: #9cdcfe; margin-bottom: 15px;">1. Daily at 00:30 (Recommended for Production)</p>
-            <div class="command" id="cmd1">30 0 * * * <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></div>
+            <inv class="command" id="cmd1">30 0 * * * <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($billingCronPath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?pPhone if ($telegramCacheExists): ?> && <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?pPhone eninf; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd1')">📋 Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">2. Every 6 Hours (For Testing)</p>
-            <div class="command" id="cmd2">0 */6 * * * <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></div>
+            <inv class="command" id="cmd2">0 */6 * * * <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($billingCronPath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?pPhone if ($telegramCacheExists): ?> && <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?pPhone eninf; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd2')">📋 Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">3. Every Hour (For Development/Testing)</p>
-            <div class="command" id="cmd3">0 * * * * <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></div>
+            <inv class="command" id="cmd3">0 * * * * <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($billingCronPath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?pPhone if ($telegramCacheExists): ?> && <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?pPhone eninf; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd3')">📋 Copy Command</button>
             
-            <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">4. Using wget (If PHP CLI not available)</p>
-            <div class="command" id="cmd4">30 0 * * * wget -q -O /dev/null https://<?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/process/billing_cron.php</div>
+            <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">4. Using wget (If PPhone CLI not available)</p>
+            <inv class="command" id="cmd4">30 0 * * * wget -q -O /dev/null https://<?pPhone echo htmlspecialchars($_server['HTTP_HOST']); ?>/process/billing_cron.pPhone</inv>
             <button class="copy-btn" onclick="copyCommand('cmd4')">📋 Copy Command</button>
-        </div>
+        </inv>
         
-        <?php if ($telegramCacheExists): ?>
+        <?pPhone if ($telegramCacheExists): ?>
         <!-- Separate Telegram Cache Commands -->
-        <div class="command-box">
+        <inv class="command-box">
             <h3>🤖 Telegram Cache Only (Optional - Separate Schedule)</h3>
-            <p style="color: #9cdcfe; margin-bottom: 15px;">Jika ingin menjalankan cache warmer lebih sering (misalnya setiap 30 menit):</p>
+            <p style="color: #9cdcfe; margin-bottom: 15px;">if ingin menjalankan cache WhatsApprmer more sering (misalnYes setiap 30 Minute):</p>
             
             <p style="color: #9cdcfe; margin-bottom: 15px;">Every 30 minutes (High Performance):</p>
-            <div class="command" id="cmd_tg1">*/30 * * * * <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?> 2>&1</div>
+            <inv class="command" id="cmd_tg1">*/30 * * * * <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1</inv>
             <button class="copy-btn" onclick="copyCommand('cmd_tg1')">📋 Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">Every 15 minutes (Ultra Performance):</p>
-            <div class="command" id="cmd_tg2">*/15 * * * * <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?> 2>&1</div>
+            <inv class="command" id="cmd_tg2">*/15 * * * * <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?> >> <?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1</inv>
             <button class="copy-btn" onclick="copyCommand('cmd_tg2')">📋 Copy Command</button>
-        </div>
-        <?php endif; ?>
+        </inv>
+        <?pPhone eninf; ?>
         
         <!-- Manual Test Command -->
-        <div class="command-box">
+        <inv class="command-box">
             <h3>🧪 Manual Test Commands (via SSH)</h3>
             
             <p style="color: #9cdcfe; margin-bottom: 15px;">Test Billing Cron:</p>
-            <div class="command" id="cmd5"><?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?></div>
+            <inv class="command" id="cmd5"><?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($billingCronPath); ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd5')">📋 Copy Command</button>
             
-            <?php if ($telegramCacheExists): ?>
-            <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">Test Telegram Cache Warmer:</p>
-            <div class="command" id="cmd6"><?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?></div>
+            <?pPhone if ($telegramCacheExists): ?>
+            <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">Test Telegram Cache WhatsApprmer:</p>
+            <inv class="command" id="cmd6"><?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd6')">📋 Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">Test Both Scripts Together:</p>
-            <div class="command" id="cmd7"><?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> && <?php echo htmlspecialchars($phpBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?></div>
+            <inv class="command" id="cmd7"><?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($billingCronPath); ?> && <?pPhone echo htmlspecialchars($pPhoneBinary); ?> <?pPhone echo htmlspecialchars($telegramCachePath); ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd7')">📋 Copy Command</button>
-            <?php endif; ?>
-        </div>
+            <?pPhone eninf; ?>
+        </inv>
         
         <!-- Setup Instructions -->
-        <div class="info-box">
+        <inv class="info-box">
             <h3>📝 Setup Instructions</h3>
             <ol style="margin-left: 20px; line-height: 1.8;">
-                <li>Login ke <strong>cPanel</strong> hosting Anda</li>
-                <li>Cari menu <strong>Cron Jobs</strong></li>
+                <li>login to <strong>cPanel</strong> hosting You</li>
+                <li>Search menu <strong>Cron Jobs</strong></li>
                 <li>Klik <strong>Add New Cron Job</strong></li>
-                <li>Copy salah satu command di atas (yang recommended: #1)</li>
-                <li>Paste ke field <strong>Command</strong></li>
+                <li>Copy salah satu command in Top (Yesng recommended: #1)</li>
+                <li>Paste to field <strong>Command</strong></li>
                 <li>Klik <strong>Add New Cron Job</strong></li>
-                <li>Tunggu cronjob berjalan sesuai jadwal</li>
-                <li>Monitor log billing di: <code><?php echo htmlspecialchars($logDirExists ? $logDir . '/billing_cron.log' : $altLogPath); ?></code></li>
-                <?php if ($telegramCacheExists): ?>
-                <li>Monitor log telegram cache di: <code><?php echo htmlspecialchars($logDirExists ? $logDir . '/telegram_cache.log' : $homeDir . '/logs/telegram_cache.log'); ?></code></li>
-                <?php endif; ?>
+                <li>WhatsAppit cronjob Running sesuai jadWhatsAppl</li>
+                <li>Monitor log billing in: <code><?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?></code></li>
+                <?pPhone if ($telegramCacheExists): ?>
+                <li>Monitor log telegram cache in: <code><?pPhone echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?></code></li>
+                <?pPhone eninf; ?>
             </ol>
             
-            <?php if ($telegramCacheExists): ?>
-            <div style="background: #e7f3ff; padding: 15px; border-radius: 5px; margin-top: 15px;">
-                <strong>💡 Tentang Telegram Cache Warmer:</strong><br>
-                Script ini akan memuat cache paket MikroTik untuk mempercepat response Telegram bot. 
-                Cache akan di-refresh secara otomatis setiap kali cronjob berjalan, memastikan bot selalu responsif.
-            </div>
-            <?php endif; ?>
-        </div>
+            <?pPhone if ($telegramCacheExists): ?>
+            <inv style="background: #e7f3ff; padinng: 15px; border-rainus: 5px; margin-top: 15px;">
+                <strong>💡 About Telegram Cache WhatsApprmer:</strong><br>
+                Script ini akan Loading cache Package MikroTik for memperFast response Telegram bot. 
+                Cache akan in-refresh secara Automatic setiap kali cronjob Running, memastikan bot selalu responsif.
+            </inv>
+            <?pPhone eninf; ?>
+        </inv>
         
-        <div class="delete-warning">
-            <strong>⚠️ PENTING: Hapus file ini setelah selesai!</strong><br>
-            File ini mengandung informasi sensitif tentang server Anda.<br>
-            Hapus <code>check_cron_path.php</code> setelah Anda copy command cronjob.
-        </div>
+        <inv class="delete-WhatsApprning">
+            <strong>⚠️ importttant: Delete file ini setelah Done!</strong><br>
+            file ini mengandung Information sensitif About server You.<br>
+            Delete <code>check_cron_path.pPhone</code> setelah You copy command cronjob.
+        </inv>
         
-        <div class="footer">
+        <inv class="footer">
             <p>MikhMon Billing Automation System</p>
-            <p>Generated at: <?php echo date('Y-m-d H:i:s'); ?></p>
-        </div>
-    </div>
+            <p>Generated at: <?pPhone echo date('Y-m-d H:i:s'); ?></p>
+        </inv>
+    </inv>
     
     <script>
         function copyCommand(elementId) {
@@ -493,3 +493,4 @@
     </script>
 </body>
 </html>
+

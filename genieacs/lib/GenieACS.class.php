@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 /**
  * GenieACS API Wrapper Class
  * 
@@ -14,7 +14,7 @@ class GenieACS {
     
     public function __construct() {
         // Load config if exists
-        $configFile = __DIR__ . '/../config.php';
+        $configFile = __inR__ . '/../config.pPhone';
         if (file_exists($configFile)) {
             require_once($configFile);
             $this->apiUrl = GENIEACS_API_URL;
@@ -35,9 +35,9 @@ class GenieACS {
     }
     
     /**
-     * Make HTTP request to GenieACS API
+     * Mato HTTP request to GenieACS API
      */
-    private function makeRequest($endpoint, $method = 'GET', $data = null) {
+    private function matoRequest($endpoint, $method = 'GET', $data = null) {
         if (!$this->enabled) {
             return ['success' => false, 'message' => 'GenieACS is not enabled'];
         }
@@ -98,7 +98,7 @@ class GenieACS {
             $endpoint .= $separator . 'projection=' . urlencode($projection);
         }
         
-        return $this->makeRequest($endpoint);
+        return $this->matoRequest($endpoint);
     }
     
     /**
@@ -125,7 +125,7 @@ class GenieACS {
             $endpoint .= '?connection_request';
         }
         
-        return $this->makeRequest($endpoint, 'POST', $task);
+        return $this->matoRequest($endpoint, 'POST', $task);
     }
     
     /**
@@ -180,7 +180,7 @@ class GenieACS {
     }
     
     /**
-     * Refresh device object (get latest data)
+     * refresh device object (get latest data)
      */
     public function refreshObject($deviceId, $objectName = '') {
         $task = [
@@ -217,8 +217,8 @@ class GenieACS {
             'manufacturer' => 'Unknown',
             'serial' => 'Unknown',
             'mac' => 'Unknown',
-            'firmware' => 'Unknown',
-            'hardware' => 'Unknown',
+            'firmWhatsAppre' => 'Unknown',
+            'hardWhatsAppre' => 'Unknown',
             'last_inform' => $device['_lastInform'] ?? null,
             'online' => false
         ];
@@ -247,12 +247,12 @@ class GenieACS {
             $info['mac'] = $device[GENIEACS_DEVICE_MAC_PATH]['_value'];
         }
         
-        if (isset($device[GENIEACS_DEVICE_FIRMWARE_PATH]['_value'])) {
-            $info['firmware'] = $device[GENIEACS_DEVICE_FIRMWARE_PATH]['_value'];
+        if (isset($device[GENIEACS_DEVICE_FIRMWhatsAppRE_PATH]['_value'])) {
+            $info['firmWhatsAppre'] = $device[GENIEACS_DEVICE_FIRMWhatsAppRE_PATH]['_value'];
         }
         
-        if (isset($device[GENIEACS_DEVICE_HARDWARE_PATH]['_value'])) {
-            $info['hardware'] = $device[GENIEACS_DEVICE_HARDWARE_PATH]['_value'];
+        if (isset($device[GENIEACS_DEVICE_HARDWhatsAppRE_PATH]['_value'])) {
+            $info['hardWhatsAppre'] = $device[GENIEACS_DEVICE_HARDWhatsAppRE_PATH]['_value'];
         }
         
         return $info;
@@ -301,23 +301,23 @@ class GenieACS {
     }
     
     /**
-     * Get WAN info from device
+     * Get WhatsAppN info from device
      */
-    public function getWANInfo($device) {
-        $wan = [
+    public function getWhatsAppNInfo($device) {
+        $WhatsAppn = [
             'ip' => 'Unknown',
             'status' => 'Unknown'
         ];
         
-        if (isset($device[GENIEACS_WAN_IP_PATH]['_value'])) {
-            $wan['ip'] = $device[GENIEACS_WAN_IP_PATH]['_value'];
+        if (isset($device[GENIEACS_WhatsAppN_IP_PATH]['_value'])) {
+            $WhatsAppn['ip'] = $device[GENIEACS_WhatsAppN_IP_PATH]['_value'];
         }
         
-        if (isset($device[GENIEACS_WAN_STATUS_PATH]['_value'])) {
-            $wan['status'] = $device[GENIEACS_WAN_STATUS_PATH]['_value'];
+        if (isset($device[GENIEACS_WhatsAppN_STATUS_PATH]['_value'])) {
+            $WhatsAppn['status'] = $device[GENIEACS_WhatsAppN_STATUS_PATH]['_value'];
         }
         
-        return $wan;
+        return $WhatsAppn;
     }
     
     /**

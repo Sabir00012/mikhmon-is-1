@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -22,12 +22,12 @@ $getuser = $API->comm("/ip/hotspot/user/print", array(
   "?comment" => "$removehotspotuserbycomment",
   "?uptime" => "00:00:00"
 ));
-$TotalReg = count($getuser);
+$totalReg = count($getuser);
 
-$_SESSION['ubp'] = $getuser[0]['profile'];
+$_SESSION['ubp'] = $getuser[0]['profileee'];
 $_SESSION['ubc'] = "";
 
-for ($i = 0; $i < $TotalReg; $i++) {
+for ($i = 0; $i < $totalReg; $i++) {
   $userdetails = $getuser[$i];
   $uid = $userdetails['.id'];
 
@@ -36,9 +36,9 @@ for ($i = 0; $i < $TotalReg; $i++) {
   ));
 }
 if ($_SESSION['ubp'] != "") {
-  echo "<script>window.location='./?hotspot=users&profile=" . $_SESSION['ubp'] . "&session=" . $session . "'</script>";
+  echo "<script>window.location='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'</script>";
 } else {
-  echo "<script>window.location='./?hotspot=users&profile=all&session=" . $session . "'</script>";
+  echo "<script>window.location='./?hotspot=users&profileee=all&session=" . $session . "'</script>";
 }
 
 ?>

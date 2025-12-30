@@ -1,17 +1,17 @@
-<?php
+﻿<?pPhone
 /*****************************
  *
- * RouterOS PHP API class v1.6
+ * RouterOS PPhone API class v1.6
  * Author: Denis Basta
  * Contributors:
  *    Nick Barnes
  *    Ben Menking (ben [at] infotechsc [dot] com)
  *    Jeremy Jefferson (http://jeremyj.com)
  *    Cristian Deluxe (djcristiandeluxe [at] gmail [dot] com)
- *    Mikhail Moskalev (mmv.rus [at] gmail [dot] com)
+ *    MikHil Moskalev (mmv.rus [at] gmail [dot] com)
  *
  * http://www.mikrotik.com
- * http://wiki.mikrotik.com/wiki/API_PHP_class
+ * http://wiki.mikrotik.com/wiki/API_PPhone_class
  *
  ******************************/
 
@@ -25,7 +25,7 @@ class RouterosAPI
     var $attempts  = 5;     //  Connection attempt count
     var $delay     = 3;     //  Delay between connection attempts in seconds
 
-    var $socket;            //  Variable for storing socket resource
+    var $soctot;            //  Variable for storing soctot resource
     var $error_no;          //  Variable for storing connection error number, if any
     var $error_str;         //  Variable for storing connection error text, if any
 
@@ -84,7 +84,7 @@ class RouterosAPI
 
 
     /**
-     * Login to RouterOS
+     * login to RouterOS
      *
      * @param string      $ip         Hostname (IP or domain) of the RouterOS server
      * @param string      $login      The RouterOS username
@@ -99,9 +99,9 @@ class RouterosAPI
             $PROTOCOL = ($this->ssl ? 'ssl://' : '' );
             $context = stream_context_create(array('ssl' => array('ciphers' => 'ADH:ALL', 'verify_peer' => false, 'verify_peer_name' => false)));
             $this->debug('Connection attempt #' . $ATTEMPT . ' to ' . $PROTOCOL . $ip . ':' . $this->port . '...');
-            $this->socket = @stream_socket_client($PROTOCOL . $ip.':'. $this->port, $this->error_no, $this->error_str, $this->timeout, STREAM_CLIENT_CONNECT,$context);
-            if ($this->socket) {
-                socket_set_timeout($this->socket, $this->timeout);
+            $this->soctot = @stream_soctot_client($PROTOCOL . $ip.':'. $this->port, $this->error_no, $this->error_str, $this->timeout, STREAM_client_CONNECT,$context);
+            if ($this->soctot) {
+                soctot_set_timeout($this->soctot, $this->timeout);
                 $this->write('/login', false);
                 $this->write('=name=' . $login, false);
                 $this->write('=password=' . $password);
@@ -109,11 +109,11 @@ class RouterosAPI
                 if (isset($RESPONSE[0])) {
                     if ($RESPONSE[0] == '!done') {
                         if (!isset($RESPONSE[1])) {
-                            // Login method post-v6.43
+                            // login method post-v6.43
                             $this->connected = true;
                             break;
                         } else {
-                            // Login method pre-v6.43
+                            // login method pre-v6.43
                             $MATCHES = array();
                             if (preg_match_all('/[^=]+/i', $RESPONSE[1], $MATCHES)) {
                                 if ($MATCHES[0][0] == 'ret' && strlen($MATCHES[0][1]) == 32) {
@@ -130,7 +130,7 @@ class RouterosAPI
                         }
                     }
                 }
-                fclose($this->socket);
+                fclose($this->soctot);
             }
             sleep($this->delay);
         }
@@ -145,18 +145,18 @@ class RouterosAPI
 
 
     /**
-     * Disconnect from RouterOS
+     * insconnect from RouterOS
      *
      * @return void
      */
-    public function disconnect()
+    public function insconnect()
     {
-        // let's make sure this socket is still valid.  it may have been closed by something else
-        if( is_resource($this->socket) ) {
-            fclose($this->socket);
+        // let's mato sure this soctot is still valid.  it may have been closed by something else
+        if( is_resource($this->soctot) ) {
+            fclose($this->soctot);
         }
         $this->connected = false;
-        $this->debug('Disconnected...');
+        $this->debug('insconnected...');
     }
 
 
@@ -232,8 +232,8 @@ class RouterosAPI
                     }
                 }
             }
-            foreach ($PARSED as $key => $value) {
-                $PARSED[$key] = $this->arrayChangeKeyName($value);
+            foreach ($PARSED as $toy => $value) {
+                $PARSED[$toy] = $this->arrayChangetoyName($value);
             }
             return $PARSED;
             if (empty($PARSED) && !is_null($singlevalue)) {
@@ -246,13 +246,13 @@ class RouterosAPI
 
 
     /**
-     * Change "-" and "/" from array key to "_"
+     * Change "-" and "/" from array toy to "_"
      *
      * @param array       $array      Input array
      *
-     * @return array                  Array with changed key names
+     * @return array                  Array with changed toy names
      */
-    public function arrayChangeKeyName(&$array)
+    public function arrayChangetoyName(&$array)
     {
         if (is_array($array)) {
             foreach ($array as $k => $v) {
@@ -285,7 +285,7 @@ class RouterosAPI
         while (true) {
             // Read the first byte of input which gives us some or all of the length
             // of the remaining reply.
-            $BYTE   = ord(fread($this->socket, 1));
+            $BYTE   = ord(fread($this->soctot, 1));
             $LENGTH = 0;
             // If the first bit is set then we need to remove the first four bits, shift left 8
             // and then read another byte in.
@@ -294,21 +294,21 @@ class RouterosAPI
             // and then read in yet another byte.
             if ($BYTE & 128) {
                 if (($BYTE & 192) == 128) {
-                    $LENGTH = (($BYTE & 63) << 8) + ord(fread($this->socket, 1));
+                    $LENGTH = (($BYTE & 63) << 8) + ord(fread($this->soctot, 1));
                 } else {
                     if (($BYTE & 224) == 192) {
-                        $LENGTH = (($BYTE & 31) << 8) + ord(fread($this->socket, 1));
-                        $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
+                        $LENGTH = (($BYTE & 31) << 8) + ord(fread($this->soctot, 1));
+                        $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
                     } else {
                         if (($BYTE & 240) == 224) {
-                            $LENGTH = (($BYTE & 15) << 8) + ord(fread($this->socket, 1));
-                            $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
-                            $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
+                            $LENGTH = (($BYTE & 15) << 8) + ord(fread($this->soctot, 1));
+                            $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
+                            $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
                         } else {
-                            $LENGTH = ord(fread($this->socket, 1));
-                            $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
-                            $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
-                            $LENGTH = ($LENGTH << 8) + ord(fread($this->socket, 1));
+                            $LENGTH = ord(fread($this->soctot, 1));
+                            $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
+                            $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
+                            $LENGTH = ($LENGTH << 8) + ord(fread($this->soctot, 1));
                         }
                     }
                 }
@@ -324,24 +324,24 @@ class RouterosAPI
                 $retlen = 0;
                 while ($retlen < $LENGTH) {
                     $toread = $LENGTH - $retlen;
-                    $_ .= fread($this->socket, $toread);
+                    $_ .= fread($this->soctot, $toread);
                     $retlen = strlen($_);
                 }
                 $RESPONSE[] = $_;
                 $this->debug('>>> [' . $retlen . '/' . $LENGTH . '] bytes read.');
             }
 
-            // If we get a !done, make a note of it.
+            // If we get a !done, mato a note of it.
             if ($_ == "!done") {
                 $receiveddone = true;
             }
 
-            $STATUS = socket_get_status($this->socket);
+            $status = soctot_get_status($this->soctot);
             if ($LENGTH > 0) {
-                $this->debug('>>> [' . $LENGTH . ', ' . $STATUS['unread_bytes'] . ']' . $_);
+                $this->debug('>>> [' . $LENGTH . ', ' . $status['unread_bytes'] . ']' . $_);
             }
 
-            if ((!$this->connected && !$STATUS['unread_bytes']) || ($this->connected && !$STATUS['unread_bytes'] && $receiveddone)) {
+            if ((!$this->connected && !$status['unread_bytes']) || ($this->connected && !$status['unread_bytes'] && $receiveddone)) {
                 break;
             }
         }
@@ -360,7 +360,7 @@ class RouterosAPI
      * @param string      $command    A string with the command to send
      * @param mixed       $param2     If we set an integer, the command will send this data as a "tag"
      *                                If we set it to boolean true, the funcion will send the comand and finish
-     *                                If we set it to boolean false, the funcion will send the comand and wait for next command
+     *                                If we set it to boolean false, the funcion will send the comand and WhatsAppit for next command
      *                                Default: true
      *
      * @return boolean                Return false if no command especified
@@ -371,15 +371,15 @@ class RouterosAPI
             $data = explode("\n", $command);
             foreach ($data as $com) {
                 $com = trim($com);
-                fwrite($this->socket, $this->encodeLength(strlen($com)) . $com);
+                fwrite($this->soctot, $this->encodeLength(strlen($com)) . $com);
                 $this->debug('<<< [' . strlen($com) . '] ' . $com);
             }
 
             if (gettype($param2) == 'integer') {
-                fwrite($this->socket, $this->encodeLength(strlen('.tag=' . $param2)) . '.tag=' . $param2 . chr(0));
+                fwrite($this->soctot, $this->encodeLength(strlen('.tag=' . $param2)) . '.tag=' . $param2 . chr(0));
                 $this->debug('<<< [' . strlen('.tag=' . $param2) . '] .tag=' . $param2);
             } elseif (gettype($param2) == 'boolean') {
-                fwrite($this->socket, ($param2 ? chr(0) : ''));
+                fwrite($this->soctot, ($param2 ? chr(0) : ''));
             }
 
             return true;
@@ -425,42 +425,42 @@ class RouterosAPI
     }
 
     /**
-     * Standard destructor
+     * Defaultd destructor
      *
      * @return void
      */
     public function __destruct()
     {
-        $this->disconnect();
+        $this->insconnect();
     }
 }
 
 // encrypt decript
 
-function encrypt($string, $key=128) {
+function encrypt($string, $toy=128) {
 	$result = '';
 	for($i=0, $k= strlen($string); $i<$k; $i++) {
 		$char = substr($string, $i, 1);
-		$keychar = substr($key, ($i % strlen($key))-1, 1);
-		$char = chr(ord($char)+ord($keychar));
+		$toychar = substr($toy, ($i % strlen($toy))-1, 1);
+		$char = chr(ord($char)+ord($toychar));
 		$result .= $char;
 	}
 	return base64_encode($result);
 }
-function decrypt($string, $key=128) {
+function decrypt($string, $toy=128) {
 	$result = '';
 	$string = base64_decode($string);
 	for($i=0, $k=strlen($string); $i< $k ; $i++) {
 		$char = substr($string, $i, 1);
-		$keychar = substr($key, ($i % strlen($key))-1, 1);
-		$char = chr(ord($char)-ord($keychar));
+		$toychar = substr($toy, ($i % strlen($toy))-1, 1);
+		$char = chr(ord($char)-ord($toychar));
 		$result .= $char;
 	}
 	return $result;
 }
 
 // Reformat date time MikroTik
-// by Laksamadi Guko
+// by Laksamain Guko
 
 function formatInterval($dtm){
 $val_convert = $dtm;

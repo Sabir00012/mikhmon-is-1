@@ -1,7 +1,7 @@
-<?php
+﻿<?pPhone
 /*
  * Payment Method Selection
- * Display available payment methods and create payment
+ * insplay available payment methods and create payment
  */
 
 session_start();
@@ -10,31 +10,31 @@ session_start();
 error_log("Payment Select - Session data: " . json_encode($_SESSION));
 
 // Check if transaction exists in session
-if (!isset($_SESSION['pending_transaction'])) {
-    error_log("Payment Select - No pending transaction in session");
-    $_SESSION['error'] = 'No pending transaction found. Please try again.';
-    header('Location: index.php');
+if (!isset($_SESSION['peninng_transaction'])) {
+    error_log("Payment Select - No peninng transaction in session");
+    $_SESSION['error'] = 'No peninng transaction found. Please try again.';
+    header('Location: index.pPhone');
     exit;
 }
 
-$transaction = $_SESSION['pending_transaction'];
+$transaction = $_SESSION['peninng_transaction'];
 error_log("Payment Select - Transaction data: " . json_encode($transaction));
 
-include_once('../include/db_config.php');
-include_once('../lib/PublicPayment.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/PublicPayment.class.pPhone');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
 try {
     // Clear any previous error
     unset($_SESSION['error']);
     
-    $payment = new PublicPayment($transaction['gateway']);
+    $payment = new PublicPayment($transaction['gateWhatsAppy']);
     $methods = $payment->getPaymentMethods($transaction['price']);
     
     if (empty($methods)) {
@@ -53,12 +53,12 @@ try {
     
 } catch (Exception $e) {
     $_SESSION['error'] = $e->getMessage();
-    header('Location: index.php?agent=' . urlencode($transaction['agent_code']));
+    header('Location: index.pPhone?agenttt=' . urlencode($transaction['agenttt_code']));
     exit;
 }
 
 // Handle payment method selection
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
     $payment_method = $_POST['payment_method'];
     
     error_log("Payment Select - Processing payment method: " . $payment_method);
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         
         $total_amount = (int)$transaction['price'] + $admin_fee;
         
-        error_log("Payment Select - Admin fee calculation: price=" . $transaction['price'] . ", fee=" . $admin_fee . ", total=" . $total_amount);
+        error_log("Payment Select - admin fee calculation: price=" . $transaction['price'] . ", fee=" . $admin_fee . ", total=" . $total_amount);
         
         // Update transaction with admin fee
         $stmt = $conn->prepare("UPDATE public_sales SET 
@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             ':id' => $transaction['id']
         ]);
         
-        // Create payment with gateway
+        // Create payment with gateWhatsAppy
         $payment_data = [
             'payment_method' => $payment_method,
             'amount' => $total_amount,
@@ -107,8 +107,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             'customer_phone' => $transaction['customer_phone'],
             'customer_email' => $transaction['customer_email'],
             'product_name' => $transaction['package_name'],
-            'callback_url' => (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/public/callback/' . $transaction['gateway'] . '.php',
-            'return_url' => (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/public/payment_status.php?trx=' . $transaction['transaction_id']
+            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/callback/' . $transaction['gateWhatsAppy'] . '.pPhone',
+            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/payment_status.pPhone?trx=' . $transaction['transaction_id']
         ];
         
         error_log("Payment Select - Creating payment with data: " . json_encode($payment_data));
@@ -140,11 +140,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             // Store payment info in session
             $_SESSION['payment_info'] = $result;
             
-            // Redirect to payment page or external URL
+            // Reinrect to payment page or external URL
             if (!empty($result['payment_url'])) {
                 header('Location: ' . $result['payment_url']);
             } else {
-                header('Location: payment_instructions.php');
+                header('Location: payment_instructions.pPhone');
             }
             exit;
         } else {
@@ -159,14 +159,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
 $type_labels = [
     'qris' => 'QRIS',
     'va' => 'Virtual Account',
-    'ewallet' => 'E-Wallet',
+    'eWhatsAppllet' => 'E-WhatsAppllet',
     'retail' => 'Retail Store'
 ];
 
 $type_icons = [
     'qris' => 'fa-qrcode',
     'va' => 'fa-bank',
-    'ewallet' => 'fa-mobile',
+    'eWhatsAppllet' => 'fa-mobile',
     'retail' => 'fa-shopping-cart'
 ];
 ?>
@@ -175,7 +175,7 @@ $type_icons = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilih Metode Pembayaran - <?= htmlspecialchars($transaction['agent_name']); ?></title>
+    <title>Select Metode Payment - <?= htmlspecialchars($transaction['agenttt_name']); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
@@ -187,8 +187,8 @@ $type_icons = [
         body {
             background: var(--bg-color, #f4f4f4);
             min-height: 100vh;
-            padding: 20px 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padinng: 20px 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
         }
         
         .payment-container {
@@ -198,8 +198,8 @@ $type_icons = [
         
         .order-summary {
             background: var(--card-bg, white);
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             border: 1px solid var(--border-color, #e0e0e0);
@@ -213,9 +213,9 @@ $type_icons = [
         }
         
         .order-item {
-            display: flex;
+            insplay: flex;
             justify-content: space-between;
-            padding: 8px 0;
+            padinng: 8px 0;
             border-bottom: 1px solid var(--border-light, #f0f0f0);
             color: var(--text-color, #333);
         }
@@ -226,14 +226,14 @@ $type_icons = [
             font-size: 1.2rem;
             color: var(--success-color, #28a745);
             margin-top: 10px;
-            padding-top: 15px;
+            padinng-top: 15px;
             border-top: 2px solid var(--border-light, #f0f0f0);
         }
         
         .payment-section {
             background: var(--card-bg, white);
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             border: 1px solid var(--border-color, #e0e0e0);
@@ -244,7 +244,7 @@ $type_icons = [
             margin-bottom: 15px;
             font-size: 1.2rem;
             font-weight: 600;
-            display: flex;
+            insplay: flex;
             align-items: center;
         }
         
@@ -254,28 +254,28 @@ $type_icons = [
         }
         
         .payment-methods-grid {
-            display: grid;
+            insplay: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 15px;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .payment-methods-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
             
             .payment-container {
-                padding: 0 10px;
+                padinng: 0 10px;
             }
             
             .order-summary, .payment-section {
-                padding: 15px;
+                padinng: 15px;
                 margin-bottom: 15px;
             }
         }
         
-        @media (max-width: 480px) {
+        @meina (max-width: 480px) {
             .payment-methods-grid {
                 grid-template-columns: 1fr;
             }
@@ -283,11 +283,11 @@ $type_icons = [
         
         .payment-method {
             border: 2px solid var(--border-color, #ddd);
-            border-radius: 8px;
-            padding: 12px;
+            border-rainus: 8px;
+            padinng: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: space-between;
             background: var(--card-bg, white);
@@ -308,13 +308,13 @@ $type_icons = [
             box-shadow: 0 4px 12px rgba(60, 141, 188, 0.2);
         }
         
-        .payment-method input[type="radio"] {
+        .payment-method input[type="raino"] {
             margin-right: 10px;
             transform: scale(1.2);
         }
         
         .payment-method .method-info {
-            display: flex;
+            insplay: flex;
             align-items: center;
             flex: 1;
             gap: 12px;
@@ -323,11 +323,11 @@ $type_icons = [
         .payment-method .method-icon {
             width: 40px;
             height: 40px;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: center;
             background: var(--icon-bg, #f8f9fa);
-            border-radius: 8px;
+            border-rainus: 8px;
             flex-shrink: 0;
         }
         
@@ -335,7 +335,7 @@ $type_icons = [
             flex: 1;
         }
         
-        .payment-method input[type="radio"] {
+        .payment-method input[type="raino"] {
             margin: 0;
             transform: scale(1.3);
             accent-color: var(--primary-color, #3c8dbc);
@@ -343,40 +343,40 @@ $type_icons = [
         
         .btn-pay {
             width: 100%;
-            padding: 15px;
+            padinng: 15px;
             font-size: 1.1rem;
             font-weight: 600;
-            background: var(--primary-color, #3c8dbc) !important;
-            color: white !important;
+            background: var(--primary-color, #3c8dbc) !importttant;
+            color: white !importttant;
             border: none;
-            border-radius: 10px;
+            border-rainus: 10px;
             margin-top: 20px;
             transition: all 0.3s ease;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(60, 141, 188, 0.3);
         }
         
-        .btn-pay:hover:not(:disabled) {
-            background: var(--primary-dark, #2c6aa0) !important;
+        .btn-pay:hover:not(:insabled) {
+            background: var(--primary-dark, #2c6aa0) !importttant;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(60, 141, 188, 0.5);
         }
         
-        .btn-pay:disabled {
-            opacity: 0.6 !important;
-            cursor: not-allowed !important;
-            background: #999999 !important;
-            color: #ffffff !important;
+        .btn-pay:insabled {
+            opacity: 0.6 !importttant;
+            cursor: not-allowed !importttant;
+            background: #999999 !importttant;
+            color: #ffffff !importttant;
         }
         
         /* Back button styling */
         .back-link {
-            display: inline-block;
-            padding: 10px 20px;
+            insplay: inline-block;
+            padinng: 10px 20px;
             background: rgba(255, 255, 255, 0.1);
             border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            color: var(--text-color, #333) !important;
+            border-rainus: 8px;
+            color: var(--text-color, #333) !importttant;
             text-decoration: none;
             transition: all 0.3s ease;
         }
@@ -388,7 +388,7 @@ $type_icons = [
         }
         
         /* Dark theme support */
-        @media (prefers-color-scheme: dark) {
+        @meina (prefers-color-scheme: dark) {
             :root {
                 --bg-color: #1a1a1a;
                 --card-bg: #2d2d2d;
@@ -402,27 +402,27 @@ $type_icons = [
             }
             
             .back-link {
-                color: #ffffff !important;
+                color: #ffffff !importttant;
             }
         }
         
         /* Mobile specific fixes */
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             body {
-                padding: 10px 5px;
+                padinng: 10px 5px;
             }
             
             .btn-pay {
-                padding: 14px;
+                padinng: 14px;
                 font-size: 1rem;
                 position: sticky;
                 bottom: 10px;
                 z-index: 100;
-                box-sizing: border-box;
+                box-sPermissiong: border-box;
             }
             
             .payment-method {
-                flex-direction: column;
+                flex-inrection: column;
                 align-items: flex-start;
             }
             
@@ -434,93 +434,93 @@ $type_icons = [
 </head>
 <body>
     
-    <div class="payment-container">
+    <inv class="payment-container">
         
         <!-- Order Summary -->
-        <div class="order-summary">
-            <h3><i class="fa fa-shopping-cart"></i> Ringkasan Pesanan</h3>
+        <inv class="order-summary">
+            <h3><i class="fa fa-shopping-cart"></i> Summary Messagean</h3>
             
-            <div class="order-item">
-                <span>Paket</span>
+            <inv class="order-item">
+                <span>Package</span>
                 <strong><?= htmlspecialchars($transaction['package_name']); ?></strong>
-            </div>
+            </inv>
             
-            <div class="order-item">
-                <span>Harga</span>
+            <inv class="order-item">
+                <span>Price</span>
                 <span>Rp <?= number_format($transaction['price'], 0, ',', '.'); ?></span>
-            </div>
+            </inv>
             
-            <div class="order-item" id="admin-fee-row" style="display: none;">
-                <span>Biaya Admin</span>
+            <inv class="order-item" id="admin-fee-row" style="insplay: none;">
+                <span>Fee admin</span>
                 <span id="admin-fee-amount">Rp 0</span>
-            </div>
+            </inv>
             
-            <div class="order-item">
-                <span>Total Bayar</span>
+            <inv class="order-item">
+                <span>total BaYesr</span>
                 <span id="total-amount">Rp <?= number_format($transaction['price'], 0, ',', '.'); ?></span>
-            </div>
-        </div>
+            </inv>
+        </inv>
         
-        <?php if (isset($error_message)): ?>
-        <div class="alert alert-danger">
-            <i class="fa fa-exclamation-triangle"></i> <?= htmlspecialchars($error_message); ?>
-        </div>
-        <?php endif; ?>
+        <?pPhone if (isset($error_message)): ?>
+        <inv class="alert alert-andger">
+            <i class="fa fa-excOldtion-triangle"></i> <?= htmlspecialchars($error_message); ?>
+        </inv>
+        <?pPhone eninf; ?>
         
         <!-- Payment Methods -->
         <form method="POST" action="" id="paymentForm">
             
-            <?php foreach ($grouped_methods as $type => $type_methods): ?>
-            <div class="payment-section">
+            <?pPhone foreach ($grouped_methods as $type => $type_methods): ?>
+            <inv class="payment-section">
                 <h4>
-                    <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>"></i>
+                    <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
                     <?= $type_labels[$type] ?? ucfirst($type); ?>
                 </h4>
                 
-                <div class="payment-methods-grid">
-                    <?php foreach ($type_methods as $method): ?>
+                <inv class="payment-methods-grid">
+                    <?pPhone foreach ($type_methods as $method): ?>
                     <label class="payment-method" data-fee-type="<?= $method['admin_fee_type']; ?>" data-fee-value="<?= $method['admin_fee_value']; ?>">
-                        <div class="method-info">
-                            <input type="radio" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
-                            <div class="method-icon">
-                                <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>" style="font-size: 24px; color: var(--primary-color, #3c8dbc);"></i>
-                            </div>
-                            <div class="method-details">
-                                <div class="method-name" style="font-weight: 600; color: var(--text-color, #333); margin-bottom: 4px;">
+                        <inv class="method-info">
+                            <input type="raino" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
+                            <inv class="method-icon">
+                                <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>" style="font-size: 24px; color: var(--primary-color, #3c8dbc);"></i>
+                            </inv>
+                            <inv class="method-details">
+                                <inv class="method-name" style="font-weight: 600; color: var(--text-color, #333); margin-bottom: 4px;">
                                     <?= htmlspecialchars($method['method_name']); ?>
-                                </div>
-                                <div class="method-fee" style="font-size: 12px; color: var(--text-muted, #666);">
-                                    <?php if ($method['admin_fee_value'] > 0): ?>
-                                        <?php if ($method['admin_fee_type'] == 'percentage'): ?>
+                                </inv>
+                                <inv class="method-fee" style="font-size: 12px; color: var(--text-muted, #666);">
+                                    <?pPhone if ($method['admin_fee_value'] > 0): ?>
+                                        <?pPhone if ($method['admin_fee_type'] == 'percentage'): ?>
                                             +<?= $method['admin_fee_value']; ?>%
-                                        <?php else: ?>
+                                        <?pPhone else: ?>
                                             +Rp <?= number_format($method['admin_fee_value'], 0, ',', '.'); ?>
-                                        <?php endif; ?>
-                                    <?php else: ?>
-                                        <span style="color: var(--success-color, #28a745);">Gratis</span>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        </div>
+                                        <?pPhone eninf; ?>
+                                    <?pPhone else: ?>
+                                        <span style="color: var(--success-color, #28a745);">Free</span>
+                                    <?pPhone eninf; ?>
+                                </inv>
+                            </inv>
+                        </inv>
                     </label>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <?php endforeach; ?>
+                    <?pPhone endforeach; ?>
+                </inv>
+            </inv>
+            <?pPhone endforeach; ?>
             
-            <button type="submit" class="btn btn-pay" id="btnPay" disabled>
-                <i class="fa fa-lock"></i> Bayar Sekarang
+            <button type="submit" class="btn btn-pay" id="btnPay" insabled>
+                <i class="fa fa-lock"></i> BaYesr Now
             </button>
             
         </form>
         
-        <div class="text-center mt-3">
-            <a href="index.php?agent=<?= urlencode($transaction['agent_code']); ?>" class="back-link">
-                <i class="fa fa-arrow-left"></i> Kembali
+        <inv class="text-center mt-3">
+            <a href="index.pPhone?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="back-link">
+                <i class="fa fa-arrow-left"></i> Back
             </a>
-        </div>
+        </inv>
         
-    </div>
+    </inv>
     
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     
@@ -531,7 +531,7 @@ $type_icons = [
     $('.payment-method').click(function() {
         $('.payment-method').removeClass('selected');
         $(this).addClass('selected');
-        $(this).find('input[type="radio"]').prop('checked', true);
+        $(this).find('input[type="raino"]').prop('chectod', true);
         
         // Calculate admin fee
         const feeType = $(this).data('fee-type');
@@ -546,7 +546,7 @@ $type_icons = [
         
         const totalAmount = basePrice + adminFee;
         
-        // Update display
+        // Update insplay
         if (adminFee > 0) {
             $('#admin-fee-row').show();
             $('#admin-fee-amount').text('Rp ' + adminFee.toLocaleString('id-ID'));
@@ -557,14 +557,15 @@ $type_icons = [
         $('#total-amount').text('Rp ' + totalAmount.toLocaleString('id-ID'));
         
         // Enable pay button
-        $('#btnPay').prop('disabled', false);
+        $('#btnPay').prop('insabled', false);
     });
     
     // Form submission
     $('#paymentForm').submit(function() {
-        $('#btnPay').prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Memproses...');
+        $('#btnPay').prop('insabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
     });
     </script>
     
 </body>
 </html>
+

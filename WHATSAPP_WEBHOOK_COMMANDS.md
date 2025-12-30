@@ -1,175 +1,174 @@
-# 📱 WhatsApp Webhook Commands - Dokumentasi Lengkap
+﻿# 📱 WhatsApp Webhook Commands - Complete Documentation
 
-## 📋 Daftar Isi
+## 📋 Table of Contents
 
-1. [Webhook untuk Customer/Public](#1-webhook-untuk-customerpublic)
-2. [Webhook untuk Agent/Admin](#2-webhook-untuk-agentadmin)
-3. [Format Response](#format-response)
+1. [Webhook for Customer/Public](#1-webhook-for-customerpublic)
+2. [Webhook for Agent/Admin](#2-webhook-for-agentadmin)
+3. [Response Format](#response-format)
 
 ---
 
-## 1. Webhook untuk Customer/Public
+## 1. Webhook for Customer/Public
 
 **File:** `api/whatsapp_webhook.php`  
 **Endpoint:** `http://your-domain/mikhmon/api/whatsapp_webhook.php`
 
-### Perintah yang Tersedia
+### Available Commands
 
-#### 1.1. BELI - Membeli Voucher
+#### 1.1. BUY - Purchase Voucher
 
 **Format:**
 ```
-BELI <NAMA_PROFILE>
+BUY <PROFILE_NAME>
 ```
 
-**Contoh:**
+**Example:**
 ```
-BELI 1JAM
-BELI 3JAM
-BELI 1HARI
-BELI 12JAM
+BUY 1HOUR
+BUY 3HOURS
+BUY 1DAY
+BUY 12HOURS
 ```
 
-**Response Sukses:**
+**Success Response:**
 ```
-✅ *VOUCHER ANDA*
+✅ *YOUR VOUCHER*
 
 ━━━━━━━━━━━━━━━━━━━━
 
-Hotspot: [Nama Hotspot]
-Profile: 1JAM
-Username: 1jamabc123
+Hotspot: [Hotspot Name]
+Profile: 1HOUR
+Username: 1hourabc123
 Password: xyz789
 Time Limit: 01:00:00
 Validity: 1d
 
 Login URL:
-http://your-domain/login?username=1jamabc123&password=xyz789
+http://your-domain/login?username=1hourabc123&password=xyz789
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💳 *INFORMASI PEMBAYARAN*
-Silakan transfer ke:
+💳 *PAYMENT INFORMATION*
+Please transfer to:
 BCA: 1234567890
-a.n. Nama Pemilik
+Account Name: Owner Name
 
-Konfirmasi pembayaran:
+Payment confirmation:
 WA: 08123456789
 ```
 
-**Response Error - Profile Tidak Ditemukan:**
+**Error Response - Profile Not Found:**
 ```
-Paket *3JAM* tidak ditemukan.
-Ketik *HARGA* untuk melihat daftar paket.
-```
-
-**Response Error - Sistem Maintenance:**
-```
-Sistem sedang maintenance. Silakan coba lagi nanti.
+Package *3HOURS* not found.
+Type *PRICE* to see package list.
 ```
 
-**Response Error - Gagal Terhubung:**
+**Error Response - System Maintenance:**
 ```
-Gagal terhubung ke server. Silakan coba lagi nanti.
+System is under maintenance. Please try again later.
+```
+
+**Error Response - Connection Failed:**
+```
+Failed to connect to server. Please try again later.
 ```
 
 ---
 
-#### 1.2. HARGA / PAKET / LIST - Lihat Daftar Harga
+#### 1.2. PRICE / PACKAGE / LIST - View Price List
 
 **Format:**
 ```
-HARGA
-PAKET
+PRICE
+PACKAGE
 LIST
 ```
 
 **Response:**
 ```
-📋 *DAFTAR PAKET WIFI*
-*Nama Hotspot Anda*
+📋 *WIFI PACKAGE LIST*
+*Your Hotspot Name*
 ━━━━━━━━━━━━━━━━━━━━
 
-*1JAM*
+*1HOUR*
 Validity: 1d
-Harga: Rp 3,000
+Price: Rp 3,000
 
-*3JAM*
+*3HOURS*
 Validity: 1d
-Harga: Rp 5,000
+Price: Rp 5,000
 
-*12JAM*
+*12HOURS*
 Validity: 1d
-Harga: Rp 8,000
+Price: Rp 8,000
 
-*1HARI*
+*1DAY*
 Validity: 1d
-Harga: Rp 10,000
+Price: Rp 10,000
 
 ━━━━━━━━━━━━━━━━━━━━
-Cara order:
-Ketik: *BELI <NAMA_PAKET>*
-Contoh: *BELI 1JAM*
+How to order:
+Type: *BUY <PACKAGE_NAME>*
+Example: *BUY 1HOUR*
 ```
 
-**Response Error - Sistem Maintenance:**
+**Response Error - System Maintenance:**
 ```
-Sistem sedang maintenance.
+System is under maintenance.
 ```
 
 ---
 
-#### 1.3. HELP / BANTUAN - Bantuan
+#### 1.3. HELP - Get Help
 
 **Format:**
 ```
 HELP
-BANTUAN
 ```
 
 **Response:**
 ```
-🤖 *BANTUAN BOT VOUCHER*
+🤖 *VOUCHER BOT HELP*
 ━━━━━━━━━━━━━━━━━━━━
 
-*Perintah yang tersedia:*
+*Available commands:*
 
-📋 *HARGA* atau *PAKET*
-Melihat daftar paket dan harga
+📋 *PRICE* or *PACKAGE*
+View package and price list
 
-🛒 *BELI <NAMA_PAKET>*
-Membeli voucher
-Contoh: BELI 1JAM
+🛒 *BUY <PACKAGE_NAME>*
+Purchase voucher
+Example: BUY 1HOUR
 
 ❓ *HELP*
-Menampilkan bantuan ini
+Show this help message
 
 ━━━━━━━━━━━━━━━━━━━━
-_Hubungi admin jika ada kendala_
+_Contact admin if you have any issues_
 ```
 
 ---
 
-#### 1.4. Perintah Tidak Dikenali
+#### 1.4. Unrecognized Command
 
 **Response:**
 ```
-Perintah tidak dikenali.
-Ketik *HELP* untuk bantuan.
+Command not recognized.
+Type *HELP* for assistance.
 ```
 
 ---
 
-## 2. Webhook untuk Agent/Admin
+## 2. Webhook for Agent/Admin
 
 **File:** `api/whatsapp_agent_webhook.php`  
 **Endpoint:** `http://your-domain/mikhmon/api/whatsapp_agent_webhook.php`
 
-**Catatan:** Perlu terdaftar sebagai agent atau admin untuk menggunakan perintah ini.
+**Note:** Must be registered as an agent or admin to use these commands.
 
 ---
 
-### Perintah untuk Agent
+### Agent Commands
 
 #### 2.1. GEN / GENERATE - Generate Voucher (Agent)
 
@@ -179,19 +178,19 @@ GEN <PROFILE> <QUANTITY>
 GENERATE <PROFILE> <QUANTITY>
 ```
 
-**Contoh:**
+**Example:**
 ```
-GEN 3JAM 5
-GENERATE 1HARI 10
-GEN 12JAM 1
+GEN 3HOURS 5
+GENERATE 1DAY 10
+GEN 12HOURS 1
 ```
 
-**Response Sukses:**
+**Success Response:**
 ```
-✅ *VOUCHER BERHASIL DI-GENERATE*
+✅ *VOUCHERS GENERATED SUCCESSFULLY*
 
-Profile: 3JAM
-Jumlah: 5 voucher
+Profile: 3HOURS
+Quantity: 5 vouchers
 Total: Rp 15,000
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -217,98 +216,93 @@ Username: `AG23YZ45AB`
 Password: `CD78EF`
 
 ━━━━━━━━━━━━━━━━━━━━
-💰 Saldo Anda: Rp 85,000
+💰 Your Balance: Rp 85,000
 ```
 
-**Response Error - Saldo Tidak Cukup:**
+**Error Response - Insufficient Balance:**
 ```
-❌ *SALDO TIDAK CUKUP*
+❌ *INSUFFICIENT BALANCE*
 
-Saldo Anda: Rp 10,000
-Dibutuhkan: Rp 15,000
-Kurang: Rp 5,000
+Your Balance: Rp 10,000
+Required: Rp 15,000
+Shortage: Rp 5,000
 
-Silakan topup saldo terlebih dahulu.
-```
-
-**Response Error - Harga Belum Diset:**
-```
-❌ Harga untuk profile *3JAM* belum diset.
-Hubungi admin.
+Please top up your balance first.
 ```
 
-**Response Error - Agent Tidak Aktif:**
+**Error Response - Price Not Set:**
 ```
-❌ Akun agent Anda tidak aktif.
-Hubungi admin untuk informasi lebih lanjut.
+❌ Price for profile *3HOURS* is not set yet.
+Contact admin.
 ```
 
-**Response Error - Sistem Maintenance:**
+**Error Response - Agent Inactive:**
 ```
-❌ Sistem sedang maintenance. Coba lagi nanti.
+❌ Your agent account is inactive.
+Contact admin for more information.
+```
+
+**Error Response - System Maintenance:**
+```
+❌ System is under maintenance. Please try again later.
 ```
 
 ---
 
-#### 2.2. SALDO / BALANCE / CEK SALDO - Cek Saldo
+#### 2.2. BALANCE / CHECK BALANCE - Check Balance
 
 **Format:**
 ```
-SALDO
 BALANCE
-CEK SALDO
+CHECK BALANCE
 ```
 
 **Response:**
 ```
-💰 *INFORMASI SALDO*
+💰 *BALANCE INFORMATION*
 
 Agent: John Doe
-Kode: AG0001
+Code: AG0001
 Level: Silver
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💵 Saldo: *Rp 100,000*
+💵 Balance: *Rp 100,000*
 
-📊 *Statistik:*
-• Total Voucher: 50
-• Voucher Terpakai: 35
-• Total Topup: Rp 500,000
-• Total Pengeluaran: Rp 400,000
+📊 *Statistics:*
+• Total Vouchers: 50
+• Vouchers Used: 35
+• Total Top-up: Rp 500,000
+• Total Spending: Rp 400,000
 ```
 
 ---
 
-#### 2.3. TRANSAKSI / HISTORY / RIWAYAT - Riwayat Transaksi
+#### 2.3. HISTORY - Transaction History
 
 **Format:**
 ```
-TRANSAKSI
-TRANSAKSI <JUMLAH>
 HISTORY
-HISTORY <JUMLAH>
-RIWAYAT
-RIWAYAT <JUMLAH>
+HISTORY <COUNT>
 ```
 
-**Contoh:**
+**Example:**
 ```
-TRANSAKSI
-TRANSAKSI 20
+HISTORY
+HISTORY 20
 HISTORY 50
 ```
 
 **Response:**
 ```
-📋 *RIWAYAT TRANSAKSI*
-(10 transaksi terakhir)
+📋 *TRANSACTION HISTORY*
+(Last 10 transactions)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 *01/11 14:30* | Generate
 - Rp 3,000
-Profile: 3JAM
+Profile: 3HOURS
 User: AG12AB34CD
 
 *01/11 10:15* | Topup
@@ -316,116 +310,113 @@ User: AG12AB34CD
 
 *31/10 16:45* | Generate
 - Rp 5,000
-Profile: 1HARI
+Profile: 1DAY
 User: AG98EF76GH
 
 *31/10 14:20* | Generate
 - Rp 3,000
-Profile: 3JAM
+Profile: 3HOURS
 User: AG45IJ89KL
 
 *30/10 18:30* | Topup
 + Rp 100,000
 
 ━━━━━━━━━━━━━━━━━━━━
-💰 Saldo: Rp 85,000
+💰 Balance: Rp 85,000
 ```
 
-**Response - Belum Ada Transaksi:**
+**Response - No Transactions Yet:**
 ```
-📋 Belum ada transaksi.
+📋 No transactions yet.
 ```
 
 ---
 
-#### 2.4. HARGA / PRICE / PAKET - Daftar Harga Agent
+#### 2.4. PRICE - Agent Price List
 
 **Format:**
 ```
-HARGA
 PRICE
-PAKET
+PACKAGE
 ```
 
 **Response:**
 ```
-💵 *DAFTAR HARGA AGENT*
+💵 *AGENT PRICE LIST*
 
 Agent: John Doe
-Kode: AG0001
+Code: AG0001
 
 ━━━━━━━━━━━━━━━━━━━━
 
-*3JAM*
-Harga Beli: Rp 3,000
-Harga Jual: Rp 5,000
+*3HOURS*
+Buy Price: Rp 3,000
+Sell Price: Rp 5,000
 Profit: Rp 2,000
 
-*1HARI*
-Harga Beli: Rp 5,000
-Harga Jual: Rp 7,000
+*1DAY*
+Buy Price: Rp 5,000
+Sell Price: Rp 7,000
 Profit: Rp 2,000
 
-*12JAM*
-Harga Beli: Rp 4,000
-Harga Jual: Rp 6,000
+*12HOURS*
+Buy Price: Rp 4,000
+Sell Price: Rp 6,000
 Profit: Rp 2,000
 
 ━━━━━━━━━━━━━━━━━━━━
-Cara generate:
+How to generate:
 *GEN <PROFILE> <QTY>*
-Contoh: GEN 3JAM 5
+Example: GEN 3HOURS 5
 ```
 
-**Response Error - Harga Belum Diset:**
+**Error Response - Price Not Set:**
 ```
-❌ Harga belum diset. Hubungi admin.
+❌ Price not set. Contact admin.
 ```
 
 ---
 
-#### 2.5. TOPUP <JUMLAH> - Request Topup
+#### 2.5. TOPUP <AMOUNT> - Request Topup
 
 **Format:**
 ```
-TOPUP <JUMLAH>
+TOPUP <AMOUNT>
 ```
 
-**Contoh:**
+**Example:**
 ```
 TOPUP 100000
 TOPUP 50000
 ```
 
-**Response Sukses:**
+**Success Response:**
 ```
-✅ *REQUEST TOPUP DIKIRIM*
+✅ *TOPUP REQUEST SENT*
 
-Jumlah: Rp 100,000
+Amount: Rp 100,000
 
 ━━━━━━━━━━━━━━━━━━━━
 
-Silakan transfer ke:
+Please transfer to:
 BCA: 1234567890
-a.n. Nama Pemilik
+Account Name: Owner Name
 
-Setelah transfer, kirim bukti ke admin.
-Request Anda akan diproses segera.
+After transfer, send proof to admin.
+Your request will be processed shortly.
 ```
 
-**Response Error - Minimal Topup:**
+**Error Response - Minimum Topup:**
 ```
-❌ Minimal topup Rp 10,000
+❌ Minimum topup is Rp 10,000
 ```
 
 ---
 
-#### 2.6. LAPORAN / REPORT / SALES - Laporan Penjualan
+#### 2.6. REPORT / SALES - Sales Report
 
 **Format:**
 ```
-LAPORAN
-LAPORAN <PERIOD>
 REPORT
 REPORT <PERIOD>
 SALES
@@ -434,118 +425,117 @@ SALES <PERIOD>
 
 **Period:** `today`, `week`, `month`
 
-**Contoh:**
+**Example:**
 ```
-LAPORAN
-LAPORAN WEEK
-REPORT MONTH
+REPORT
+REPORT WEEK
+SALES MONTH
 ```
 
 **Response:**
 ```
-📊 *LAPORAN PENJUALAN*
+📊 *SALES REPORT*
 
-Periode: Hari Ini
+Period: Today
 
 ━━━━━━━━━━━━━━━━━━━━
 
-Total Voucher: 15
-Voucher Terjual: 12
-Voucher Tersisa: 3
+Total Vouchers: 15
+Vouchers Sold: 12
+Vouchers Remaining: 3
 
-Total Penjualan: Rp 75,000
-Total Modal: Rp 45,000
+Total Sales: Rp 75,000
+Total Cost: Rp 45,000
 Total Profit: Rp 30,000
 
 ━━━━━━━━━━━━━━━━━━━━
-💰 Saldo: Rp 85,000
+💰 Balance: Rp 85,000
 ```
 
 ---
 
-#### 2.7. BROADCAST <PESAN> - Broadcast Pesan
+#### 2.7. BROADCAST <MESSAGE> - Broadcast Message
 
 **Format:**
 ```
-BROADCAST <PESAN>
+BROADCAST <MESSAGE>
 ```
 
-**Contoh:**
+**Example:**
 ```
-BROADCAST Promo hari ini!
-BROADCAST Voucher diskon 50% untuk pembelian hari ini
-```
-
-**Response Sukses:**
-```
-✅ *BROADCAST TERKIRIM*
-
-Total Customer: 150
-Terkirim: 148
-Gagal: 2
+BROADCAST Today's promo!
+BROADCAST 50% discount on vouchers for today's purchase
 ```
 
-**Response Error:**
+**Success Response:**
 ```
-❌ [Pesan error]
+✅ *BROADCAST SENT*
+
+Total Customers: 150
+Sent: 148
+Failed: 2
+```
+
+**Error Response:**
+```
+❌ [Error message]
 ```
 
 ---
 
-#### 2.8. HELP / BANTUAN - Bantuan Agent
+#### 2.8. HELP - Agent Help
 
 **Format:**
 ```
 HELP
-BANTUAN
 ?
 ```
 
 **Response:**
 ```
-🤖 *BANTUAN AGENT BOT*
+🤖 *AGENT BOT HELP*
 
 ━━━━━━━━━━━━━━━━━━━━
 
-*Perintah yang tersedia:*
+*Available commands:*
 
 🎫 *GEN <PROFILE> <QTY>*
 Generate voucher
-Contoh: GEN 3JAM 5
+Example: GEN 3HOURS 5
 
-💰 *SALDO*
-Cek saldo dan statistik
+💰 *BALANCE*
+Check balance and statistics
 
-📋 *TRANSAKSI <JUMLAH>*
-Lihat riwayat transaksi
-Contoh: TRANSAKSI 20
+📋 *HISTORY <COUNT>*
+View transaction history
+Example: HISTORY 20
 
-💵 *HARGA*
-Lihat daftar harga
+💵 *PRICE*
+View price list
 
-💳 *TOPUP <JUMLAH>*
-Request topup saldo
-Contoh: TOPUP 100000
+💳 *TOPUP <AMOUNT>*
+Request balance topup
+Example: TOPUP 100000
 
-📊 *LAPORAN <PERIOD>*
-Lihat laporan penjualan
+📊 *REPORT <PERIOD>*
+View sales report
 Period: TODAY, WEEK, MONTH
-Contoh: LAPORAN WEEK
+Example: REPORT WEEK
 
-📢 *BROADCAST <PESAN>*
-Kirim pesan ke semua customer
-Contoh: BROADCAST Promo hari ini!
+📢 *BROADCAST <MESSAGE>*
+Send message to all customers
+Example: BROADCAST Today's promo!
 
 ❓ *HELP*
-Tampilkan bantuan ini
+Show this help message
 
 ━━━━━━━━━━━━━━━━━━━━
-_Hubungi admin jika ada kendala_
+_Contact admin if you have any issues_
 ```
 
 ---
 
-### Perintah untuk Admin
+### Admin Commands
 
 #### 2.9. GEN / GENERATE - Generate Voucher (Admin)
 
@@ -555,14 +545,14 @@ GEN <PROFILE> <QUANTITY>
 GENERATE <PROFILE> <QUANTITY>
 ```
 
-**Catatan:** Admin generate **tanpa pemotongan saldo**.
+**Note:** Admin generates **without balance deduction**.
 
 **Response:**
 ```
-✅ *VOUCHER ADMIN*
+✅ *ADMIN VOUCHER*
 
-Profile: 3JAM
-Jumlah: 5 voucher
+Profile: 3HOURS
+Quantity: 5 vouchers
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -592,11 +582,11 @@ Password: `CD78EF`
 
 ---
 
-#### 2.10. SALDO - Info Admin Access
+#### 2.10. BALANCE - Admin Access Info
 
 **Format:**
 ```
-SALDO
+BALANCE
 ```
 
 **Response:**
@@ -608,70 +598,68 @@ Privilege: Unlimited
 
 ━━━━━━━━━━━━━━━━━━━━
 
-Anda dapat generate voucher tanpa batas.
-Tidak ada pemotongan saldo.
+You can generate unlimited vouchers.
+No balance deduction.
 
-Ketik *HELP* untuk perintah.
+Type *HELP* for commands.
 ```
 
 ---
 
-#### 2.11. HARGA - Daftar Profile (Admin)
+#### 2.11. PRICE - Profile List (Admin)
 
 **Format:**
 ```
-HARGA
 PRICE
-PAKET
+PACKAGE
 ```
 
 **Response:**
 ```
-📋 *DAFTAR PROFILE*
+📋 *PROFILE LIST*
 
-• 3JAM
-• 1HARI
-• 12JAM
-• 3HARI
-• 1MINGGU
-• 1BULAN
+• 3HOURS
+• 1DAY
+• 12HOURS
+• 3DAYS
+• 1WEEK
+• 1MONTH
 
 ━━━━━━━━━━━━━━━━━━━━
-Cara generate:
+How to generate:
 *GEN <PROFILE> <QTY>*
 ```
 
 ---
 
-#### 2.12. HELP - Bantuan Admin
+#### 2.12. HELP - Admin Help
 
 **Format:**
 ```
 HELP
-BANTUAN
 ?
 ```
 
 **Response:**
 ```
-👑 *BANTUAN ADMIN BOT*
+👑 *ADMIN BOT HELP*
 
 ━━━━━━━━━━━━━━━━━━━━
 
-*Perintah Admin:*
+*Admin Commands:*
 
 🎫 *GEN <PROFILE> <QTY>*
-Generate voucher (tanpa potong saldo)
-Contoh: GEN 3JAM 10
+Generate voucher (no balance deduction)
+Example: GEN 3HOURS 10
 
-💰 *SALDO*
-Info admin access
+💰 *BALANCE*
+Admin access info
 
-💵 *HARGA*
-Lihat semua profile
+💵 *PRICE*
+View all profiles
 
 ❓ *HELP*
-Tampilkan bantuan ini
+Show this help message
 
 ━━━━━━━━━━━━━━━━━━━━
 🔑 *ADMIN ACCESS ACTIVE*
@@ -679,46 +667,46 @@ Tampilkan bantuan ini
 
 ---
 
-### Response untuk Nomor Tidak Terdaftar
+### Response for Unregistered Number
 
 **Response:**
 ```
-❌ Nomor Anda belum terdaftar sebagai agent.
+❌ Your number is not registered as an agent.
 
-Silakan hubungi admin untuk pendaftaran.
+Please contact admin for registration.
 ```
 
 ---
 
-### Response untuk Perintah Tidak Dikenali
+### Response for Unrecognized Command
 
 **Response:**
 ```
-❌ Perintah tidak dikenali.
+❌ Command not recognized.
 
-Ketik *HELP* untuk melihat daftar perintah.
+Type *HELP* to see available commands.
 ```
 
 ---
 
-## Format Response
+## Response Format
 
-### Emoji yang Digunakan
+### Emojis Used
 
-- ✅ Sukses
+- ✅ Success
 - ❌ Error
-- 📋 Daftar/List
-- 💰 Saldo/Balance
-- 💵 Harga/Price
+- 📋 List
+- 💰 Balance
+- 💵 Price
 - 🎫 Voucher
-- 📊 Laporan/Report
+- 📊 Report
 - 📢 Broadcast
 - 🤖 Bot
 - 👑 Admin
 - 💳 Payment
 - ❓ Help
 
-### Format Pesan
+### Message Format
 
 - **Bold Text:** `*text*`
 - **Code/Username:** `` `text` ``
@@ -729,7 +717,7 @@ Ketik *HELP* untuk melihat daftar perintah.
 
 ## Gateway Support
 
-Webhook mendukung format dari berbagai gateway:
+Webhook supports formats from various gateways:
 
 ### Fonnte
 ```json
@@ -769,67 +757,67 @@ Webhook mendukung format dari berbagai gateway:
 
 ### Test Customer Webhook
 
-1. Kirim pesan ke nomor WhatsApp bot:
+1. Send message to WhatsApp bot number:
    ```
    HELP
    ```
-2. Harus dapat response bantuan
+2. Should receive help response
 
-3. Kirim:
+3. Send:
    ```
-   HARGA
+   PRICE
    ```
-4. Harus dapat daftar harga
+4. Should receive price list
 
-5. Kirim:
+5. Send:
    ```
-   BELI 1JAM
+   BUY 1HOUR
    ```
-6. Harus dapat voucher (jika sistem berjalan)
+6. Should receive voucher (if system is running)
 
 ### Test Agent Webhook
 
-1. Pastikan nomor terdaftar sebagai agent
-2. Kirim:
+1. Make sure number is registered as agent
+2. Send:
    ```
    HELP
    ```
-3. Harus dapat response bantuan agent
+3. Should receive agent help response
 
-4. Kirim:
+4. Send:
    ```
-   SALDO
+   BALANCE
    ```
-5. Harus dapat info saldo
+5. Should receive balance info
 
-6. Kirim:
+6. Send:
    ```
-   GEN 3JAM 1
+   GEN 3HOURS 1
    ```
-7. Harus dapat voucher (jika saldo cukup)
+7. Should receive voucher (if balance is sufficient)
 
 ---
 
 ## Troubleshooting
 
-### Command tidak dikenali
-- Cek format command (case insensitive)
-- Pastikan tidak ada typo
-- Cek spasi di command
+### Command not recognized
+- Check command format (case insensitive)
+- Make sure there are no typos
+- Check spaces in command
 
-### Nomor tidak terdaftar
-- Agent: Daftar via admin panel
-- Admin: Tambahkan ke admin numbers via setup page
+### Number not registered
+- Agent: Register via admin panel
+- Admin: Add to admin numbers via setup page
 
-### Saldo tidak cukup
-- Topup saldo via admin panel
-- Atau hubungi admin
+### Insufficient balance
+- Top up balance via admin panel
+- Or contact admin
 
-### Voucher tidak ter-generate
-- Cek koneksi ke MikroTik
-- Cek saldo agent
-- Cek harga sudah diset
-- Cek log error
+### Voucher not generated
+- Check connection to MikroTik
+- Check agent balance
+- Check if price is set
+- Check error log
 
 ---
 
@@ -843,4 +831,6 @@ Webhook mendukung format dari berbagai gateway:
 **Version:** 1.0  
 **Last Updated:** November 2024  
 **Status:** ✅ Production Ready
+
+
 

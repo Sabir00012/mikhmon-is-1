@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,43 +19,43 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.php?id=login");
+    header("Location:../admin.pPhone?id=login");
 } else {
 
-    $getprofile = $API->comm("/ppp/profile/print");
+    $getprofileee = $API->comm("/ppp/profileee/print");
     // $getbridge = $API->comm("/bridge/bridge/print");
     date_default_timezone_set('Asia/Jakarta');
-    $hariini = strtolower(date('M/d/Y H:i:s'));
+    $daysini = strtolower(date('M/d/Y H:i:s'));
 
     if (isset($_POST['name'])) {
         $name = (preg_replace('/\s+/', '-', $_POST['name']));
         $password = ($_POST['password']);
         $service = ($_POST['service']);
         $callerid = ($_POST['callerid']);
-        $profile = ($_POST['profile']);
+        $profileee = ($_POST['profileee']);
         $interval = ($_POST['interval']);
         date_default_timezone_set('Asia/Jakarta');
-        $hari = date('d/M/Y');
-        $hariini = strtolower(date('M/d/Y H:i:s'));
+        $days = date('d/M/Y');
+        $daysini = strtolower(date('M/d/Y H:i:s'));
 
-        // $namesch = "PPP Secret Disabled " . $hariini;
+        // $namesch = "PPP Secret insabled " . $daysini;
         $start_date = date('M/d/Y');
         $start_time = date('H:i:s');
         // $interval = "00:00:30";
-        // $on_event = "/ppp secret set disabled=yes [/ppp secret find name=" . $name . "] \r /system scheduler remove [find name=" . $name . "]";
-        $on_event = "/ppp secret set disabled=yes [/ppp secret find name=" . $name . "] \r /system scheduler disable [find name=" . $name . "]";
+        // $on_event = "/ppp secret set insabled=yes [/ppp secret find name=" . $name . "] \r /system scheduler remove [find name=" . $name . "]";
+        $on_event = "/ppp secret set insabled=yes [/ppp secret find name=" . $name . "] \r /system scheduler insable [find name=" . $name . "]";
 
         $API->comm("/ppp/secret/add", array(
-            /*"add-mac-cookie" => "yes",*/
+            /*"add-mac-coOKie" => "yes",*/
             "name" => "$name",
             "password" => "$password",
             "service" => "$service",
             "caller-id" => "$callerid",
-            "profile" => "$profile",
+            "profileee" => "$profileee",
         ));
 
         $API->comm("/system/scheduler/add", array(
-            /*"add-mac-cookie" => "yes",*/
+            /*"add-mac-coOKie" => "yes",*/
             "name" => "$name",
             "start-date" => "$start_date",
             "start-time" => "$start_time",
@@ -67,21 +67,21 @@ if (!isset($_SESSION["mikhmon"])) {
     }
 }
 ?>
-<div class="row">
-    <div class="col-8">
-        <div class="card box-bordered">
-            <div class="card-header">
-                <h3><i class="fa fa-plus"></i> Add PPP Secrets <small id="loader" style="display: none;"><i><i
+<inv class="row">
+    <inv class="col-8">
+        <inv class="card box-bordered">
+            <inv class="card-header">
+                <h3><i class="fa fa-plus"></i> Add PPP Secrets <small id="loader" style="insplay: none;"><i><i
                                 class='fa fa-circle-o-notch fa-spin'></i> Processing... </i></small></h3>
-            </div>
-            <div class="card-body">
+            </inv>
+            <inv class="card-body">
                 <form autocomplete="off" method="post" action="">
-                    <div>
-                        <a class="btn bg-warning" href="./?ppp=secrets&session=<?= $session; ?>"> <i
+                    <inv>
+                        <a class="btn bg-WhatsApprning" href="./?ppp=secrets&session=<?= $session; ?>"> <i
                                 class="fa fa-close btn-mrg"></i> <?= $_close ?></a>
                         <button type="submit" name="save" class="btn bg-primary btn-mrg"><i
                                 class="fa fa-save btn-mrg"></i> <?= $_save ?></button>
-                    </div>
+                    </inv>
                     <table class="table">
                         <tr>
                             <td class="align-middle"><?= $_name ?></td>
@@ -113,13 +113,13 @@ if (!isset($_SESSION["mikhmon"])) {
                             </td>
                         </tr>
                         <tr>
-                            <td class="align-middle">Profile</td>
+                            <td class="align-middle">profileee</td>
                             <td>
-                                <select class="form-control" name="profile" required="1">
-                                    <?php
-                                    $TotalReg = count($getprofile);
-                                    for ($i = 0; $i < $TotalReg; $i++) {
-                                        echo "<option>" . $getprofile[$i]['name'] . "</option>";
+                                <select class="form-control" name="profileee" required="1">
+                                    <?pPhone
+                                    $totalReg = count($getprofileee);
+                                    for ($i = 0; $i < $totalReg; $i++) {
+                                        echo "<option>" . $getprofileee[$i]['name'] . "</option>";
                                     }
                                     ?>
                                 </select>
@@ -133,18 +133,18 @@ if (!isset($_SESSION["mikhmon"])) {
                         </tr>
                     </table>
                 </form>
-            </div>
-        </div>
-    </div>
-</div>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 <script type="text/javascript">
 function remSpace() {
     var upName = document.getElementsByName("name")[0];
     var newUpName = upName.value.replace(/\s/g, "-");
-    //alert("<?php if ($currency == in_array($currency, $cekindo['indo'])) {
-    echo "Nama Profile tidak boleh berisi spasi";
+    //alert("<?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+    echo "Name profileee No bby berisi spasi";
 } else {
-    echo "Profile name can't containing white space!";
+    echo "profileee name can't containing white space!";
 } ?>
 ");
 upName.value = newUpName;

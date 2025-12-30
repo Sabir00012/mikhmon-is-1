@@ -1,77 +1,77 @@
-<?php
+﻿<?pPhone
 session_start();
 error_reporting(0);
 
 // Check if logged in
-if (!isset($_SESSION['agent_id'])) {
-    header("Location: index.php");
+if (!isset($_SESSION['agenttt_id'])) {
+    header("Location: index.pPhone");
     exit();
 }
 
-include_once('../include/db_config.php');
-include_once('../lib/Agent.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/agenttt.class.pPhone');
 
-$agent = new Agent();
-$agentId = $_SESSION['agent_id'];
-$agentData = $agent->getAgentById($agentId);
+$agenttt = new agenttt();
+$agentttId = $_SESSION['agenttt_id'];
+$agentttdata = $agenttt->getagentttById($agentttId);
 
-// Get agent balance
-$balance = $agentData['balance'];
+// Get agenttt balance
+$balance = $agentttdata['balance'];
 
 // Get transaction history (last 10)
-$transactions = $agent->getTransactions($agentId, 10);
+$transactions = $agenttt->getTransactions($agentttId, 10);
 
 // Get statistics for summary cards
 try {
     $conn = getDBConnection();
     
-    // Total vouchers generated
-    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agent_vouchers WHERE agent_id = :agent_id");
-    $stmt->execute([':agent_id' => $agentId]);
-    $totalVouchers = $stmt->fetch()['total'] ?? 0;
+    // total vouchers generated
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agenttt_vouchers WHERE agenttt_id = :agenttt_id");
+    $stmt->execute([':agenttt_id' => $agentttId]);
+    $totalvouchers = $stmt->fetch()['total'] ?? 0;
     
-    // Total transactions
-    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agent_transactions WHERE agent_id = :agent_id");
-    $stmt->execute([':agent_id' => $agentId]);
+    // total transactions
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agenttt_transactions WHERE agenttt_id = :agenttt_id");
+    $stmt->execute([':agenttt_id' => $agentttId]);
     $totalTransactions = $stmt->fetch()['total'] ?? 0;
     
-    // Vouchers today
+    // vouchers today
     $today = date('Y-m-d');
-    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agent_vouchers WHERE agent_id = :agent_id AND DATE(created_at) = :today");
-    $stmt->execute([':agent_id' => $agentId, ':today' => $today]);
+    $stmt = $conn->prepare("SELECT COUNT(*) as total FROM agenttt_vouchers WHERE agenttt_id = :agenttt_id AND DATE(created_at) = :today");
+    $stmt->execute([':agenttt_id' => $agentttId, ':today' => $today]);
     $vouchersToday = $stmt->fetch()['total'] ?? 0;
     
-    // Total spent (from generate transactions)
-    $stmt = $conn->prepare("SELECT SUM(amount) as total FROM agent_transactions WHERE agent_id = :agent_id AND transaction_type = 'generate'");
-    $stmt->execute([':agent_id' => $agentId]);
+    // total spent (from generate transactions)
+    $stmt = $conn->prepare("SELECT SUM(amount) as total FROM agenttt_transactions WHERE agenttt_id = :agenttt_id AND transaction_type = 'generate'");
+    $stmt->execute([':agenttt_id' => $agentttId]);
     $totalSpent = $stmt->fetch()['total'] ?? 0;
 } catch (Exception $e) {
-    $totalVouchers = 0;
+    $totalvouchers = 0;
     $totalTransactions = 0;
     $vouchersToday = 0;
     $totalSpent = 0;
 }
 
-// Get agent prices from admin settings
+// Get agenttt prices from admin settings
 try {
-    $agentPrices = $agent->getAllAgentPrices($agentId);
+    $agentttPrices = $agenttt->getAllagentttPrices($agentttId);
     
     // Sort by price (lowest to highest)
-    if (!empty($agentPrices)) {
-        usort($agentPrices, function($a, $b) {
+    if (!empty($agentttPrices)) {
+        usort($agentttPrices, function($a, $b) {
             return $a['sell_price'] - $b['sell_price'];
         });
     }
 } catch (Exception $e) {
-    $agentPrices = [];
+    $agentttPrices = [];
 }
 
-// Get user profiles from MikroTik for voucher generation
-include_once('../lib/routeros_api.class.php');
-include_once('../include/config.php');
+// Get user profileees from MikroTik for voucher generation
+include_once('../lib/routeros_api.class.pPhone');
+include_once('../include/config.pPhone');
 
 // Get MikroTik session
-$sessions = array_keys($data);
+$sessions = array_toys($data);
 $session = null;
 foreach ($sessions as $s) {
     if ($s != 'mikhmon') {
@@ -80,7 +80,7 @@ foreach ($sessions as $s) {
     }
 }
 
-$profiles = [];
+$profileees = [];
 if ($session) {
     try {
         $iphost = explode('!', $data[$session][1])[1];
@@ -91,13 +91,13 @@ if ($session) {
         $API->debug = false;
         
         if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-            $profilesData = $API->comm("/ip/hotspot/user/profile/print");
-            foreach ($profilesData as $profile) {
-                if (isset($profile['name'])) {
-                    $profiles[] = $profile['name'];
+            $profileeesdata = $API->comm("/ip/hotspot/user/profileee/print");
+            foreach ($profileeesdata as $profileee) {
+                if (isset($profileee['name'])) {
+                    $profileees[] = $profileee['name'];
                 }
             }
-            $API->disconnect();
+            $API->insconnect();
         }
     } catch (Exception $e) {
         // Handle connection error
@@ -118,14 +118,14 @@ if ($session && isset($data[$session])) {
     }
 }
 
-include_once('include_head.php');
-include_once('include_nav.php');
+include_once('include_head.pPhone');
+include_once('include_nav.pPhone');
 ?>
 
 <style>
 /* UNIVERSAL FIX - PREVENT ALL OVERFLOW */
 * {
-    box-sizing: border-box;
+    box-sPermissiong: border-box;
 }
 
 html, body {
@@ -134,9 +134,9 @@ html, body {
 }
 
 /* Mobile specific container fix */
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     html, body {
-        overflow-x: hidden !important;
+        overflow-x: hidden !importttant;
     }
     
     .content-wrapper,
@@ -145,17 +145,17 @@ html, body {
     .card,
     .card-body,
     .dashboard-grid {
-        max-width: 100vw !important;
-        overflow-x: hidden !important;
+        max-width: 100vw !importttant;
+        overflow-x: hidden !importttant;
     }
 }
 
 .balance-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 30px;
+    padinng: 30px;
     text-align: center;
-    border-radius: 15px;
+    border-rainus: 15px;
     margin-bottom: 20px;
 }
 
@@ -173,7 +173,7 @@ html, body {
 
 /* Price Boxes Container - FIXED FOR MOBILE */
 .price-boxes {
-    display: flex;
+    insplay: flex;
     flex-wrap: wrap;
     gap: 15px;
     margin: 20px 0;
@@ -182,17 +182,17 @@ html, body {
 }
 
 .price-box {
-    flex: 1 1 calc(33.333% - 15px); /* 3 kolom di desktop */
+    flex: 1 1 calc(33.333% - 15px); /* 3 Field in desktop */
     min-width: 200px; /* Minimal width */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 20px;
-    border-radius: 12px;
+    padinng: 20px;
+    border-rainus: 12px;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    box-sizing: border-box;
+    box-sPermissiong: border-box;
 }
 
 .price-box:hover {
@@ -214,9 +214,9 @@ html, body {
     font-size: 24px;
     font-weight: bold;
     margin: 15px 0;
-    padding: 10px;
+    padinng: 10px;
     background: rgba(255,255,255,0.2);
-    border-radius: 8px;
+    border-rainus: 8px;
 }
 
 .price-box-details {
@@ -238,8 +238,8 @@ html, body {
     background: #10b981;
     width: 30px;
     height: 30px;
-    border-radius: 50%;
-    display: flex;
+    border-rainus: 50%;
+    insplay: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
@@ -256,16 +256,16 @@ html, body {
 
 /* Generate Section Styling - FIXED OVERFLOW */
 .generate-section-box {
-    display: none;
+    insplay: none;
     margin-top: 25px;
-    padding: 25px;
-    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
-    border-radius: 15px;
+    padinng: 25px;
+    background: linear-grainent(135deg, #ffffff 0%, #f0f4ff 100%);
+    border-rainus: 15px;
     border: 2px solid #667eea;
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
     width: 100%;
     max-width: 100%;
-    box-sizing: border-box;
+    box-sPermissiong: border-box;
 }
 
 .generate-title {
@@ -273,7 +273,7 @@ html, body {
     font-size: 22px;
     font-weight: bold;
     margin-bottom: 15px;
-    padding-bottom: 10px;
+    padinng-bottom: 10px;
     border-bottom: 2px solid #e2e8f0;
 }
 
@@ -285,8 +285,8 @@ html, body {
 .selected-package-info {
     background: #667eea;
     color: white;
-    padding: 12px 15px;
-    border-radius: 8px;
+    padinng: 12px 15px;
+    border-rainus: 8px;
     margin-bottom: 20px;
     font-size: 16px;
 }
@@ -297,35 +297,35 @@ html, body {
 }
 
 .form-label-clear {
-    color: #2d3748 !important;
-    font-weight: 600 !important;
-    font-size: 15px !important;
+    color: #2d3748 !importttant;
+    font-weight: 600 !importttant;
+    font-size: 15px !importttant;
     margin-bottom: 8px;
-    display: block;
+    insplay: block;
 }
 
 .form-control-clear {
-    border: 2px solid #cbd5e0 !important;
-    padding: 12px !important;
-    font-size: 15px !important;
-    color: #2d3748 !important;
-    background-color: #ffffff !important; /* White background */
-    border-radius: 8px !important;
+    border: 2px solid #cbd5e0 !importttant;
+    padinng: 12px !importttant;
+    font-size: 15px !importttant;
+    color: #2d3748 !importttant;
+    background-color: #ffffff !importttant; /* White background */
+    border-rainus: 8px !importttant;
     width: 100%;
     transition: all 0.3s ease;
 }
 
 .form-control-clear::placeholder {
-    color: #a0aec0 !important; /* Light gray placeholder */
-    opacity: 1 !important;
+    color: #a0aec0 !importttant; /* Light gray placeholder */
+    opacity: 1 !importttant;
 }
 
 .form-control-clear:focus {
-    border-color: #667eea !important;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
-    outline: none !important;
-    background-color: #ffffff !important;
-    color: #2d3748 !important;
+    border-color: #667eea !importttant;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !importttant;
+    outline: none !importttant;
+    background-color: #ffffff !importttant;
+    color: #2d3748 !importttant;
 }
 
 .button-center {
@@ -334,24 +334,24 @@ html, body {
 }
 
 .btn-generate-voucher {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    padding: 15px 40px;
+    padinng: 15px 40px;
     font-size: 18px;
     font-weight: bold;
-    border-radius: 12px;
+    border-rainus: 12px;
     cursor: pointer;
     box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
     transition: all 0.3s ease;
-    display: inline-block;
+    insplay: inline-block;
     min-width: 250px;
 }
 
 .btn-generate-voucher:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-    background: linear-gradient(135deg, #5568d3 0%, #6a3e91 100%);
+    background: linear-grainent(135deg, #5568d3 0%, #6a3e91 100%);
 }
 
 .btn-generate-voucher:active {
@@ -364,7 +364,7 @@ html, body {
 }
 
 .dashboard-grid {
-    display: grid;
+    insplay: grid;
     grid-template-columns: 1fr; /* Single column - stack vertically */
     gap: 20px;
     margin-top: 20px;
@@ -372,9 +372,9 @@ html, body {
 
 .voucher-result {
     margin-top: 20px;
-    padding-top: 20px;
+    padinng-top: 20px;
     border-top: 1px solid #eee;
-    display: none;
+    insplay: none;
 }
 
 .voucher-list {
@@ -394,18 +394,18 @@ html, body {
 
 .box h1 {
     margin: 0;
-    padding: 0;
+    padinng: 0;
     font-size: 24px;
     font-weight: bold;
 }
 
 /* Table Responsive - FIXED FOR ALL DEVICES */
 .table-responsive {
-    display: block;
+    insplay: block;
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: -ms-autohiding-scrollbar;
+    -ms-overflow-style: -ms-autohiinng-scrollbar;
 }
 
 .table-responsive > .table {
@@ -417,23 +417,23 @@ html, body {
 .table-responsive .table th,
 .table-responsive .table td {
     white-space: nowrap;
-    padding: 10px;
+    padinng: 10px;
     font-size: 13px;
 }
 
-/* Custom scrollbar untuk table */
+/* Custom scrollbar for table */
 .table-responsive::-webkit-scrollbar {
     height: 8px;
 }
 
 .table-responsive::-webkit-scrollbar-track {
     background: #f1f1f1;
-    border-radius: 4px;
+    border-rainus: 4px;
 }
 
 .table-responsive::-webkit-scrollbar-thumb {
     background: #888;
-    border-radius: 4px;
+    border-rainus: 4px;
 }
 
 .table-responsive::-webkit-scrollbar-thumb:hover {
@@ -441,71 +441,71 @@ html, body {
 }
 
 /* MOBILE RESPONSIVE - COMPREHENSIVE FIX */
-@media (max-width: 768px) {
-    /* Content wrapper fix untuk prevent overflow */
+@meina (max-width: 768px) {
+    /* Content wrapper fix for prevent overflow */
     .content-wrapper {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-        overflow-x: hidden !important;
-        max-width: 100% !important;
+        padinng-left: 10px !importttant;
+        padinng-right: 10px !importttant;
+        overflow-x: hidden !importttant;
+        max-width: 100% !importttant;
     }
     
     .row {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        max-width: 100% !important;
+        margin-left: 0 !importttant;
+        margin-right: 0 !importttant;
+        max-width: 100% !importttant;
     }
     
     .col-12 {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        max-width: 100% !important;
+        padinng-left: 0 !importttant;
+        padinng-right: 0 !importttant;
+        max-width: 100% !importttant;
     }
     
     /* Card general fix */
     .card {
-        margin-bottom: 10px !important;
-        border-radius: 4px !important;
-        max-width: 100% !important;
-        overflow: visible !important;
+        margin-bottom: 10px !importttant;
+        border-rainus: 4px !importttant;
+        max-width: 100% !importttant;
+        overflow: visible !importttant;
     }
     
     /* Card body - ALLOW TABLE SCROLL */
     .card-body {
-        padding: 10px !important;
-        overflow-x: visible !important; /* CHANGED: Allow horizontal scroll */
-        overflow-y: visible !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
+        padinng: 10px !importttant;
+        overflow-x: visible !importttant; /* CHANGED: Allow horizontal scroll */
+        overflow-y: visible !importttant;
+        width: 100% !importttant;
+        max-width: 100% !importttant;
+        box-sPermissiong: border-box !importttant;
     }
     
-    /* Specific fix for Generate Voucher card body */
+    /* Specific fix for Generate voucher card body */
     .card:first-of-type .card-body,
     .dashboard-grid .card:first-child .card-body {
-        overflow-x: hidden !important; /* Only hide overflow for price boxes section */
+        overflow-x: hidden !importttant; /* Only hide overflow for price boxes section */
     }
     
     /* Specific fix for Transaction card body */
     .dashboard-grid .card:last-child .card-body {
-        overflow-x: visible !important;
-        overflow-y: visible !important;
-        padding: 5px !important;
+        overflow-x: visible !importttant;
+        overflow-y: visible !importttant;
+        padinng: 5px !importttant;
     }
     
     .card-header {
-        padding: 10px !important;
-        font-size: 14px !important;
+        padinng: 10px !importttant;
+        font-size: 14px !importttant;
     }
     
     .card-header h3 {
-        font-size: 16px !important;
-        margin-bottom: 5px !important;
+        font-size: 16px !importttant;
+        margin-bottom: 5px !importttant;
     }
     
     /* Balance card mobile */
     .balance-card {
-        padding: 20px 15px;
+        padinng: 20px 15px;
         margin-bottom: 15px;
     }
     
@@ -519,352 +519,352 @@ html, body {
     
     /* PRICE BOXES - FULL WIDTH RESPONSIVE */
     .price-boxes {
-        flex-direction: column !important;
-        gap: 10px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 15px 0 !important;
-        padding: 0 !important;
-        box-sizing: border-box !important;
+        flex-inrection: column !importttant;
+        gap: 10px !importttant;
+        width: 100% !importttant;
+        max-width: 100% !importttant;
+        margin: 15px 0 !importttant;
+        padinng: 0 !importttant;
+        box-sPermissiong: border-box !importttant;
     }
     
     .price-box {
-        flex: 1 1 100% !important;
-        min-width: 0 !important; /* CHANGED: Allow flex to shrink */
-        max-width: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 15px !important;
-        box-sizing: border-box !important;
+        flex: 1 1 100% !importttant;
+        min-width: 0 !importttant; /* CHANGED: Allow flex to shrink */
+        max-width: 100% !importttant;
+        width: 100% !importttant;
+        margin: 0 !importttant;
+        padinng: 15px !importttant;
+        box-sPermissiong: border-box !importttant;
     }
     
     .price-box-header {
-        font-size: 16px !important;
+        font-size: 16px !importttant;
     }
     
     .price-box-amount {
-        font-size: 20px !important;
-        padding: 8px !important;
+        font-size: 20px !importttant;
+        padinng: 8px !importttant;
     }
     
     .price-box-details {
-        font-size: 12px !important;
+        font-size: 12px !importttant;
     }
     
     /* GENERATE SECTION - FULL WIDTH FIX */
     .generate-section-box {
-        padding: 15px !important;
-        margin-top: 15px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
+        padinng: 15px !importttant;
+        margin-top: 15px !importttant;
+        width: 100% !importttant;
+        max-width: 100% !importttant;
+        box-sPermissiong: border-box !importttant;
+        overflow: hidden !importttant;
     }
     
     .generate-title {
-        font-size: 18px !important;
-        margin-bottom: 12px !important;
+        font-size: 18px !importttant;
+        margin-bottom: 12px !importttant;
     }
     
     .selected-package-info {
-        padding: 10px 12px !important;
-        font-size: 14px !important;
+        padinng: 10px 12px !importttant;
+        font-size: 14px !importttant;
     }
     
     .package-name {
-        font-size: 16px !important;
+        font-size: 16px !importttant;
     }
     
     .form-label-clear {
-        font-size: 14px !important;
+        font-size: 14px !importttant;
     }
     
     .form-control-clear {
-        padding: 10px !important;
-        font-size: 14px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        background-color: #ffffff !important; /* Ensure white background */
-        color: #2d3748 !important; /* Ensure dark text */
+        padinng: 10px !importttant;
+        font-size: 14px !importttant;
+        width: 100% !importttant;
+        box-sPermissiong: border-box !importttant;
+        background-color: #ffffff !importttant; /* Ensure white background */
+        color: #2d3748 !importttant; /* Ensure dark text */
     }
     
     .form-control-clear::placeholder {
-        color: #a0aec0 !important;
+        color: #a0aec0 !importttant;
     }
     
     .btn-generate-voucher {
-        width: 100% !important;
-        min-width: auto !important;
-        padding: 14px 30px !important;
-        font-size: 16px !important;
-        box-sizing: border-box !important;
+        width: 100% !importttant;
+        min-width: auto !importttant;
+        padinng: 14px 30px !importttant;
+        font-size: 16px !importttant;
+        box-sPermissiong: border-box !importttant;
     }
     
     .button-center {
-        margin-top: 15px !important;
+        margin-top: 15px !importttant;
     }
     
     /* FIX Recent Transactions Table - ENHANCED */
     /* Allow table to extend beyond card-body */
     .dashboard-grid .card:last-child .card-body {
-        overflow-x: visible !important;
-        overflow-y: visible !important;
-        padding: 5px 0 !important; /* Remove horizontal padding */
+        overflow-x: visible !importttant;
+        overflow-y: visible !importttant;
+        padinng: 5px 0 !importttant; /* Remove horizontal padinng */
     }
     
     .table-responsive {
-        overflow-x: auto !important;
-        overflow-y: visible !important;
-        -webkit-overflow-scrolling: touch !important;
-        width: calc(100vw - 20px) !important; /* Full viewport width minus padding */
-        max-width: calc(100vw - 20px) !important;
-        display: block !important;
-        margin: 0 -5px !important; /* Negative margin to extend */
-        padding: 10px !important;
-        -ms-overflow-style: -ms-autohiding-scrollbar !important;
-        position: relative !important;
+        overflow-x: auto !importttant;
+        overflow-y: visible !importttant;
+        -webkit-overflow-scrolling: touch !importttant;
+        width: calc(100vw - 20px) !importttant; /* Full viewport width minus padinng */
+        max-width: calc(100vw - 20px) !importttant;
+        insplay: block !importttant;
+        margin: 0 -5px !importttant; /* Negative margin to extend */
+        padinng: 10px !importttant;
+        -ms-overflow-style: -ms-autohiinng-scrollbar !importttant;
+        position: relative !importttant;
         border: 1px solid #e2e8f0;
-        border-radius: 4px;
-        box-sizing: border-box !important;
+        border-rainus: 4px;
+        box-sPermissiong: border-box !importttant;
     }
     
     .table-responsive::-webkit-scrollbar {
-        height: 10px !important;
-        -webkit-appearance: none !important;
+        height: 10px !importttant;
+        -webkit-appearance: none !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-track {
-        background: #f7fafc !important;
-        border-radius: 4px !important;
+        background: #f7fafc !importttant;
+        border-rainus: 4px !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-thumb {
-        background: #cbd5e0 !important;
-        border-radius: 4px !important;
+        background: #cbd5e0 !importttant;
+        border-rainus: 4px !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-thumb:hover {
-        background: #a0aec0 !important;
+        background: #a0aec0 !importttant;
     }
     
     .table-responsive > .table {
-        width: 100% !important;
-        min-width: 550px !important;
-        font-size: 12px !important;
-        margin-bottom: 0 !important;
-        display: table !important;
-        table-layout: auto !important;
+        width: 100% !importttant;
+        min-width: 550px !importttant;
+        font-size: 12px !importttant;
+        margin-bottom: 0 !importttant;
+        insplay: table !importttant;
+        table-layout: auto !importttant;
     }
     
     .table-responsive .table th {
-        padding: 10px 8px !important;
-        white-space: nowrap !important;
-        font-size: 12px !important;
-        font-weight: 600 !important;
-        background: #f7fafc !important;
-        border-bottom: 2px solid #e2e8f0 !important;
+        padinng: 10px 8px !importttant;
+        white-space: nowrap !importttant;
+        font-size: 12px !importttant;
+        font-weight: 600 !importttant;
+        background: #f7fafc !importttant;
+        border-bottom: 2px solid #e2e8f0 !importttant;
     }
     
     .table-responsive .table td {
-        padding: 10px 8px !important;
-        white-space: nowrap !important;
-        font-size: 12px !important;
-        vertical-align: middle !important;
+        padinng: 10px 8px !importttant;
+        white-space: nowrap !importttant;
+        font-size: 12px !importttant;
+        vertical-align: middle !importttant;
     }
     
     .badge {
-        padding: 4px 8px !important;
-        font-size: 10px !important;
-        display: inline-block !important;
+        padinng: 4px 8px !importttant;
+        font-size: 10px !importttant;
+        insplay: inline-block !importttant;
     }
 }
 
 /* EXTRA SMALL SCREENS */
-@media (max-width: 480px) {
+@meina (max-width: 480px) {
     .balance-amount {
-        font-size: 28px !important;
+        font-size: 28px !importttant;
     }
     
     .price-box {
-        padding: 12px !important;
+        padinng: 12px !importttant;
     }
     
     .price-box-amount {
-        font-size: 18px !important;
+        font-size: 18px !importttant;
     }
     
     .generate-section-box {
-        padding: 12px !important;
+        padinng: 12px !importttant;
     }
     
     .btn-generate-voucher {
-        padding: 12px 20px !important;
-        font-size: 15px !important;
+        padinng: 12px 20px !importttant;
+        font-size: 15px !importttant;
     }
     
     .table-responsive > .table {
-        min-width: 500px !important; /* Smaller min-width for very small screens */
+        min-width: 500px !importttant; /* Smaller min-width for very small screens */
     }
 }
 </style>
 
-<div class="row">
-<div class="col-12">
+<inv class="row">
+<inv class="col-12">
     <!-- Balance Card -->
-    <div class="card balance-card">
-        <div class="balance-label">Your Current Balance</div>
-        <div class="balance-amount">Rp <?= number_format($balance, 0, ',', '.'); ?></div>
-        <div class="balance-label">Agent Code: <?= htmlspecialchars($agentData['agent_code']); ?></div>
-    </div>
+    <inv class="card balance-card">
+        <inv class="balance-label">Your Current Balance</inv>
+        <inv class="balance-amount">Rp <?= number_format($balance, 0, ',', '.'); ?></inv>
+        <inv class="balance-label">agenttt Code: <?= htmlspecialchars($agentttdata['agenttt_code']); ?></inv>
+    </inv>
     
     <!-- Summary Cards -->
-    <div class="card">
-        <div class="card-header">
+    <inv class="card">
+        <inv class="card-header">
             <h3><i class="fa fa-dashboard"></i> Summary</h3>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-3 col-box-6">
-                    <div class="box bg-blue bmh-75">
-                        <a href="vouchers.php">
-                            <h1><?= $totalVouchers; ?>
+        </inv>
+        <inv class="card-body">
+            <inv class="row">
+                <inv class="col-3 col-box-6">
+                    <inv class="box bg-blue bmh-75">
+                        <a href="vouchers.pPhone">
+                            <h1><?= $totalvouchers; ?>
                                 <span style="font-size: 15px;">voucher</span>
                             </h1>
-                            <div>
-                                <i class="fa fa-ticket"></i> Total Vouchers
-                            </div>
+                            <inv>
+                                <i class="fa fa-tictot"></i> total vouchers
+                            </inv>
                         </a>
-                    </div>
-                </div>
-                <div class="col-3 col-box-6">
-                    <div class="box bg-green bmh-75">
-                        <a href="transactions.php">
+                    </inv>
+                </inv>
+                <inv class="col-3 col-box-6">
+                    <inv class="box bg-green bmh-75">
+                        <a href="transactions.pPhone">
                             <h1><?= $totalTransactions; ?>
                                 <span style="font-size: 15px;">trans</span>
                             </h1>
-                            <div>
-                                <i class="fa fa-history"></i> Total Transactions
-                            </div>
+                            <inv>
+                                <i class="fa fa-history"></i> total Transactions
+                            </inv>
                         </a>
-                    </div>
-                </div>
-                <div class="col-3 col-box-6">
-                    <div class="box bg-yellow bmh-75">
-                        <a href="vouchers.php">
+                    </inv>
+                </inv>
+                <inv class="col-3 col-box-6">
+                    <inv class="box bg-yellow bmh-75">
+                        <a href="vouchers.pPhone">
                             <h1><?= $vouchersToday; ?>
                                 <span style="font-size: 15px;">voucher</span>
                             </h1>
-                            <div>
-                                <i class="fa fa-calendar"></i> Vouchers Today
-                            </div>
+                            <inv>
+                                <i class="fa fa-calendar"></i> vouchers Today
+                            </inv>
                         </a>
-                    </div>
-                </div>
-                <div class="col-3 col-box-6">
-                    <div class="box bg-red bmh-75">
-                        <a href="transactions.php">
+                    </inv>
+                </inv>
+                <inv class="col-3 col-box-6">
+                    <inv class="box bg-red bmh-75">
+                        <a href="transactions.pPhone">
                             <h1>Rp <?= number_format($totalSpent, 0, ',', '.'); ?></h1>
-                            <div>
-                                <i class="fa fa-money"></i> Total Spent
-                            </div>
+                            <inv>
+                                <i class="fa fa-money"></i> total Spent
+                            </inv>
                         </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
     
-    <div class="dashboard-grid">
-        <!-- Generate Voucher Card -->
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-ticket"></i> Generate Voucher</h3>
-            </div>
-            <div class="card-body">
-                <?php if (empty($agentPrices)): ?>
-                    <div class="alert alert-warning">
-                        <i class="fa fa-exclamation-triangle"></i> Belum ada harga yang diset. Hubungi admin untuk setting harga.
-                    </div>
-                <?php else: ?>
+    <inv class="dashboard-grid">
+        <!-- Generate voucher Card -->
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-tictot"></i> Generate voucher</h3>
+            </inv>
+            <inv class="card-body">
+                <?pPhone if (empty($agentttPrices)): ?>
+                    <inv class="alert alert-WhatsApprning">
+                        <i class="fa fa-excOldtion-triangle"></i> Not available yet Price Yesng inset. Contact admin for setting Price.
+                    </inv>
+                <?pPhone else: ?>
                     <!-- Price Selection Cards -->
-                    <div class="price-boxes">
-                        <?php foreach ($agentPrices as $price): ?>
-                        <div class="price-box" onclick="selectPrice(this)" 
-                             data-profile="<?= htmlspecialchars($price['profile_name']); ?>"
+                    <inv class="price-boxes">
+                        <?pPhone foreach ($agentttPrices as $price): ?>
+                        <inv class="price-box" onclick="selectPrice(this)" 
+                             data-profileee="<?= htmlspecialchars($price['profileee_name']); ?>"
                              data-price="<?= $price['sell_price']; ?>">
-                            <div class="price-box-header">
-                                <strong><?= htmlspecialchars($price['profile_name']); ?></strong>
-                            </div>
-                            <div class="price-box-amount">
+                            <inv class="price-box-header">
+                                <strong><?= htmlspecialchars($price['profileee_name']); ?></strong>
+                            </inv>
+                            <inv class="price-box-amount">
                                 Rp <?= number_format($price['sell_price'], 0, ',', '.'); ?>
-                            </div>
-                            <div class="price-box-details">
-                                <div>Beli: Rp <?= number_format($price['agent_price'], 0, ',', '.'); ?></div>
-                                <div class="profit">Profit: Rp <?= number_format($price['profit'], 0, ',', '.'); ?></div>
-                            </div>
-                            <div class="selected-badge">
+                            </inv>
+                            <inv class="price-box-details">
+                                <inv>Beli: Rp <?= number_format($price['agenttt_price'], 0, ',', '.'); ?></inv>
+                                <inv class="profit">Profit: Rp <?= number_format($price['profit'], 0, ',', '.'); ?></inv>
+                            </inv>
+                            <inv class="selected-badge">
                                 <i class="fa fa-check-circle"></i>
-                            </div>
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
+                            </inv>
+                        </inv>
+                        <?pPhone endforeach; ?>
+                    </inv>
                     
                     <!-- Generate Form (Hidden initially) -->
-                    <div id="generateSection" class="generate-section-box">
+                    <inv id="generateSection" class="generate-section-box">
                         <h3 class="generate-title">
-                            <i class="fa fa-ticket"></i> Generate Voucher
+                            <i class="fa fa-tictot"></i> Generate voucher
                         </h3>
-                        <div class="selected-package-info">
-                            <strong>Paket Terpilih:</strong> <span id="selectedProfileText" class="package-name"></span>
-                        </div>
+                        <inv class="selected-package-info">
+                            <strong>Package TerSelect:</strong> <span id="selectedprofileeeText" class="package-name"></span>
+                        </inv>
                         
                         <form id="generateForm">
-                            <input type="hidden" name="agent_id" value="<?= $agentId; ?>">
-                            <input type="hidden" name="agent_token" value="<?= $_SESSION['agent_token']; ?>">
-                            <input type="hidden" name="profile" id="selectedProfile">
+                            <input type="hidden" name="agenttt_id" value="<?= $agentttId; ?>">
+                            <input type="hidden" name="agenttt_toton" value="<?= $_SESSION['agenttt_toton']; ?>">
+                            <input type="hidden" name="profileee" id="selectedprofileee">
                             
-                            <div class="form-group">
-                                <label class="form-label-clear">Jumlah Voucher</label>
+                            <inv class="form-group">
+                                <label class="form-label-clear">Amount voucher</label>
                                 <input type="number" name="quantity" id="quantityInput" class="form-control form-control-clear" min="1" max="100" value="1" required>
-                            </div>
+                            </inv>
                             
-                            <div class="form-group">
-                                <label class="form-label-clear">Nomor HP Customer (Opsional)</label>
+                            <inv class="form-group">
+                                <label class="form-label-clear">Mobile Number Customer (Optiononal)</label>
                                 <input type="text" name="customer_phone" class="form-control form-control-clear" placeholder="08123456789">
-                            </div>
+                            </inv>
                             
-                            <div class="form-group">
-                                <label class="form-label-clear">Nama Customer (Opsional)</label>
-                                <input type="text" name="customer_name" class="form-control form-control-clear" placeholder="Nama customer">
-                            </div>
+                            <inv class="form-group">
+                                <label class="form-label-clear">Name Customer (Optiononal)</label>
+                                <input type="text" name="customer_name" class="form-control form-control-clear" placeholder="Name customer">
+                            </inv>
                             
-                            <div class="button-center">
+                            <inv class="button-center">
                                 <button type="submit" class="btn-generate-voucher" id="generateBtn">
-                                    <i class="fa fa-plus-circle"></i> GENERATE VOUCHER
+                                    <i class="fa fa-plus-circle"></i> GENERATE voucher
                                 </button>
-                            </div>
+                            </inv>
                         </form>
-                    </div>
-                <?php endif; ?>
+                    </inv>
+                <?pPhone eninf; ?>
                 
-                <div id="voucherResult" class="voucher-result">
-                    <h3><i class="fa fa-check-circle"></i> Generated Vouchers</h3>
-                    <div id="voucherList" class="voucher-list"></div>
-                    <div style="margin-top: 15px;">
+                <inv id="voucherResult" class="voucher-result">
+                    <h3><i class="fa fa-check-circle"></i> Generated vouchers</h3>
+                    <inv id="voucherList" class="voucher-list"></inv>
+                    <inv style="margin-top: 15px;">
                         <strong>New Balance:</strong> <span id="newBalance">Rp 0</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
         
         <!-- Transaction History Card -->
-        <div class="card">
-            <div class="card-header">
+        <inv class="card">
+            <inv class="card-header">
                 <h3><i class="fa fa-history"></i> Recent Transactions</h3>
-            </div>
-            <div class="card-body">
-                <?php if (!empty($transactions)): ?>
-                <div class="table-responsive">
+            </inv>
+            <inv class="card-body">
+                <?pPhone if (!empty($transactions)): ?>
+                <inv class="table-responsive">
                 <table class="table table-bordered table-hover">
                     <thead>
                         <tr>
@@ -875,7 +875,7 @@ html, body {
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($transactions as $trx): ?>
+                        <?pPhone foreach ($transactions as $trx): ?>
                         <tr>
                             <td><?= date('d/m H:i', strtotime($trx['created_at'])); ?></td>
                             <td>
@@ -883,61 +883,61 @@ html, body {
                                     <?= ucfirst($trx['transaction_type']); ?>
                                 </span>
                             </td>
-                            <td style="font-weight: bold; color: <?= $trx['transaction_type'] == 'topup' ? '#10b981' : '#ef4444'; ?>;">
-                                <?= $trx['transaction_type'] == 'topup' ? '+' : '-'; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
+                            <td style="font-weight: bold; color: <?= $trx['transaction_type'] == 'Top up' ? '#10b981' : '#ef4444'; ?>;">
+                                <?= $trx['transaction_type'] == 'Top up' ? '+' : '-'; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
                             </td>
-                            <td><?= htmlspecialchars($trx['description'] ?: ($trx['profile_name'] . ' - ' . $trx['voucher_username'])); ?></td>
+                            <td><?= htmlspecialchars($trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username'])); ?></td>
                         </tr>
-                        <?php endforeach; ?>
+                        <?pPhone endforeach; ?>
                     </tbody>
                 </table>
-                </div>
-                <?php else: ?>
+                </inv>
+                <?pPhone else: ?>
                 <p>No transactions found.</p>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
+</inv>
+</inv>
 
-<!-- Modern Voucher Popup Modal -->
-<div id="voucherModal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2><i class="fa fa-check-circle"></i> Voucher Berhasil Di-generate!</h2>
-            <span class="modal-close" onclick="closeVoucherModal()">&times;</span>
-        </div>
+<!-- Modern voucher Popup Modal -->
+<inv id="voucherModal" class="modal">
+    <inv class="modal-content">
+        <inv class="modal-header">
+            <h2><i class="fa fa-check-circle"></i> voucher Success in-generate!</h2>
+            <span class="modal-close" onclick="closevoucherModal()">&times;</span>
+        </inv>
         
-        <div class="modal-body">
-            <div class="success-message">
+        <inv class="modal-body">
+            <inv class="success-message">
                 <i class="fa fa-check-circle-o"></i>
-                <p>Berhasil generate <strong id="voucherCount">0</strong> voucher</p>
-                <p class="balance-info">Saldo Anda: <strong id="modalBalance">Rp 0</strong></p>
-            </div>
+                <p>Success generate <strong id="voucherCount">0</strong> voucher</p>
+                <p class="balance-info">Balance You: <strong id="modalBalance">Rp 0</strong></p>
+            </inv>
             
-            <div id="voucherCards" class="voucher-cards"></div>
-        </div>
+            <inv id="voucherCards" class="voucher-cards"></inv>
+        </inv>
         
-        <div class="modal-footer">
-            <button onclick="printVouchers()" class="btn btn-primary">
+        <inv class="modal-footer">
+            <button onclick="printvouchers()" class="btn btn-primary">
                 <i class="fa fa-copy"></i> Copy/Salin
             </button>
-            <button onclick="printVouchersThermal()" class="btn btn-info">
+            <button onclick="printvouchersThermal()" class="btn btn-info">
                 <i class="fa fa-print"></i> Print Thermal 58mm
             </button>
             <button onclick="sendViaWhatsApp()" class="btn btn-success">
-                <i class="fa fa-whatsapp"></i> Kirim via WhatsApp
+                <i class="fa fa-whatsapp"></i> Send via WhatsApp
             </button>
-            <button onclick="closeVoucherModal()" class="btn">
-                <i class="fa fa-times"></i> Tutup
+            <button onclick="closevoucherModal()" class="btn">
+                <i class="fa fa-times"></i> Close
             </button>
-        </div>
-    </div>
-</div>
+        </inv>
+    </inv>
+</inv>
 
 <script>
-    let generatedVouchers = [];
+    let generatedvouchers = [];
     
     // Function to select price box
     function selectPrice(box) {
@@ -946,19 +946,19 @@ html, body {
             b.classList.remove('selected');
         });
         
-        // Add selected to clicked box
+        // Add selected to clictod box
         box.classList.add('selected');
         
         // Get data from box
-        const profile = box.dataset.profile;
-        const price = box.dataset.price;
+        const profileee = box.dTopet.profileee;
+        const price = box.dTopet.price;
         
-        // Update hidden input and display
-        document.getElementById('selectedProfile').value = profile;
-        document.getElementById('selectedProfileText').textContent = profile;
+        // Update hidden input and insplay
+        document.getElementById('selectedprofileee').value = profileee;
+        document.getElementById('selectedprofileeeText').textContent = profileee;
         
         // Show generate section
-        document.getElementById('generateSection').style.display = 'block';
+        document.getElementById('generateSection').style.insplay = 'block';
         
         // Scroll to form
         document.getElementById('generateSection').scrollIntoView({ 
@@ -967,11 +967,11 @@ html, body {
         });
     }
     
-    // ISP and Agent info
+    // ISP and agenttt info
     const ispName = "<?= addslashes($ispName); ?>";
     const ispDns = "<?= addslashes($ispDns); ?>";
-    const agentName = "<?= addslashes($agentData['name']); ?>";
-    const agentCode = "<?= addslashes($agentData['agent_code']); ?>";
+    const agentttName = "<?= addslashes($agentttdata['name']); ?>";
+    const agentttCode = "<?= addslashes($agentttdata['agenttt_code']); ?>";
     
     document.getElementById('generateForm').addEventListener('submit', function(e) {
         e.preventDefault();
@@ -980,28 +980,28 @@ html, body {
         const submitBtn = document.getElementById('generateBtn');
         const originalBtnText = submitBtn.innerHTML;
         
-        // Show loading state
+        // Show loainng state
         submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Generating...';
-        submitBtn.disabled = true;
+        submitBtn.insabled = true;
         
         // Prepare form data
-        const formData = new FormData(form);
+        const formdata = new Formdata(form);
         
         // Send request to API
-        fetch('../api/agent_generate_voucher.php', {
+        fetch('../api/agenttt_generate_voucher.pPhone', {
             method: 'POST',
-            body: formData
+            body: formdata
         })
         .then(response => response.json())
         .then(data => {
             if (data.success) {
                 // Store vouchers globally
-                generatedVouchers = data.vouchers;
+                generatedvouchers = data.vouchers;
                 
                 // Show modal with vouchers
-                showVoucherModal(data);
+                showvoucherModal(data);
                 
-                // Reset form
+                // reset form
                 form.reset();
             } else {
                 alert('Error: ' + data.message);
@@ -1009,16 +1009,16 @@ html, body {
         })
         .catch(error => {
             console.error('Error:', error);
-            alert('Terjadi kesalahan saat generate voucher');
+            alert('An error occurred saat generate voucher');
         })
         .finally(() => {
-            // Reset button
+            // reset button
             submitBtn.innerHTML = originalBtnText;
-            submitBtn.disabled = false;
+            submitBtn.insabled = false;
         });
     });
     
-    function showVoucherModal(data) {
+    function showvoucherModal(data) {
         const modal = document.getElementById('voucherModal');
         const voucherCards = document.getElementById('voucherCards');
         
@@ -1030,39 +1030,39 @@ html, body {
         let cardsHtml = '';
         data.vouchers.forEach((voucher, index) => {
             cardsHtml += `
-            <div class="voucher-card-modern">
-                <div class="voucher-card-header">
+            <inv class="voucher-card-modern">
+                <inv class="voucher-card-header">
                     <span class="voucher-number">#${index + 1}</span>
-                    <span class="voucher-profile-badge">${voucher.profile}</span>
-                </div>
-                <div class="voucher-card-body">
-                    <div class="qr-code-container">
+                    <span class="voucher-profileee-badge">${voucher.profileee}</span>
+                </inv>
+                <inv class="voucher-card-body">
+                    <inv class="qr-code-container">
                         <img class="qr-code-image" 
                              alt="QR Code" 
                              data-username="${voucher.username}"
                              data-password="${voucher.password}">
-                        <div class="qr-label">Scan untuk login</div>
-                    </div>
-                    <div class="voucher-field">
+                        <inv class="qr-label">Scan for login</inv>
+                    </inv>
+                    <inv class="voucher-field">
                         <label>Username</label>
-                        <div class="voucher-value">
+                        <inv class="voucher-value">
                             <span class="value-text">${voucher.username}</span>
                             <button onclick="copyToClipboard('${voucher.username}')" class="btn-copy" title="Copy">
                                 <i class="fa fa-copy"></i>
                             </button>
-                        </div>
-                    </div>
-                    <div class="voucher-field">
+                        </inv>
+                    </inv>
+                    <inv class="voucher-field">
                         <label>Password</label>
-                        <div class="voucher-value">
+                        <inv class="voucher-value">
                             <span class="value-text">${voucher.password}</span>
                             <button onclick="copyToClipboard('${voucher.password}')" class="btn-copy" title="Copy">
                                 <i class="fa fa-copy"></i>
                             </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        </inv>
+                    </inv>
+                </inv>
+            </inv>
             `;
         });
         
@@ -1085,7 +1085,7 @@ html, body {
             });
         }, 100);
         
-        modal.style.display = 'flex';
+        modal.style.insplay = 'flex';
         
         // Add animation
         setTimeout(() => {
@@ -1094,16 +1094,16 @@ html, body {
         }, 10);
     }
     
-    function closeVoucherModal(skipReload = false) {
+    function closevoucherModal(skipreload = false) {
         const modal = document.getElementById('voucherModal');
         modal.querySelector('.modal-content').style.transform = 'scale(0.7)';
         modal.querySelector('.modal-content').style.opacity = '0';
         
         setTimeout(() => {
-            modal.style.display = 'none';
+            modal.style.insplay = 'none';
             
-            // Reload page to update balance and transaction history
-            if (!skipReload) {
+            // reload page to update balance and transaction history
+            if (!skipreload) {
                 location.reload();
             }
         }, 300);
@@ -1122,12 +1122,12 @@ html, body {
                 btn.style.background = '';
             }, 1000);
         }).catch(err => {
-            alert('Gagal copy: ' + err);
+            alert('Failed copy: ' + err);
         });
     }
     
-    function printVouchers() {
-        const vouchers = generatedVouchers;
+    function printvouchers() {
+        const vouchers = generatedvouchers;
         
         // Create text content for all vouchers
         let textContent = '';
@@ -1135,33 +1135,33 @@ html, body {
         vouchers.forEach((voucher, index) => {
             if (index > 0) textContent += '\n' + '='.repeat(40) + '\n';
             
-            textContent += `Voucher WiFi #${index + 1}\n`;
+            textContent += `voucher WiFi #${index + 1}\n`;
             textContent += `${ispName}${ispDns ? ' (' + ispDns + ')' : ''}\n\n`;
-            textContent += `Profil: ${voucher.profile}\n`;
+            textContent += `profilee: ${voucher.profileee}\n`;
             textContent += `Username: ${voucher.username}\n`;
             textContent += `Password: ${voucher.password}\n\n`;
-            textContent += `Agent: ${agentName} (${agentCode})\n`;
+            textContent += `agenttt: ${agentttName} (${agentttCode})\n`;
         });
         
         // Copy to clipboard
         navigator.clipboard.writeText(textContent).then(() => {
             // Show success message
-            alert('Semua voucher berhasil disalin ke clipboard!');
+            alert('all voucher Success insalin to clipboard!');
         }).catch(err => {
             console.error('Failed to copy: ', err);
-            alert('Gagal menyalin ke clipboard. Silakan coba lagi.');
+            alert('Failed menYeslin to clipboard. Please Try again.');
         });
     }
     
-    function printVouchersThermal() {
+    function printvouchersThermal() {
         const printWindow = window.open('', '_blank');
-        const vouchers = generatedVouchers;
+        const vouchers = generatedvouchers;
         
         let printContent = `
         <!DOCTYPE html>
         <html>
         <head>
-            <title>Print Voucher - Thermal 58mm</title>
+            <title>Print voucher - Thermal 58mm</title>
             <style>
                 @page {
                     size: 58mm auto;
@@ -1170,14 +1170,14 @@ html, body {
                 
                 * {
                     margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
+                    padinng: 0;
+                    box-sPermissiong: border-box;
                 }
                 
                 body { 
                     font-family: 'Courier New', monospace;
                     width: 58mm;
-                    padding: 5mm;
+                    padinng: 5mm;
                     margin: 0 auto;
                     font-size: 10pt;
                     line-height: 1.3;
@@ -1186,7 +1186,7 @@ html, body {
                 .voucher-thermal { 
                     width: 100%;
                     margin-bottom: 10mm;
-                    page-break-after: always;
+                    page-break-after: alWhatsAppys;
                     text-align: center;
                 }
                 
@@ -1197,7 +1197,7 @@ html, body {
                 .header {
                     text-align: center;
                     margin-bottom: 3mm;
-                    padding-bottom: 2mm;
+                    padinng-bottom: 2mm;
                     border-bottom: 1px dashed #000;
                 }
                 
@@ -1207,10 +1207,10 @@ html, body {
                     margin-bottom: 1mm;
                 }
                 
-                .profile-badge { 
+                .profileee-badge { 
                     font-size: 9pt;
                     font-weight: bold;
-                    padding: 1mm 0;
+                    padinng: 1mm 0;
                     margin: 2mm 0;
                     border-top: 1px solid #000;
                     border-bottom: 1px solid #000;
@@ -1224,7 +1224,7 @@ html, body {
                 .qr-container img {
                     width: 35mm;
                     height: 35mm;
-                    display: block;
+                    insplay: block;
                     margin: 0 auto;
                 }
                 
@@ -1236,7 +1236,7 @@ html, body {
                 .credentials {
                     text-align: left;
                     margin: 3mm 0;
-                    padding: 2mm;
+                    padinng: 2mm;
                     background: #f0f0f0;
                     border: 1px solid #000;
                 }
@@ -1249,7 +1249,7 @@ html, body {
                 .label { 
                     font-weight: bold; 
                     font-size: 8pt;
-                    display: block;
+                    insplay: block;
                     margin-bottom: 1mm;
                 }
                 
@@ -1257,7 +1257,7 @@ html, body {
                     font-size: 11pt; 
                     font-weight: bold;
                     font-family: 'Courier New', monospace;
-                    display: block;
+                    insplay: block;
                     word-wrap: break-word;
                 }
                 
@@ -1270,17 +1270,17 @@ html, body {
                     text-align: center;
                     font-size: 7pt;
                     margin-top: 3mm;
-                    padding-top: 2mm;
+                    padinng-top: 2mm;
                     border-top: 1px dashed #000;
                 }
                 
-                @media print {
+                @meina print {
                     body { 
                         width: 58mm;
-                        padding: 2mm;
+                        padinng: 2mm;
                     }
                     .voucher-thermal { 
-                        page-break-after: always;
+                        page-break-after: alWhatsAppys;
                     }
                     .voucher-thermal:last-child {
                         page-break-after: auto;
@@ -1295,47 +1295,47 @@ html, body {
             const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('http://10.5.50.1/login?username=' + voucher.username + '&password=' + voucher.password)}`;
             
             printContent += `
-            <div class="voucher-thermal">
-                <div class="header">
-                    <h3>VOUCHER WiFi</h3>
-                    <div>#${index + 1}</div>
-                </div>
+            <inv class="voucher-thermal">
+                <inv class="header">
+                    <h3>voucher WiFi</h3>
+                    <inv>#${index + 1}</inv>
+                </inv>
                 
-                <div style="text-align: center; margin: 2mm 0; font-size: 9pt; font-weight: bold;">
+                <inv style="text-align: center; margin: 2mm 0; font-size: 9pt; font-weight: bold;">
                     ${ispName}
-                </div>
-                ${ispDns ? '<div style="text-align: center; font-size: 7pt; margin-bottom: 2mm;">' + ispDns + '</div>' : ''}
+                </inv>
+                ${ispDns ? '<inv style="text-align: center; font-size: 7pt; margin-bottom: 2mm;">' + ispDns + '</inv>' : ''}
                 
-                <div class="profile-badge">${voucher.profile}</div>
+                <inv class="profileee-badge">${voucher.profileee}</inv>
                 
-                <div class="qr-container">
+                <inv class="qr-container">
                     <img src="${qrUrl}" alt="QR">
-                    <div class="qr-label">Scan QR untuk Login</div>
-                </div>
+                    <inv class="qr-label">Scan QR for login</inv>
+                </inv>
                 
-                <div class="separator"></div>
+                <inv class="separator"></inv>
                 
-                <div class="credentials">
-                    <div class="field">
-                        <div class="label">USERNAME:</div>
-                        <div class="value">${voucher.username}</div>
-                    </div>
-                    <div class="field">
-                        <div class="label">PASSWORD:</div>
-                        <div class="value">${voucher.password}</div>
-                    </div>
-                </div>
+                <inv class="credentials">
+                    <inv class="field">
+                        <inv class="label">USERNAME:</inv>
+                        <inv class="value">${voucher.username}</inv>
+                    </inv>
+                    <inv class="field">
+                        <inv class="label">PASSWORD:</inv>
+                        <inv class="value">${voucher.password}</inv>
+                    </inv>
+                </inv>
                 
-                <div class="separator"></div>
+                <inv class="separator"></inv>
                 
-                <div style="text-align: center; font-size: 7pt; margin: 2mm 0;">
-                    Agent: ${agentName}<br>${agentCode}
-                </div>
+                <inv style="text-align: center; font-size: 7pt; margin: 2mm 0;">
+                    agenttt: ${agentttName}<br>${agentttCode}
+                </inv>
                 
-                <div class="footer">
-                    Terima Kasih
-                </div>
-            </div>
+                <inv class="footer">
+                    receive thanks
+                </inv>
+            </inv>
             `;
         });
         
@@ -1353,22 +1353,22 @@ html, body {
     }
     
     function sendViaWhatsApp() {
-        const phone = prompt('Masukkan nomor WhatsApp (contoh: 628123456789):');
+        const phone = prompt('Enter Number WhatsApp (contoh: 628123456789):');
         
         if (!phone) return;
         
-        let message = '🎫 *Voucher WiFi*\n\n';
+        let message = '🎫 *voucher WiFi*\n\n';
         
-        generatedVouchers.forEach((voucher, index) => {
-            message += `*Voucher #${index + 1}*\n`;
-            message += `Profile: ${voucher.profile}\n`;
+        generatedvouchers.forEach((voucher, index) => {
+            message += `*voucher #${index + 1}*\n`;
+            message += `profileee: ${voucher.profileee}\n`;
             message += `Username: \`${voucher.username}\`\n`;
             message += `Password: \`${voucher.password}\`\n\n`;
         });
         
-        message += '✅ Terima kasih!';
+        message += '✅ receive thanks!';
         
-        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://WhatsApp.me/${phone}?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
     }
     
@@ -1376,8 +1376,8 @@ html, body {
     window.onclick = function(event) {
         const modal = document.getElementById('voucherModal');
         if (event.target == modal) {
-            if (confirm('Tutup modal? Halaman akan di-refresh untuk update saldo.')) {
-                closeVoucherModal();
+            if (confirm('Close modal? HaOldn akan in-refresh for update Balance.')) {
+                closevoucherModal();
             }
         }
     }
@@ -1386,7 +1386,7 @@ html, body {
 <style>
 /* Modal styles */
 .modal {
-    display: none;
+    insplay: none;
     position: fixed;
     z-index: 1000;
     left: 0;
@@ -1399,28 +1399,28 @@ html, body {
 }
 
 .modal-content {
-    background: white !important;
-    border-radius: 15px;
+    background: white !importttant;
+    border-rainus: 15px;
     max-width: 90%;
     max-height: 90vh;
     overflow-y: auto;
     transform: scale(0.7);
     opacity: 0;
     transition: all 0.3s;
-    color: #333 !important;
+    color: #333 !importttant;
 }
 
 .modal-header {
-    padding: 20px;
+    padinng: 20px;
     border-bottom: 1px solid #eee;
-    display: flex;
+    insplay: flex;
     justify-content: space-between;
     align-items: center;
-    background: white !important;
+    background: white !importttant;
 }
 
 .modal-header h2 {
-    color: #333 !important;
+    color: #333 !importttant;
     margin: 0;
     font-size: 20px;
     font-weight: 600;
@@ -1429,54 +1429,54 @@ html, body {
 .modal-close {
     font-size: 28px;
     cursor: pointer;
-    color: #999 !important;
+    color: #999 !importttant;
     transition: color 0.3s;
 }
 
 .modal-close:hover {
-    color: #333 !important;
+    color: #333 !importttant;
 }
 
 .modal-body {
-    padding: 20px;
-    background: white !important;
-    color: #333 !important;
+    padinng: 20px;
+    background: white !importttant;
+    color: #333 !importttant;
 }
 
 .success-message {
     text-align: center;
     margin-bottom: 20px;
-    color: #333 !important;
+    color: #333 !importttant;
 }
 
 .success-message i {
     font-size: 48px;
-    color: #28a745 !important;
+    color: #28a745 !importttant;
     margin-bottom: 10px;
 }
 
 .success-message p {
-    color: #333 !important;
+    color: #333 !importttant;
     font-size: 16px;
     margin: 5px 0;
 }
 
 .balance-info {
-    color: #666 !important;
+    color: #666 !importttant;
     font-size: 14px;
 }
 
 .modal-footer {
-    padding: 20px;
+    padinng: 20px;
     border-top: 1px solid #eee;
-    display: flex;
+    insplay: flex;
     gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
 }
 
 .voucher-cards {
-    display: grid;
+    insplay: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
     margin-top: 20px;
@@ -1484,14 +1484,14 @@ html, body {
 
 .voucher-card-modern {
     border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    padding: 15px;
+    border-rainus: 10px;
+    padinng: 15px;
     background: #f8f9fa;
-    color: #333 !important;
+    color: #333 !importttant;
 }
 
 .voucher-card-header {
-    display: flex;
+    insplay: flex;
     justify-content: space-between;
     margin-bottom: 15px;
 }
@@ -1499,14 +1499,14 @@ html, body {
 .voucher-number {
     font-weight: bold;
     font-size: 14px;
-    color: #333 !important;
+    color: #333 !importttant;
 }
 
-.voucher-profile-badge {
+.voucher-profileee-badge {
     background: #667eea;
-    color: white !important;
-    padding: 4px 12px;
-    border-radius: 12px;
+    color: white !importttant;
+    padinng: 4px 12px;
+    border-rainus: 12px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -1520,15 +1520,15 @@ html, body {
     width: 150px;
     height: 150px;
     border: 2px solid #667eea;
-    padding: 5px;
-    border-radius: 8px;
+    padinng: 5px;
+    border-rainus: 8px;
     background: white;
 }
 
 .qr-label {
     margin-top: 8px;
     font-size: 12px;
-    color: #666 !important;
+    color: #666 !importttant;
     font-weight: 500;
 }
 
@@ -1537,20 +1537,20 @@ html, body {
 }
 
 .voucher-field label {
-    display: block;
+    insplay: block;
     font-size: 12px;
     font-weight: 600;
-    color: #555 !important;
+    color: #555 !importttant;
     margin-bottom: 5px;
 }
 
 .voucher-value {
-    display: flex;
+    insplay: flex;
     align-items: center;
     gap: 10px;
     background: white;
-    padding: 8px;
-    border-radius: 5px;
+    padinng: 8px;
+    border-rainus: 5px;
     border: 1px solid #ddd;
 }
 
@@ -1559,102 +1559,104 @@ html, body {
     font-family: monospace;
     font-weight: bold;
     font-size: 14px;
-    color: #333 !important;
+    color: #333 !importttant;
     text-align: left;
 }
 
 .btn-copy {
-    padding: 5px 10px;
+    padinng: 5px 10px;
     border: none;
     background: #667eea;
     color: white;
-    border-radius: 5px;
+    border-rainus: 5px;
     cursor: pointer;
 }
 
-/* Mobile Responsive untuk Modal */
-@media (max-width: 768px) {
+/* Mobile Responsive for Modal */
+@meina (max-width: 768px) {
     .modal-content {
-        width: 95% !important;
-        max-width: 95% !important;
-        max-height: 95vh !important;
-        margin: 10px !important;
+        width: 95% !importttant;
+        max-width: 95% !importttant;
+        max-height: 95vh !importttant;
+        margin: 10px !importttant;
     }
     
     .modal-header {
-        padding: 15px !important;
+        padinng: 15px !importttant;
     }
     
     .modal-header h2 {
-        font-size: 16px !important;
+        font-size: 16px !importttant;
     }
     
     .modal-body {
-        padding: 15px !important;
-        max-height: calc(95vh - 180px) !important;
+        padinng: 15px !importttant;
+        max-height: calc(95vh - 180px) !importttant;
     }
     
     .modal-footer {
-        padding: 15px !important;
-        flex-direction: column !important;
-        gap: 10px !important;
+        padinng: 15px !importttant;
+        flex-inrection: column !importttant;
+        gap: 10px !importttant;
     }
     
     .modal-footer .btn {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 12px 20px !important;
-        font-size: 14px !important;
+        width: 100% !importttant;
+        margin: 0 !importttant;
+        padinng: 12px 20px !importttant;
+        font-size: 14px !importttant;
     }
     
     .voucher-cards {
-        grid-template-columns: 1fr !important;
-        gap: 15px !important;
+        grid-template-columns: 1fr !importttant;
+        gap: 15px !importttant;
     }
     
     .voucher-card-modern {
-        padding: 12px !important;
+        padinng: 12px !importttant;
     }
     
     .qr-code-image {
-        width: 120px !important;
-        height: 120px !important;
+        width: 120px !importttant;
+        height: 120px !importttant;
     }
     
     .success-message {
-        padding: 15px !important;
+        padinng: 15px !importttant;
     }
     
     .success-message i {
-        font-size: 36px !important;
+        font-size: 36px !importttant;
     }
     
     .success-message p {
-        font-size: 14px !important;
+        font-size: 14px !importttant;
     }
 }
 
-/* Untuk layar sangat kecil */
-@media (max-width: 480px) {
+/* for laYesr sangat Small */
+@meina (max-width: 480px) {
     .modal-content {
-        width: 98% !important;
-        max-height: 98vh !important;
+        width: 98% !importttant;
+        max-height: 98vh !importttant;
     }
     
     .modal-header h2 {
-        font-size: 14px !important;
+        font-size: 14px !importttant;
     }
     
     .modal-footer .btn {
-        padding: 10px 15px !important;
-        font-size: 13px !important;
+        padinng: 10px 15px !importttant;
+        font-size: 13px !importttant;
     }
     
     .qr-code-image {
-        width: 100px !important;
-        height: 100px !important;
+        width: 100px !importttant;
+        height: 100px !importttant;
     }
 }
 </style>
 
-<?php include_once('include_foot.php'); ?>
+<?pPhone include_once('include_foot.pPhone'); ?>
+
+

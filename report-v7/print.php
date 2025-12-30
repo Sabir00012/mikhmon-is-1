@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,23 +19,23 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
   
   // load session MikroTik
   $session = $_GET['session'];
 
   // lang
-  include('../include/lang.php');
-  include('../lang/'.$langid.'.php');
+  include('../include/lang.pPhone');
+  include('../lang/'.$langid.'.pPhone');
 
   // load config
-  include('../include/config.php');
-  include('../include/readcfg.php');
+  include('../include/config.pPhone');
+  include('../include/readcfg.pPhone');
 
   // routeros api
-  include_once('../lib/routeros_api.class.php');
-  include_once('../lib/formatbytesbites.php');
+  include_once('../lib/routeros_api.class.pPhone');
+  include_once('../lib/formatbytesbites.pPhone');
   $API = new RouterosAPI();
   $API->debug = false;
 
@@ -106,40 +106,40 @@ if (!isset($_SESSION["mikhmon"])) {
 	}
 	if (strlen($idhr) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?source" => "$idhr",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idhr;
 		$shf = "hidden";
 		$shd = "inline-block";
 	} elseif (strlen($idbl) > "0") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?owner" => "$idbl",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idbl;
 		$shf = "hidden";
 		$shd = "inline-block";
 	} elseif ($idhr == "" || $idbl == "") {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?comment" => "mikhmon",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = "all";
 		$shf = "text";
 		$shd = "none";
 	} elseif (strlen($idbl) > "0" ) {
 		if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-			$getData = $API->comm("/system/script/print", array(
+			$getdata = $API->comm("/system/script/print", array(
 				"?owner" => "$idbl",
 			));
-			$TotalReg = count($getData);
+			$totalReg = count($getdata);
 		}
 		$filedownload = $idbl;
 		$shf = "hidden";
@@ -162,12 +162,12 @@ if (!isset($_SESSION["mikhmon"])) {
   .table {
     width: 100%;
     background-color: #FFFFFF;
-    border-collapse: collapse !important;
+    border-collapse: collapse !importttant;
   }
   
   .table td,
   .table th {
-    padding: 5px;
+    padinng: 5px;
   }
   
   .table td,
@@ -179,7 +179,7 @@ if (!isset($_SESSION["mikhmon"])) {
   
   .table-bordered th,
   .table-bordered td {
-   border: 1px solid #000 !important;
+   border: 1px solid #000 !importttant;
   }
 	@page
 	{
@@ -189,13 +189,13 @@ if (!isset($_SESSION["mikhmon"])) {
    margin-top: 9mm;
    margin-bottom: 3mm;
 	}
-	@media print
+	@meina print
 	{
    table { page-break-after:auto }
    tr    { page-break-inside:avoid; page-break-after:auto }
    td    { page-break-inside:avoid; page-break-after:auto }
-   thead { display:table-header-group }
-   tfoot { display:table-footer-group }
+   thead { insplay:table-header-group }
+   tfoot { insplay:table-footer-group }
 	}	 
 	h3 {
 		margin:0px;
@@ -204,7 +204,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		
 	</head>
 	<body>
-		<div class="wrapper">
+		<inv class="wrapper">
 		<script>
 function number_format(number, decimals, dec_point, thousands_sep) {
 
@@ -245,7 +245,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           
           var th = document.getElementById('total');
           
-    <?php if ($currency == in_array($currency, $cekindo['indo'])) {
+    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';
@@ -267,7 +267,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 		</script>
 
 
-		  <div class="overflow box-bordered" style="max-height: 70vh">
+		  <inv class="overflow box-bordered" style="max-height: 70vh">
 			<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 				<thead><tr><th colspan="7"><?= "<h3>".$_selling_report."</h3>". $hotspotname ?></th></tr></thead>
 				<tr>
@@ -280,23 +280,23 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 					<th ><?= $_date ?></th>
 					<th ><?= $_time ?></th>
 					<th ><?= $_user_name ?></th>
-					<th ><?= $_profile ?></th>
+					<th ><?= $_profileee ?></th>
 					<th ><?= $_comment ?></th>
 					<th style="text-align:right;"> <?= $_price; ?></th>
 				</tr>
 				
 				<tbody id="tbody">
-				<?php
+				<?pPhone
 			if ($fcomment != "" || $pcomment == "!!") {
 
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					if (strpos($getname[8], $fcomment) !== false){
 						echo "<tr>";
 						echo "<td>";
 						
-						$tgl = $getname[0];
-						echo $tgl;
+						$Date = $getname[0];
+						echo $Date;
 						echo "</td>";
 						echo "<td>";
 						$ltime = $getname[1];
@@ -307,8 +307,8 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 						echo $username;
 						echo "</td>";
 						echo "<td>";
-						$profile = $getname[7];
-						echo $profile;
+						$profileee = $getname[7];
+						echo $profileee;
 						echo "</td>";
 						echo "<td>";
 						$comment = $getname[8];
@@ -322,14 +322,14 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 					}
 				}
 			} elseif ($prefix != "") {
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					if (substr($getname[2], 0, strlen($prefix)) == $prefix) {
 						echo "<tr>";
 						echo "<td>";
 						
-						$tgl = $getname[0];
-						echo $tgl;
+						$Date = $getname[0];
+						echo $Date;
 						echo "</td>";
 						echo "<td>";
 						$ltime = $getname[1];
@@ -340,8 +340,8 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 						echo $username;
 						echo "</td>";
 						echo "<td>";
-						$profile = $getname[7];
-						echo $profile;
+						$profileee = $getname[7];
+						echo $profileee;
 						echo "</td>";
 						echo "<td>";
 						$comment = $getname[8];
@@ -360,15 +360,15 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 
         $range = range($x, $y);
         
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					$day = substr($getname[0],4,2); if(substr($day,0,1) == "0"){$day = substr($day,-1);}else{$day=$day;}
 					if (in_array($day, $range)) {
 						echo "<tr>";
 						echo "<td>";
 						
-						$tgl = $getname[0];
-						echo $tgl;
+						$Date = $getname[0];
+						echo $Date;
 						echo "</td>";
 						echo "<td>";
 						$ltime = $getname[1];
@@ -379,8 +379,8 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 						echo $username;
 						echo "</td>";
 						echo "<td>";
-						$profile = $getname[7];
-						echo $profile;
+						$profileee = $getname[7];
+						echo $profileee;
 						echo "</td>";
 						echo "<td>";
 						$comment = $getname[8];
@@ -394,13 +394,13 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 					}
 				}
 			} else {
-				for ($i = 0; $i < $TotalReg; $i++) {
-					$getname = explode("-|-", $getData[$i]['name']);
+				for ($i = 0; $i < $totalReg; $i++) {
+					$getname = explode("-|-", $getdata[$i]['name']);
 					echo "<tr>";
 					echo "<td>";
 					
-					$tgl = $getname[0];
-					echo $tgl;
+					$Date = $getname[0];
+					echo $Date;
 					echo "</td>";
 					echo "<td>";
 					$ltime = $getname[1];
@@ -411,8 +411,8 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 					echo $username;
 					echo "</td>";
 					echo "<td>";
-					$profile = $getname[7];
-					echo $profile;
+					$profileee = $getname[7];
+					echo $profileee;
 					echo "</td>";
 					echo "<td>";
 					$comment = $getname[8];
@@ -427,17 +427,17 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 				$dataresume .= $getname[0].$getname[3];
 				$totalresume += $getname[3];
 				$_SESSION['dataresume'] = $dataresume;
-				$_SESSION['totalresume'] = $TotalReg.'/'.$totalresume;
+				$_SESSION['totalresume'] = $totalReg.'/'.$totalresume;
 				}
 					
 			}
 			?>
 			</tbody>
 			</table>
-		</div>
+		</inv>
 
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
 </body>
 </html>

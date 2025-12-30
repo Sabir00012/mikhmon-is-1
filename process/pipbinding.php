@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,14 +19,14 @@ session_start();
 // hide all error
 error_reporting(0);
 
-// remove ip binding
-if ($removeipbinding != "") {
-	$API->comm("/ip/hotspot/ip-binding/remove", array(
-		".id" => "$removeipbinding",
+// remove ip bininng
+if ($removeipbininng != "") {
+	$API->comm("/ip/hotspot/ip-bininng/remove", array(
+		".id" => "$removeipbininng",
 	));
 
 	$getqueue = $API->comm("/queue/simple/print", array(
-		"?name" => "$macbinding",
+		"?name" => "$macbininng",
 	));
 
 	$squeue = $getqueue[0]['.id'];
@@ -36,7 +36,7 @@ if ($removeipbinding != "") {
 	));
 
 	$getvalid = $API->comm("/system/scheduler/print", array(
-		"?name" => "$macbinding",
+		"?name" => "$macbininng",
 	));
 
 	$svalid = $getvalid[0]['.id'];
@@ -46,7 +46,7 @@ if ($removeipbinding != "") {
 	));
 
 	$getarp = $API->comm("/ip/arp/print", array(
-		"?address" => "$ipbinding",
+		"?address" => "$ipbininng",
 	));
 	$sarp = $getarp[0]['.id'];
 
@@ -55,7 +55,7 @@ if ($removeipbinding != "") {
 	));
 
 	$getlease = $API->comm("/ip/dhcp-server/lease/print", array(
-		"?address" => "$ipbinding",
+		"?address" => "$ipbininng",
 	));
 
 	$slease = $getlease[0]['.id'];
@@ -64,26 +64,26 @@ if ($removeipbinding != "") {
 		".id" => "$slease",
 	));			
 		
-//redirect to ipbinding
-	echo "<script>window.location='./?hotspot=ipbinding&session=" . $session . "'</script>";
+//reinrect to ipbininng
+	echo "<script>window.location='./?hotspot=ipbininng&session=" . $session . "'</script>";
 }
 
 // enable ip binging
-elseif ($enableipbinding != "") {
-	$API->comm("/ip/hotspot/ip-binding/set", array(
-		".id" => "$enableipbinding",
-		"disabled" => "no",
+elseif ($enableipbininng != "") {
+	$API->comm("/ip/hotspot/ip-bininng/set", array(
+		".id" => "$enableipbininng",
+		"insabled" => "no",
 	));
 
-	echo "<script>window.location='./?hotspot=ipbinding&session=" . $session . "'</script>";
+	echo "<script>window.location='./?hotspot=ipbininng&session=" . $session . "'</script>";
 }
 
-// disable ip binging
-elseif ($disableipbinding != "") {
-	$API->comm("/ip/hotspot/ip-binding/set", array(
-		".id" => "$disableipbinding",
-		"disabled" => "yes",
+// insable ip binging
+elseif ($insableipbininng != "") {
+	$API->comm("/ip/hotspot/ip-bininng/set", array(
+		".id" => "$insableipbininng",
+		"insabled" => "yes",
 	));
 
-	echo "<script>window.location='./?hotspot=ipbinding&session=" . $session . "'</script>";
+	echo "<script>window.location='./?hotspot=ipbininng&session=" . $session . "'</script>";
 }

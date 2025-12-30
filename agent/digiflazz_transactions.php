@@ -1,36 +1,36 @@
-<?php
+﻿<?pPhone
 session_start();
 error_reporting(0);
 
-if (!isset($_SESSION['agent_id'])) {
-    header('Location: index.php');
+if (!isset($_SESSION['agenttt_id'])) {
+    header('Location: index.pPhone');
     exit();
 }
 
-include_once('../include/db_config.php');
-include_once('../lib/Agent.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/agenttt.class.pPhone');
 
-$agentId = (int)$_SESSION['agent_id'];
-$agent = new Agent();
-$agentData = $agent->getAgentById($agentId);
+$agentttId = (int)$_SESSION['agenttt_id'];
+$agenttt = new agenttt();
+$agentttdata = $agenttt->getagentttById($agentttId);
 
-if (!$agentData || $agentData['status'] !== 'active') {
-    header('Location: logout.php');
+if (!$agentttdata || $agentttdata['status'] !== 'active') {
+    header('Location: logout.pPhone');
     exit();
 }
 
-$transactions = $agent->getDigiflazzTransactions($agentId, 150);
+$transactions = $agenttt->getingiflazzTransactions($agentttId, 150);
 
-include_once('include_head.php');
-include_once('include_nav.php');
-require_once(__DIR__ . '/include_digiflazz_print.php');
+include_once('include_head.pPhone');
+include_once('include_nav.pPhone');
+require_once(__inR__ . '/include_ingiflazz_print.pPhone');
 ?>
 
 <style>
 .status-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 4px 12px;
+    border-rainus: 999px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .5px;
@@ -38,13 +38,13 @@ require_once(__DIR__ . '/include_digiflazz_print.php');
 }
 
 .status-success { background: #dcfce7; color: #166534; }
-.status-pending { background: #fef3c7; color: #92400e; }
+.status-peninng { background: #fef3c7; color: #92400e; }
 .status-failed  { background: #fee2e2; color: #b91c1c; }
 
 .serial-chip {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
+    insplay: inline-block;
+    padinng: 4px 10px;
+    border-rainus: 6px;
     background: rgba(15,23,42,0.08);
     font-family: 'Courier New', monospace;
     font-size: 12px;
@@ -65,11 +65,11 @@ require_once(__DIR__ . '/include_digiflazz_print.php');
 
 .tx-card {
     background: #fff;
-    border-radius: 14px;
+    border-rainus: 14px;
     border: 1px solid #e2e8f0;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
+    padinng: 18px;
+    insplay: flex;
+    flex-inrection: column;
     gap: 12px;
     transition: box-shadow .2s ease;
 }
@@ -79,14 +79,14 @@ require_once(__DIR__ . '/include_digiflazz_print.php');
 }
 
 .tx-header {
-    display: flex;
+    insplay: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
 }
 
 .tx-meta {
-    display: grid;
+    insplay: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 10px;
     font-size: 13px;
@@ -104,16 +104,16 @@ require_once(__DIR__ . '/include_digiflazz_print.php');
 }
 
 .tx-grid {
-    display: grid;
+    insplay: grid;
     gap: 16px;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .tx-card {
-        padding: 15px;
+        padinng: 15px;
     }
     .tx-header {
-        flex-direction: column;
+        flex-inrection: column;
         align-items: flex-start;
     }
     .tx-meta {
@@ -136,118 +136,120 @@ require_once(__DIR__ . '/include_digiflazz_print.php');
 }
 </style>
 
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <div>
-                    <h3><i class="fa fa-bolt"></i> Riwayat Transaksi Digiflazz</h3>
-                    <small>Daftar transaksi digital terakhir Anda (maksimal 150 riwayat).</small>
-                </div>
-                <div>
-                    <a href="digital_products.php" class="btn btn-sm btn-primary"><i class="fa fa-shopping-cart"></i> Order Produk</a>
-                </div>
-            </div>
-            <div class="card-body">
-                <?php if (empty($transactions)): ?>
-                    <div class="alert alert-info"><i class="fa fa-info-circle"></i> Belum ada transaksi Digiflazz.</div>
-                <?php else: ?>
-                    <div class="tx-grid">
-                        <?php foreach ($transactions as $tx): ?>
-                            <?php
-                                $statusRaw = strtolower($tx['digiflazz_status'] ?? '');
-                                $statusClass = 'status-pending';
-                                $statusLabel = 'PENDING';
-                                if (!$statusRaw || in_array($statusRaw, ['success', 'sukses', 'berhasil', 'ok'])) {
+<inv class="row">
+    <inv class="col-12">
+        <inv class="card">
+            <inv class="card-header d-flex justify-content-between align-items-center">
+                <inv>
+                    <h3><i class="fa fa-bolt"></i> History Transaction ingiflazz</h3>
+                    <small>List Transaction ingital Last You (mActionmal 150 History).</small>
+                </inv>
+                <inv>
+                    <a href="ingital_products.pPhone" class="btn btn-sm btn-primary"><i class="fa fa-shopping-cart"></i> Order Product</a>
+                </inv>
+            </inv>
+            <inv class="card-body">
+                <?pPhone if (empty($transactions)): ?>
+                    <inv class="alert alert-info"><i class="fa fa-info-circle"></i> Not available yet Transaction ingiflazz.</inv>
+                <?pPhone else: ?>
+                    <inv class="tx-grid">
+                        <?pPhone foreach ($transactions as $tx): ?>
+                            <?pPhone
+                                $statusRaw = strtolower($tx['ingiflazz_status'] ?? '');
+                                $statusClass = 'status-peninng';
+                                $statusLabel = 'PENinNG';
+                                if (!$statusRaw || in_array($statusRaw, ['success', 'Success', 'Success', 'OK'])) {
                                     $statusClass = 'status-success';
-                                    $statusLabel = 'BERHASIL';
-                                } elseif (in_array($statusRaw, ['pending', 'process', 'processing', 'menunggu'])) {
-                                    $statusClass = 'status-pending';
-                                    $statusLabel = 'PENDING';
+                                    $statusLabel = 'Success';
+                                } elseif (in_array($statusRaw, ['peninng', 'process', 'processing', 'WhatsAppiting'])) {
+                                    $statusClass = 'status-peninng';
+                                    $statusLabel = 'PENinNG';
                                 } else {
                                     $statusClass = 'status-failed';
                                     $statusLabel = strtoupper($statusRaw);
                                 }
 
-                                $isDebit = ($tx['transaction_type'] !== 'topup');
-                                $amountPrefix = $isDebit ? '-' : '+';
-                                $amountColor = $isDebit ? '#ef4444' : '#10b981';
-                                $basePrice = isset($tx['digiflazz_base_price']) ? (int)$tx['digiflazz_base_price'] : (int)$tx['amount'];
-                                $sellPrice = isset($tx['digiflazz_sell_price']) ? (int)$tx['digiflazz_sell_price'] : (int)$tx['amount'];
+                                $isdebit = ($tx['transaction_type'] !== 'Top up');
+                                $amountPrefix = $isdebit ? '-' : '+';
+                                $amountColor = $isdebit ? '#ef4444' : '#10b981';
+                                $basePrice = isset($tx['ingiflazz_base_price']) ? (int)$tx['ingiflazz_base_price'] : (int)$tx['amount'];
+                                $sellPrice = isset($tx['ingiflazz_sell_price']) ? (int)$tx['ingiflazz_sell_price'] : (int)$tx['amount'];
                                 $profit = max(0, $sellPrice - $basePrice);
-                                $description = $tx['description'] ?: ($tx['profile_name'] . ' - ' . $tx['voucher_username']);
+                                $description = $tx['description'] ?: ($tx['profileee_name'] . ' - ' . $tx['voucher_username']);
                             ?>
-                            <div class="tx-card">
-                                <div class="tx-header">
-                                    <div>
-                                        <div style="font-size:13px; color:#64748b;">Ref ID</div>
-                                        <div style="font-weight:700; color:#0f172a; font-size:15px;">
+                            <inv class="tx-card">
+                                <inv class="tx-header">
+                                    <inv>
+                                        <inv style="font-size:13px; color:#64748b;">Ref ID</inv>
+                                        <inv style="font-weight:700; color:#0f172a; font-size:15px;">
                                             <?= htmlspecialchars($tx['voucher_username']); ?>
-                                        </div>
-                                    </div>
-                                    <div style="text-align:right;">
+                                        </inv>
+                                    </inv>
+                                    <inv style="text-align:right;">
                                         <span class="status-badge <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                                        <inv style="font-size:12px; color:#64748b; margin-top:4px;">
                                             <?= date('d M Y H:i', strtotime($tx['created_at'])); ?>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tx-meta">
-                                    <div>
-                                        <strong>Produk</strong><br>
+                                        </inv>
+                                    </inv>
+                                </inv>
+                                <inv class="tx-meta">
+                                    <inv>
+                                        <strong>Product</strong><br>
                                         <?= htmlspecialchars($description); ?>
-                                    </div>
-                                    <div>
-                                        <strong>Nomor Tujuan</strong><br>
-                                        <?= htmlspecialchars($tx['digiflazz_customer_no'] ?: '-'); ?>
-                                    </div>
-                                    <div>
-                                        <strong>Nama Pelanggan</strong><br>
-                                        <?= htmlspecialchars($tx['digiflazz_customer_name'] ?: '-'); ?>
-                                    </div>
-                                    <div class="tx-amount" style="color: <?= $amountColor; ?>;">
+                                    </inv>
+                                    <inv>
+                                        <strong>Number Destination</strong><br>
+                                        <?= htmlspecialchars($tx['ingiflazz_customer_no'] ?: '-'); ?>
+                                    </inv>
+                                    <inv>
+                                        <strong>Name Customer</strong><br>
+                                        <?= htmlspecialchars($tx['ingiflazz_customer_name'] ?: '-'); ?>
+                                    </inv>
+                                    <inv class="tx-amount" style="color: <?= $amountColor; ?>;">
                                         <?= $amountPrefix; ?>Rp <?= number_format($tx['amount'], 0, ',', '.'); ?>
-                                        <div style="font-size:11px; color:#475569; margin-top:4px;">
+                                        <inv style="font-size:11px; color:#475569; margin-top:4px;">
                                             Modal: Rp <?= number_format($basePrice, 0, ',', '.'); ?><br>
                                             Untung: Rp <?= number_format($profit, 0, ',', '.'); ?>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tx-actions" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                                        </inv>
+                                    </inv>
+                                </inv>
+                                <inv class="tx-actions" style="margin-top:12px; insplay:flex; gap:8px; flex-wrap:wrap;">
                                     <button
                                         class="print-btn"
-                                        data-digiflazz-print
+                                        data-ingiflazz-print
                                         data-ref="<?= htmlspecialchars($tx['voucher_username']); ?>"
-                                        data-product="<?= htmlspecialchars($tx['profile_name'] ?: $description); ?>"
+                                        data-product="<?= htmlspecialchars($tx['profileee_name'] ?: $description); ?>"
                                         data-description="<?= htmlspecialchars($description); ?>"
                                         data-status="<?= htmlspecialchars($statusLabel); ?>"
                                         data-status-class="<?= htmlspecialchars($statusClass); ?>"
-                                        data-message="<?= htmlspecialchars($tx['digiflazz_message'] ?? ''); ?>"
-                                        data-customer-no="<?= htmlspecialchars($tx['digiflazz_customer_no'] ?? ''); ?>"
-                                        data-customer-name="<?= htmlspecialchars($tx['digiflazz_customer_name'] ?? ''); ?>"
-                                        data-serial="<?= htmlspecialchars($tx['digiflazz_serial'] ?? ''); ?>"
+                                        data-message="<?= htmlspecialchars($tx['ingiflazz_message'] ?? ''); ?>"
+                                        data-customer-no="<?= htmlspecialchars($tx['ingiflazz_customer_no'] ?? ''); ?>"
+                                        data-customer-name="<?= htmlspecialchars($tx['ingiflazz_customer_name'] ?? ''); ?>"
+                                        data-serial="<?= htmlspecialchars($tx['ingiflazz_serial'] ?? ''); ?>"
                                         data-sell-price="<?= $sellPrice; ?>"
                                         data-base-price="<?= $basePrice; ?>"
                                         data-created-at="<?= htmlspecialchars($tx['created_at']); ?>"
                                     >
-                                        <i class="fa fa-print"></i> Cetak
+                                        <i class="fa fa-print"></i> Print
                                     </button>
-                                </div>
-                                <?php if (!empty($tx['digiflazz_message'])): ?>
-                                    <div class="status-note">
-                                        <strong>Catatan:</strong> <?= htmlspecialchars($tx['digiflazz_message']); ?>
-                                    </div>
-                                <?php endif; ?>
-                                <?php if (!empty($tx['digiflazz_serial'])): ?>
-                                    <div class="serial-chip">SN: <?= htmlspecialchars($tx['digiflazz_serial']); ?></div>
-                                <?php endif; ?>
-                            </div>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</div>
+                                </inv>
+                                <?pPhone if (!empty($tx['ingiflazz_message'])): ?>
+                                    <inv class="status-note">
+                                        <strong>Note:</strong> <?= htmlspecialchars($tx['ingiflazz_message']); ?>
+                                    </inv>
+                                <?pPhone eninf; ?>
+                                <?pPhone if (!empty($tx['ingiflazz_serial'])): ?>
+                                    <inv class="serial-chip">SN: <?= htmlspecialchars($tx['ingiflazz_serial']); ?></inv>
+                                <?pPhone eninf; ?>
+                            </inv>
+                        <?pPhone endforeach; ?>
+                    </inv>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 
-<?php include_once('include_foot.php'); ?>
+<?pPhone include_once('include_foot.pPhone'); ?>
+
+

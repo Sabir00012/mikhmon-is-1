@@ -1,26 +1,26 @@
-# 📱 Social Media Posts - MikhMon Agent Deployment
+﻿# 📱 Social Media Posts - MikhMon Agent Deployment
 
 ## 🔥 **Instagram Post**
 
 ```
-🚀 Deploy MikhMon Agent ke Hosting Cuma 4 Langkah!
+🚀 Deploy MikhMon Agent to Hosting in Just 4 Steps!
 
-✨ Dari XAMPP lokal ke production ready dalam 10 menit!
+✨ From local XAMPP to production ready in 10 minutes!
 
 📋 Step by step:
-1️⃣ Upload files ke hosting
-2️⃣ Buat database di cPanel  
-3️⃣ Edit config database
+1️⃣ Upload files to hosting
+2️⃣ Create database in cPanel  
+3️⃣ Edit database config
 4️⃣ Run ultimate installer
 
-💥 BOOM! Langsung jadi:
+💥 BOOM! Instantly ready:
 ✅ Public voucher sales
 ✅ 12 payment methods
 ✅ Modern responsive UI
 ✅ Complete admin panel
 
-🎯 Perfect untuk:
-• Bisnis voucher WiFi
+🎯 Perfect for:
+• WiFi voucher business
 • Internet cafe
 • Hotspot management
 • Reseller system
@@ -33,7 +33,7 @@
 ## 🐦 **Twitter/X Thread**
 
 ```
-🧵 THREAD: Deploy MikhMon Agent ke hosting production dalam 4 langkah simple!
+🧵 THREAD: Deploy MikhMon Agent to production hosting in 4 simple steps!
 
 1/6 🚀 Tired of complex deployment? MikhMon Agent now has ULTIMATE installer that makes deployment super easy!
 
@@ -72,50 +72,50 @@
 ## 📘 **Facebook Post**
 
 ```
-🚀 GAME CHANGER! Deploy MikhMon Agent ke Hosting Cuma 4 Langkah!
+🚀 GAME CHANGER! Deploy MikhMon Agent to Hosting in Just 4 Steps!
 
-Dulu ribet deploy aplikasi voucher WiFi ke hosting? Sekarang gampang banget! 
+Used to be complicated deploying WiFi voucher apps to hosting? Now it's super easy! 
 
 ✨ ULTIMATE INSTALLER - One Script, Everything Ready!
 
-📋 Langkah Super Simple:
-1️⃣ Upload files ke hosting (5 menit)
-2️⃣ Buat database di cPanel (2 menit)
-3️⃣ Edit config database (1 menit)  
-4️⃣ Jalankan installer (30 detik)
+📋 Super Simple Steps:
+1️⃣ Upload files to hosting (5 minutes)
+2️⃣ Create database in cPanel (2 minutes)
+3️⃣ Edit database config (1 minute)  
+4️⃣ Run installer (30 seconds)
 
-💥 Langsung Dapet:
-✅ Sistem penjualan voucher online
-✅ 12 metode pembayaran (QRIS, Virtual Account, E-Wallet, Retail)
-✅ 3 sample agent siap pakai
-✅ UI modern dan responsive
-✅ Admin panel lengkap
+💥 Instantly Get:
+✅ Online voucher sales system
+✅ 12 payment methods (QRIS, Virtual Account, E-Wallet, Retail)
+✅ 3 sample agents ready to use
+✅ Modern and responsive UI
+✅ Complete admin panel
 ✅ WhatsApp integration
 ✅ Payment gateway integration
 
-🎯 Cocok Banget Untuk:
-• Bisnis voucher WiFi
-• Warnet dan internet cafe
+🎯 Perfect For:
+• WiFi voucher business
+• Internet cafe and cafes
 • Hotspot management
-• Sistem reseller
+• Reseller systems
 
-🔥 Kenapa Pilih MikhMon Agent?
-• Installation cuma 10 menit
-• Auto-fix semua masalah compatibility
-• Data production ready (bukan dummy)
+🔥 Why Choose MikhMon Agent?
+• Installation takes only 10 minutes
+• Auto-fixes all compatibility issues
+• Production-ready data (not dummy)
 • Mobile friendly
 • Open source & customizable
 • Community support
 
 💡 Pro Tips:
-- Set harga sesuai market lokal
+- Set prices according to local market
 - Configure payment gateway (Tripay/Xendit)
 - Customize WhatsApp notifications
-- Add branding sendiri
+- Add your own branding
 
-🚀 Siap coba? Download sekarang dan rasakan kemudahan deploy dalam hitungan menit!
+🚀 Ready to try? Download now and experience the ease of deployment in minutes!
 
-#MikhMon #VoucherWiFi #BisnisOnline #WebDevelopment #PaymentGateway #TechIndonesia #OpenSource #ModernUI #Entrepreneur
+#MikhMon #VoucherWiFi #OnlineBusiness #WebDevelopment #PaymentGateway #TechIndonesia #OpenSource #ModernUI #Entrepreneur
 ```
 
 ---
@@ -170,14 +170,14 @@ The future of business software deployment is here - simple, fast, and reliable.
 ## 📺 **YouTube Description**
 
 ```
-🚀 MikhMon Agent - Deploy ke Hosting dalam 4 Langkah! | Ultimate Installer Tutorial
+🚀 MikhMon Agent - Deploy to Hosting in 4 Steps! | Ultimate Installer Tutorial
 
-Dalam video ini, saya akan show you cara deploy MikhMon Agent dari XAMPP lokal ke hosting production hanya dalam 4 langkah simple!
+In this video, I will show you how to deploy MikhMon Agent from local XAMPP to production hosting in just 4 simple steps!
 
 ⏰ TIMESTAMPS:
 00:00 - Intro & Overview
-01:30 - Step 1: Upload Files ke Hosting
-03:45 - Step 2: Setup Database di cPanel
+01:30 - Step 1: Upload Files to Hosting
+03:45 - Step 2: Setup Database in cPanel
 05:20 - Step 3: Configure Database Connection
 06:40 - Step 4: Run Ultimate Installer
 08:15 - Testing & Verification
@@ -229,28 +229,28 @@ Don't forget to LIKE, SUBSCRIBE, and hit the BELL icon for more awesome tutorial
 ```
 🎬 TikTok Video Script (60 seconds)
 
-[0-5s] Hook: "Deploy website ke hosting cuma 4 langkah? Impossible!"
+[0-5s] Hook: "Deploy website to hosting in just 4 steps? Impossible!"
 
-[5-10s] "Dulu ribet banget deploy aplikasi voucher WiFi..."
+[5-10s] "Used to be so complicated deploying WiFi voucher apps..."
 
-[10-15s] "Sekarang ada ULTIMATE INSTALLER!"
+[10-15s] "Now there's the ULTIMATE INSTALLER!"
 
 [15-25s] Quick montage:
 - "Step 1: Upload files" (fast upload animation)
-- "Step 2: Buat database" (cPanel screenshot)
+- "Step 2: Create database" (cPanel screenshot)
 - "Step 3: Edit config" (code editor)
 - "Step 4: Run installer" (loading bar)
 
-[25-35s] "BOOM! 10 menit langsung jadi!"
+[25-35s] "BOOM! Ready in 10 minutes!"
 
 [35-45s] Show results:
 - Public voucher page
 - Payment methods
 - Admin dashboard
 
-[45-55s] "Perfect untuk bisnis voucher WiFi!"
+[45-55s] "Perfect for WiFi voucher business!"
 
-[55-60s] "Link di bio! #MikhMon #VoucherWiFi #WebDev"
+[55-60s] "Link in bio! #MikhMon #VoucherWiFi #WebDev"
 
 Visual Style: Fast-paced, modern transitions, upbeat music, screen recordings, text overlays
 ```
@@ -263,7 +263,7 @@ Visual Style: Fast-paced, modern transitions, upbeat music, screen recordings, t
 `#MikhMon` `#VoucherWiFi` `#WebDevelopment` `#PaymentGateway` `#OneClickInstall`
 
 ### **Secondary Hashtags:**
-`#PHP` `#ModernUI` `#Responsive` `#OpenSource` `#TechIndonesia` `#BisnisOnline` `#Hosting` `#cPanel`
+`#PHP` `#ModernUI` `#Responsive` `#OpenSource` `#TechIndonesia` `#OnlineBusiness` `#Hosting` `#cPanel`
 
 ### **Trending Hashtags:**
 `#WebDev` `#TechTips` `#Entrepreneur` `#SmallBusiness` `#DigitalTransformation` `#Innovation`
@@ -294,3 +294,5 @@ Visual Style: Fast-paced, modern transitions, upbeat music, screen recordings, t
 ---
 
 **Ready to go viral with your deployment guide!** 🚀📱
+
+

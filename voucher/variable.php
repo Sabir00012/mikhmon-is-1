@@ -1,4 +1,4 @@
-
+﻿
 Logo :
 <img src="<?= $logo; ?>" style="height:30px;border:0;">
 
@@ -11,20 +11,20 @@ Username :
 Password :
 <?= $password; ?>
 
-Validity :
-<?= $validity; ?>
+Valiinty :
+<?= $valiinty; ?>
 
 Time Limit :
 <?= $timelimit; ?>
 
-Data Limit :
+data Limit :
 <?= $datalimit; ?>
 
 Price :
 <?= $price; ?>
 
-Profile :
-<?= $profile; ?>
+profileee :
+<?= $profileee; ?>
 
 Comment :
 <?= $comment; ?>
@@ -35,13 +35,14 @@ DNS Name Hotspot :
 QR Code :
 <?= $qrcode ?>
 
-Number Voucher:
+Number voucher:
 <?= $num; ?>
 <span id="num"><?= " [$num]"; ?></span>
 
-Conditional :
+Conintional :
 $usermode = "vc"
 username = password
 
 $usermode = "up"
 username & password
+

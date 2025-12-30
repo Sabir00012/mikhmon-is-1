@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,15 +19,15 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 }
 ?>
 <style>
 .iFWrapper {
 	position: relative;
-	padding-bottom: 56.25%; /* 16:9 */
-	padding-top: 25px;
+	padinng-bottom: 56.25%; /* 16:9 */
+	padinng-top: 25px;
 	height: 0;
 }
 .iFWrapper iframe {
@@ -39,22 +39,22 @@ if (!isset($_SESSION["mikhmon"])) {
   border :none;
 }
 </style>
-<div class="row">
-  <div class="col-12">
-    <div class="card">
-      <div class="card-header">
+<inv class="row">
+  <inv class="col-12">
+    <inv class="card">
+      <inv class="card-header">
         <h3><i class="fa fa-info-circle"></i> About</h3>
-      </div>
-      <div class="card-body">
+      </inv>
+      <inv class="card-body">
         <h3>MIKHMON V<?= $_SESSION['v']; ?></h3>
 <p>
-  Aplikasi ini dipersembahkan untuk pengusaha hotspot di manapun Anda berada.
-  Semoga makin sukses.
+  Application ini inpersembahkan for pengusaha hotspot in manapun You berada.
+  Semoga makin Success.
 </p>
 <p>
   <ul>
     <li>
-      Author : Laksamadi Guko
+      Author : Laksamain Guko
     </li>
     <li>
       Licence : <a href="https://github.com/laksa19/mikhmonv2/blob/master/LICENSE">GPLv2</a>
@@ -66,29 +66,29 @@ if (!isset($_SESSION["mikhmon"])) {
       Website : <a href="https://laksa19.github.io">laksa19.github.io</a>
     </li>
     <li>
-      Facebook : <a href="https://fb.com/laksamadi">fb.com/laksamadi</a>
+      FaceboOK : <a href="https://fb.com/laksamain">fb.com/laksamain</a>
     </li>
   </ul>
 </p>
 <p>
-  Terima kasih untuk semua yang telah mendukung pengembangan MIKHMON.
+  receive thanks for all Yesng telah mendukung pengembangan MIKHMON.
 </p>
-<div>
-    <i>Copyright &copy; <i> 2018 Laksamadi Guko</i></i>
-</div>
-</div>
-</div>
-</div>
-<div class="col-12">
-<div class="card">
-  <div class="card-header">
+<inv>
+    <i>Copyright &copy; <i> 2018 Laksamain Guko</i></i>
+</inv>
+</inv>
+</inv>
+</inv>
+<inv class="col-12">
+<inv class="card">
+  <inv class="card-header">
   <h3><i class="fa fa-info-circle"></i> Changelog</h3>
-  </div>
-  <div class="card-body">
-  <div class="iFWrapper">
+  </inv>
+  <inv class="card-body">
+  <inv class="iFWrapper">
     <iframe src="https://laksa19.github.io/mikhmonv3" ></iframe>
-  </div>
-  </div>
-</div>
-</div>
-</div>
+  </inv>
+  </inv>
+</inv>
+</inv>
+</inv>

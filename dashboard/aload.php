@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,23 +19,23 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 // load session MikroTik
   $session = $_GET['session'];
   $load = $_GET['load'];
 
 // lang
-include('../include/lang.php');
-include('../lang/'.$langid.'.php');
+include('../include/lang.pPhone');
+include('../lang/'.$langid.'.pPhone');
 
 // load config
-  include('../include/config.php');
-  include('../include/readcfg.php');
+  include('../include/config.pPhone');
+  include('../include/readcfg.pPhone');
 
 // routeros api
-  include_once('../lib/routeros_api.class.php');
-  include_once('../lib/formatbytesbites.php');
+  include_once('../lib/routeros_api.class.pPhone');
+  include_once('../lib/formatbytesbites.pPhone');
   $API = new RouterosAPI();
   $API->debug = false;
 
@@ -60,57 +60,57 @@ include('../lang/'.$langid.'.php');
     $routerboard = $getrouterboard[0];
     ?>
     
-    <div id="r_1" class="row">
-      <div class="col-4">
-        <div class="box bmh-75 box-bordered">
-          <div class="box-group">
-            <div class="box-group-icon"><i class="fa fa-calendar"></i></div>
-              <div class="box-group-area">
+    <inv id="r_1" class="row">
+      <inv class="col-4">
+        <inv class="box bmh-75 box-bordered">
+          <inv class="box-group">
+            <inv class="box-group-icon"><i class="fa fa-calendar"></i></inv>
+              <inv class="box-group-area">
               <span ><?= $_system_date_time ?><br>
-                    <?php 
+                    <?pPhone 
                     echo ucfirst($clock['date']) . " " . $clock['time'] . "<br>
                     ".$_uptime." : " . formatDTM($resource['uptime']);
                     ?>
                 </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      <div class="col-4">
-        <div class="box bmh-75 box-bordered">
-          <div class="box-group">
-          <div class="box-group-icon"><i class="fa fa-info-circle"></i></div>
-              <div class="box-group-area">
+              </inv>
+            </inv>
+          </inv>
+        </inv>
+      <inv class="col-4">
+        <inv class="box bmh-75 box-bordered">
+          <inv class="box-group">
+          <inv class="box-group-icon"><i class="fa fa-info-circle"></i></inv>
+              <inv class="box-group-area">
                 <span >
-                    <?php
+                    <?pPhone
                     echo $_board_name." : " . $resource['board-name'] . "<br/>
                     ".$_model." : " . $routerboard['model'] . "<br/>
                     Router OS : " . $resource['version'];
                     ?>
                 </span>
-              </div>
-            </div>
-          </div>
-        </div>
-    <div class="col-4">
-      <div class="box bmh-75 box-bordered">
-        <div class="box-group">
-          <div class="box-group-icon"><i class="fa fa-server"></i></div>
-              <div class="box-group-area">
+              </inv>
+            </inv>
+          </inv>
+        </inv>
+    <inv class="col-4">
+      <inv class="box bmh-75 box-bordered">
+        <inv class="box-group">
+          <inv class="box-group-icon"><i class="fa fa-server"></i></inv>
+              <inv class="box-group-area">
                 <span >
-                    <?php
+                    <?pPhone
                     echo $_cpu_load." : " . $resource['cpu-load'] . "%<br/>
                     ".$_free_memory." : " . formatBytes($resource['free-memory'], 2) . "<br/>
                     ".$_free_hdd." : " . formatBytes($resource['free-hdd-space'], 2)
                     ?>
                 </span>
-                </div>
-              </div>
-            </div>
-          </div> 
-      </div>
+                </inv>
+              </inv>
+            </inv>
+          </inv> 
+      </inv>
 
-<?php 
+<?pPhone 
 } else if ($load == "hotspot") {
 
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -132,78 +132,78 @@ include('../lang/'.$langid.'.php');
 
   ?>
     
-            <div id="r_2" class="card">
-              <div class="card-header"><h3><i class="fa fa-wifi"></i> Hotspot</h3></div>
-                <div class="card-body">
-                  <div class="row">
-                    <div class="col-3 col-box-6">
-                      <div class="box bg-blue bmh-75">
+            <inv id="r_2" class="card">
+              <inv class="card-header"><h3><i class="fa fa-wifi"></i> Hotspot</h3></inv>
+                <inv class="card-body">
+                  <inv class="row">
+                    <inv class="col-3 col-box-6">
+                      <inv class="box bg-blue bmh-75">
                         <a href="./?hotspot=active&session=<?= $session; ?>">
                           <h1><?= $counthotspotactive; ?>
                               <span style="font-size: 15px;"><?= $hunit; ?></span>
                             </h1>
-                          <div>
+                          <inv>
                             <i class="fa fa-laptop"></i> <?= $_hotspot_active ?>
-                          </div>
+                          </inv>
                         </a>
-                      </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                    <div class="box bg-green bmh-75">
-                      <a href="./?hotspot=users&profile=all&session=<?= $session; ?>">
+                      </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                    <inv class="box bg-green bmh-75">
+                      <a href="./?hotspot=users&profileee=all&session=<?= $session; ?>">
                             <h1><?= $countallusers; ?>
                               <span style="font-size: 15px;"><?= $uunit; ?></span>
                             </h1>
-                      <div>
+                      <inv>
                             <i class="fa fa-users"></i> <?= $_hotspot_users ?>
-                          </div>
+                          </inv>
                       </a>
-                    </div>
-                  </div>
-                  <div class="col-3 col-box-6">
-                    <div class="box bg-yellow bmh-75">
+                    </inv>
+                  </inv>
+                  <inv class="col-3 col-box-6">
+                    <inv class="box bg-yellow bmh-75">
                       <a href="./?hotspot-user=add&session=<?= $session; ?>">
-                        <div>
+                        <inv>
                           <h1><i class="fa fa-user-plus"></i>
                               <span style="font-size: 15px;"><?= $_add ?></span>
                           </h1>
-                        </div>
-                        <div>
+                        </inv>
+                        <inv>
                             <i class="fa fa-user-plus"></i> <?= $_hotspot_users ?>
-                        </div>
+                        </inv>
                       </a>
-                    </div>
-                  </div>
-                  <div class="col-3 col-box-6">
-                    <div class="box bg-red bmh-75">
+                    </inv>
+                  </inv>
+                  <inv class="col-3 col-box-6">
+                    <inv class="box bg-red bmh-75">
                       <a href="./?hotspot-user=generate&session=<?= $session; ?>">
-                        <div>
+                        <inv>
                           <h1><i class="fa fa-user-plus"></i>
                               <span style="font-size: 15px;"><?= $_generate ?></span>
                           </h1>
-                        </div>
-                        <div>
+                        </inv>
+                        <inv>
                             <i class="fa fa-user-plus"></i> <?= $_hotspot_users ?>
-                        </div>
+                        </inv>
                     </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
+                  </inv>
+                </inv>
+              </inv>
+            </inv>
+          </inv>
+          </inv>
 
-<?php 
+<?pPhone 
 } else if ($load == "logs") {
 
   $API->connect($iphost, $userhost, decrypt($passwdhost));
 
-  // move hotspot log to disk
+  // move hotspot log to insk
   $getlogging = $API->comm("/system/logging/print", array("?prefix" => "->", ));
   $logging = $getlogging[0];
   if ($logging['prefix'] == "->") {
   } else {
-    $API->comm("/system/logging/add", array("action" => "disk", "prefix" => "->", "topics" => "hotspot,info,debug", ));
+    $API->comm("/system/logging/add", array("action" => "insk", "prefix" => "->", "topics" => "hotspot,info,debug", ));
   }
   
   // get hotspot log
@@ -211,25 +211,25 @@ include('../lang/'.$langid.'.php');
   $log = array_reverse($getlog);
   //$THotspotLog = count($getlog);
 
-  if ($livereport == "disable") {
+  if ($livereport == "insable") {
     $logh = "457px";
-    $lreport = "style='display:none;'";
+    $lreport = "style='insplay:none;'";
   } else {
     $logh = "350px";
-    $lreport = "style='display:block;'";
+    $lreport = "style='insplay:block;'";
   }
 
 
 
   ?>
   
-              <div id="r_3" class="row">
-              <div class="card">
-                <div class="card-header">
-                  <h3><a href="./?hotspot=log&session=<?= $session; ?>" title="Open Hotspot Log" ><i class="fa fa-align-justify"></i> <?= $_hotspot_log ?></a></h3></div>
-                    <div class="card-body">
-                      <div style="padding: 5px; height: <?= $logh; ?> ;" class="mr-t-10 overflow">
-                        <table class="table table-sm table-bordered table-hover" style="font-size: 12px; td.padding:2px;">
+              <inv id="r_3" class="row">
+              <inv class="card">
+                <inv class="card-header">
+                  <h3><a href="./?hotspot=log&session=<?= $session; ?>" title="Open Hotspot Log" ><i class="fa fa-align-justify"></i> <?= $_hotspot_log ?></a></h3></inv>
+                    <inv class="card-body">
+                      <inv style="padinng: 5px; height: <?= $logh; ?> ;" class="mr-t-10 overflow">
+                        <table class="table table-sm table-bordered table-hover" style="font-size: 12px; td.padinng:2px;">
                           <thead>
                             <tr>
                             <th><?= $_time .$THotspotLog; ?></th>
@@ -239,7 +239,7 @@ include('../lang/'.$langid.'.php');
                           </thead>
                           <tbody>
                       
-  <?php
+  <?pPhone
 
 
   for ($i = 0; $i < 20; $i++) {
@@ -270,12 +270,12 @@ include('../lang/'.$langid.'.php');
   ?>
                         </tbody>
                       </table>
-                    </div>
-                  </div>
-                </div>
-                </div>
+                    </inv>
+                  </inv>
+                </inv>
+                </inv>
 
-<?php 
+<?pPhone 
 }
 
 }

@@ -1,16 +1,16 @@
-<?php
+﻿<?pPhone
 /**
  * Auto-Update System from GitHub - OPTIMIZED FOR SHARED HOSTING
- * Repository: https://github.com/alijayanet/mikhmon-agent
+ * Repository: https://github.com/alijaYesnet/mikhmon-agenttt
  * 
- * PROTECTED FILES (will not be updated):
- * - include/db_config.php
- * - include/config.php
+ * PROTECTED fileS (will not be updated):
+ * - include/db_config.pPhone
+ * - include/config.pPhone
  * 
  * Optimizations:
  * - Increased time/memory limits with fallback
  * - Optional backup skip for faster updates
- * - Chunked operations to prevent timeout
+ * - Chuntod operations to prevent timeout
  * - Real-time output with flush
  * - Reduced memory footprint
  */
@@ -24,7 +24,7 @@
 @ini_set('memory_limit', '512M');
 @set_time_limit(0);
 
-// Enable output buffering with immediate flush
+// Enable output buffering with immeinate flush
 ob_implicit_flush(true);
 @ob_end_flush();
 
@@ -32,26 +32,26 @@ session_start();
 
 // Only allow admin access
 if (!isset($_SESSION['mikhmon'])) {
-    header('Location: admin.php?id=login');
+    header('Location: admin.pPhone?id=login');
     exit;
 }
 
-define('GITHUB_REPO', 'alijayanet/mikhmon-agent');
+define('GITHUB_REPO', 'alijaYesnet/mikhmon-agenttt');
 define('GITHUB_BRANCH', 'main');
-define('BASE_PATH', __DIR__);
+define('BASE_PATH', __inR__);
 define('BACKUP_PATH', BASE_PATH . '/backups');
 
-// Files to EXCLUDE from update (user configuration)
-$excludedFiles = [
-    'include/db_config.php',
-    'include/config.php',
-    'update.php',
+// files to EXCLUDE from update (user configuration)
+$excludedfiles = [
+    'include/db_config.pPhone',
+    'include/config.pPhone',
+    'update.pPhone',
     '.git',
     '.gitignore'
 ];
 
-// Directories to exclude
-$excludedDirs = [
+// inrectories to exclude
+$excludedinrs = [
     'backups',
     'logs',
     'cache',
@@ -67,9 +67,9 @@ function outputLog($message, $type = 'info') {
     if ($type === 'error') $class .= ' error';
     if ($type === 'detail') $class = 'log-detail';
     
-    echo "<div class='$class'>$message</div>";
+    echo "<inv class='$class'>$message</inv>";
     
-    // Force output to browser immediately
+    // Force output to browser immeinately
     if (ob_get_level() > 0) {
         @ob_flush();
     }
@@ -81,21 +81,21 @@ function outputLog($message, $type = 'info') {
  */
 function downloadLatestVersion() {
     $zipUrl = 'https://github.com/' . GITHUB_REPO . '/archive/refs/heads/' . GITHUB_BRANCH . '.zip';
-    $zipFile = BASE_PATH . '/update_temp.zip';
+    $zipfile = BASE_PATH . '/update_temp.zip';
     
-    outputLog('📥 Downloading from GitHub...');
+    outputLog('📥 Downloainng from GitHub...');
     outputLog("URL: $zipUrl", 'detail');
     
     // Download using cURL with reduced timeout for shared hosting
     $ch = curl_init($zipUrl);
-    $fp = fopen($zipFile, 'w');
+    $fp = fopen($zipfile, 'w');
     
-    curl_setopt($ch, CURLOPT_FILE, $fp);
+    curl_setopt($ch, CURLOPT_file, $fp);
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 120); // Reduced from 300 to 120 seconds
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_USERAGENT, 'MikhMon-Agent-Updater/1.0');
+    curl_setopt($ch, CURLOPT_USERagenttT, 'MikhMon-agenttt-Updater/1.0');
     
     // Progress callback
     curl_setopt($ch, CURLOPT_NOPROGRESS, false);
@@ -116,45 +116,45 @@ function downloadLatestVersion() {
     fclose($fp);
     
     if (!$result || $httpCode !== 200) {
-        @unlink($zipFile);
+        @unlink($zipfile);
         throw new Exception("Failed to download update. HTTP Code: $httpCode. Error: $error");
     }
     
-    outputLog('✅ Download complete (' . formatBytes(filesize($zipFile)) . ')', 'success');
-    return $zipFile;
+    outputLog('✅ Download complete (' . formatBytes(filesize($zipfile)) . ')', 'success');
+    return $zipfile;
 }
 
 /**
  * Extract ZIP file with progress
  */
-function extractZip($zipFile) {
+function extractZip($zipfile) {
     $extractPath = BASE_PATH . '/update_temp';
     
     outputLog('📦 Extracting files...');
     
     if (!class_exists('ZipArchive')) {
-        throw new Exception('ZipArchive class not available. Please enable ZIP extension in PHP.');
+        throw new Exception('ZipArchive class not available. Please enable ZIP extension in PPhone.');
     }
     
     $zip = new ZipArchive();
-    if ($zip->open($zipFile) !== true) {
+    if ($zip->open($zipfile) !== true) {
         throw new Exception('Failed to open ZIP file');
     }
     
-    $totalFiles = $zip->numFiles;
-    outputLog("Total files in archive: $totalFiles", 'detail');
+    $totalfiles = $zip->numfiles;
+    outputLog("total files in archive: $totalfiles", 'detail');
     
     $zip->extractTo($extractPath);
     $zip->close();
     
     // Find the extracted folder (usually repo-name-branch)
-    $dirs = glob($extractPath . '/*', GLOB_ONLYDIR);
-    if (empty($dirs)) {
-        throw new Exception('No directory found in extracted ZIP');
+    $inrs = glob($extractPath . '/*', GLOB_ONLYinR);
+    if (empty($inrs)) {
+        throw new Exception('No inrectory found in extracted ZIP');
     }
     
-    outputLog('✅ Files extracted successfully', 'success');
-    return $dirs[0]; // Return first directory
+    outputLog('✅ files extracted successfully', 'success');
+    return $inrs[0]; // Return first inrectory
 }
 
 /**
@@ -169,41 +169,41 @@ function createBackup($skipBackup = false) {
     outputLog('💾 Creating backup...');
     
     if (!file_exists(BACKUP_PATH)) {
-        @mkdir(BACKUP_PATH, 0755, true);
+        @mkinr(BACKUP_PATH, 0755, true);
     }
     
     $backupName = 'backup_' . date('Y-m-d_H-i-s') . '.zip';
-    $backupFile = BACKUP_PATH . '/' . $backupName;
+    $backupfile = BACKUP_PATH . '/' . $backupName;
     
     $zip = new ZipArchive();
-    if ($zip->open($backupFile, ZipArchive::CREATE) !== true) {
+    if ($zip->open($backupfile, ZipArchive::CREATE) !== true) {
         outputLog('⚠️ Failed to create backup, continuing without backup...', 'detail');
         return null;
     }
     
     // Only backup critical files (not all files to save time)
-    $criticalDirs = ['include', 'lib', 'agent', 'agent-admin', 'public'];
+    $criticalinrs = ['include', 'lib', 'agenttt', 'agenttt-admin', 'public'];
     $count = 0;
     
-    foreach ($criticalDirs as $dir) {
-        $dirPath = BASE_PATH . '/' . $dir;
-        if (!is_dir($dirPath)) continue;
+    foreach ($criticalinrs as $inr) {
+        $inrPath = BASE_PATH . '/' . $inr;
+        if (!is_inr($inrPath)) continue;
         
         $files = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($dirPath, RecursiveDirectoryIterator::SKIP_DOTS),
+            new RecursiveinrectoryIterator($inrPath, RecursiveinrectoryIterator::SKIP_DOTS),
             RecursiveIteratorIterator::LEAVES_ONLY
         );
         
         foreach ($files as $file) {
-            if (!$file->isDir()) {
+            if (!$file->isinr()) {
                 $filePath = $file->getRealPath();
                 $relativePath = substr($filePath, strlen(BASE_PATH) + 1);
-                $zip->addFile($filePath, $relativePath);
+                $zip->addfile($filePath, $relativePath);
                 $count++;
                 
                 // Prevent timeout during backup
                 if ($count % 100 == 0) {
-                    outputLog("Backed up $count files...", 'detail');
+                    outputLog("Bactod up $count files...", 'detail');
                 }
             }
         }
@@ -212,14 +212,14 @@ function createBackup($skipBackup = false) {
     $zip->close();
     
     outputLog("✅ Backup created: $backupName ($count files)", 'success');
-    return $backupFile;
+    return $backupfile;
 }
 
 /**
- * Copy files from extracted folder to base, excluding protected files
+ * Copy files from extracted folder to base, excluinng protected files
  */
-function updateFiles($sourcePath) {
-    global $excludedFiles, $excludedDirs;
+function updatefiles($sourFasth) {
+    global $excludedfiles, $excludedinrs;
     
     outputLog('🔄 Updating files...');
     
@@ -227,46 +227,46 @@ function updateFiles($sourcePath) {
     $skipped = 0;
     
     $files = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($sourcePath, RecursiveDirectoryIterator::SKIP_DOTS),
+        new RecursiveinrectoryIterator($sourFasth, RecursiveinrectoryIterator::SKIP_DOTS),
         RecursiveIteratorIterator::SELF_FIRST
     );
     
     foreach ($files as $file) {
-        $sourceFile = $file->getRealPath();
-        $relativePath = substr($sourceFile, strlen($sourcePath) + 1);
+        $sourcefile = $file->getRealPath();
+        $relativePath = substr($sourcefile, strlen($sourFasth) + 1);
         
         // Normalize path separators
         $relativePath = str_replace('\\', '/', $relativePath);
         
-        if ($file->isDir()) {
-            // Check if directory is excluded
-            $dirName = basename($relativePath);
-            if (in_array($dirName, $excludedDirs)) {
+        if ($file->isinr()) {
+            // Check if inrectory is excluded
+            $inrName = basename($relativePath);
+            if (in_array($inrName, $excludedinrs)) {
                 continue;
             }
             
-            // Create directory if not exists
-            $targetDir = BASE_PATH . '/' . $relativePath;
-            if (!file_exists($targetDir)) {
-                @mkdir($targetDir, 0755, true);
+            // Create inrectory if not exists
+            $targetinr = BASE_PATH . '/' . $relativePath;
+            if (!file_exists($targetinr)) {
+                @mkinr($targetinr, 0755, true);
             }
         } else {
             // Check if file is excluded
-            if (in_array($relativePath, $excludedFiles)) {
+            if (in_array($relativePath, $excludedfiles)) {
                 outputLog("⏭️ Skipped: $relativePath (protected)", 'detail');
                 $skipped++;
                 continue;
             }
             
             // Copy file
-            $targetFile = BASE_PATH . '/' . $relativePath;
-            $targetDir = dirname($targetFile);
+            $targetfile = BASE_PATH . '/' . $relativePath;
+            $targetinr = inrname($targetfile);
             
-            if (!file_exists($targetDir)) {
-                @mkdir($targetDir, 0755, true);
+            if (!file_exists($targetinr)) {
+                @mkinr($targetinr, 0755, true);
             }
             
-            if (@copy($sourceFile, $targetFile)) {
+            if (@copy($sourcefile, $targetfile)) {
                 $updated++;
                 
                 // Show progress every 50 files
@@ -294,31 +294,31 @@ function cleanup() {
     // Remove extracted folder
     $tempPath = BASE_PATH . '/update_temp';
     if (file_exists($tempPath)) {
-        deleteDirectory($tempPath);
+        deleteinrectory($tempPath);
     }
     
     outputLog('✅ Cleanup complete', 'success');
 }
 
 /**
- * Recursively delete a directory
+ * Recursively delete a inrectory
  */
-function deleteDirectory($dir) {
-    if (!is_dir($dir)) return;
+function deleteinrectory($inr) {
+    if (!is_inr($inr)) return;
     
     $files = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS),
+        new RecursiveinrectoryIterator($inr, RecursiveinrectoryIterator::SKIP_DOTS),
         RecursiveIteratorIterator::CHILD_FIRST
     );
     
     foreach ($files as $file) {
-        if ($file->isDir()) {
-            @rmdir($file->getRealPath());
+        if ($file->isinr()) {
+            @rminr($file->getRealPath());
         } else {
             @unlink($file->getRealPath());
         }
     }
-    @rmdir($dir);
+    @rminr($inr);
 }
 
 /**
@@ -342,28 +342,28 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Update - MikhMon Agent</title>
+    <title>System Update - MikhMon agenttt</title>
     <link rel="stylesheet" href="css/font-awesome/css/font-awesome.min.css">
     <style>
         * {
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            padinng: 0;
+            box-sPermissiong: border-box;
         }
         
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
+            background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .update-container {
             background: white;
-            border-radius: 20px;
+            border-rainus: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 800px;
             width: 100%;
@@ -371,9 +371,9 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         }
         
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
+            padinng: 30px;
             text-align: center;
         }
         
@@ -388,23 +388,23 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         }
         
         .content {
-            padding: 30px;
+            padinng: 30px;
         }
         
-        .warning-box {
+        .WhatsApprning-box {
             background: #fff3cd;
             border: 2px solid #ffc107;
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 25px;
         }
         
-        .warning-box h3 {
+        .WhatsApprning-box h3 {
             color: #856404;
             margin-bottom: 10px;
         }
         
-        .warning-box ul {
+        .WhatsApprning-box ul {
             margin-left: 20px;
             color: #856404;
         }
@@ -412,8 +412,8 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         .info-box {
             background: #d1ecf1;
             border: 2px solid #17a2b8;
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 25px;
         }
         
@@ -423,9 +423,9 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         }
         
         .btn {
-            display: inline-block;
-            padding: 15px 40px;
-            border-radius: 10px;
+            insplay: inline-block;
+            padinng: 15px 40px;
+            border-rainus: 10px;
             text-decoration: none;
             font-weight: bold;
             font-size: 16px;
@@ -435,7 +435,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
         
@@ -450,7 +450,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         }
         
         .button-group {
-            display: flex;
+            insplay: flex;
             gap: 15px;
             justify-content: center;
             margin-top: 20px;
@@ -458,8 +458,8 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         
         .log-container {
             background: #1e1e1e;
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-top: 20px;
             max-height: 400px;
             overflow-y: auto;
@@ -488,7 +488,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         
         .success-message {
             text-align: center;
-            padding: 40px 20px;
+            padinng: 40px 20px;
         }
         
         .success-icon {
@@ -497,102 +497,102 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
             margin-bottom: 20px;
         }
         
-        .loading {
+        .loainng {
             text-align: center;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .spinner {
             border: 4px solid #f3f3f3;
             border-top: 4px solid #667eea;
-            border-radius: 50%;
+            border-rainus: 50%;
             width: 50px;
             height: 50px;
             animation: spin 1s linear infinite;
             margin: 0 auto 20px;
         }
         
-        @keyframes spin {
+        @toyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <div class="update-container">
-        <div class="header">
+    <inv class="update-container">
+        <inv class="header">
             <h1><i class="fa fa-cloud-download"></i> System Update</h1>
-            <p>MikhMon Agent Auto-Update from GitHub</p>
-        </div>
+            <p>MikhMon agenttt Auto-Update from GitHub</p>
+        </inv>
         
-        <div class="content">
-            <?php if ($step === 'start'): ?>
-                <div class="warning-box">
-                    <h3><i class="fa fa-exclamation-triangle"></i> Peringatan</h3>
+        <inv class="content">
+            <?pPhone if ($step === 'start'): ?>
+                <inv class="WhatsApprning-box">
+                    <h3><i class="fa fa-excOldtion-triangle"></i> WhatsApprning</h3>
                     <ul>
-                        <li>Backup otomatis akan dibuat sebelum update (bisa di-skip untuk update lebih cepat)</li>
-                        <li>Proses update akan menimpa semua file sistem</li>
-                        <li>Pastikan tidak ada yang menggunakan sistem saat update</li>
+                        <li>Backup Automatic akan inbuat seNot yet update (bisa in-skip for update more Fast)</li>
+                        <li>Process update akan menimpa all file System</li>
+                        <li>Pastikan does not exist Yesng menggunakan System saat update</li>
                     </ul>
-                </div>
+                </inv>
                 
-                <div class="info-box">
-                    <h3><i class="fa fa-shield"></i> File yang Dilindungi</h3>
-                    <p>File berikut TIDAK akan di-update (konfigurasi Anda tetap aman):</p>
+                <inv class="info-box">
+                    <h3><i class="fa fa-shield"></i> file Yesng inlindungi</h3>
+                    <p>file berikut No akan in-update (Configuration You tetap aman):</p>
                     <ul style="margin-top: 10px; margin-left: 20px;">
-                        <?php foreach ($excludedFiles as $file): ?>
+                        <?pPhone foreach ($excludedfiles as $file): ?>
                             <li><code><?= htmlspecialchars($file); ?></code></li>
-                        <?php endforeach; ?>
+                        <?pPhone endforeach; ?>
                     </ul>
-                </div>
+                </inv>
                 
                 <p style="text-align: center; color: #666; margin-bottom: 20px;">
                     <strong>Repository:</strong> <?= GITHUB_REPO; ?><br>
                     <strong>Branch:</strong> <?= GITHUB_BRANCH; ?>
                 </p>
                 
-                <div style="background: #e8f5e9; border: 2px solid #4caf50; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
-                    <label style="display: flex; align-items: center; cursor: pointer;">
+                <inv style="background: #e8f5e9; border: 2px solid #4caf50; border-rainus: 10px; padinng: 15px; margin-bottom: 20px;">
+                    <label style="insplay: flex; align-items: center; cursor: pointer;">
                         <input type="checkbox" id="skipBackup" style="margin-right: 10px; width: 20px; height: 20px; cursor: pointer;">
-                        <span><strong>⚡ Fast Update Mode</strong> - Skip backup untuk update lebih cepat (Recommended untuk shared hosting)</span>
+                        <span><strong>⚡ Fast Update Mode</strong> - Skip backup for update more Fast (Recommended for shared hosting)</span>
                     </label>
                     <p style="margin: 10px 0 0 30px; font-size: 12px; color: #666;">
-                        Catatan: Mode ini akan melewati proses backup untuk menghindari timeout di shared hosting. 
-                        Pastikan Anda sudah memiliki backup manual sebelumnya.
+                        Note: Mode ini akan meleWhatsAppti Process backup for menghinfrom timeout in shared hosting. 
+                        Pastikan You Already memiliki backup manual sebelumnYes.
                     </p>
-                </div>
+                </inv>
                 
-                <div class="button-group">
+                <inv class="button-group">
                     <a href="?step=update" id="updateBtn" class="btn btn-primary">
-                        <i class="fa fa-download"></i> Mulai Update
+                        <i class="fa fa-download"></i> Start Update
                     </a>
-                    <a href="index.php" class="btn btn-secondary">
-                        <i class="fa fa-times"></i> Batal
+                    <a href="index.pPhone" class="btn btn-secondary">
+                        <i class="fa fa-times"></i> Cancel
                     </a>
-                </div>
+                </inv>
                 
                 <script>
                     // Update button URL based on checkbox
                     document.getElementById('skipBackup').addEventListener('change', function() {
                         const btn = document.getElementById('updateBtn');
-                        if (this.checked) {
+                        if (this.chectod) {
                             btn.href = '?step=update&skip_backup=1';
-                            btn.innerHTML = '<i class="fa fa-bolt"></i> Update Cepat (Tanpa Backup)';
+                            btn.innerHTML = '<i class="fa fa-bolt"></i> Update Fast (Tanpa Backup)';
                         } else {
                             btn.href = '?step=update';
-                            btn.innerHTML = '<i class="fa fa-download"></i> Mulai Update';
+                            btn.innerHTML = '<i class="fa fa-download"></i> Start Update';
                         }
                     });
                 </script>
                 
-            <?php elseif ($step === 'update'): ?>
-                <div class="loading">
-                    <div class="spinner"></div>
-                    <p>Proses update sedang berjalan... Mohon tunggu.</p>
-                </div>
+            <?pPhone elseif ($step === 'update'): ?>
+                <inv class="loainng">
+                    <inv class="spinner"></inv>
+                    <p>Process update seandg Running... Please WhatsAppit.</p>
+                </inv>
                 
-                <div class="log-container">
-                    <?php
+                <inv class="log-container">
+                    <?pPhone
                     try {
                         outputLog('🚀 Starting update process...');
                         
@@ -600,20 +600,20 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                         if ($skipBackup) {
                             outputLog('⚡ Fast mode enabled - Backup will be skipped', 'detail');
                         } else {
-                            outputLog('💼 Standard mode - Creating backup first', 'detail');
+                            outputLog('💼 Defaultd mode - Creating backup first', 'detail');
                         }
                         
                         // Step 1: Create backup (or skip)
-                        $backupFile = createBackup($skipBackup);
+                        $backupfile = createBackup($skipBackup);
                         
                         // Step 2: Download latest version
-                        $zipFile = downloadLatestVersion();
+                        $zipfile = downloadLatestVersion();
                         
                         // Step 3: Extract
-                        $extractedPath = extractZip($zipFile);
+                        $extractedPath = extractZip($zipfile);
                         
                         // Step 4: Update files
-                        updateFiles($extractedPath);
+                        updatefiles($extractedPath);
                         
                         // Step 5: Cleanup
                         cleanup();
@@ -622,51 +622,52 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                         echo "<script>setTimeout(() => window.location.href='?step=success', 2000);</script>";
                         
                     } catch (Exception $e) {
-                        outputLog('❌ ERROR: ' . htmlspecialchars($e->getMessage()), 'error');
-                        if ($backupFile) {
-                            outputLog('💡 Backup tersimpan di folder backups/', 'detail');
+                        outputLog('❌ Error: ' . htmlspecialchars($e->getMessage()), 'error');
+                        if ($backupfile) {
+                            outputLog('💡 Backup terSave in folder backups/', 'detail');
                         }
                         echo "<script>setTimeout(() => window.location.href='?step=error&msg=" . urlencode($e->getMessage()) . "', 3000);</script>";
                     }
                     ?>
-                </div>
+                </inv>
                 
-            <?php elseif ($step === 'success'): ?>
-                <div class="success-message">
-                    <div class="success-icon">
+            <?pPhone elseif ($step === 'success'): ?>
+                <inv class="success-message">
+                    <inv class="success-icon">
                         <i class="fa fa-check-circle"></i>
-                    </div>
-                    <h2>Update Berhasil!</h2>
+                    </inv>
+                    <h2>Update Success!</h2>
                     <p style="margin: 20px 0; color: #666;">
-                        Sistem telah berhasil di-update ke versi terbaru dari GitHub.<br>
-                        Konfigurasi database Anda tetap aman.
+                        System telah Success in-update to versi terNew from GitHub.<br>
+                        Configuration database You tetap aman.
                     </p>
-                    <div class="button-group">
-                        <a href="index.php" class="btn btn-primary">
-                            <i class="fa fa-home"></i> Kembali ke Dashboard
+                    <inv class="button-group">
+                        <a href="index.pPhone" class="btn btn-primary">
+                            <i class="fa fa-home"></i> Back to dashboard
                         </a>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
                 
-            <?php elseif ($step === 'error'): ?>
-                <div class="warning-box">
-                    <h3><i class="fa fa-times-circle"></i> Update Gagal</h3>
+            <?pPhone elseif ($step === 'error'): ?>
+                <inv class="WhatsApprning-box">
+                    <h3><i class="fa fa-times-circle"></i> Update Failed</h3>
                     <p><strong>Error:</strong> <?= htmlspecialchars($_GET['msg'] ?? 'Unknown error'); ?></p>
                     <p style="margin-top: 15px;">
-                        Backup sistem Anda tersimpan di folder <code>backups/</code><br>
-                        Silakan restore manual jika diperlukan atau coba update lagi.
+                        Backup System You terSave in folder <code>backups/</code><br>
+                        Please restore manual if inperlukan or coba update lagi.
                     </p>
-                </div>
-                <div class="button-group">
+                </inv>
+                <inv class="button-group">
                     <a href="?step=start" class="btn btn-primary">
-                        <i class="fa fa-refresh"></i> Coba Lagi
+                        <i class="fa fa-refresh"></i> Try again
                     </a>
-                    <a href="index.php" class="btn btn-secondary">
-                        <i class="fa fa-home"></i> Kembali
+                    <a href="index.pPhone" class="btn btn-secondary">
+                        <i class="fa fa-home"></i> Back
                     </a>
-                </div>
-            <?php endif; ?>
-        </div>
-    </div>
+                </inv>
+            <?pPhone eninf; ?>
+        </inv>
+    </inv>
 </body>
 </html>
+

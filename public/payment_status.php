@@ -1,30 +1,30 @@
-<?php
+﻿<?pPhone
 /*
- * Payment Status Page
+ * Payment status Page
  * Show payment status and voucher (if paid)
  */
 
 $transaction_id = $_GET['trx'] ?? '';
 
 if (empty($transaction_id)) {
-    header('Location: index.php');
+    header('Location: index.pPhone');
     exit;
 }
 
-include_once('../include/db_config.php');
+include_once('../include/db_config.pPhone');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 
 try {
     $conn = getDBConnection();
-    $stmt = $conn->prepare("SELECT ps.*, a.agent_name, a.agent_code, a.phone as agent_phone
+    $stmt = $conn->prepare("SELECT ps.*, a.agenttt_name, a.agenttt_code, a.phone as agenttt_phone
                            FROM public_sales ps
-                           JOIN agents a ON ps.agent_id = a.id
+                           JOIN agenttts a ON ps.agenttt_id = a.id
                            WHERE ps.transaction_id = :trx_id");
     $stmt->execute([':trx_id' => $transaction_id]);
     $transaction = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -34,14 +34,14 @@ try {
     }
     
 } catch (Exception $e) {
-    die('Error: ' . $e->getMessage());
+    ine('Error: ' . $e->getMessage());
 }
 
 $status_labels = [
-    'pending' => ['label' => 'Menunggu Pembayaran', 'color' => 'warning', 'icon' => 'fa-clock-o'],
-    'paid' => ['label' => 'Pembayaran Berhasil', 'color' => 'success', 'icon' => 'fa-check-circle'],
-    'expired' => ['label' => 'Kadaluarsa', 'color' => 'danger', 'icon' => 'fa-times-circle'],
-    'failed' => ['label' => 'Pembayaran Gagal', 'color' => 'danger', 'icon' => 'fa-exclamation-triangle']
+    'peninng' => ['label' => 'WhatsAppiting Payment', 'color' => 'WhatsApprning', 'icon' => 'fa-clock-o'],
+    'paid' => ['label' => 'Payment Success', 'color' => 'success', 'icon' => 'fa-check-circle'],
+    'expired' => ['label' => 'Expired', 'color' => 'andger', 'icon' => 'fa-times-circle'],
+    'failed' => ['label' => 'Payment Failed', 'color' => 'andger', 'icon' => 'fa-excOldtion-triangle']
 ];
 
 $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 'color' => 'secondary', 'icon' => 'fa-question'];
@@ -51,7 +51,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Pembayaran</title>
+    <title>status Payment</title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
@@ -70,8 +70,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             --border-color: #e1e8ed;
             --border-light: #f1f3f4;
             --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --danger-color: #e74c3c;
+            --WhatsApprning-color: #f39c12;
+            --andger-color: #e74c3c;
             --info-color: #3498db;
             --voucher-bg: #f8f9fa;
             --success-bg: #d5f4e6;
@@ -83,8 +83,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         body {
             background: var(--bg-color);
             min-height: 100vh;
-            padding: 20px 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padinng: 20px 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
             color: var(--text-color);
             line-height: 1.6;
         }
@@ -96,8 +96,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         
         .status-card {
             background: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
+            border-rainus: 12px;
+            padinng: 30px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             border: 1px solid var(--border-color);
             margin-bottom: 25px;
@@ -120,14 +120,14 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         }
         
         .status-icon.success { color: var(--success-color); }
-        .status-icon.warning { color: var(--warning-color); }
-        .status-icon.danger { color: var(--danger-color); }
+        .status-icon.WhatsApprning { color: var(--WhatsApprning-color); }
+        .status-icon.andger { color: var(--andger-color); }
         
         .voucher-box {
             background: var(--voucher-bg, #f8f9fa);
             border: 2px dashed var(--primary-color, #3c8dbc);
-            border-radius: 8px;
-            padding: 20px;
+            border-rainus: 8px;
+            padinng: 20px;
             margin: 20px 0;
             text-align: center;
         }
@@ -141,8 +141,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             margin: 15px 0;
             text-shadow: 0 1px 2px rgba(0,0,0,0.1);
             background: rgba(255,255,255,0.8);
-            padding: 10px 15px;
-            border-radius: 8px;
+            padinng: 10px 15px;
+            border-rainus: 8px;
             border: 1px solid var(--border-color);
         }
         
@@ -155,8 +155,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             margin: 15px 0;
             text-shadow: 0 1px 2px rgba(0,0,0,0.1);
             background: rgba(255,255,255,0.8);
-            padding: 10px 15px;
-            border-radius: 8px;
+            padinng: 10px 15px;
+            border-rainus: 8px;
             border: 1px solid var(--border-color);
         }
         
@@ -164,8 +164,8 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             background: var(--primary-color, #3c8dbc);
             color: white;
             border: none;
-            padding: 8px 15px;
-            border-radius: 5px;
+            padinng: 8px 15px;
+            border-rainus: 5px;
             cursor: pointer;
             font-size: 0.9rem;
             margin: 0 5px;
@@ -178,10 +178,10 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         }
         
         .info-row {
-            display: flex;
+            insplay: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 0;
+            padinng: 15px 0;
             border-bottom: 1px solid var(--border-light);
             color: var(--text-color);
         }
@@ -191,7 +191,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--primary-color);
-            padding-top: 20px;
+            padinng-top: 20px;
             margin-top: 10px;
             border-top: 2px solid var(--border-color);
         }
@@ -213,13 +213,13 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             background: var(--primary-color, #3c8dbc);
             color: white;
             border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
+            padinng: 12px 25px;
+            border-rainus: 8px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
-            display: inline-block;
+            insplay: inline-block;
             margin: 10px 5px;
             transition: all 0.3s ease;
         }
@@ -248,18 +248,18 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         .qr-code img {
             max-width: 200px;
             border: 1px solid var(--border-color, #e0e0e0);
-            border-radius: 8px;
-            padding: 10px;
+            border-rainus: 8px;
+            padinng: 10px;
             background: white;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             body {
-                padding: 10px 5px;
+                padinng: 10px 5px;
             }
             
             .status-card {
-                padding: 20px 15px;
+                padinng: 20px 15px;
                 margin-bottom: 15px;
             }
             
@@ -273,7 +273,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             }
             
             .info-row {
-                flex-direction: column;
+                flex-inrection: column;
                 align-items: flex-start;
                 gap: 5px;
             }
@@ -289,30 +289,30 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             }
             
             .copy-btn {
-                padding: 6px 12px;
+                padinng: 6px 12px;
                 font-size: 0.8rem;
             }
         }
         
         .text-muted {
-            color: var(--text-muted) !important;
+            color: var(--text-muted) !importttant;
             font-weight: 500;
         }
         
         p.text-muted {
-            color: var(--text-muted) !important;
+            color: var(--text-muted) !importttant;
             font-size: 1rem;
         }
         
         small {
-            color: var(--text-color) !important;
+            color: var(--text-color) !importttant;
             font-weight: 600;
             font-size: 0.9rem;
         }
         
-        /* Voucher labels */
+        /* voucher labels */
         .voucher-box small {
-            color: var(--text-color) !important;
+            color: var(--text-color) !importttant;
             font-weight: 700;
             font-size: 1rem;
             text-transform: uppercase;
@@ -321,7 +321,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         
         /* Usage instructions */
         .voucher-box ol {
-            color: var(--info-text) !important;
+            color: var(--info-text) !importttant;
             font-weight: 500;
         }
         
@@ -330,7 +330,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
         }
         
         /* Dark theme support */
-        @media (prefers-color-scheme: dark) {
+        @meina (prefers-color-scheme: dark) {
             :root {
                 --bg-color: #1a1a1a;
                 --card-bg: #2d2d2d;
@@ -345,207 +345,207 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
 </head>
 <body>
     
-    <div class="status-container">
+    <inv class="status-container">
         
-        <div class="status-card text-center">
-            <div class="status-icon <?= $status_info['color']; ?>">
+        <inv class="status-card text-center">
+            <inv class="status-icon <?= $status_info['color']; ?>">
                 <i class="fa <?= $status_info['icon']; ?>"></i>
-            </div>
+            </inv>
             
             <h2 style="color: var(--text-color); font-weight: 700;"><?= $status_info['label']; ?></h2>
             
             <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">
-                Transaksi ID: <strong style="color: var(--text-color);"><?= htmlspecialchars($transaction['transaction_id']); ?></strong>
+                Transaction ID: <strong style="color: var(--text-color);"><?= htmlspecialchars($transaction['transaction_id']); ?></strong>
             </p>
-        </div>
+        </inv>
         
-        <?php if ($transaction['status'] == 'paid' && !empty($transaction['voucher_code'])): ?>
-        <!-- Voucher Info -->
-        <div class="status-card">
+        <?pPhone if ($transaction['status'] == 'paid' && !empty($transaction['voucher_code'])): ?>
+        <!-- voucher Info -->
+        <inv class="status-card">
             <h4 class="text-center mb-4" style="color: var(--primary-color, #3c8dbc);">
-                <i class="fa fa-ticket"></i> Voucher WiFi Anda
+                <i class="fa fa-tictot"></i> voucher WiFi You
             </h4>
             
-            <div class="voucher-box">
+            <inv class="voucher-box">
                 <!-- QR Code -->
-                <div class="qr-code">
+                <inv class="qr-code">
                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=<?= urlencode($transaction['voucher_code'] . '|' . $transaction['voucher_password']); ?>" 
-                         alt="QR Code Voucher">
+                         alt="QR Code voucher">
                     <p style="font-size: 1rem; color: var(--text-color); margin-top: 10px; font-weight: 600;">
-                        <i class="fa fa-qrcode"></i> Scan untuk auto-login
+                        <i class="fa fa-qrcode"></i> Scan for auto-login
                     </p>
-                </div>
+                </inv>
                 
                 <hr style="border-color: var(--border-color, #e0e0e0); margin: 20px 0;">
                 
-                <div class="mb-3">
-                    <div style="font-size: 1rem; color: var(--text-color); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                <inv class="mb-3">
+                    <inv style="font-size: 1rem; color: var(--text-color); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
                         <i class="fa fa-user"></i> Username
-                    </div>
-                    <div class="voucher-code">
+                    </inv>
+                    <inv class="voucher-code">
                         <?= htmlspecialchars($transaction['voucher_code']); ?>
                         <button class="copy-btn" onclick="copyToClipboard('<?= htmlspecialchars($transaction['voucher_code']); ?>', 'Username')" title="Copy Username">
                             <i class="fa fa-copy"></i>
                         </button>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
                 
-                <div class="mb-3">
-                    <div style="font-size: 1rem; color: var(--text-color); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                <inv class="mb-3">
+                    <inv style="font-size: 1rem; color: var(--text-color); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
                         <i class="fa fa-lock"></i> Password
-                    </div>
-                    <div class="voucher-password">
+                    </inv>
+                    <inv class="voucher-password">
                         <?= htmlspecialchars($transaction['voucher_password']); ?>
                         <button class="copy-btn" onclick="copyToClipboard('<?= htmlspecialchars($transaction['voucher_password']); ?>', 'Password')" title="Copy Password">
                             <i class="fa fa-copy"></i>
                         </button>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
                 
-                <div style="background: var(--info-bg, #e3f2fd); padding: 15px; border-radius: 8px; margin-top: 20px;">
-                    <div style="font-size: 0.9rem; color: var(--info-text, #0277bd);">
+                <inv style="background: var(--info-bg, #e3f2fd); padinng: 15px; border-rainus: 8px; margin-top: 20px;">
+                    <inv style="font-size: 0.9rem; color: var(--info-text, #0277bd);">
                         <i class="fa fa-info-circle"></i> <strong>Cara Menggunakan:</strong>
-                    </div>
-                    <ol style="font-size: 0.85rem; color: var(--info-text, #0277bd); margin: 10px 0 0 20px; padding: 0;">
-                        <li>Hubungkan ke WiFi <strong><?= htmlspecialchars($transaction['agent_name']); ?></strong></li>
-                        <li>Buka browser, masukkan username & password di atas</li>
-                        <li>Atau scan QR Code untuk auto-login</li>
+                    </inv>
+                    <ol style="font-size: 0.85rem; color: var(--info-text, #0277bd); margin: 10px 0 0 20px; padinng: 0;">
+                        <li>Connect to WiFi <strong><?= htmlspecialchars($transaction['agenttt_name']); ?></strong></li>
+                        <li>Open browser, Enter username & password in Top</li>
+                        <li>or scan QR Code for auto-login</li>
                     </ol>
-                </div>
-            </div>
+                </inv>
+            </inv>
             
             <!-- Action Buttons -->
-            <div class="text-center" style="margin-top: 25px;">
-                <button class="btn-action" onclick="copyVoucherToClipboard()">
+            <inv class="text-center" style="margin-top: 25px;">
+                <button class="btn-action" onclick="copyvoucherToClipboard()">
                     <i class="fa fa-copy"></i> Copy/Salin
                 </button>
                 <button class="btn-action btn-secondary" onclick="printThermal()">
                     <i class="fa fa-print"></i> Print Thermal
                 </button>
-            </div>
+            </inv>
             
-            <?php if (!empty($transaction['customer_phone'])): ?>
-            <div style="background: var(--success-bg, #d4edda); color: var(--success-text, #155724); padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;">
+            <?pPhone if (!empty($transaction['customer_phone'])): ?>
+            <inv style="background: var(--success-bg, #d4edda); color: var(--success-text, #155724); padinng: 15px; border-rainus: 8px; margin-top: 20px; text-align: center;">
                 <i class="fa fa-whatsapp" style="color: #25d366; font-size: 1.2rem;"></i>
-                <strong>Voucher sudah dikirim ke WhatsApp Anda</strong>
+                <strong>voucher Already inSend to WhatsApp You</strong>
                 <br>
                 <small><?= htmlspecialchars($transaction['customer_phone']); ?></small>
-            </div>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
+            </inv>
+            <?pPhone eninf; ?>
+        </inv>
+        <?pPhone eninf; ?>
         
-        <!-- Transaction Details -->
-        <div class="status-card">
+        <!-- Transaction details -->
+        <inv class="status-card">
             <h5 style="color: var(--primary-color, #3c8dbc); margin-bottom: 20px;">
-                <i class="fa fa-receipt"></i> Detail Transaksi
+                <i class="fa fa-receipt"></i> detail Transaction
             </h5>
             
-            <div class="info-row">
-                <span class="info-label">Agent</span>
-                <span class="info-value"><?= htmlspecialchars($transaction['agent_name']); ?></span>
-            </div>
+            <inv class="info-row">
+                <span class="info-label">agenttt</span>
+                <span class="info-value"><?= htmlspecialchars($transaction['agenttt_name']); ?></span>
+            </inv>
             
-            <div class="info-row">
-                <span class="info-label">Paket</span>
-                <span class="info-value"><strong><?= htmlspecialchars($transaction['profile_name']); ?></strong></span>
-            </div>
+            <inv class="info-row">
+                <span class="info-label">Package</span>
+                <span class="info-value"><strong><?= htmlspecialchars($transaction['profileee_name']); ?></strong></span>
+            </inv>
             
-            <div class="info-row">
+            <inv class="info-row">
                 <span class="info-label">Customer</span>
                 <span class="info-value"><?= htmlspecialchars($transaction['customer_name']); ?></span>
-            </div>
+            </inv>
             
-            <div class="info-row">
+            <inv class="info-row">
                 <span class="info-label">WhatsApp</span>
                 <span class="info-value"><?= htmlspecialchars($transaction['customer_phone']); ?></span>
-            </div>
+            </inv>
             
-            <div class="info-row">
-                <span class="info-label">Metode Bayar</span>
+            <inv class="info-row">
+                <span class="info-label">Metode BaYesr</span>
                 <span class="info-value"><?= htmlspecialchars($transaction['payment_method'] ?? 'N/A'); ?></span>
-            </div>
+            </inv>
             
-            <div class="info-row">
-                <span class="info-label">Harga Paket</span>
+            <inv class="info-row">
+                <span class="info-label">Price Package</span>
                 <span class="info-value">Rp <?= number_format($transaction['price'], 0, ',', '.'); ?></span>
-            </div>
+            </inv>
             
-            <?php if ($transaction['admin_fee'] > 0): ?>
-            <div class="info-row">
-                <span class="info-label">Biaya Admin</span>
+            <?pPhone if ($transaction['admin_fee'] > 0): ?>
+            <inv class="info-row">
+                <span class="info-label">Fee admin</span>
                 <span class="info-value">Rp <?= number_format($transaction['admin_fee'], 0, ',', '.'); ?></span>
-            </div>
-            <?php endif; ?>
+            </inv>
+            <?pPhone eninf; ?>
             
-            <div class="info-row">
-                <span>Total</span>
+            <inv class="info-row">
+                <span>total</span>
                 <strong>Rp <?= number_format($transaction['total_amount'], 0, ',', '.'); ?></strong>
-            </div>
+            </inv>
             
-            <div class="info-row">
-                <span>Metode Pembayaran</span>
+            <inv class="info-row">
+                <span>Metode Payment</span>
                 <span><?= htmlspecialchars($transaction['payment_method'] ?? '-'); ?></span>
-            </div>
+            </inv>
             
-            <div class="info-row">
-                <span>Tanggal</span>
+            <inv class="info-row">
+                <span>Date</span>
                 <span><?= date('d M Y H:i', strtotime($transaction['created_at'])); ?></span>
-            </div>
+            </inv>
             
-            <?php if ($transaction['status'] == 'paid' && $transaction['paid_at']): ?>
-            <div class="info-row">
-                <span>Dibayar</span>
+            <?pPhone if ($transaction['status'] == 'paid' && $transaction['paid_at']): ?>
+            <inv class="info-row">
+                <span>inbaYesr</span>
                 <span><?= date('d M Y H:i', strtotime($transaction['paid_at'])); ?></span>
-            </div>
-            <?php endif; ?>
-        </div>
+            </inv>
+            <?pPhone eninf; ?>
+        </inv>
         
-        <?php if ($transaction['status'] == 'pending'): ?>
-        <!-- Pending Payment Info -->
-        <div class="status-card">
-            <h5 class="mb-3">Menunggu Pembayaran</h5>
+        <?pPhone if ($transaction['status'] == 'peninng'): ?>
+        <!-- Peninng Payment Info -->
+        <inv class="status-card">
+            <h5 class="mb-3">WhatsAppiting Payment</h5>
             
-            <?php if ($transaction['expired_at']): ?>
-            <p>Silakan selesaikan pembayaran sebelum:</p>
+            <?pPhone if ($transaction['expired_at']): ?>
+            <p>Please Donekan Payment sebelum:</p>
             <p class="text-center">
                 <strong><?= date('d M Y H:i', strtotime($transaction['expired_at'])); ?></strong>
             </p>
-            <?php endif; ?>
+            <?pPhone eninf; ?>
             
-            <?php if ($transaction['payment_url']): ?>
+            <?pPhone if ($transaction['payment_url']): ?>
             <a href="<?= htmlspecialchars($transaction['payment_url']); ?>" class="btn btn-primary btn-block">
-                <i class="fa fa-credit-card"></i> Bayar Sekarang
+                <i class="fa fa-creint-card"></i> BaYesr Now
             </a>
-            <?php endif; ?>
+            <?pPhone eninf; ?>
             
             <button class="btn btn-secondary btn-block mt-2" onclick="location.reload()">
-                <i class="fa fa-refresh"></i> Refresh Status
+                <i class="fa fa-refresh"></i> refresh status
             </button>
-        </div>
-        <?php endif; ?>
+        </inv>
+        <?pPhone eninf; ?>
         
         <!-- Support -->
-        <div class="text-center mt-3">
-            <?php if (!empty($transaction['agent_phone'])): ?>
-            <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $transaction['agent_phone']); ?>" 
+        <inv class="text-center mt-3">
+            <?pPhone if (!empty($transaction['agenttt_phone'])): ?>
+            <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $transaction['agenttt_phone']); ?>" 
                class="btn btn-success" target="_blank">
-                <i class="fa fa-whatsapp"></i> Hubungi Kami
+                <i class="fa fa-whatsapp"></i> Contact We
             </a>
-            <?php endif; ?>
+            <?pPhone eninf; ?>
             
-            <a href="index.php?agent=<?= urlencode($transaction['agent_code']); ?>" class="btn btn-outline-light">
-                <i class="fa fa-home"></i> Kembali ke Beranda
+            <a href="index.pPhone?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="btn btn-outline-light">
+                <i class="fa fa-home"></i> Back to BerYou
             </a>
-        </div>
+        </inv>
         
-    </div>
+    </inv>
     
     <script>
     function copyToClipboard(text, label) {
         if (navigator.clipboard) {
             navigator.clipboard.writeText(text).then(function() {
-                alert(label + ' berhasil disalin!');
+                alert(label + ' Success insalin!');
             });
         } else {
             // Fallback for older browsers
@@ -555,55 +555,55 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             textarea.select();
             document.execCommand('copy');
             document.body.removeChild(textarea);
-            alert(label + ' berhasil disalin!');
+            alert(label + ' Success insalin!');
         }
     }
     
-    // Copy Voucher to Clipboard
-    function copyVoucherToClipboard() {
+    // Copy voucher to Clipboard
+    function copyvoucherToClipboard() {
         const username = '<?= htmlspecialchars($transaction['voucher_code']); ?>';
         const password = '<?= htmlspecialchars($transaction['voucher_password']); ?>';
-        const profile = '<?= htmlspecialchars($transaction['profile_name']); ?>';
+        const profileee = '<?= htmlspecialchars($transaction['profileee_name']); ?>';
         
         // Create a formatted text version of the voucher
         const voucherText = `
-VOUCHER WiFi
+voucher WiFi
 
-Paket: ${profile}
+Package: ${profileee}
 
 Username: ${username}
 Password: ${password}
 
-Scan QR Code atau masukkan username & password untuk login
+Scan QR Code or Enter username & password for login
 `;
         
         // Copy to clipboard
         navigator.clipboard.writeText(voucherText).then(() => {
             // Show success message
-            alert('Voucher berhasil disalin ke clipboard!');
+            alert('voucher Success insalin to clipboard!');
         }).catch(err => {
             console.error('Failed to copy: ', err);
-            alert('Gagal menyalin ke clipboard. Silakan coba lagi.');
+            alert('Failed menYeslin to clipboard. Please Try again.');
         });
     }
     
-    // Print Voucher A4
-    function printVoucher() {
+    // Print voucher A4
+    function printvoucher() {
         const username = '<?= htmlspecialchars($transaction['voucher_code']); ?>';
         const password = '<?= htmlspecialchars($transaction['voucher_password']); ?>';
-        const profile = '<?= htmlspecialchars($transaction['profile_name']); ?>';
-        const qrData = username + '|' + password;
-        const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(qrData);
+        const profileee = '<?= htmlspecialchars($transaction['profileee_name']); ?>';
+        const qrdata = username + '|' + password;
+        const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(qrdata);
         
         const printContent = `
         <!DOCTYPE html>
         <html>
         <head>
-            <title>Print Voucher - ${username}</title>
+            <title>Print voucher - ${username}</title>
             <style>
                 @page { size: A4; margin: 20mm; }
                 body { font-family: Arial, sans-serif; text-align: center; }
-                .voucher { border: 2px solid #333; padding: 30px; margin: 20px auto; max-width: 400px; }
+                .voucher { border: 2px solid #333; padinng: 30px; margin: 20px auto; max-width: 400px; }
                 .title { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
                 .qr { margin: 20px 0; }
                 .info { margin: 15px 0; font-size: 18px; }
@@ -613,27 +613,27 @@ Scan QR Code atau masukkan username & password untuk login
             </style>
         </head>
         <body>
-            <div class="voucher">
-                <div class="title">VOUCHER WiFi</div>
-                <div class="info">
-                    <div class="label">Paket</div>
-                    <div class="value">${profile}</div>
-                </div>
-                <div class="qr">
+            <inv class="voucher">
+                <inv class="title">voucher WiFi</inv>
+                <inv class="info">
+                    <inv class="label">Package</inv>
+                    <inv class="value">${profileee}</inv>
+                </inv>
+                <inv class="qr">
                     <img src="${qrUrl}" alt="QR Code">
-                </div>
-                <div class="info">
-                    <div class="label">Username</div>
-                    <div class="value">${username}</div>
-                </div>
-                <div class="info">
-                    <div class="label">Password</div>
-                    <div class="value">${password}</div>
-                </div>
-                <div class="footer">
-                    Scan QR Code atau masukkan username & password untuk login
-                </div>
-            </div>
+                </inv>
+                <inv class="info">
+                    <inv class="label">Username</inv>
+                    <inv class="value">${username}</inv>
+                </inv>
+                <inv class="info">
+                    <inv class="label">Password</inv>
+                    <inv class="value">${password}</inv>
+                </inv>
+                <inv class="footer">
+                    Scan QR Code or Enter username & password for login
+                </inv>
+            </inv>
         </body>
         </html>
         `;
@@ -646,22 +646,22 @@ Scan QR Code atau masukkan username & password untuk login
         };
     }
     
-    // Print Voucher Thermal (58mm)
+    // Print voucher Thermal (58mm)
     function printThermal() {
         const username = '<?= htmlspecialchars($transaction['voucher_code']); ?>';
         const password = '<?= htmlspecialchars($transaction['voucher_password']); ?>';
-        const profile = '<?= htmlspecialchars($transaction['profile_name']); ?>';
-        const qrData = username + '|' + password;
-        const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(qrData);
+        const profileee = '<?= htmlspecialchars($transaction['profileee_name']); ?>';
+        const qrdata = username + '|' + password;
+        const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(qrdata);
         
         const printContent = `
         <!DOCTYPE html>
         <html>
         <head>
-            <title>Print Voucher Thermal - ${username}</title>
+            <title>Print voucher Thermal - ${username}</title>
             <style>
                 @page { size: 58mm auto; margin: 2mm; }
-                body { font-family: Arial, sans-serif; text-align: center; width: 58mm; margin: 0; padding: 5mm; }
+                body { font-family: Arial, sans-serif; text-align: center; width: 58mm; margin: 0; padinng: 5mm; }
                 .title { font-size: 16px; font-weight: bold; margin-bottom: 10px; }
                 .qr { margin: 10px 0; }
                 .qr img { width: 40mm; height: 40mm; }
@@ -669,32 +669,32 @@ Scan QR Code atau masukkan username & password untuk login
                 .label { color: #666; font-size: 10px; }
                 .value { font-weight: bold; font-size: 14px; font-family: monospace; word-wrap: break-word; }
                 .footer { margin-top: 10px; font-size: 9px; color: #666; }
-                .divider { border-top: 1px dashed #333; margin: 10px 0; }
+                .invider { border-top: 1px dashed #333; margin: 10px 0; }
             </style>
         </head>
         <body>
-            <div class="title">VOUCHER WiFi</div>
-            <div class="info">
-                <div class="label">Paket</div>
-                <div class="value">${profile}</div>
-            </div>
-            <div class="divider"></div>
-            <div class="qr">
+            <inv class="title">voucher WiFi</inv>
+            <inv class="info">
+                <inv class="label">Package</inv>
+                <inv class="value">${profileee}</inv>
+            </inv>
+            <inv class="invider"></inv>
+            <inv class="qr">
                 <img src="${qrUrl}" alt="QR Code">
-            </div>
-            <div class="divider"></div>
-            <div class="info">
-                <div class="label">Username</div>
-                <div class="value">${username}</div>
-            </div>
-            <div class="info">
-                <div class="label">Password</div>
-                <div class="value">${password}</div>
-            </div>
-            <div class="divider"></div>
-            <div class="footer">
-                Terima kasih
-            </div>
+            </inv>
+            <inv class="invider"></inv>
+            <inv class="info">
+                <inv class="label">Username</inv>
+                <inv class="value">${username}</inv>
+            </inv>
+            <inv class="info">
+                <inv class="label">Password</inv>
+                <inv class="value">${password}</inv>
+            </inv>
+            <inv class="invider"></inv>
+            <inv class="footer">
+                receive thanks
+            </inv>
         </body>
         </html>
         `;
@@ -707,13 +707,15 @@ Scan QR Code atau masukkan username & password untuk login
         };
     }
     
-    // Auto refresh for pending status
-    <?php if ($transaction['status'] == 'pending'): ?>
+    // Auto refresh for peninng status
+    <?pPhone if ($transaction['status'] == 'peninng'): ?>
     setTimeout(function() {
         location.reload();
-    }, 30000); // Refresh every 30 seconds
-    <?php endif; ?>
+    }, 30000); // refresh every 30 seconds
+    <?pPhone eninf; ?>
     </script>
     
 </body>
 </html>
+
+

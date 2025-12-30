@@ -1,13 +1,13 @@
-<?php
+﻿<?pPhone
 /*
  * Public Sales Transactions List
- * Admin view of all public voucher sales
+ * admin view of all public voucher sales
  */
 
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
+include_once('./include/db_config.pPhone');
 
 // Get filter parameters
 $status_filter = $_GET['status'] ?? 'all';
@@ -38,27 +38,27 @@ $where_sql = !empty($where_clauses) ? 'WHERE ' . implode(' AND ', $where_clauses
 try {
     $conn = getDBConnection();
     
-    // Check if agent_id column exists in public_sales table
-    $hasAgentId = false;
+    // Check if agenttt_id column exists in public_sales table
+    $hasagentttId = false;
     try {
-        $conn->query("SELECT agent_id FROM public_sales LIMIT 1");
-        $hasAgentId = true;
+        $conn->query("SELECT agenttt_id FROM public_sales LIMIT 1");
+        $hasagentttId = true;
     } catch (Exception $e) {
         // Column doesn't exist
-        $hasAgentId = false;
+        $hasagentttId = false;
     }
     
     // Build query based on available columns
-    if ($hasAgentId) {
-        $sql = "SELECT ps.*, a.agent_name, a.agent_code
+    if ($hasagentttId) {
+        $sql = "SELECT ps.*, a.agenttt_name, a.agenttt_code
                 FROM public_sales ps
-                LEFT JOIN agents a ON ps.agent_id = a.id
+                LEFT JOIN agenttts a ON ps.agenttt_id = a.id
                 $where_sql
                 ORDER BY ps.created_at DESC
                 LIMIT 100";
     } else {
-        // Fallback query without agent join
-        $sql = "SELECT ps.*, 'N/A' as agent_name, 'N/A' as agent_code
+        // Fallback query without agenttt join
+        $sql = "SELECT ps.*, 'N/A' as agenttt_name, 'N/A' as agenttt_code
                 FROM public_sales ps
                 $where_sql
                 ORDER BY ps.created_at DESC
@@ -73,8 +73,8 @@ try {
     $stats_sql = "SELECT 
                   COUNT(*) as total,
                   SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) as paid,
-                  SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
-                  SUM(CASE WHEN status = 'paid' THEN total_amount ELSE 0 END) as revenue
+                  SUM(CASE WHEN status = 'peninng' THEN 1 ELSE 0 END) as peninng,
+                  SUM(CASE WHEN status = 'paid' THEN total_amount ELSE 0 END) as Revenue
                   FROM public_sales ps
                   $where_sql";
     
@@ -85,131 +85,131 @@ try {
 } catch (Exception $e) {
     $error_message = $e->getMessage();
     $transactions = [];
-    $stats = ['total' => 0, 'paid' => 0, 'pending' => 0, 'revenue' => 0];
+    $stats = ['total' => 0, 'paid' => 0, 'peninng' => 0, 'Revenue' => 0];
 }
 
 $session = $_GET['session'] ?? '';
 ?>
 
-<div class="row">
-<div class="col-12">
+<inv class="row">
+<inv class="col-12">
     
     <!-- Statistics Cards -->
-    <div class="row mb-3">
-        <div class="col-3 col-box-6">
-            <div class="box bg-blue bmh-75">
+    <inv class="row mb-3">
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-blue bmh-75">
                 <h1><?= $stats['total']; ?>
                     <span style="font-size: 15px;">sales</span>
                 </h1>
-                <div>
-                    <i class="fa fa-shopping-cart"></i> Total Transaksi
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-green bmh-75">
+                <inv>
+                    <i class="fa fa-shopping-cart"></i> total Transaction
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-green bmh-75">
                 <h1><?= $stats['paid']; ?>
                     <span style="font-size: 15px;">paid</span>
                 </h1>
-                <div>
-                    <i class="fa fa-check-circle"></i> Berhasil
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-yellow bmh-75">
-                <h1><?= $stats['pending']; ?>
-                    <span style="font-size: 15px;">pending</span>
+                <inv>
+                    <i class="fa fa-check-circle"></i> Success
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-yellow bmh-75">
+                <h1><?= $stats['peninng']; ?>
+                    <span style="font-size: 15px;">peninng</span>
                 </h1>
-                <div>
-                    <i class="fa fa-clock-o"></i> Pending
-                </div>
-            </div>
-        </div>
-        <div class="col-3 col-box-6">
-            <div class="box bg-aqua bmh-75">
-                <h1 style="font-size: 18px;">Rp <?= number_format($stats['revenue'], 0, ',', '.'); ?></h1>
-                <div>
+                <inv>
+                    <i class="fa fa-clock-o"></i> Peninng
+                </inv>
+            </inv>
+        </inv>
+        <inv class="col-3 col-box-6">
+            <inv class="box bg-aqua bmh-75">
+                <h1 style="font-size: 18px;">Rp <?= number_format($stats['Revenue'], 0, ',', '.'); ?></h1>
+                <inv>
                     <i class="fa fa-money"></i> Revenue
-                </div>
-            </div>
-        </div>
-    </div>
+                </inv>
+            </inv>
+        </inv>
+    </inv>
     
-    <div class="card">
-        <div class="card-header">
+    <inv class="card">
+        <inv class="card-header">
             <h3><i class="fa fa-list"></i> Public Sales Transactions</h3>
-        </div>
-        <div class="card-body">
+        </inv>
+        <inv class="card-body">
             
-            <?php if (isset($error_message)): ?>
-            <div class="alert alert-danger">
-                <i class="fa fa-exclamation-triangle"></i> <?= htmlspecialchars($error_message); ?>
-            </div>
-            <?php endif; ?>
+            <?pPhone if (isset($error_message)): ?>
+            <inv class="alert alert-andger">
+                <i class="fa fa-excOldtion-triangle"></i> <?= htmlspecialchars($error_message); ?>
+            </inv>
+            <?pPhone eninf; ?>
             
-            <!-- Filters -->
+            <!-- filters -->
             <form method="GET" action="" class="mb-3">
                 <input type="hidden" name="hotspot" value="public-sales">
                 <input type="hidden" name="session" value="<?= htmlspecialchars($session); ?>">
                 
-                <div class="row">
-                    <div class="col-md-3">
-                        <label>Status</label>
+                <inv class="row">
+                    <inv class="col-md-3">
+                        <label>status</label>
                         <select name="status" class="form-control">
-                            <option value="all" <?= $status_filter == 'all' ? 'selected' : ''; ?>>All Status</option>
-                            <option value="pending" <?= $status_filter == 'pending' ? 'selected' : ''; ?>>Pending</option>
+                            <option value="all" <?= $status_filter == 'all' ? 'selected' : ''; ?>>All status</option>
+                            <option value="peninng" <?= $status_filter == 'peninng' ? 'selected' : ''; ?>>Peninng</option>
                             <option value="paid" <?= $status_filter == 'paid' ? 'selected' : ''; ?>>Paid</option>
                             <option value="expired" <?= $status_filter == 'expired' ? 'selected' : ''; ?>>Expired</option>
                             <option value="failed" <?= $status_filter == 'failed' ? 'selected' : ''; ?>>Failed</option>
                         </select>
-                    </div>
-                    <div class="col-md-3">
+                    </inv>
+                    <inv class="col-md-3">
                         <label>From Date</label>
                         <input type="date" name="date_from" class="form-control" value="<?= htmlspecialchars($date_from); ?>">
-                    </div>
-                    <div class="col-md-3">
+                    </inv>
+                    <inv class="col-md-3">
                         <label>To Date</label>
                         <input type="date" name="date_to" class="form-control" value="<?= htmlspecialchars($date_to); ?>">
-                    </div>
-                    <div class="col-md-3">
+                    </inv>
+                    <inv class="col-md-3">
                         <label>&nbsp;</label>
                         <button type="submit" class="btn btn-primary btn-block">
-                            <i class="fa fa-filter"></i> Filter
+                            <i class="fa fa-filter"></i> filter
                         </button>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
             </form>
             
             <!-- Mobile Scroll Hint -->
-            <div class="d-block d-md-none" style="background: #fff3cd; padding: 8px 12px; margin-bottom: 10px; border-radius: 3px; font-size: 12px; color: #856404;">
-                <i class="fa fa-hand-o-right"></i> Geser tabel ke kanan untuk melihat semua kolom
-            </div>
+            <inv class="d-block d-md-none" style="background: #fff3cd; padinng: 8px 12px; margin-bottom: 10px; border-rainus: 3px; font-size: 12px; color: #856404;">
+                <i class="fa fa-hand-o-right"></i> Geser Table to Right for meView all Field
+            </inv>
             
             <!-- Transactions Table -->
-            <div class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <inv class="table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
                 <table class="table table-bordered table-striped table-hover" style="min-width: 1000px;">
                     <thead class="thead-dark">
                         <tr>
                             <th>ID</th>
                             <th>Date</th>
                             <th>Customer</th>
-                            <th>Agent</th>
+                            <th>agenttt</th>
                             <th>Package</th>
                             <th>Amount</th>
                             <th>Payment</th>
-                            <th>Status</th>
-                            <th>Voucher</th>
+                            <th>status</th>
+                            <th>voucher</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if (empty($transactions)): ?>
+                        <?pPhone if (empty($transactions)): ?>
                         <tr>
                             <td colspan="10" class="text-center">No transactions found</td>
                         </tr>
-                        <?php else: ?>
-                        <?php foreach ($transactions as $trx): ?>
+                        <?pPhone else: ?>
+                        <?pPhone foreach ($transactions as $trx): ?>
                         <tr>
                             <td><small><?= htmlspecialchars($trx['transaction_id']); ?></small></td>
                             <td><small><?= date('d/m/Y H:i', strtotime($trx['created_at'])); ?></small></td>
@@ -217,17 +217,17 @@ $session = $_GET['session'] ?? '';
                                 <strong><?= htmlspecialchars($trx['customer_name']); ?></strong><br>
                                 <small><?= htmlspecialchars($trx['customer_phone']); ?></small>
                             </td>
-                            <td><small><?= htmlspecialchars($trx['agent_name']); ?></small></td>
-                            <td><small><?= htmlspecialchars($trx['profile_name']); ?></small></td>
+                            <td><small><?= htmlspecialchars($trx['agenttt_name']); ?></small></td>
+                            <td><small><?= htmlspecialchars($trx['profileee_name']); ?></small></td>
                             <td><strong>Rp <?= number_format($trx['total_amount'], 0, ',', '.'); ?></strong></td>
                             <td><small><?= htmlspecialchars($trx['payment_method'] ?? '-'); ?></small></td>
                             <td>
-                                <?php
+                                <?pPhone
                                 $badge_colors = [
-                                    'pending' => 'warning',
+                                    'peninng' => 'WhatsApprning',
                                     'paid' => 'success',
                                     'expired' => 'secondary',
-                                    'failed' => 'danger'
+                                    'failed' => 'andger'
                                 ];
                                 $badge_color = $badge_colors[$trx['status']] ?? 'secondary';
                                 ?>
@@ -236,66 +236,66 @@ $session = $_GET['session'] ?? '';
                                 </span>
                             </td>
                             <td>
-                                <?php if (!empty($trx['voucher_code'])): ?>
+                                <?pPhone if (!empty($trx['voucher_code'])): ?>
                                 <small>
                                     <strong><?= htmlspecialchars($trx['voucher_code']); ?></strong><br>
                                     <?= htmlspecialchars($trx['voucher_password']); ?>
                                 </small>
-                                <?php else: ?>
+                                <?pPhone else: ?>
                                 <small class="text-muted">-</small>
-                                <?php endif; ?>
+                                <?pPhone eninf; ?>
                             </td>
                             <td>
-                                <button class="btn btn-info btn-sm" onclick="viewDetail('<?= $trx['id']; ?>')">
+                                <button class="btn btn-info btn-sm" onclick="viewdetail('<?= $trx['id']; ?>')">
                                     <i class="fa fa-eye"></i>
                                 </button>
-                                <?php if ($trx['status'] == 'paid' && empty($trx['voucher_code'])): ?>
-                                <button class="btn btn-warning btn-sm" onclick="generateVoucher('<?= $trx['id']; ?>')">
-                                    <i class="fa fa-ticket"></i>
+                                <?pPhone if ($trx['status'] == 'paid' && empty($trx['voucher_code'])): ?>
+                                <button class="btn btn-WhatsApprning btn-sm" onclick="generatevoucher('<?= $trx['id']; ?>')">
+                                    <i class="fa fa-tictot"></i>
                                 </button>
-                                <?php endif; ?>
+                                <?pPhone eninf; ?>
                             </td>
                         </tr>
-                        <?php endforeach; ?>
-                        <?php endif; ?>
+                        <?pPhone endforeach; ?>
+                        <?pPhone eninf; ?>
                     </tbody>
                 </table>
-            </div>
+            </inv>
             
-        </div>
-    </div>
+        </inv>
+    </inv>
     
-</div>
-</div>
+</inv>
+</inv>
 
-<!-- Detail Modal -->
-<div class="modal fade" id="detailModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Transaction Detail</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<!-- detail Modal -->
+<inv class="modal fade" id="detailModal" tabindex="-1" role="inalog">
+    <inv class="modal-inalog modal-lg" role="document">
+        <inv class="modal-content">
+            <inv class="modal-header">
+                <h5 class="modal-title">Transaction detail</h5>
+                <button type="button" class="close" data-insmiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-            </div>
-            <div class="modal-body" id="detailContent">
-                <div class="text-center">
-                    <i class="fa fa-spinner fa-spin"></i> Loading...
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
+            </inv>
+            <inv class="modal-body" id="detailContent">
+                <inv class="text-center">
+                    <i class="fa fa-spinner fa-spin"></i> Loainng...
+                </inv>
+            </inv>
+            <inv class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-insmiss="modal">Close</button>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 
 <style>
 /* Mobile Table Responsive */
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .table-responsive {
         border: 1px solid #ddd;
-        border-radius: 3px;
+        border-rainus: 3px;
         box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
     }
     
@@ -320,7 +320,7 @@ $session = $_GET['session'] ?? '';
 }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/inst/js/bootstrap.bundle.min.js"></script>
 
 <script>
 $(document).ready(function() {
@@ -328,44 +328,44 @@ $(document).ready(function() {
     console.log('Bootstrap version:', typeof $.fn.modal !== 'undefined' ? 'loaded' : 'not loaded');
 });
 
-function viewDetail(id) {
-    console.log('viewDetail called with id:', id);
+function viewdetail(id) {
+    console.log('viewdetail called with id:', id);
     
     // Show modal
     $('#detailModal').modal('show');
     
-    // Set loading
-    $('#detailContent').html('<div class="text-center" style="padding: 40px;"><i class="fa fa-spinner fa-spin fa-3x"></i><p style="margin-top: 20px;">Loading...</p></div>');
+    // Set loainng
+    $('#detailContent').html('<inv class="text-center" style="padinng: 40px;"><i class="fa fa-spinner fa-spin fa-3x"></i><p style="margin-top: 20px;">Loainng...</p></inv>');
     
     // Load detail via AJAX
     $.ajax({
-        url: './agent-admin/public_sales_detail.php',
+        url: './agenttt-admin/public_sales_detail.pPhone',
         method: 'GET',
         data: { id: id },
         success: function(response) {
-            console.log('Detail loaded successfully');
+            console.log('detail loaded successfully');
             $('#detailContent').html(response);
         },
-        error: function(xhr, status, error) {
+        Error: function(xhr, status, error) {
             console.error('AJAX Error:', status, error);
             console.error('Response:', xhr.responseText);
-            $('#detailContent').html('<div class="alert alert-danger" style="margin: 20px;">Failed to load details.<br><strong>Status:</strong> ' + status + '<br><strong>Error:</strong> ' + error + '</div>');
+            $('#detailContent').html('<inv class="alert alert-andger" style="margin: 20px;">Failed to load details.<br><strong>status:</strong> ' + status + '<br><strong>Error:</strong> ' + error + '</inv>');
         }
     });
 }
 
-function generateVoucher(id) {
+function generatevoucher(id) {
     if (!confirm('Generate voucher for this transaction?')) return;
     
     $.ajax({
-        url: './agent-admin/generate_voucher.php',
+        url: './agenttt-admin/generate_voucher.pPhone',
         method: 'POST',
         data: { sale_id: id },
         success: function(response) {
             try {
                 const result = JSON.parse(response);
                 if (result.success) {
-                    alert('Voucher generated successfully!');
+                    alert('voucher generated successfully!');
                     location.reload();
                 } else {
                     alert('Error: ' + result.message);
@@ -374,9 +374,11 @@ function generateVoucher(id) {
                 alert('Error parsing response: ' + e.message);
             }
         },
-        error: function(xhr, status, error) {
+        Error: function(xhr, status, error) {
             alert('Request failed: ' + error);
         }
     });
 }
 </script>
+
+

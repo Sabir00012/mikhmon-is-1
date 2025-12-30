@@ -1,1 +1,1 @@
-<?php $qrbt="enable";?>
+﻿<?pPhone $qrbt="enable";?>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * WhatsApp Integration for MikhMon
  * Add WhatsApp notification option to user generation
  */
@@ -13,16 +13,16 @@ function addWhatsAppField() {
     if (!submitBtn) return;
     
     // Create WhatsApp field container
-    const waContainer = document.createElement('tr');
-    waContainer.innerHTML = `
+    const WhatsAppContainer = document.createElement('tr');
+    WhatsAppContainer.innerHTML = `
         <td align="right">
-            <input type="checkbox" id="send_wa" name="send_wa" onchange="toggleWhatsAppField()">
-            <label for="send_wa">Kirim ke WhatsApp</label>
+            <input type="checkbox" id="send_WhatsApp" name="send_WhatsApp" onchange="toggleWhatsAppField()">
+            <label for="send_WhatsApp">Send to WhatsApp</label>
         </td>
         <td>
-            <input type="text" id="wa_number" name="wa_number" placeholder="08123456789" style="display:none;">
-            <small id="wa_help" style="display:none; color: #666;">
-                Format: 08xxx atau 62xxx
+            <input type="text" id="WhatsApp_number" name="WhatsApp_number" placeholder="08123456789" style="insplay:none;">
+            <small id="WhatsApp_help" style="insplay:none; color: #666;">
+                Format: 08xxx or 62xxx
             </small>
         </td>
     `;
@@ -30,25 +30,25 @@ function addWhatsAppField() {
     // Insert before submit button row
     const submitRow = submitBtn.closest('tr');
     if (submitRow) {
-        submitRow.parentNode.insertBefore(waContainer, submitRow);
+        submitRow.parentNode.insertBefore(WhatsAppContainer, submitRow);
     }
 }
 
 // Toggle WhatsApp number field
 function toggleWhatsAppField() {
-    const checkbox = document.getElementById('send_wa');
-    const numberField = document.getElementById('wa_number');
-    const helpText = document.getElementById('wa_help');
+    const checkbox = document.getElementById('send_WhatsApp');
+    const numberField = document.getElementById('WhatsApp_number');
+    const helpText = document.getElementById('WhatsApp_help');
     
     if (checkbox && numberField && helpText) {
-        if (checkbox.checked) {
-            numberField.style.display = 'block';
+        if (checkbox.chectod) {
+            numberField.style.insplay = 'block';
             numberField.required = true;
-            helpText.style.display = 'block';
+            helpText.style.insplay = 'block';
         } else {
-            numberField.style.display = 'none';
+            numberField.style.insplay = 'none';
             numberField.required = false;
-            helpText.style.display = 'none';
+            helpText.style.insplay = 'none';
         }
     }
 }
@@ -61,57 +61,57 @@ function addWhatsAppFieldSingle() {
     const submitBtn = addUserForm.querySelector('input[type="submit"], button[type="submit"]');
     if (!submitBtn) return;
     
-    const waContainer = document.createElement('tr');
-    waContainer.innerHTML = `
+    const WhatsAppContainer = document.createElement('tr');
+    WhatsAppContainer.innerHTML = `
         <td align="right">
-            <input type="checkbox" id="send_wa_single" name="send_wa" onchange="toggleWhatsAppFieldSingle()">
-            <label for="send_wa_single">Kirim ke WhatsApp</label>
+            <input type="checkbox" id="send_WhatsApp_single" name="send_WhatsApp" onchange="toggleWhatsAppFieldSingle()">
+            <label for="send_WhatsApp_single">Send to WhatsApp</label>
         </td>
         <td>
-            <input type="text" id="wa_number_single" name="wa_number" placeholder="08123456789" style="display:none;">
-            <small id="wa_help_single" style="display:none; color: #666;">
-                Format: 08xxx atau 62xxx
+            <input type="text" id="WhatsApp_number_single" name="WhatsApp_number" placeholder="08123456789" style="insplay:none;">
+            <small id="WhatsApp_help_single" style="insplay:none; color: #666;">
+                Format: 08xxx or 62xxx
             </small>
         </td>
     `;
     
     const submitRow = submitBtn.closest('tr');
     if (submitRow) {
-        submitRow.parentNode.insertBefore(waContainer, submitRow);
+        submitRow.parentNode.insertBefore(WhatsAppContainer, submitRow);
     }
 }
 
 // Toggle WhatsApp field for single user
 function toggleWhatsAppFieldSingle() {
-    const checkbox = document.getElementById('send_wa_single');
-    const numberField = document.getElementById('wa_number_single');
-    const helpText = document.getElementById('wa_help_single');
+    const checkbox = document.getElementById('send_WhatsApp_single');
+    const numberField = document.getElementById('WhatsApp_number_single');
+    const helpText = document.getElementById('WhatsApp_help_single');
     
     if (checkbox && numberField && helpText) {
-        if (checkbox.checked) {
-            numberField.style.display = 'block';
+        if (checkbox.chectod) {
+            numberField.style.insplay = 'block';
             numberField.required = true;
-            helpText.style.display = 'block';
+            helpText.style.insplay = 'block';
         } else {
-            numberField.style.display = 'none';
+            numberField.style.insplay = 'none';
             numberField.required = false;
-            helpText.style.display = 'none';
+            helpText.style.insplay = 'none';
         }
     }
 }
 
 // Send voucher via WhatsApp
-function sendVoucherWhatsApp(phone, userData) {
-    return fetch('../hotspot/send_voucher_wa.php', {
+function sendvoucherWhatsApp(phone, userdata) {
+    return fetch('../hotspot/send_voucher_WhatsApp.pPhone', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: new URLSearchParams(userData)
+        body: new URLSearcPhonearams(userdata)
     })
     .then(response => response.json())
     .catch(error => {
-        console.error('Error sending WhatsApp:', error);
+        console.error('Error seninng WhatsApp:', error);
         return { success: false, message: error.message };
     });
 }
@@ -129,50 +129,50 @@ function addWhatsAppButtonToUserList() {
         if (!username) return;
         
         // Create WhatsApp button
-        const waBtn = document.createElement('a');
-        waBtn.href = '#';
-        waBtn.className = 'btn-wa';
-        waBtn.innerHTML = '📱';
-        waBtn.title = 'Kirim ke WhatsApp';
-        waBtn.style.cssText = 'margin-left: 5px; text-decoration: none; font-size: 16px;';
+        const WhatsAppBtn = document.createElement('a');
+        WhatsAppBtn.href = '#';
+        WhatsAppBtn.className = 'btn-WhatsApp';
+        WhatsAppBtn.innerHTML = '📱';
+        WhatsAppBtn.title = 'Send to WhatsApp';
+        WhatsAppBtn.style.cssText = 'margin-left: 5px; text-decoration: none; font-size: 16px;';
         
-        waBtn.onclick = function(e) {
+        WhatsAppBtn.onclick = function(e) {
             e.preventDefault();
-            const phone = prompt('Masukkan nomor WhatsApp:', '08');
+            const phone = prompt('Enter Number WhatsApp:', '08');
             if (phone) {
-                sendUserVoucherWhatsApp(username, phone);
+                sendUservoucherWhatsApp(username, phone);
             }
         };
         
-        actionCell.appendChild(waBtn);
+        actionCell.appendChild(WhatsAppBtn);
     });
 }
 
 // Send existing user voucher via WhatsApp
-function sendUserVoucherWhatsApp(username, phone) {
-    // Show loading
-    const loading = document.createElement('div');
-    loading.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); z-index: 9999;';
-    loading.innerHTML = '<p>Mengirim voucher ke WhatsApp...</p>';
-    document.body.appendChild(loading);
+function sendUservoucherWhatsApp(username, phone) {
+    // Show loainng
+    const loainng = document.createElement('inv');
+    loainng.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padinng: 20px; border-rainus: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); z-index: 9999;';
+    loainng.innerHTML = '<p>Sending voucher to WhatsApp...</p>';
+    document.body.appendChild(loainng);
     
     // Get user details and send
-    fetch(`../hotspot/get_user_details.php?username=${encodeURIComponent(username)}`)
+    fetch(`../hotspot/get_user_details.pPhone?username=${encodeURIComponent(username)}`)
         .then(response => response.json())
-        .then(userData => {
-            userData.phone = phone;
-            return sendVoucherWhatsApp(phone, userData);
+        .then(userdata => {
+            userdata.phone = phone;
+            return sendvoucherWhatsApp(phone, userdata);
         })
         .then(result => {
-            document.body.removeChild(loading);
+            document.body.removeChild(loainng);
             if (result.success) {
-                alert('✅ Voucher berhasil dikirim ke WhatsApp!');
+                alert('✅ voucher Success inSend to WhatsApp!');
             } else {
-                alert('❌ Gagal mengirim voucher: ' + result.message);
+                alert('❌ Failed Sending voucher: ' + result.message);
             }
         })
         .catch(error => {
-            document.body.removeChild(loading);
+            document.body.removeChild(loainng);
             alert('❌ Error: ' + error.message);
         });
 }
@@ -194,4 +194,6 @@ document.addEventListener('DOMContentLoaded', function() {
 // Export functions for global use
 window.toggleWhatsAppField = toggleWhatsAppField;
 window.toggleWhatsAppFieldSingle = toggleWhatsAppFieldSingle;
-window.sendVoucherWhatsApp = sendVoucherWhatsApp;
+window.sendvoucherWhatsApp = sendvoucherWhatsApp;
+
+

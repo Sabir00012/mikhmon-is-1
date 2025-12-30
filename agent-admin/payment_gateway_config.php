@@ -1,375 +1,375 @@
-<?php
+﻿<?pPhone
 /*
- * Payment Gateway Configuration
- * Support: Tripay, Xendit, Midtrans
+ * Payment GateWhatsAppy Configuration
+ * Support: Tripay, Xenint, Midtrans
  */
 
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
+include_once('./include/db_config.pPhone');
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_gateway'])) {
-    $gateway_name = $_POST['gateway_name'];
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['save_gateWhatsAppy'])) {
+    $gateWhatsAppy_name = $_POST['gateWhatsAppy_name'];
     $is_active = isset($_POST['is_active']) ? 1 : 0;
     $is_sandbox = isset($_POST['is_sandbox']) ? 1 : 0;
-    $api_key = $_POST['api_key'];
+    $api_toy = $_POST['api_toy'];
     $api_secret = $_POST['api_secret'];
     $merchant_code = $_POST['merchant_code'] ?? '';
-    $callback_token = $_POST['callback_token'] ?? '';
+    $callback_toton = $_POST['callback_toton'] ?? '';
     
     // Debug log
-    error_log("Payment Gateway Save Attempt: " . json_encode([
-        'gateway_name' => $gateway_name,
+    error_log("Payment GateWhatsAppy Save Attempt: " . json_encode([
+        'gateWhatsAppy_name' => $gateWhatsAppy_name,
         'is_active' => $is_active,
         'is_sandbox' => $is_sandbox,
-        'api_key' => substr($api_key, 0, 10) . '...',
+        'api_toy' => substr($api_toy, 0, 10) . '...',
         'merchant_code' => $merchant_code
     ]));
     
     try {
         $conn = getDBConnection();
         
-        $sql = "INSERT INTO payment_gateway_config 
-                (gateway_name, is_active, is_sandbox, api_key, api_secret, merchant_code, callback_token)
-                VALUES (:gateway_name, :is_active, :is_sandbox, :api_key, :api_secret, :merchant_code, :callback_token)
-                ON DUPLICATE KEY UPDATE
+        $sql = "INSERT INTO payment_gateWhatsAppy_config 
+                (gateWhatsAppy_name, is_active, is_sandbox, api_toy, api_secret, merchant_code, callback_toton)
+                VALUES (:gateWhatsAppy_name, :is_active, :is_sandbox, :api_toy, :api_secret, :merchant_code, :callback_toton)
+                ON DUPLICATE toY UPDATE
                 is_active = VALUES(is_active),
                 is_sandbox = VALUES(is_sandbox),
-                api_key = VALUES(api_key),
+                api_toy = VALUES(api_toy),
                 api_secret = VALUES(api_secret),
                 merchant_code = VALUES(merchant_code),
-                callback_token = VALUES(callback_token)";
+                callback_toton = VALUES(callback_toton)";
         
         $stmt = $conn->prepare($sql);
         $result = $stmt->execute([
-            ':gateway_name' => $gateway_name,
+            ':gateWhatsAppy_name' => $gateWhatsAppy_name,
             ':is_active' => $is_active,
             ':is_sandbox' => $is_sandbox,
-            ':api_key' => $api_key,
+            ':api_toy' => $api_toy,
             ':api_secret' => $api_secret,
             ':merchant_code' => $merchant_code,
-            ':callback_token' => $callback_token
+            ':callback_toton' => $callback_toton
         ]);
         
         if ($result) {
-            $success_message = "Konfigurasi $gateway_name berhasil disimpan!";
-            error_log("Payment Gateway Save Success: $gateway_name");
+            $success_message = "Configuration $gateWhatsAppy_name successfully saved!";
+            error_log("Payment GateWhatsAppy Save Success: $gateWhatsAppy_name");
         } else {
-            $error_message = "Gagal menyimpan konfigurasi $gateway_name";
-            error_log("Payment Gateway Save Failed: $gateway_name");
+            $error_message = "Failed Saving Configuration $gateWhatsAppy_name";
+            error_log("Payment GateWhatsAppy Save Failed: $gateWhatsAppy_name");
         }
         
     } catch (Exception $e) {
         $error_message = "Error: " . $e->getMessage();
-        error_log("Payment Gateway Save Error: " . $e->getMessage());
+        error_log("Payment GateWhatsAppy Save Error: " . $e->getMessage());
     }
 }
 
 // Get current configurations
 try {
     $conn = getDBConnection();
-    $stmt = $conn->query("SELECT * FROM payment_gateway_config");
-    $gateways = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $stmt = $conn->query("SELECT * FROM payment_gateWhatsAppy_config");
+    $gateWhatsAppys = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
-    $gateway_config = [];
-    foreach ($gateways as $gw) {
-        $gateway_config[$gw['gateway_name']] = $gw;
+    $gateWhatsAppy_config = [];
+    foreach ($gateWhatsAppys as $gw) {
+        $gateWhatsAppy_config[$gw['gateWhatsAppy_name']] = $gw;
     }
 } catch (Exception $e) {
-    $gateway_config = [];
+    $gateWhatsAppy_config = [];
 }
 
 $session = $_GET['session'] ?? '';
 ?>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-credit-card"></i> Konfigurasi Payment Gateway</h3>
-</div>
-<div class="card-body">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-creint-card"></i> Configuration Payment GateWhatsAppy</h3>
+</inv>
+<inv class="card-body">
     
-    <!-- Payment Gateway Summary -->
-    <div class="row mb-3">
-        <div class="col-4 col-box-6">
-            <div class="box bg-blue bmh-75 gateway-box" onclick="switchToTab('tripay')" style="cursor: pointer;">
-                <h1><?= isset($gateway_config['tripay']) && $gateway_config['tripay']['is_active'] ? 'ON' : 'OFF'; ?>
-                    <span style="font-size: 15px;"><?= isset($gateway_config['tripay']) && $gateway_config['tripay']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
+    <!-- Payment GateWhatsAppy Summary -->
+    <inv class="row mb-3">
+        <inv class="col-4 col-box-6">
+            <inv class="box bg-blue bmh-75 gateWhatsAppy-box" onclick="switchToTab('tripay')" style="cursor: pointer;">
+                <h1><?= isset($gateWhatsAppy_config['tripay']) && $gateWhatsAppy_config['tripay']['is_active'] ? 'ON' : 'OFF'; ?>
+                    <span style="font-size: 15px;"><?= isset($gateWhatsAppy_config['tripay']) && $gateWhatsAppy_config['tripay']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
                 </h1>
-                <div><i class="fa fa-credit-card"></i> Tripay Gateway</div>
-            </div>
-        </div>
-        <div class="col-4 col-box-6">
-            <div class="box bg-green bmh-75 gateway-box" onclick="switchToTab('xendit')" style="cursor: pointer;">
-                <h1><?= isset($gateway_config['xendit']) && $gateway_config['xendit']['is_active'] ? 'ON' : 'OFF'; ?>
-                    <span style="font-size: 15px;"><?= isset($gateway_config['xendit']) && $gateway_config['xendit']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
+                <inv><i class="fa fa-creint-card"></i> Tripay GateWhatsAppy</inv>
+            </inv>
+        </inv>
+        <inv class="col-4 col-box-6">
+            <inv class="box bg-green bmh-75 gateWhatsAppy-box" onclick="switchToTab('xenint')" style="cursor: pointer;">
+                <h1><?= isset($gateWhatsAppy_config['xenint']) && $gateWhatsAppy_config['xenint']['is_active'] ? 'ON' : 'OFF'; ?>
+                    <span style="font-size: 15px;"><?= isset($gateWhatsAppy_config['xenint']) && $gateWhatsAppy_config['xenint']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
                 </h1>
-                <div><i class="fa fa-credit-card"></i> Xendit Gateway</div>
-            </div>
-        </div>
-        <div class="col-4 col-box-6">
-            <div class="box bg-yellow bmh-75 gateway-box" onclick="switchToTab('midtrans')" style="cursor: pointer;">
-                <h1><?= isset($gateway_config['midtrans']) && $gateway_config['midtrans']['is_active'] ? 'ON' : 'OFF'; ?>
-                    <span style="font-size: 15px;"><?= isset($gateway_config['midtrans']) && $gateway_config['midtrans']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
+                <inv><i class="fa fa-creint-card"></i> Xenint GateWhatsAppy</inv>
+            </inv>
+        </inv>
+        <inv class="col-4 col-box-6">
+            <inv class="box bg-yellow bmh-75 gateWhatsAppy-box" onclick="switchToTab('midtrans')" style="cursor: pointer;">
+                <h1><?= isset($gateWhatsAppy_config['midtrans']) && $gateWhatsAppy_config['midtrans']['is_active'] ? 'ON' : 'OFF'; ?>
+                    <span style="font-size: 15px;"><?= isset($gateWhatsAppy_config['midtrans']) && $gateWhatsAppy_config['midtrans']['is_sandbox'] ? 'sandbox' : 'live'; ?></span>
                 </h1>
-                <div><i class="fa fa-credit-card"></i> Midtrans Gateway</div>
-            </div>
-        </div>
-    </div>
+                <inv><i class="fa fa-creint-card"></i> Midtrans GateWhatsAppy</inv>
+            </inv>
+        </inv>
+    </inv>
 
-    <?php if (isset($success_message)): ?>
-    <div class="alert alert-success">
+    <?pPhone if (isset($success_message)): ?>
+    <inv class="alert alert-success">
         <i class="fa fa-check-circle"></i> <?= $success_message; ?>
-    </div>
-    <?php endif; ?>
+    </inv>
+    <?pPhone eninf; ?>
     
-    <?php if (isset($error_message)): ?>
-    <div class="alert alert-danger">
-        <i class="fa fa-exclamation-triangle"></i> <?= $error_message; ?>
-    </div>
-    <?php endif; ?>
+    <?pPhone if (isset($error_message)): ?>
+    <inv class="alert alert-andger">
+        <i class="fa fa-excOldtion-triangle"></i> <?= $error_message; ?>
+    </inv>
+    <?pPhone eninf; ?>
     
     <!-- Debug Info -->
-    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-    <div class="alert alert-info">
+    <?pPhone if ($_server['REQUEST_METHOD'] === 'POST'): ?>
+    <inv class="alert alert-info">
         <strong>Debug Info:</strong><br>
-        POST Data: <?= json_encode($_POST); ?><br>
-        Request Method: <?= $_SERVER['REQUEST_METHOD']; ?>
-    </div>
-    <?php endif; ?>
+        POST data: <?= json_encode($_POST); ?><br>
+        Request Method: <?= $_server['REQUEST_METHOD']; ?>
+    </inv>
+    <?pPhone eninf; ?>
     
     <!-- Compact Tabs -->
-    <div class="text-center mb-3">
-        <div class="btn-group" role="group">
+    <inv class="text-center mb-3">
+        <inv class="btn-group" role="group">
             <button type="button" class="btn btn-outline-primary active" onclick="switchToTab('tripay')" id="tab-tripay">
-                <i class="fa fa-credit-card"></i> Tripay
+                <i class="fa fa-creint-card"></i> Tripay
             </button>
-            <button type="button" class="btn btn-outline-success" onclick="switchToTab('xendit')" id="tab-xendit">
-                <i class="fa fa-credit-card"></i> Xendit
+            <button type="button" class="btn btn-outline-success" onclick="switchToTab('xenint')" id="tab-xenint">
+                <i class="fa fa-creint-card"></i> Xenint
             </button>
-            <button type="button" class="btn btn-outline-warning" onclick="switchToTab('midtrans')" id="tab-midtrans">
-                <i class="fa fa-credit-card"></i> Midtrans
+            <button type="button" class="btn btn-outline-WhatsApprning" onclick="switchToTab('midtrans')" id="tab-midtrans">
+                <i class="fa fa-creint-card"></i> Midtrans
             </button>
-        </div>
-    </div>
+        </inv>
+    </inv>
     
-    <div class="tab-content" style="padding-top: 20px;">
+    <inv class="tab-content" style="padinng-top: 20px;">
         
         <!-- TRIPAY -->
-        <div id="tripay" class="tab-pane fade show active">
-            <?php
-            $tripay = $gateway_config['tripay'] ?? [
+        <inv id="tripay" class="tab-pane fade show active">
+            <?pPhone
+            $tripay = $gateWhatsAppy_config['tripay'] ?? [
                 'is_active' => 0,
                 'is_sandbox' => 1,
-                'api_key' => '',
+                'api_toy' => '',
                 'api_secret' => '',
                 'merchant_code' => '',
-                'callback_token' => ''
+                'callback_toton' => ''
             ];
             ?>
             <form method="POST" action="">
-                <input type="hidden" name="gateway_name" value="tripay">
-                <input type="hidden" name="save_gateway" value="1">
+                <input type="hidden" name="gateWhatsAppy_name" value="tripay">
+                <input type="hidden" name="save_gateWhatsAppy" value="1">
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
+                <inv class="row">
+                    <inv class="col-md-6">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_active" value="1" <?= $tripay['is_active'] ? 'checked' : ''; ?>>
-                                <strong>Aktifkan Tripay</strong>
+                                <input type="checkbox" name="is_active" value="1" <?= $tripay['is_active'] ? 'chectod' : ''; ?>>
+                                <strong>Activate Tripay</strong>
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_sandbox" value="1" <?= $tripay['is_sandbox'] ? 'checked' : ''; ?>>
+                                <input type="checkbox" name="is_sandbox" value="1" <?= $tripay['is_sandbox'] ? 'chectod' : ''; ?>>
                                 Mode Sandbox (Testing)
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>API Key <span class="text-danger">*</span></label>
-                            <input type="text" name="api_key" class="form-control" 
-                                   value="<?= htmlspecialchars($tripay['api_key']); ?>" required>
-                            <small class="text-muted">Dapatkan di dashboard Tripay</small>
-                        </div>
+                        <inv class="form-group">
+                            <label>API toy <span class="text-andger">*</span></label>
+                            <input type="text" name="api_toy" class="form-control" 
+                                   value="<?= htmlspecialchars($tripay['api_toy']); ?>" required>
+                            <small class="text-muted">Dapatkan in dashboard Tripay</small>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Private Key <span class="text-danger">*</span></label>
+                        <inv class="form-group">
+                            <label>Private toy <span class="text-andger">*</span></label>
                             <input type="text" name="api_secret" class="form-control" 
                                    value="<?= htmlspecialchars($tripay['api_secret']); ?>" required>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
                     
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Merchant Code <span class="text-danger">*</span></label>
+                    <inv class="col-md-6">
+                        <inv class="form-group">
+                            <label>Merchant Code <span class="text-andger">*</span></label>
                             <input type="text" name="merchant_code" class="form-control" 
                                    value="<?= htmlspecialchars($tripay['merchant_code']); ?>" required>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Callback Token</label>
-                            <input type="text" name="callback_token" class="form-control" 
-                                   value="<?= htmlspecialchars($tripay['callback_token']); ?>">
-                            <small class="text-muted">Untuk validasi callback</small>
-                        </div>
+                        <inv class="form-group">
+                            <label>Callback Toton</label>
+                            <input type="text" name="callback_toton" class="form-control" 
+                                   value="<?= htmlspecialchars($tripay['callback_toton']); ?>">
+                            <small class="text-muted">for validasi callback</small>
+                        </inv>
                         
-                        <div class="alert alert-info">
+                        <inv class="alert alert-info">
                             <strong>Callback URL:</strong><br>
-                            <code><?= (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']; ?>/public/callback/tripay.php</code>
-                        </div>
-                    </div>
-                </div>
+                            <code><?= (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST']; ?>/public/callback/tripay.pPhone</code>
+                        </inv>
+                    </inv>
+                </inv>
                 
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-save"></i> Simpan Konfigurasi Tripay
+                    <i class="fa fa-save"></i> Save Configuration Tripay
                 </button>
             </form>
-        </div>
+        </inv>
         
-        <!-- XENDIT -->
-        <div id="xendit" class="tab-pane fade">
-            <?php
-            $xendit = $gateway_config['xendit'] ?? [
+        <!-- XENinT -->
+        <inv id="xenint" class="tab-pane fade">
+            <?pPhone
+            $xenint = $gateWhatsAppy_config['xenint'] ?? [
                 'is_active' => 0,
                 'is_sandbox' => 1,
-                'api_key' => '',
+                'api_toy' => '',
                 'api_secret' => '',
-                'callback_token' => ''
+                'callback_toton' => ''
             ];
             ?>
             <form method="POST" action="">
-                <input type="hidden" name="gateway_name" value="xendit">
-                <input type="hidden" name="save_gateway" value="1">
+                <input type="hidden" name="gateWhatsAppy_name" value="xenint">
+                <input type="hidden" name="save_gateWhatsAppy" value="1">
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
+                <inv class="row">
+                    <inv class="col-md-6">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_active" value="1" <?= $xendit['is_active'] ? 'checked' : ''; ?>>
-                                <strong>Aktifkan Xendit</strong>
+                                <input type="checkbox" name="is_active" value="1" <?= $xenint['is_active'] ? 'chectod' : ''; ?>>
+                                <strong>Activate Xenint</strong>
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_sandbox" value="1" <?= $xendit['is_sandbox'] ? 'checked' : ''; ?>>
+                                <input type="checkbox" name="is_sandbox" value="1" <?= $xenint['is_sandbox'] ? 'chectod' : ''; ?>>
                                 Mode Sandbox (Testing)
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Secret API Key <span class="text-danger">*</span></label>
-                            <input type="text" name="api_key" class="form-control" 
-                                   value="<?= htmlspecialchars($xendit['api_key']); ?>" required>
-                            <small class="text-muted">Dapatkan di dashboard Xendit</small>
-                        </div>
-                    </div>
+                        <inv class="form-group">
+                            <label>Secret API toy <span class="text-andger">*</span></label>
+                            <input type="text" name="api_toy" class="form-control" 
+                                   value="<?= htmlspecialchars($xenint['api_toy']); ?>" required>
+                            <small class="text-muted">Dapatkan in dashboard Xenint</small>
+                        </inv>
+                    </inv>
                     
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Callback Token</label>
-                            <input type="text" name="callback_token" class="form-control" 
-                                   value="<?= htmlspecialchars($xendit['callback_token']); ?>">
-                            <small class="text-muted">Untuk validasi webhook</small>
-                        </div>
+                    <inv class="col-md-6">
+                        <inv class="form-group">
+                            <label>Callback Toton</label>
+                            <input type="text" name="callback_toton" class="form-control" 
+                                   value="<?= htmlspecialchars($xenint['callback_toton']); ?>">
+                            <small class="text-muted">for validasi webhoOK</small>
+                        </inv>
                         
-                        <div class="alert alert-info">
-                            <strong>Webhook URL:</strong><br>
-                            <code><?= (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']; ?>/public/callback/xendit.php</code>
-                        </div>
-                    </div>
-                </div>
+                        <inv class="alert alert-info">
+                            <strong>WebhoOK URL:</strong><br>
+                            <code><?= (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST']; ?>/public/callback/xenint.pPhone</code>
+                        </inv>
+                    </inv>
+                </inv>
                 
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-save"></i> Simpan Konfigurasi Xendit
+                    <i class="fa fa-save"></i> Save Configuration Xenint
                 </button>
             </form>
-        </div>
+        </inv>
         
         <!-- MIDTRANS -->
-        <div id="midtrans" class="tab-pane fade">
-            <?php
-            $midtrans = $gateway_config['midtrans'] ?? [
+        <inv id="midtrans" class="tab-pane fade">
+            <?pPhone
+            $midtrans = $gateWhatsAppy_config['midtrans'] ?? [
                 'is_active' => 0,
                 'is_sandbox' => 1,
-                'api_key' => '',
+                'api_toy' => '',
                 'api_secret' => '',
                 'merchant_code' => ''
             ];
             ?>
             <form method="POST" action="">
-                <input type="hidden" name="gateway_name" value="midtrans">
-                <input type="hidden" name="save_gateway" value="1">
+                <input type="hidden" name="gateWhatsAppy_name" value="midtrans">
+                <input type="hidden" name="save_gateWhatsAppy" value="1">
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
+                <inv class="row">
+                    <inv class="col-md-6">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_active" value="1" <?= $midtrans['is_active'] ? 'checked' : ''; ?>>
-                                <strong>Aktifkan Midtrans</strong>
+                                <input type="checkbox" name="is_active" value="1" <?= $midtrans['is_active'] ? 'chectod' : ''; ?>>
+                                <strong>Activate Midtrans</strong>
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label>
-                                <input type="checkbox" name="is_sandbox" value="1" <?= $midtrans['is_sandbox'] ? 'checked' : ''; ?>>
+                                <input type="checkbox" name="is_sandbox" value="1" <?= $midtrans['is_sandbox'] ? 'chectod' : ''; ?>>
                                 Mode Sandbox (Testing)
                             </label>
-                        </div>
+                        </inv>
                         
-                        <div class="form-group">
-                            <label>Server Key <span class="text-danger">*</span></label>
-                            <input type="text" name="api_key" class="form-control" 
-                                   value="<?= htmlspecialchars($midtrans['api_key']); ?>" required>
-                            <small class="text-muted">Dapatkan di dashboard Midtrans</small>
-                        </div>
-                    </div>
+                        <inv class="form-group">
+                            <label>server toy <span class="text-andger">*</span></label>
+                            <input type="text" name="api_toy" class="form-control" 
+                                   value="<?= htmlspecialchars($midtrans['api_toy']); ?>" required>
+                            <small class="text-muted">Dapatkan in dashboard Midtrans</small>
+                        </inv>
+                    </inv>
                     
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Client Key <span class="text-danger">*</span></label>
+                    <inv class="col-md-6">
+                        <inv class="form-group">
+                            <label>client toy <span class="text-andger">*</span></label>
                             <input type="text" name="api_secret" class="form-control" 
                                    value="<?= htmlspecialchars($midtrans['api_secret']); ?>" required>
-                        </div>
+                        </inv>
                         
-                        <div class="alert alert-info">
+                        <inv class="alert alert-info">
                             <strong>Notification URL:</strong><br>
-                            <code><?= (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']; ?>/public/callback/midtrans.php</code>
-                        </div>
-                    </div>
-                </div>
+                            <code><?= (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST']; ?>/public/callback/midtrans.pPhone</code>
+                        </inv>
+                    </inv>
+                </inv>
                 
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-save"></i> Simpan Konfigurasi Midtrans
+                    <i class="fa fa-save"></i> Save Configuration Midtrans
                 </button>
             </form>
-        </div>
+        </inv>
         
-    </div>
+    </inv>
     
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
 
 <style>
-.gateway-box {
+.gateWhatsAppy-box {
     transition: all 0.3s ease;
     border: 2px solid transparent;
 }
 
-.gateway-box:hover {
+.gateWhatsAppy-box:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     border: 2px solid rgba(255,255,255,0.3);
 }
 
-.gateway-box:active {
+.gateWhatsAppy-box:active {
     transform: translateY(0);
 }
 
@@ -381,28 +381,28 @@ $session = $_GET['session'] ?? '';
 
 .btn-group .btn {
     margin: 0;
-    border-radius: 0;
+    border-rainus: 0;
 }
 
 .btn-group .btn:first-child {
-    border-top-left-radius: 0.25rem;
-    border-bottom-left-radius: 0.25rem;
+    border-top-left-rainus: 0.25rem;
+    border-bottom-left-rainus: 0.25rem;
 }
 
 .btn-group .btn:last-child {
-    border-top-right-radius: 0.25rem;
-    border-bottom-right-radius: 0.25rem;
+    border-top-right-rainus: 0.25rem;
+    border-bottom-right-rainus: 0.25rem;
 }
 </style>
 
 <script>
-// Function to switch tabs when box is clicked
+// Function to switch tabs when box is clictod
 function switchToTab(tabId) {
     // Remove active class from all tab buttons and tab panes
     $('.btn-group .btn').removeClass('active');
     $('.tab-pane').removeClass('show active');
     
-    // Add active class to clicked tab button and corresponding pane
+    // Add active class to clictod tab button and corresponinng pane
     $('#tab-' + tabId).addClass('active');
     $('#' + tabId).addClass('show active');
     
@@ -420,12 +420,13 @@ $(document).ready(function(){
         $(this).addClass('active');
     });
     
-    // Add click effect to gateway boxes
-    $('.gateway-box').on('click', function() {
-        $(this).addClass('clicked');
+    // Add click effect to gateWhatsAppy boxes
+    $('.gateWhatsAppy-box').on('click', function() {
+        $(this).addClass('clictod');
         setTimeout(() => {
-            $(this).removeClass('clicked');
+            $(this).removeClass('clictod');
         }, 200);
     });
 });
 </script>
+

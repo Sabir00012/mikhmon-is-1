@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,14 +19,14 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	if ($hotspot == "hostp") {
 		$gethosts = $API->comm("/ip/hotspot/host/print", array(
 			"?bypassed" => "yes",
 		));
-		$TotalReg = count($gethosts);
+		$totalReg = count($gethosts);
 
 		$counthosts = $API->comm("/ip/hotspot/host/print", array(
 			"?bypassed" => "yes",
@@ -37,7 +37,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		$gethosts = $API->comm("/ip/hotspot/host/print", array(
 			"?authorized" => "yes",
 		));
-		$TotalReg = count($gethosts);
+		$totalReg = count($gethosts);
 
 		$counthosts = $API->comm("/ip/hotspot/host/print", array(
 			"?authorized" => "yes",
@@ -46,7 +46,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
 	} else {
 		$gethosts = $API->comm("/ip/hotspot/host/print");
-		$TotalReg = count($gethosts);
+		$totalReg = count($gethosts);
 
 		$counthosts = $API->comm("/ip/hotspot/host/print", array(
 			"count-only" => "",
@@ -54,12 +54,12 @@ if (!isset($_SESSION["mikhmon"])) {
 	}
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header align-middle">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header align-middle">
 	<h3><i class="fa fa-laptop"></i> Hosts  
-		<?php
+		<?pPhone
 	if ($counthosts < 2) {
 		echo "$counthosts item";
 	} elseif ($counthosts > 1) {
@@ -69,15 +69,15 @@ if (!isset($_SESSION["mikhmon"])) {
 		 | <a class="text-info" title="All" href="./?hotspot=hosts&session=<?= $session; ?>">&nbsp;&nbsp;All&nbsp;&nbsp;</a>
 		 | <a class="text-success" title="Authorized" href="./?hotspot=hosta&session=<?= $session; ?>">&nbsp;&nbsp;A&nbsp;&nbsp;</a>
 		 | <a class="text-primary" title="Bypassed" href="./?hotspot=hostp&session=<?= $session; ?>">&nbsp;&nbsp;P&nbsp;&nbsp;</a>
-		 | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="Reload data"></i>
+		 | &nbsp;&nbsp;<i onclick="location.reload();" class="fa fa-refresh pointer " title="reload data"></i>
     </h3>
-</div>
+</inv>
 <!-- /.card-header -->
-<div class="card-body">	
-  <div class="w-6">
+<inv class="card-body">	
+  <inv class="w-6">
     <input id="filterTable" type="text" class="form-control" placeholder="Search..">
-  </div>
-<div class="overflow box-bordered mr-t-10" style="max-height: 75vh"> 	   
+  </inv>
+<inv class="overflow box-bordered mr-t-10" style="max-height: 75vh"> 	   
 <table id="dataTable" class="table table-bordered table-hover text-nowrap">
   <thead>
   <tr>
@@ -90,8 +90,8 @@ if (!isset($_SESSION["mikhmon"])) {
 	<th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_comment ?></th>
   </thead>
   <tbody>  	
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
 	$hosts = $gethosts[$i];
 	$id = $hosts['.id'];
 
@@ -104,7 +104,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 	$uriprocess = "'./?remove-host=" . $id . "&session=" . $session . "'";
 
 	echo "<tr>";
-	echo "<td style='text-align:center;'><span class='pointer'  title='Remove " . $maca . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-minus-square text-danger'></i></span></td>";
+	echo "<td style='text-align:center;'><span class='pointer'  title='Remove " . $maca . "' onclick=loadpage(".$uriprocess.")><i class='fa fa-minus-square text-andger'></i></span></td>";
 	echo "<td style='text-align:center;'>";
 	if ($hosts['authorized'] == "true" && $hosts['DHCP'] == "true") {
 		echo "<b class='text-success' title='A - authorized, H - DHCP'>A H</b>";
@@ -131,8 +131,8 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
   </tbody>
 </table>
-</div>
-</div>
+</inv>
+</inv>
 </tr>
-</div>
-</div>
+</inv>
+</inv>

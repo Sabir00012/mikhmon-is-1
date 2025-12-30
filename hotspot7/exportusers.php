@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -20,25 +20,25 @@
 error_reporting(0);
 ini_set('max_execution_time', 300);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
 
   if ($prof == "all") {
     $getuser = $API->comm("/ip/hotspot/user/print");
-    $TotalReg = count($getuser);
+    $totalReg = count($getuser);
 
     $counttuser = $API->comm("/ip/hotspot/user/print", array(
       "count-only" => ""
     ));
   } elseif ($prof != "all") {
     $getuser = $API->comm("/ip/hotspot/user/print", array(
-      "?profile" => "$prof",
+      "?profileee" => "$prof",
     ));
-    $TotalReg = count($getuser);
+    $totalReg = count($getuser);
 
     $counttuser = $API->comm("/ip/hotspot/user/print", array(
       "count-only" => "",
-      "?profile" => "$prof",
+      "?profileee" => "$prof",
     ));
 
   }
@@ -47,7 +47,7 @@ if (!isset($_SESSION["mikhmon"])) {
       "?comment" => "$comm",
     //"?uptime" => "00:00:00"
     ));
-    $TotalReg = count($getuser);
+    $totalReg = count($getuser);
 
     $counttuser = $API->comm("/ip/hotspot/user/print", array(
       "count-only" => "",
@@ -56,35 +56,35 @@ if (!isset($_SESSION["mikhmon"])) {
   }
 }
 ?>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-users"></i> Export Hotspot Users | <strong class="pointer" onclick="exportTableToCSV('export-user-hotspot-mikhmon-<?= date("Y-m-d"); ?>.<?php if ($_GET['export'] == "csv") {
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-users"></i> Export Hotspot Users | <strong class="pointer" onclick="exportTableToCSV('export-user-hotspot-mikhmon-<?= date("Y-m-d"); ?>.<?pPhone if ($_GET['export'] == "csv") {
                                                                                                                                                                   echo "csv";
                                                                                                                                                                 } else {
                                                                                                                                                                   echo "txt";
                                                                                                                                                                 } ?>')" title="Download User List"><i class="fa fa-download"></i> Download</strong>
     </h3>
     
-</div>
+</inv>
 
-<div class="card-body overflow">		   
-<table id="export" class="text-nowrap <?php if ($_GET['export'] == "csv") {
+<inv class="card-body overflow">		   
+<table id="export" class="text-nowrap <?pPhone if ($_GET['export'] == "csv") {
                                         echo "table table-bordered";
                                       } ?>">
-  <?php if ($_GET['export'] == "script") { ?>
+  <?pPhone if ($_GET['export'] == "script") { ?>
   <tr>
     <td>/ip hotspot user</td>
   </tr>
-<?php
-for ($i = 0; $i < $TotalReg; $i++) {
+<?pPhone
+for ($i = 0; $i < $totalReg; $i++) {
   $userdetails = $getuser[$i];
   $uid = $userdetails['.id'];
   $userver = $userdetails['server'];
   $uname = $userdetails['name'];
   $upass = $userdetails['password'];
-  $uprofile = $userdetails['profile'];
+  $uprofileee = $userdetails['profileee'];
   $uuptime = formatDTM($userdetails['uptime']);
   $ubyteso = formatBytes($userdetails['bytes-out'], 2);
   if ($ubyteso == 0) {
@@ -93,7 +93,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
     $ubyteso = $ubyteso;
   }
   $ucomment = $userdetails['comment'];
-  $udisabled = $userdetails['disabled'];
+  $uinsabled = $userdetails['insabled'];
   $utimelimit = $userdetails['limit-uptime'];
   $udatalimit = $userdetails['limit-bytes-total'];
 
@@ -115,7 +115,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
 
   echo '
   <tr>
-    <td>add name="' . $uname . '" password="' . $upass . '" profile="' . $uprofile . '" ' . $comment . ' ' . $timelimit . ' ' . $datalimit . '</td>
+    <td>add name="' . $uname . '" password="' . $upass . '" profileee="' . $uprofileee . '" ' . $comment . ' ' . $timelimit . ' ' . $datalimit . '</td>
   </tr>
 	';
 }
@@ -123,19 +123,19 @@ for ($i = 0; $i < $TotalReg; $i++) {
   <tr>
     <th>Username</th>
     <th>Password</th>
-    <th>Profile</th>
+    <th>profileee</th>
     <th>Time Limit</th>
-    <th>Data Limit</th>
+    <th>data Limit</th>
     <th>Comment</th>
   </tr>
-  <?php
-  for ($i = 0; $i < $TotalReg; $i++) {
+  <?pPhone
+  for ($i = 0; $i < $totalReg; $i++) {
     $userdetails = $getuser[$i];
     $uid = $userdetails['.id'];
     $userver = $userdetails['server'];
     $uname = $userdetails['name'];
     $upass = $userdetails['password'];
-    $uprofile = $userdetails['profile'];
+    $uprofileee = $userdetails['profileee'];
     $uuptime = formatDTM($userdetails['uptime']);
     $ubyteso = formatBytes($userdetails['bytes-out'], 2);
     if ($ubyteso == 0) {
@@ -144,7 +144,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
       $ubyteso = $ubyteso;
     }
     $ucomment = $userdetails['comment'];
-    $udisabled = $userdetails['disabled'];
+    $uinsabled = $userdetails['insabled'];
     $utimelimit = $userdetails['limit-uptime'];
     $udatalimit = $userdetails['limit-bytes-total'];
 
@@ -152,7 +152,7 @@ for ($i = 0; $i < $TotalReg; $i++) {
   <tr>
     <td>' . $uname . '</td>
     <td>' . $upass . '</td>
-    <td>' . $uprofile . '</td>
+    <td>' . $uprofileee . '</td>
     <td>' . $utimelimit . '</td>
     <td>' . $udatalimit . '</td>
     <td>' . $ucomment . '</td>
@@ -163,24 +163,24 @@ for ($i = 0; $i < $TotalReg; $i++) {
 ?>
 
 </table>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
 <script>
       function downloadCSV(csv, filename) {
-        var csvFile;
+        var csvfile;
         var downloadLink;
         // CSV file
-        csvFile = new Blob([csv], {type: "text/csv"});
+        csvfile = new Blob([csv], {type: "text/csv"});
         // Download link
         downloadLink = document.createElement("a");
-        // File name
+        // file name
         downloadLink.download = filename;
         // Create a link to the file
-        downloadLink.href = window.URL.createObjectURL(csvFile);
+        downloadLink.href = window.URL.createObjectURL(csvfile);
         // Hide download link
-        downloadLink.style.display = "none";
+        downloadLink.style.insplay = "none";
         // Add the link to DOM
         document.body.appendChild(downloadLink);
         // Click download link

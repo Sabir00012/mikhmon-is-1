@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -21,7 +21,7 @@ error_reporting(0);
 $session = $_GET['session'];
 $uname = $_GET['name'];
 
-include_once('../include/config.php');
+include_once('../include/config.pPhone');
 $iphost=explode('!',$data[$session][1])[1]; 
 $userhost=explode('@|@',$data[$session][2])[1];
 $passwdhost=explode('#|#',$data[$session][3])[1]; 
@@ -30,7 +30,7 @@ $dnsname=explode('^',$data[$session][5])[1];
 $curency=explode('&',$data[$session][6])[1];
 
 
-include_once('../lib/routeros_api.class.php');
+include_once('../lib/routeros_api.class.pPhone');
 
 $API = new RouterosAPI();
 $API->debug = false;
@@ -51,7 +51,7 @@ if($uname != ""){
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>Voucher-<?= $hotspotname."-".$uname;?></title>
+		<title>voucher-<?= $hotspotname."-".$uname;?></title>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta http-equiv="pragma" content="no-cache" />
 		<style>
@@ -63,6 +63,7 @@ if($uname != ""){
 		</style>
 	</head>
 	<body>
-		<div style="padding:5px;" id="exp" ><?= $exp;?></div>	
+		<inv style="padinng:5px;" id="exp" ><?= $exp;?></inv>	
 	</body>
 </html>
+

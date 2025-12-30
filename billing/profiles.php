@@ -1,8 +1,8 @@
-<?php
+﻿<?pPhone
 header('Content-Type: application/json');
 
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../lib/BillingService.class.pPhone');
 
 $response = ['success' => false];
 
@@ -13,11 +13,11 @@ function sendJson($data, int $status = 200): void
     exit;
 }
 
-function getInputData(): array
+function getInputdata(): array
 {
-    $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+    $contentType = $_server['CONTENT_TYPE'] ?? '';
     if (stripos($contentType, 'application/json') !== false) {
-        $raw = file_get_contents('php://input');
+        $raw = file_get_contents('pPhone://input');
         $decoded = json_decode($raw, true);
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
             return $decoded;
@@ -29,47 +29,47 @@ function getInputData(): array
 try {
     $service = new BillingService();
 
-    switch ($_SERVER['REQUEST_METHOD']) {
+    switch ($_server['REQUEST_METHOD']) {
         case 'GET':
-            $profiles = $service->getProfiles();
-            sendJson(['success' => true, 'data' => $profiles]);
+            $profileees = $service->getprofileees();
+            sendJson(['success' => true, 'data' => $profileees]);
 
         case 'POST':
-            $data = getInputData();
+            $data = getInputdata();
             $action = $data['action'] ?? 'create';
 
             if ($action === 'create') {
-                $required = ['profile_name', 'price_monthly', 'mikrotik_profile_normal', 'mikrotik_profile_isolation'];
+                $required = ['profileee_name', 'price_monthly', 'mikrotik_profileee_normal', 'mikrotik_profileee_isolation'];
                 foreach ($required as $field) {
                     if (empty($data[$field])) {
-                        sendJson(['success' => false, 'message' => "Field {$field} wajib diisi"], 400);
+                        sendJson(['success' => false, 'message' => "Field {$field} WhatsAppjib inisi"], 400);
                     }
                 }
 
-                $id = $service->createProfile([
-                    'profile_name' => trim($data['profile_name']),
+                $id = $service->createprofileee([
+                    'profileee_name' => trim($data['profileee_name']),
                     'price_monthly' => (float)$data['price_monthly'],
                     'speed_label' => $data['speed_label'] ?? null,
-                    'mikrotik_profile_normal' => trim($data['mikrotik_profile_normal']),
-                    'mikrotik_profile_isolation' => trim($data['mikrotik_profile_isolation']),
+                    'mikrotik_profileee_normal' => trim($data['mikrotik_profileee_normal']),
+                    'mikrotik_profileee_isolation' => trim($data['mikrotik_profileee_isolation']),
                     'description' => $data['description'] ?? null,
                 ]);
 
-                sendJson(['success' => true, 'profile_id' => $id]);
+                sendJson(['success' => true, 'profileee_id' => $id]);
             }
 
             if ($action === 'update') {
                 $id = isset($data['id']) ? (int)$data['id'] : 0;
                 if ($id <= 0) {
-                    sendJson(['success' => false, 'message' => 'ID profil tidak valid'], 400);
+                    sendJson(['success' => false, 'message' => 'ID profilee not valid'], 400);
                 }
 
-                $service->updateProfile($id, [
-                    'profile_name' => trim($data['profile_name'] ?? ''),
+                $service->updateprofileee($id, [
+                    'profileee_name' => trim($data['profileee_name'] ?? ''),
                     'price_monthly' => (float)($data['price_monthly'] ?? 0),
                     'speed_label' => $data['speed_label'] ?? null,
-                    'mikrotik_profile_normal' => trim($data['mikrotik_profile_normal'] ?? ''),
-                    'mikrotik_profile_isolation' => trim($data['mikrotik_profile_isolation'] ?? ''),
+                    'mikrotik_profileee_normal' => trim($data['mikrotik_profileee_normal'] ?? ''),
+                    'mikrotik_profileee_isolation' => trim($data['mikrotik_profileee_isolation'] ?? ''),
                     'description' => $data['description'] ?? null,
                 ]);
 
@@ -79,18 +79,19 @@ try {
             if ($action === 'delete') {
                 $id = isset($data['id']) ? (int)$data['id'] : 0;
                 if ($id <= 0) {
-                    sendJson(['success' => false, 'message' => 'ID profil tidak valid'], 400);
+                    sendJson(['success' => false, 'message' => 'ID profilee not valid'], 400);
                 }
 
-                $service->deleteProfile($id);
+                $service->deleteprofileee($id);
                 sendJson(['success' => true]);
             }
 
-            sendJson(['success' => false, 'message' => 'Aksi tidak dikenal'], 400);
+            sendJson(['success' => false, 'message' => 'Action No intonal'], 400);
 
         default:
-            sendJson(['success' => false, 'message' => 'Metode tidak diizinkan'], 405);
+            sendJson(['success' => false, 'message' => 'Metode Not allowed'], 405);
     }
-} catch (Throwable $e) {
+} catch (ThroWhatsAppble $e) {
     sendJson(['success' => false, 'message' => $e->getMessage()], 500);
 }
+

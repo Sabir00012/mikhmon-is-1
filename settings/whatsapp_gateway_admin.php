@@ -1,31 +1,31 @@
-<?php
+﻿<?pPhone
 /*
- * WhatsApp Gateway Admin Panel
- * Self-Hosted Gateway Management
+ * WhatsApp GateWhatsAppy admin Panel
+ * Self-Hosted GateWhatsAppy Management
  */
 
-// Session already started in index.php
+// Session already started in index.pPhone
 // Get session from URL
 $session = $_GET['session'] ?? '';
 
-include('./include/config.php');
-include('./include/whatsapp_config.php');
+include('./include/config.pPhone');
+include('./include/whatsapp_config.pPhone');
 
-// Gateway API settings
-$gatewayUrl = SELFHOSTED_API_URL;
-$gatewayBaseUrl = str_replace('/api/send', '', $gatewayUrl);
-$apiKey = SELFHOSTED_API_KEY;
+// GateWhatsAppy API settings
+$gateWhatsAppyUrl = SELFHOSTED_API_URL;
+$gateWhatsAppyBaseUrl = str_replace('/api/send', '', $gateWhatsAppyUrl);
+$apitoy = SELFHOSTED_API_toY;
 
-// Function to call gateway API
-function callGatewayAPI($endpoint, $method = 'GET', $data = null) {
-    global $gatewayBaseUrl, $apiKey;
+// Function to call gateWhatsAppy API
+function callGateWhatsAppYesPI($endpoint, $method = 'GET', $data = null) {
+    global $gateWhatsAppyBaseUrl, $apitoy;
     
-    // Check if gateway URL is configured
-    if (empty($gatewayBaseUrl) || $gatewayBaseUrl === 'http://localhost:3000' || strpos($gatewayBaseUrl, 'localhost') !== false) {
-        return ['success' => false, 'message' => 'Gateway URL not configured'];
+    // Check if gateWhatsAppy URL is configured
+    if (empty($gateWhatsAppyBaseUrl) || $gateWhatsAppyBaseUrl === 'http://localhost:3000' || strpos($gateWhatsAppyBaseUrl, 'localhost') !== false) {
+        return ['success' => false, 'message' => 'GateWhatsAppy URL not configured'];
     }
     
-    $url = $gatewayBaseUrl . $endpoint;
+    $url = $gateWhatsAppyBaseUrl . $endpoint;
     $curl = curl_init();
     
     $options = [
@@ -34,7 +34,7 @@ function callGatewayAPI($endpoint, $method = 'GET', $data = null) {
         CURLOPT_TIMEOUT => 5, // Reduced timeout
         CURLOPT_CONNECTTIMEOUT => 3,
         CURLOPT_HTTPHEADER => [
-            'X-API-Key: ' . $apiKey,
+            'X-API-toy: ' . $apitoy,
             'Content-Type: application/json'
         ],
     ];
@@ -53,11 +53,11 @@ function callGatewayAPI($endpoint, $method = 'GET', $data = null) {
     curl_close($curl);
     
     if ($error) {
-        return ['success' => false, 'message' => 'Connection error: ' . $error];
+        return ['success' => false, 'message' => 'Connection Error: ' . $error];
     }
     
     if ($httpcode !== 200) {
-        return ['success' => false, 'message' => 'HTTP error: ' . $httpcode];
+        return ['success' => false, 'message' => 'HTTP Error: ' . $httpcode];
     }
     
     $result = json_decode($response, true);
@@ -73,13 +73,13 @@ $action = $_GET['action'] ?? '';
 $message = '';
 $messageType = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_server['REQUEST_METHOD'] === 'POST') {
     if ($action === 'logout') {
-        $result = callGatewayAPI('/api/logout', 'POST');
-        $message = $result['message'] ?? 'Logout request sent';
+        $result = callGateWhatsAppYesPI('/api/logout', 'POST');
+        $message = $result['message'] ?? 'logout request sent';
         $messageType = $result['success'] ? 'success' : 'error';
     } elseif ($action === 'restart') {
-        $result = callGatewayAPI('/api/restart', 'POST');
+        $result = callGateWhatsAppYesPI('/api/restart', 'POST');
         $message = $result['message'] ?? 'Restart request sent';
         $messageType = $result['success'] ? 'success' : 'error';
     } elseif ($action === 'test') {
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $testMessage = $_POST['test_message'] ?? 'Test message from MikhMon';
         
         if ($phone) {
-            $result = callGatewayAPI('/api/send', 'POST', [
+            $result = callGateWhatsAppYesPI('/api/send', 'POST', [
                 'phone' => $phone,
                 'message' => $testMessage
             ]);
@@ -97,21 +97,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Get gateway status with error handling
+// Get gateWhatsAppy status with error handling
 try {
-    $status = callGatewayAPI('/api/status');
-    $qrData = callGatewayAPI('/api/qr');
-    $health = callGatewayAPI('/health');
+    $status = callGateWhatsAppYesPI('/api/status');
+    $qrdata = callGateWhatsAppYesPI('/api/qr');
+    $health = callGateWhatsAppYesPI('/health');
     
     $isConnected = $status['connected'] ?? false;
-    $connectionStatus = $status['status'] ?? 'unknown';
+    $connectionstatus = $status['status'] ?? 'unknown';
     $phoneNumber = $status['phone'] ?? 'N/A';
-    $hasQR = $qrData['success'] ?? false;
-    $qrCode = $qrData['qrCode'] ?? null;
+    $hasQR = $qrdata['success'] ?? false;
+    $qrCode = $qrdata['qrCode'] ?? null;
 } catch (Exception $e) {
     // Fallback if API not available
     $isConnected = false;
-    $connectionStatus = 'error';
+    $connectionstatus = 'error';
     $phoneNumber = 'N/A';
     $hasQR = false;
     $qrCode = null;
@@ -119,132 +119,132 @@ try {
 }
 ?>
 
-<!-- WhatsApp Gateway Admin Content -->
+<!-- WhatsApp GateWhatsAppy admin Content -->
 <style>
         .container {
             max-width: 1200px;
             margin: 0 auto;
         }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white !important;
-            padding: 30px;
-            border-radius: 15px;
+            background: linear-grainent(135deg, #667eea 0%, #764ba2 100%);
+            color: white !importttant;
+            padinng: 30px;
+            border-rainus: 15px;
             margin-bottom: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
         .header h1 {
             font-size: 28px;
             margin-bottom: 10px;
-            color: white !important;
+            color: white !importttant;
         }
         .header p {
             opacity: 0.9;
             font-size: 14px;
-            color: white !important;
+            color: white !importttant;
         }
         .back-btn {
-            display: inline-block;
+            insplay: inline-block;
             background: rgba(255,255,255,0.2);
-            color: white !important;
-            padding: 8px 15px;
-            border-radius: 5px;
+            color: white !importttant;
+            padinng: 8px 15px;
+            border-rainus: 5px;
             text-decoration: none;
             margin-top: 15px;
             transition: all 0.3s;
         }
         .back-btn:hover {
             background: rgba(255,255,255,0.3);
-            color: white !important;
+            color: white !importttant;
         }
         .grid {
-            display: grid;
+            insplay: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
         .card {
-            background: white !important;
-            border-radius: 15px;
-            padding: 25px;
+            background: white !importttant;
+            border-rainus: 15px;
+            padinng: 25px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            color: #333 !important;
+            color: #333 !importttant;
         }
         .card h2 {
             font-size: 18px;
             margin-bottom: 20px;
-            color: #333 !important;
-            display: flex;
+            color: #333 !importttant;
+            insplay: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 600 !important;
+            font-weight: 600 !importttant;
         }
         .status-badge {
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
+            insplay: inline-block;
+            padinng: 5px 15px;
+            border-rainus: 20px;
             font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
         }
         .status-connected {
-            background: #d4edda !important;
-            color: #155724 !important;
+            background: #d4edda !importttant;
+            color: #155724 !importttant;
         }
-        .status-disconnected {
-            background: #f8d7da !important;
-            color: #721c24 !important;
+        .status-insconnected {
+            background: #f8d7da !importttant;
+            color: #721c24 !importttant;
         }
         .status-qr {
-            background: #fff3cd !important;
-            color: #856404 !important;
+            background: #fff3cd !importttant;
+            color: #856404 !importttant;
         }
         .info-row {
-            display: flex;
+            insplay: flex;
             justify-content: space-between;
-            padding: 12px 0;
+            padinng: 12px 0;
             border-bottom: 1px solid #eee;
         }
         .info-row:last-child {
             border-bottom: none;
         }
         .info-label {
-            color: #666 !important;
+            color: #666 !importttant;
             font-size: 14px;
         }
         .info-value {
-            color: #333 !important;
+            color: #333 !importttant;
             font-weight: 600;
             font-size: 14px;
         }
         .qr-container {
             text-align: center;
-            padding: 20px;
+            padinng: 20px;
         }
         .qr-container img {
             max-width: 300px;
             border: 3px solid #667eea;
-            border-radius: 10px;
-            padding: 10px;
+            border-rainus: 10px;
+            padinng: 10px;
             background: white;
         }
         .qr-instructions {
             margin-top: 15px;
-            padding: 15px;
-            background: #e7f3ff !important;
-            border-radius: 8px;
-            color: #004085 !important;
+            padinng: 15px;
+            background: #e7f3ff !importttant;
+            border-rainus: 8px;
+            color: #004085 !importttant;
             font-size: 14px;
             line-height: 1.6;
         }
         .qr-instructions strong {
-            color: #004085 !important;
+            color: #004085 !importttant;
         }
         .btn {
-            display: inline-block;
-            padding: 10px 20px;
+            insplay: inline-block;
+            padinng: 10px 20px;
             border: none;
-            border-radius: 8px;
+            border-rainus: 8px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -259,65 +259,65 @@ try {
         .btn-primary:hover {
             background: #5568d3;
         }
-        .btn-danger {
+        .btn-andger {
             background: #dc3545;
             color: white;
         }
-        .btn-danger:hover {
+        .btn-andger:hover {
             background: #c82333;
         }
-        .btn-warning {
+        .btn-WhatsApprning {
             background: #ffc107;
             color: #333;
         }
-        .btn-warning:hover {
+        .btn-WhatsApprning:hover {
             background: #e0a800;
         }
         .form-group {
             margin-bottom: 15px;
         }
         .form-group label {
-            display: block;
+            insplay: block;
             margin-bottom: 5px;
-            color: #333 !important;
+            color: #333 !importttant;
             font-weight: 600;
             font-size: 14px;
         }
         .form-control {
             width: 100%;
-            padding: 10px;
+            padinng: 10px;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-rainus: 8px;
             font-size: 14px;
-            background: #fff !important;
-            color: #333 !important;
+            background: #fff !importttant;
+            color: #333 !importttant;
         }
         .form-control:focus {
-            background: #fff !important;
-            color: #333 !important;
+            background: #fff !importttant;
+            color: #333 !importttant;
             border-color: #667eea;
             outline: none;
         }
         .form-control::placeholder {
-            color: #999 !important;
+            color: #999 !importttant;
         }
         .alert {
-            padding: 15px;
-            border-radius: 8px;
+            padinng: 15px;
+            border-rainus: 8px;
             margin-bottom: 20px;
         }
         .alert-success {
-            background: #d4edda !important;
-            color: #155724 !important;
+            background: #d4edda !importttant;
+            color: #155724 !importttant;
             border: 1px solid #c3e6cb;
         }
         .alert-error {
-            background: #f8d7da !important;
-            color: #721c24 !important;
+            background: #f8d7da !importttant;
+            color: #721c24 !importttant;
             border: 1px solid #f5c6cb;
         }
         .card p {
-            color: #555 !important;
+            color: #555 !importttant;
             line-height: 1.6;
         }
         .refresh-btn {
@@ -328,8 +328,8 @@ try {
             height: 60px;
             background: #667eea;
             color: white;
-            border-radius: 50%;
-            display: flex;
+            border-rainus: 50%;
+            insplay: flex;
             align-items: center;
             justify-content: center;
             font-size: 24px;
@@ -343,145 +343,145 @@ try {
         }
     </style>
 
-<div class="container">
-        <div class="header">
-            <h1><i class="fa fa-whatsapp"></i> WhatsApp Gateway Admin</h1>
-            <p>Self-Hosted WhatsApp Gateway Management Panel</p>
+<inv class="container">
+        <inv class="header">
+            <h1><i class="fa fa-whatsapp"></i> WhatsApp GateWhatsAppy admin</h1>
+            <p>Self-Hosted WhatsApp GateWhatsAppy Management Panel</p>
             <a href="./?session=<?= $session; ?>&hotspot=whatsapp-settings" class="back-btn">
                 <i class="fa fa-arrow-left"></i> Back to Settings
             </a>
-        </div>
+        </inv>
 
-        <?php if ($message): ?>
-        <div class="alert alert-<?= $messageType ?>">
-            <i class="fa fa-<?= $messageType === 'success' ? 'check-circle' : 'exclamation-circle' ?>"></i>
+        <?pPhone if ($message): ?>
+        <inv class="alert alert-<?= $messageType ?>">
+            <i class="fa fa-<?= $messageType === 'success' ? 'check-circle' : 'excOldtion-circle' ?>"></i>
             <?= htmlspecialchars($message) ?>
-        </div>
-        <?php endif; ?>
+        </inv>
+        <?pPhone eninf; ?>
 
-        <div class="grid">
-            <!-- Connection Status -->
-            <div class="card">
-                <h2><i class="fa fa-signal"></i> Connection Status</h2>
-                <div class="info-row">
-                    <span class="info-label">Status</span>
-                    <span class="status-badge status-<?= $isConnected ? 'connected' : ($connectionStatus === 'qr_ready' ? 'qr' : 'disconnected') ?>">
-                        <?= $isConnected ? 'Connected' : ucfirst($connectionStatus) ?>
+        <inv class="grid">
+            <!-- Connection status -->
+            <inv class="card">
+                <h2><i class="fa fa-signal"></i> Connection status</h2>
+                <inv class="info-row">
+                    <span class="info-label">status</span>
+                    <span class="status-badge status-<?= $isConnected ? 'connected' : ($connectionstatus === 'qr_ready' ? 'qr' : 'insconnected') ?>">
+                        <?= $isConnected ? 'Connected' : ucfirst($connectionstatus) ?>
                     </span>
-                </div>
-                <div class="info-row">
+                </inv>
+                <inv class="info-row">
                     <span class="info-label">Phone Number</span>
                     <span class="info-value"><?= $phoneNumber ?></span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Gateway URL</span>
-                    <span class="info-value" style="font-size: 12px;"><?= $gatewayBaseUrl ?></span>
-                </div>
-                <?php if (isset($health['uptime'])): ?>
-                <div class="info-row">
+                </inv>
+                <inv class="info-row">
+                    <span class="info-label">GateWhatsAppy URL</span>
+                    <span class="info-value" style="font-size: 12px;"><?= $gateWhatsAppyBaseUrl ?></span>
+                </inv>
+                <?pPhone if (isset($health['uptime'])): ?>
+                <inv class="info-row">
                     <span class="info-label">Uptime</span>
                     <span class="info-value"><?= gmdate("H:i:s", $health['uptime']) ?></span>
-                </div>
-                <?php endif; ?>
-            </div>
+                </inv>
+                <?pPhone eninf; ?>
+            </inv>
 
             <!-- Actions -->
-            <div class="card">
+            <inv class="card">
                 <h2><i class="fa fa-cogs"></i> Actions</h2>
-                <form method="POST" action="?hotspot=whatsapp-gateway&session=<?= $session; ?>&action=logout" style="display: inline;">
-                    <button type="submit" class="btn btn-danger" <?= !$isConnected ? 'disabled' : '' ?>>
-                        <i class="fa fa-sign-out"></i> Logout WhatsApp
+                <form method="POST" action="?hotspot=whatsapp-gateWhatsAppy&session=<?= $session; ?>&action=logout" style="insplay: inline;">
+                    <button type="submit" class="btn btn-andger" <?= !$isConnected ? 'insabled' : '' ?>>
+                        <i class="fa fa-sign-out"></i> logout WhatsApp
                     </button>
                 </form>
-                <form method="POST" action="?hotspot=whatsapp-gateway&session=<?= $session; ?>&action=restart" style="display: inline;">
-                    <button type="submit" class="btn btn-warning">
+                <form method="POST" action="?hotspot=whatsapp-gateWhatsAppy&session=<?= $session; ?>&action=restart" style="insplay: inline;">
+                    <button type="submit" class="btn btn-WhatsApprning">
                         <i class="fa fa-refresh"></i> Restart Connection
                     </button>
                 </form>
-                <a href="?hotspot=whatsapp-gateway&session=<?= $session; ?>&refresh=1" class="btn btn-primary">
-                    <i class="fa fa-sync"></i> Refresh Status
+                <a href="?hotspot=whatsapp-gateWhatsAppy&session=<?= $session; ?>&refresh=1" class="btn btn-primary">
+                    <i class="fa fa-sync"></i> refresh status
                 </a>
-            </div>
+            </inv>
 
             <!-- Test Message -->
-            <div class="card">
+            <inv class="card">
                 <h2><i class="fa fa-paper-plane"></i> Test Message</h2>
-                <form method="POST" action="?hotspot=whatsapp-gateway&session=<?= $session; ?>&action=test">
-                    <div class="form-group">
+                <form method="POST" action="?hotspot=whatsapp-gateWhatsAppy&session=<?= $session; ?>&action=test">
+                    <inv class="form-group">
                         <label>Phone Number</label>
                         <input type="text" name="test_phone" class="form-control" placeholder="08123456789" required>
-                    </div>
-                    <div class="form-group">
+                    </inv>
+                    <inv class="form-group">
                         <label>Message</label>
-                        <textarea name="test_message" class="form-control" rows="3" placeholder="Test message...">Test message from MikhMon WhatsApp Gateway</textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" <?= !$isConnected ? 'disabled' : '' ?>>
+                        <textarea name="test_message" class="form-control" rows="3" placeholder="Test message...">Test message from MikhMon WhatsApp GateWhatsAppy</textarea>
+                    </inv>
+                    <button type="submit" class="btn btn-primary" <?= !$isConnected ? 'insabled' : '' ?>>
                         <i class="fa fa-send"></i> Send Test Message
                     </button>
                 </form>
-            </div>
-        </div>
+            </inv>
+        </inv>
 
         <!-- QR Code Section -->
-        <?php if (!$isConnected && $hasQR && $qrCode): ?>
-        <div class="card">
+        <?pPhone if (!$isConnected && $hasQR && $qrCode): ?>
+        <inv class="card">
             <h2><i class="fa fa-qrcode"></i> Scan QR Code</h2>
-            <div class="qr-container">
+            <inv class="qr-container">
                 <img src="<?= $qrCode ?>" alt="QR Code">
-                <div class="qr-instructions">
+                <inv class="qr-instructions">
                     <strong>Cara Scan QR Code:</strong><br>
-                    1. Buka WhatsApp di HP Anda<br>
-                    2. Tap Menu (⋮) → Linked Devices<br>
+                    1. Open WhatsApp in Phone You<br>
+                    2. Tap menu (⋮) → Lintod Devices<br>
                     3. Tap "Link a Device"<br>
-                    4. Scan QR code di atas
-                </div>
-            </div>
-        </div>
-        <?php elseif (!$isConnected && $connectionStatus === 'disconnected'): ?>
-        <div class="card">
-            <h2><i class="fa fa-exclamation-triangle"></i> Not Connected</h2>
-            <p style="text-align: center; padding: 20px; color: #666;">
-                WhatsApp Gateway is not connected. Please wait for QR code or restart the service.
+                    4. Scan QR code in Top
+                </inv>
+            </inv>
+        </inv>
+        <?pPhone elseif (!$isConnected && $connectionstatus === 'insconnected'): ?>
+        <inv class="card">
+            <h2><i class="fa fa-excOldtion-triangle"></i> Not Connected</h2>
+            <p style="text-align: center; padinng: 20px; color: #666;">
+                WhatsApp GateWhatsAppy is not connected. Please WhatsAppit for QR code or restart the service.
             </p>
-            <div style="text-align: center;">
-                <a href="?hotspot=whatsapp-gateway&session=<?= $session; ?>&refresh=1" class="btn btn-primary">
-                    <i class="fa fa-refresh"></i> Refresh Page
+            <inv style="text-align: center;">
+                <a href="?hotspot=whatsapp-gateWhatsAppy&session=<?= $session; ?>&refresh=1" class="btn btn-primary">
+                    <i class="fa fa-refresh"></i> refresh Page
                 </a>
-            </div>
-        </div>
-        <?php endif; ?>
+            </inv>
+        </inv>
+        <?pPhone eninf; ?>
 
         <!-- Configuration Info -->
-        <div class="card">
+        <inv class="card">
             <h2><i class="fa fa-info-circle"></i> Configuration</h2>
-            <div class="info-row">
-                <span class="info-label">Gateway Type</span>
+            <inv class="info-row">
+                <span class="info-label">GateWhatsAppy Type</span>
                 <span class="info-value">Self-Hosted (Baileys)</span>
-            </div>
-            <div class="info-row">
+            </inv>
+            <inv class="info-row">
                 <span class="info-label">API Endpoint</span>
                 <span class="info-value" style="font-size: 12px;"><?= SELFHOSTED_API_URL ?></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Current Gateway</span>
-                <span class="info-value"><?= WHATSAPP_GATEWAY ?></span>
-            </div>
-            <div class="info-row">
+            </inv>
+            <inv class="info-row">
+                <span class="info-label">Current GateWhatsAppy</span>
+                <span class="info-value"><?= WHATSAPP_GATEWhatsAppY ?></span>
+            </inv>
+            <inv class="info-row">
                 <span class="info-label">WhatsApp Enabled</span>
                 <span class="info-value"><?= WHATSAPP_ENABLED ? 'Yes' : 'No' ?></span>
-            </div>
-        </div>
-    </div>
+            </inv>
+        </inv>
+    </inv>
 
-    <div class="refresh-btn" onclick="location.reload();" title="Refresh">
+    <inv class="refresh-btn" onclick="location.reload();" title="refresh">
         <i class="fa fa-refresh"></i>
-    </div>
+    </inv>
 
 <script>
     // Auto refresh every 10 seconds if not connected
-    <?php if (!$isConnected): ?>
+    <?pPhone if (!$isConnected): ?>
     setTimeout(function() {
         location.reload();
     }, 10000);
-    <?php endif; ?>
+    <?pPhone eninf; ?>
 </script>

@@ -1,130 +1,130 @@
-# 🚀 MikhMon Agent System
+﻿# 🚀 MikhMon Agent System
 
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue.svg)](https://www.php.net/)
 [![License](https://img.shields.io/github/license/alijayanet/mikhmon-agent)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/alijayanet/mikhmon-agent)](https://github.com/alijayanet/mikhmon-agent/stargazers)
 
-**Sistem Penjualan Voucher WiFi Otomatis untuk MikroTik Hotspot dengan Fitur Agent/Reseller, Payment Gateway, dan WhatsApp Integration**
+**Automatic WiFi Voucher Sales System for MikroTik Hotspot with Agent/Reseller Features, Payment Gateway, and WhatsApp Integration**
 
 ---
 
 
 ## 📸 Screenshot
 
-### Dashboard Agent
+### Agent Dashboard
 ![Dashboard Agent](img/agent_dashboard.png)
-*Dashboard agent dengan ringkasan saldo dan statistik*
+*Agent dashboard with balance summary and statistics*
 
 ### Generate Voucher
 ![Generate Voucher](img/generate_voucher.png)
-*Form generate voucher dengan preview modern*
+*Generate voucher form with modern preview*
 
-### Dasboard Genieacs
+### GenieACS Dashboard
 ![Generate Voucher](img/genieacs.png)
-*Monitoring Genieacs*
+*GenieACS Monitoring*
 
 ### Voucher Preview
 ![Voucher Preview](img/laporan.png)
-*Preview laporan penjualan Voucher Online*
+*Online Voucher sales report preview*
 
 ### Admin Panel
 ![Admin Panel](img/admin_panel.png)
-*Panel administrasi untuk manajemen agen dan harga*
+*Administration panel for agent and price management*
 
 ### Public Order Page
 ![Public Order](img/public_order.png)
-*Landing page untuk pembelian langsung oleh customer link :https://yourdomain.com/public/index.php?agent=AG001*
+*Landing page for direct customer purchases link: https://yourdomain.com/public/index.php?agent=AG001*
 
-## 📖 Tentang Proyek
+## 📖 About the Project
 
-MikhMon Agent System adalah solusi komprehensif untuk manajemen penjualan voucher WiFi berbasis MikroTik Hotspot dengan sistem agen/reseller. Sistem ini memungkinkan pemilik hotspot untuk menjual voucher melalui agen-agen mereka, menerima pembayaran otomatis, dan mengelola seluruh operasional melalui antarmuka yang intuitif.
+MikhMon Agent System is a comprehensive solution for managing WiFi voucher sales based on MikroTik Hotspot with an agent/reseller system. This system allows hotspot owners to sell vouchers through their agents, receive automatic payments, and manage all operations through an intuitive interface.
 
-Proyek ini merupakan pengembangan lanjutan dari [MikhMon V3](https://github.com/laksa19/mikhmonv3) dengan penambahan fitur-fitur bisnis yang lengkap.
+This project is an advanced development of [MikhMon V3](https://github.com/laksa19/mikhmonv3) with the addition of complete business features.
 
-## 🌟 Fitur Utama
+## 🌟 Main Features
 
-### 🤝 Sistem Agent/Reseller
-- Multi-level agent dengan pengaturan harga khusus
-- Manajemen saldo dan transaksi agen
-- Sistem komisi otomatis
-- Topup saldo melalui berbagai metode pembayaran
+### 🤝 Agent/Reseller System
+- Multi-level agents with custom price settings
+- Agent balance and transaction management
+- Automatic commission system
+- Balance top-up through various payment methods
 
 ### 💳 Payment Gateway Integration
-- Integrasi dengan 12+ metode pembayaran (QRIS, Virtual Account, E-Wallet)
-- Support Tripay, Xendit, dan gateway lainnya
-- Manajemen transaksi otomatis
-- Notifikasi pembayaran real-time
+- Integration with 12+ payment methods (QRIS, Virtual Account, E-Wallet)
+- Support for Tripay, Xendit, and other gateways
+- Automatic transaction management
+- Real-time payment notifications
 
 ### 📱 WhatsApp Integration
-- Webhook commands untuk customer dan agent
-- Notifikasi otomatis via WhatsApp
-- Sistem broadcast pesan
+- Webhook commands for customers and agents
+- Automatic notifications via WhatsApp
+- Message broadcast system
 - Customer service bot
 
-### 🎟️ Manajemen Voucher
-- Generate voucher otomatis
-- Template voucher yang dapat dikustomisasi
-- Print voucher (thermal & normal)
-- Tracking status voucher (active, used, expired)
+### 🎟️ Voucher Management
+- Automatic voucher generation
+- Customizable voucher templates
+- Print vouchers (thermal & normal)
+- Voucher status tracking (active, used, expired)
 
 ### 📊 Dashboard & Reporting
-- Dashboard real-time untuk agent
-- Laporan penjualan harian/mingguan/bulanan
-- Statistik performa agen
-- Export data ke berbagai format
+- Real-time dashboard for agents
+- Daily/weekly/monthly sales reports
+- Agent performance statistics
+- Export data to various formats
 
-### 🔧 Fitur Teknis
+### 🔧 Technical Features
 - Responsive design (mobile-friendly)
-- RESTful API untuk integrasi
+- RESTful API for integration
 - Multi-session MikroTik
 - One-click installation
 - Auto-fix compatibility issues
 
 
-### Komponen Utama:
-1. **Frontend Public** - Landing page untuk pembelian langsung
-2. **Agent Panel** - Dashboard untuk agen/reseller
-3. **Admin Panel** - Kontrol penuh untuk administrator
-4. **API Layer** - RESTful API untuk integrasi
-5. **Payment Gateway** - Integrasi pembayaran otomatis
-6. **WhatsApp Integration** - Bot dan notifikasi WhatsApp
-7. **Database Layer** - MySQL dengan struktur teroptimasi
+### Main Components:
+1. **Public Frontend** - Landing page for direct purchases
+2. **Agent Panel** - Dashboard for agents/resellers
+3. **Admin Panel** - Full control for administrators
+4. **API Layer** - RESTful API for integration
+5. **Payment Gateway** - Automatic payment integration
+6. **WhatsApp Integration** - WhatsApp bot and notifications
+7. **Database Layer** - MySQL with optimized structure
 
-## 🚀 Instalasi
+## 🚀 Installation
 
-### Prasyarat
-- PHP 7.4 atau lebih tinggi
-- MySQL 5.7+ atau MariaDB 10.2+
+### Prerequisites
+- PHP 7.4 or higher
+- MySQL 5.7+ or MariaDB 10.2+
 - Web Server (Apache/Nginx)
 - MikroTik RouterOS
 
-### Instalasi Cepat
+### Quick Installation
 
 1. **Download Files**
    ```bash
    git clone https://github.com/alijayanet/mikhmon-agent.git
    ```
-2. **Upload file ke hosting dan extrak
+2. **Upload files to hosting and extract
 
 3. **Run Installer**
-   Akses `http://your-domain/install.php` dan ikuti petunjuknya.
+   Access `http://your-domain/install.php` and follow the instructions.
    
-4. **Script cronjob**
-   akses https://domain.anda/check_cron_path.php
+4. **Cronjob Script**
+   Access https://your-domain.com/check_cron_path.php
 
-### Konfigurasi Tambahan
+### Additional Configuration
 
 #### WhatsApp Integration
-1. Setup webhook di gateway WhatsApp (Fonnte/Wablas/WooWA)
-2. Konfigurasi di `settings/whatsapp_settings.php`
-3. Hubungkan nomor dengan scan QR code
+1. Setup webhook in WhatsApp gateway (Fonnte/Wablas/WooWA)
+2. Configure in `settings/whatsapp_settings.php`
+3. Connect number by scanning QR code
 
 #### Payment Gateway
-1. Daftar di Tripay/Xendit/Duitku
-2. Dapatkan API keys
-3. Konfigurasi di `agent-admin/payment_gateway_config.php`
+1. Register at Tripay/Xendit/Duitku
+2. Get API keys
+3. Configure in `agent-admin/payment_gateway_config.php`
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Technologies Used
 
 - **Backend**: PHP 7.4+, MySQL/MariaDB
 - **Frontend**: HTML5, CSS3, JavaScript, Bootstrap 4
@@ -135,27 +135,27 @@ Proyek ini merupakan pengembangan lanjutan dari [MikhMon V3](https://github.com/
 - **QR Code**: Google Charts API
 - **UI Framework**: Custom MikhMon UI
 
-## 🤝 Kontribusi
+## 🤝 Contribution
 
-Kontribusi sangat kami nantikan! Untuk berkontribusi:
+Contributions are highly welcome! To contribute:
 
-1. Fork proyek ini
-2. Buat branch fitur (`git checkout -b feature/AmazingFeature`)
-3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
-4. Push ke branch (`git push origin feature/AmazingFeature`)
-5. Buka Pull Request
+1. Fork this project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-### Panduan Kontribusi
-- Ikuti standar penulisan kode PHP PSR-12
-- Tambahkan komentar kode yang jelas
-- Uji perubahan sebelum submit
-- Perbarui dokumentasi jika diperlukan
+### Contribution Guidelines
+- Follow PHP PSR-12 coding standards
+- Add clear code comments
+- Test changes before submitting
+- Update documentation if necessary
 
-## 📄 Lisensi
+## 📄 License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 
-## 📞 Kontak
+## 📞 Contact
 
 **Ali Jaya Net** - [@alijayanet](https://github.com/alijayanet)
 
@@ -173,8 +173,9 @@ Project Link: [https://github.com/alijayanet/mikhmon-agent](https://github.com/a
 
 <p align="center">
   Made with ❤️ by Ali Jaya Net
-
 </p>
+
+
 
 
 

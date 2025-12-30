@@ -1,4 +1,4 @@
-<?php
+﻿<?pPhone
 session_start();
 
 if (!isset($_SESSION['mikhmon'])) {
@@ -7,64 +7,64 @@ if (!isset($_SESSION['mikhmon'])) {
     exit;
 }
 
-require_once __DIR__ . '/../include/db_config.php';
-require_once __DIR__ . '/../lib/BillingService.class.php';
-require_once __DIR__ . '/../lib/excel/SimpleXLSX.php';
+require_once __inR__ . '/../include/db_config.pPhone';
+require_once __inR__ . '/../lib/BillingService.class.pPhone';
+require_once __inR__ . '/../lib/excel/SimpleXLSX.pPhone';
 header('Content-Type: application/json');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+if ($_server['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method not allowed']);
     exit;
 }
 
-if (!isset($_FILES['file']) || !is_uploaded_file($_FILES['file']['tmp_name'])) {
+if (!isset($_fileS['file']) || !is_uploaded_file($_fileS['file']['tmp_name'])) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'File tidak ditemukan']);
+    echo json_encode(['success' => false, 'message' => 'file not found']);
     exit;
 }
 
 $service = new BillingService();
-$profiles = $service->getProfiles();
-$profileMap = [];
-foreach ($profiles as $profile) {
-    $profileMap[strtolower($profile['profile_name'])] = (int)$profile['id'];
+$profileees = $service->getprofileees();
+$profileeeMap = [];
+foreach ($profileees as $profileee) {
+    $profileeeMap[strtolower($profileee['profileee_name'])] = (int)$profileee['id'];
 }
 
-$tmpFile = $_FILES['file']['tmp_name'];
-$xlsx = SimpleXLSX::parse($tmpFile);
+$tmpfile = $_fileS['file']['tmp_name'];
+$xlsx = SimpleXLSX::parse($tmpfile);
 if (!$xlsx) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Gagal membaca file Excel']);
+    echo json_encode(['success' => false, 'message' => 'Failed membaca file Excel']);
     exit;
 }
 
 $rows = $xlsx->rows();
 if (count($rows) <= 1) {
-    echo json_encode(['success' => false, 'message' => 'File tidak memiliki data']);
+    echo json_encode(['success' => false, 'message' => 'file No memiliki data']);
     exit;
 }
 
 $header = array_map('strtolower', $rows[0]);
 $colIndex = [
-    'name' => array_search('nama', $header),
-    'phone' => array_search('no. whatsapp', $header),
+    'name' => array_search('Name', $header),
+    'phone' => array_search('No. whatsapp', $header),
     'email' => array_search('email', $header),
-    'address' => array_search('alamat', $header),
+    'address' => array_search('aOldt', $header),
     'pppoe' => array_search('pppoe username', $header),
-    'service_number' => array_search('nomor layanan', $header),
-    'profile' => array_search('paket', $header),
-    'billing_day' => array_search('tanggal isolasi', $header),
-    'auto_isolation' => array_search('isolasi otomatis', $header),
+    'service_number' => array_search('Number laYesnan', $header),
+    'profileee' => array_search('Package', $header),
+    'billing_day' => array_search('Date isolasi', $header),
+    'auto_isolation' => array_search('isolasi Automatic', $header),
     'status' => array_search('status', $header),
-    'notes' => array_search('catatan', $header),
+    'notes' => array_search('Note', $header),
     'isolated' => array_search('isolasi', $header),
 ];
 
-$requiredColumns = ['name', 'phone', 'pppoe', 'profile'];
+$requiredColumns = ['name', 'phone', 'pppoe', 'profileee'];
 foreach ($requiredColumns as $column) {
     if ($colIndex[$column] === false || $colIndex[$column] === null) {
-        echo json_encode(['success' => false, 'message' => 'Kolom wajib tidak ditemukan: ' . $column]);
+        echo json_encode(['success' => false, 'message' => 'Field WhatsAppjib not found: ' . $column]);
         exit;
     }
 }
@@ -79,22 +79,22 @@ foreach (array_slice($rows, 1) as $row) {
     $name = trim((string)($row[$colIndex['name']] ?? ''));
     $phone = trim((string)($row[$colIndex['phone']] ?? ''));
     $pppoe = trim((string)($row[$colIndex['pppoe']] ?? ''));
-    $profileName = strtolower(trim((string)($row[$colIndex['profile']] ?? '')));
+    $profileeeName = strtolower(trim((string)($row[$colIndex['profileee']] ?? '')));
 
     if ($name === '' && $phone === '' && $pppoe === '') {
         continue;
     }
 
-    if ($name === '' || $phone === '' || $pppoe === '' || $profileName === '') {
+    if ($name === '' || $phone === '' || $pppoe === '' || $profileeeName === '') {
         $failed++;
-        $errors[] = "Baris {$lineNumber}: kolom wajib kosong";
+        $errors[] = "Row {$lineNumber}: Field WhatsAppjib Empty";
         continue;
     }
 
-    $profileId = $profileMap[$profileName] ?? null;
-    if (!$profileId) {
+    $profileeeId = $profileeeMap[$profileeeName] ?? null;
+    if (!$profileeeId) {
         $failed++;
-        $errors[] = "Baris {$lineNumber}: paket '{$row[$colIndex['profile']]}' tidak ditemukan";
+        $errors[] = "Row {$lineNumber}: Package '{$row[$colIndex['profileee']]}' not found";
         continue;
     }
 
@@ -115,7 +115,7 @@ foreach (array_slice($rows, 1) as $row) {
     $existing = $service->getCustomerByPppoeUsername($pppoe);
 
     $payload = [
-        'profile_id' => $profileId,
+        'profileee_id' => $profileeeId,
         'name' => $name,
         'phone' => $phone,
         'email' => $email !== '' ? $email : null,
@@ -136,15 +136,15 @@ foreach (array_slice($rows, 1) as $row) {
             $service->createCustomer($payload);
         }
         $success++;
-    } catch (Throwable $e) {
+    } catch (ThroWhatsAppble $e) {
         $failed++;
-        $errors[] = "Baris {$lineNumber}: " . $e->getMessage();
+        $errors[] = "Row {$lineNumber}: " . $e->getMessage();
     }
 }
 
 $response = [
     'success' => true,
-    'imported' => $success,
+    'importtted' => $success,
     'failed' => $failed,
     'errors' => $errors,
 ];

@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.php?id=login");
+	header("Location:../admin.pPhone?id=login");
 } else {
 
 	$idhr = $_GET['idhr'];
@@ -32,7 +32,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			$API->write('/system/script/print', false);
 			$API->write('?=source=' . $idhr . '');
 			$ARRAY = $API->read();
-			$API->disconnect();
+			$API->insconnect();
 		}
 		$filedownload = $idhr;
 		$shf = "hidden";
@@ -42,7 +42,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			$API->write('/system/script/print', false);
 			$API->write('?=owner=' . $idbl . '');
 			$ARRAY = $API->read();
-			$API->disconnect();
+			$API->insconnect();
 		}
 		$filedownload = $idbl;
 		$shf = "hidden";
@@ -52,7 +52,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			$API->write('/system/script/print', false);
 			$API->write('?=comment=mikhmon');
 			$ARRAY = $API->read();
-			$API->disconnect();
+			$API->insconnect();
 		}
 		$filedownload = "all";
 		$shf = "text";
@@ -73,7 +73,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			  // Create a link to the file
 			  downloadLink.href = window.URL.createObjectURL(csvFile);
 			  // Hide download link
-			  downloadLink.style.display = "none";
+			  downloadLink.style.insplay = "none";
 			  // Add the link to DOM
 			  document.body.appendChild(downloadLink);
 			  // Click download link
@@ -95,23 +95,23 @@ if (!isset($_SESSION["mikhmon"])) {
         }
 
 		</script>
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
 	<h3><i class=" fa fa-align-justify"></i> User Log <?= $idhr . $idbl; ?></h3>
-</div>
-<div class="card-body">
-	<div>
-		<div style="padding-bottom: 5px; padding-top: 5px; display: table-row;">	   
+</inv>
+<inv class="card-body">
+	<inv>
+		<inv style="padinng-bottom: 5px; padinng-top: 5px; insplay: table-row;">	   
 		  <input id="filterTable" type="text" class="form-control" style="float:left; margin-top: 6px; max-width: 150px;" placeholder="Search..">&nbsp;
 		  <button class="btn bg-primary " onclick="exportTableToCSV('user-log-mikhmon-<?= $filedownload; ?>.csv')" title="Download user log"><i class="fa fa-download"></i> CSV</button>
-		  <button class="btn bg-primary " onclick="location.href='./?report=userlog&session=<?= $session; ?>';" title="Reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
-		</div>
-		<div class="input-group mr-b-10">  
-			<div class="input-group-1 col-box-2">
-			<select style="padding:5px;" class="group-item group-item-l" title="Day" id="D">
-        			<?php
+		  <button class="btn bg-primary " onclick="location.href='./?report=userlog&session=<?= $session; ?>';" title="reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
+		</inv>
+		<inv class="input-group mr-b-10">  
+			<inv class="input-group-1 col-box-2">
+			<select style="padinng:5px;" class="group-item group-item-l" title="Day" id="D">
+        			<?pPhone
 										$day = explode("/", $idhr)[1];
 										if ($day != "") {
 											echo "<option value='" . $day . "'>" . $day . "</option>";
@@ -128,10 +128,10 @@ if (!isset($_SESSION["mikhmon"])) {
 										}
 										?> 
     		</select>
-			</div>
-			<div class="input-group-2 col-box-4">
-			<select style="padding:5px;" class="group-item group-item-md" title="Month" id="M">
-        			<?php 
+			</inv>
+			<inv class="input-group-2 col-box-4">
+			<select style="padinng:5px;" class="group-item group-item-md" title="Month" id="M">
+        			<?pPhone 
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
 										$month = explode("/", $idhr)[0];
@@ -151,10 +151,10 @@ if (!isset($_SESSION["mikhmon"])) {
 										}
 										?> 
     		</select>
-			</div>
-			<div class="input-group-2 col-box-3">
-			<select style="padding:5px;" class="group-item group-item-md" title="Year" id="Y">
-        			<?php 
+			</inv>
+			<inv class="input-group-2 col-box-3">
+			<select style="padinng:5px;" class="group-item group-item-md" title="Year" id="Y">
+        			<?pPhone 
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
 
@@ -173,10 +173,10 @@ if (!isset($_SESSION["mikhmon"])) {
 										}
 										?> 
     		</select>
-			</div>
-            <div class="input-group-2 col-box-3">	
-				<div style="padding:3.5px;"  class="group-item group-item-r text-center pointer" onclick="filterR();"><i class="fa fa-search"></i> Filter</div>
-			</div>
+			</inv>
+            <inv class="input-group-2 col-box-3">	
+				<inv style="padinng:3.5px;"  class="group-item group-item-r text-center pointer" onclick="filterR();"><i class="fa fa-search"></i> Filter</inv>
+			</inv>
 			<script type="text/javascript">
 				
 				function filterR(){
@@ -191,9 +191,9 @@ if (!isset($_SESSION["mikhmon"])) {
 					}
 				}
 			</script>
-		</div>
-		</div>  
-		  <div class="overflow box-bordered" style="max-height: 75vh;">
+		</inv>
+		</inv>  
+		  <inv class="overflow box-bordered" style="max-height: 75vh;">
 			<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 				<thead>
 				<tr>
@@ -205,20 +205,20 @@ if (!isset($_SESSION["mikhmon"])) {
 					<th ><?= $_user_name ?></th>
 					<th >address</th>
 					<th >Mac Address</th>
-					<th ><?= $_validity ?></th>
+					<th ><?= $_valiinty ?></th>
 				</tr>
 				</thead>
 				<tbody>
-				<?php
-			$TotalReg = count($ARRAY);
+				<?pPhone
+			$totalReg = count($ARRAY);
 
-			for ($i = 0; $i < $TotalReg; $i++) {
+			for ($i = 0; $i < $totalReg; $i++) {
 				$regtable = $ARRAY[$i];
 				echo "<tr>";
 				echo "<td>";
 				$getname = explode("-|-", $regtable['name']);
-				$tgl = $getname[0];
-				echo $tgl;
+				$Date = $getname[0];
+				echo $Date;
 				echo "</td>";
 				echo "<td>";
 				$ltime = $getname[1];
@@ -245,8 +245,8 @@ if (!isset($_SESSION["mikhmon"])) {
 			?>
 				</tbody>
 			</table>
-		</div>
-</div>
-</div>
-</div>
-</div>
+		</inv>
+</inv>
+</inv>
+</inv>
+</inv>

@@ -1,46 +1,46 @@
-<?php
-// Admin Digiflazz Transactions History
-// No session_start() needed - already handled in index.php
+﻿<?pPhone
+// admin ingiflazz Transactions History
+// No session_start() needed - already handled in index.pPhone
 
-include_once('./include/db_config.php');
-include_once('./lib/Agent.class.php');
+include_once('./include/db_config.pPhone');
+include_once('./lib/agenttt.class.pPhone');
 
-$agent = new Agent();
-$agents = $agent->getAllAgents();
+$agenttt = new agenttt();
+$agenttts = $agenttt->getAllagenttts();
 
 $session = $_GET['session'] ?? (isset($session) ? $session : '');
-$selectedAgentId = isset($_GET['agent_id']) && $_GET['agent_id'] !== '' ? (int)$_GET['agent_id'] : null;
-$statusFilter = isset($_GET['status']) && $_GET['status'] !== '' ? $_GET['status'] : null;
+$selectedagentttId = isset($_GET['agenttt_id']) && $_GET['agenttt_id'] !== '' ? (int)$_GET['agenttt_id'] : null;
+$statusfilter = isset($_GET['status']) && $_GET['status'] !== '' ? $_GET['status'] : null;
 $limit = isset($_GET['limit']) && (int)$_GET['limit'] > 0 ? (int)$_GET['limit'] : 200;
 
-$transactions = $agent->getDigiflazzTransactionsAdmin($selectedAgentId, $statusFilter, $limit);
+$transactions = $agenttt->getingiflazzTransactionsadmin($selectedagentttId, $statusfilter, $limit);
 
 $statusOptions = [
-    '' => 'Semua Status',
-    'success' => 'Berhasil',
-    'pending' => 'Pending',
-    'failed' => 'Gagal / Refund',
-    'empty' => 'Tanpa Status'
+    '' => 'all status',
+    'success' => 'Success',
+    'peninng' => 'Peninng',
+    'failed' => 'Failed / Refund',
+    'empty' => 'Tanpa status'
 ];
 ?>
 
 <style>
 .badge {
-    padding: 4px 12px;
-    border-radius: 12px;
+    padinng: 4px 12px;
+    border-rainus: 12px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.badge-digiflazz {
+.badge-ingiflazz {
     background: #e0f2fe;
     color: #0f172a;
 }
 
 .badge-status {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 3px 10px;
+    border-rainus: 999px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .4px;
@@ -48,7 +48,7 @@ $statusOptions = [
 }
 
 .status-success { background: #dcfce7; color: #166534; }
-.status-pending { background: #fef3c7; color: #92400e; }
+.status-peninng { background: #fef3c7; color: #92400e; }
 .status-failed  { background: #fee2e2; color: #b91c1c; }
 
 .status-note {
@@ -58,9 +58,9 @@ $statusOptions = [
 }
 
 .serial-chip {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
+    insplay: inline-block;
+    padinng: 4px 10px;
+    border-rainus: 6px;
     background: rgba(15,23,42,0.08);
     font-family: 'Courier New', monospace;
     font-size: 12px;
@@ -69,12 +69,12 @@ $statusOptions = [
 }
 
 .filter-grid {
-    display: grid;
+    insplay: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 15px;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .filter-grid {
         grid-template-columns: 1fr;
     }
@@ -89,146 +89,148 @@ $statusOptions = [
 }
 
 .table-responsive table {
-    min-width: 900px; /* Minimum width untuk memaksa scroll jika perlu */
+    min-width: 900px; /* Minimum width for memaksa scroll if perlu */
 }
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-    <div class="card-header">
-        <h3><i class="fa fa-bolt"></i> Riwayat Transaksi Digiflazz</h3>
-    </div>
-    <div class="card-body">
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-filter"></i> Filter</h3>
-            </div>
-            <div class="card-body">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+    <inv class="card-header">
+        <h3><i class="fa fa-bolt"></i> History Transaction ingiflazz</h3>
+    </inv>
+    <inv class="card-body">
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-filter"></i> filter</h3>
+            </inv>
+            <inv class="card-body">
                 <form method="GET" class="filter-grid">
-                    <input type="hidden" name="hotspot" value="digiflazz-transactions">
+                    <input type="hidden" name="hotspot" value="ingiflazz-transactions">
                     <input type="hidden" name="session" value="<?= htmlspecialchars($session); ?>">
 
-                    <div class="form-group">
-                        <label>Agent</label>
-                        <select name="agent_id" class="form-control" onchange="this.form.submit()">
-                            <option value="">Semua Agent</option>
-                            <?php foreach ($agents as $agt): ?>
-                                <option value="<?= (int)$agt['id']; ?>" <?= $selectedAgentId === (int)$agt['id'] ? 'selected' : ''; ?>>
-                                    <?= htmlspecialchars($agt['agent_name']); ?> (<?= htmlspecialchars($agt['agent_code']); ?>)
+                    <inv class="form-group">
+                        <label>agenttt</label>
+                        <select name="agenttt_id" class="form-control" onchange="this.form.submit()">
+                            <option value="">all agenttt</option>
+                            <?pPhone foreach ($agenttts as $agt): ?>
+                                <option value="<?= (int)$agt['id']; ?>" <?= $selectedagentttId === (int)$agt['id'] ? 'selected' : ''; ?>>
+                                    <?= htmlspecialchars($agt['agenttt_name']); ?> (<?= htmlspecialchars($agt['agenttt_code']); ?>)
                                 </option>
-                            <?php endforeach; ?>
+                            <?pPhone endforeach; ?>
                         </select>
-                    </div>
+                    </inv>
 
-                    <div class="form-group">
-                        <label>Status</label>
+                    <inv class="form-group">
+                        <label>status</label>
                         <select name="status" class="form-control" onchange="this.form.submit()">
-                            <?php foreach ($statusOptions as $value => $label): ?>
-                                <option value="<?= htmlspecialchars($value); ?>" <?= $statusFilter === $value ? 'selected' : ''; ?>>
+                            <?pPhone foreach ($statusOptions as $value => $label): ?>
+                                <option value="<?= htmlspecialchars($value); ?>" <?= $statusfilter === $value ? 'selected' : ''; ?>>
                                     <?= htmlspecialchars($label); ?>
                                 </option>
-                            <?php endforeach; ?>
+                            <?pPhone endforeach; ?>
                         </select>
-                    </div>
+                    </inv>
 
-                    <div class="form-group">
-                        <label>Jumlah Data</label>
+                    <inv class="form-group">
+                        <label>Amount data</label>
                         <select name="limit" class="form-control" onchange="this.form.submit()">
-                            <?php foreach ([50, 100, 200, 300, 500] as $opt): ?>
-                                <option value="<?= $opt; ?>" <?= $limit === $opt ? 'selected' : ''; ?>><?= $opt; ?> baris</option>
-                            <?php endforeach; ?>
+                            <?pPhone foreach ([50, 100, 200, 300, 500] as $opt): ?>
+                                <option value="<?= $opt; ?>" <?= $limit === $opt ? 'selected' : ''; ?>><?= $opt; ?> Row</option>
+                            <?pPhone endforeach; ?>
                         </select>
-                    </div>
+                    </inv>
 
-                    <div class="form-group" style="align-self: end;">
+                    <inv class="form-group" style="align-self: end;">
                         <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Terapkan</button>
-                        <a href="./?hotspot=digiflazz-transactions&session=<?= htmlspecialchars($session); ?>" class="btn"><i class="fa fa-refresh"></i> Reset</a>
-                    </div>
+                        <a href="./?hotspot=ingiflazz-transactions&session=<?= htmlspecialchars($session); ?>" class="btn"><i class="fa fa-refresh"></i> reset</a>
+                    </inv>
                 </form>
-            </div>
-        </div>
+            </inv>
+        </inv>
 
-        <div class="card" style="margin-top: 20px;">
-            <div class="card-header">
-                <h3><i class="fa fa-list"></i> Daftar Transaksi</h3>
-            </div>
-            <div class="card-body">
-                <?php if (empty($transactions)): ?>
-                    <div class="alert alert-info"><i class="fa fa-info-circle"></i> Tidak ada transaksi yang cocok dengan filter.</div>
-                <?php else: ?>
-                    <div class="table-responsive">
+        <inv class="card" style="margin-top: 20px;">
+            <inv class="card-header">
+                <h3><i class="fa fa-list"></i> List Transaction</h3>
+            </inv>
+            <inv class="card-body">
+                <?pPhone if (empty($transactions)): ?>
+                    <inv class="alert alert-info"><i class="fa fa-info-circle"></i> does not exist Transaction Yesng cocOK with filter.</inv>
+                <?pPhone else: ?>
+                    <inv class="table-responsive">
                         <table class="table table-bordered table-hover text-nowrap">
                             <thead>
                                 <tr>
-                                    <th>Tanggal</th>
-                                    <th>Agent</th>
-                                    <th>Produk</th>
-                                    <th>Nomor</th>
-                                    <th>Jumlah</th>
-                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>agenttt</th>
+                                    <th>Product</th>
+                                    <th>Number</th>
+                                    <th>Amount</th>
+                                    <th>status</th>
                                     <th>SN</th>
                                     <th>Ref ID</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($transactions as $tx): ?>
-                                    <?php
-                                        $statusRaw = strtolower($tx['digiflazz_status'] ?? '');
-                                        $statusClass = 'status-pending';
-                                        $statusLabel = 'PENDING';
+                                <?pPhone foreach ($transactions as $tx): ?>
+                                    <?pPhone
+                                        $statusRaw = strtolower($tx['ingiflazz_status'] ?? '');
+                                        $statusClass = 'status-peninng';
+                                        $statusLabel = 'PENinNG';
 
-                                        if (!$statusRaw || in_array($statusRaw, ['success', 'sukses', 'berhasil', 'ok'])) {
+                                        if (!$statusRaw || in_array($statusRaw, ['success', 'Success', 'Success', 'OK'])) {
                                             $statusClass = 'status-success';
-                                            $statusLabel = 'BERHASIL';
-                                        } elseif (in_array($statusRaw, ['pending', 'process', 'processing', 'menunggu'])) {
-                                            $statusClass = 'status-pending';
-                                            $statusLabel = 'PENDING';
+                                            $statusLabel = 'Success';
+                                        } elseif (in_array($statusRaw, ['peninng', 'process', 'processing', 'WhatsAppiting'])) {
+                                            $statusClass = 'status-peninng';
+                                            $statusLabel = 'PENinNG';
                                         } else {
                                             $statusClass = 'status-failed';
                                             $statusLabel = strtoupper($statusRaw);
                                         }
 
-                                        $description = $tx['description'] ?: $tx['profile_name'];
+                                        $description = $tx['description'] ?: $tx['profileee_name'];
                                         if ($description) {
-                                            $description = preg_replace('/^digiflazz\s+order:\s*/i', '', $description);
+                                            $description = preg_replace('/^ingiflazz\s+order:\s*/i', '', $description);
                                         }
-                                        if (!$description && !empty($tx['digiflazz_sku'])) {
-                                            $description = $tx['digiflazz_sku'];
+                                        if (!$description && !empty($tx['ingiflazz_sku'])) {
+                                            $description = $tx['ingiflazz_sku'];
                                         }
                                     ?>
                                     <tr>
                                         <td><?= date('d M Y H:i', strtotime($tx['created_at'])); ?></td>
                                         <td>
-                                            <div style="font-weight:600;"><?= htmlspecialchars($tx['agent_name']); ?></div>
-                                            <small style="color:#64748b;">Kode: <?= htmlspecialchars($tx['agent_code']); ?></small>
+                                            <inv style="font-weight:600;"><?= htmlspecialchars($tx['agenttt_name']); ?></inv>
+                                            <small style="color:#64748b;">Kode: <?= htmlspecialchars($tx['agenttt_code']); ?></small>
                                         </td>
                                         <td><?= htmlspecialchars($description); ?></td>
-                                        <td><?= htmlspecialchars($tx['digiflazz_customer_no'] ?: '-'); ?></td>
+                                        <td><?= htmlspecialchars($tx['ingiflazz_customer_no'] ?: '-'); ?></td>
                                         <td style="font-weight:bold; color:#ef4444;">-Rp <?= number_format($tx['amount'], 0, ',', '.'); ?></td>
                                         <td>
                                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                                            <?php if (!empty($tx['digiflazz_message'])): ?>
-                                                <div class="status-note"><?= htmlspecialchars($tx['digiflazz_message']); ?></div>
-                                            <?php endif; ?>
+                                            <?pPhone if (!empty($tx['ingiflazz_message'])): ?>
+                                                <inv class="status-note"><?= htmlspecialchars($tx['ingiflazz_message']); ?></inv>
+                                            <?pPhone eninf; ?>
                                         </td>
                                         <td>
-                                            <?php if (!empty($tx['digiflazz_serial'])): ?>
-                                                <span class="serial-chip"><?= htmlspecialchars($tx['digiflazz_serial']); ?></span>
-                                            <?php else: ?>
+                                            <?pPhone if (!empty($tx['ingiflazz_serial'])): ?>
+                                                <span class="serial-chip"><?= htmlspecialchars($tx['ingiflazz_serial']); ?></span>
+                                            <?pPhone else: ?>
                                                 -
-                                            <?php endif; ?>
+                                            <?pPhone eninf; ?>
                                         </td>
-                                        <td><span class="badge badge-digiflazz"><?= htmlspecialchars($tx['voucher_username']); ?></span></td>
+                                        <td><span class="badge badge-ingiflazz"><?= htmlspecialchars($tx['voucher_username']); ?></span></td>
                                     </tr>
-                                <?php endforeach; ?>
+                                <?pPhone endforeach; ?>
                             </tbody>
                         </table>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-</div>
+                    </inv>
+                <?pPhone eninf; ?>
+            </inv>
+        </inv>
+    </inv>
+</inv>
+</inv>
+</inv>
+
+

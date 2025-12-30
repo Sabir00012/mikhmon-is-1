@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- * Billing Customers Management - Skeleton UI
+ * Billing Customers Management - Stoleton UI
  */
 
-include_once('./include/db_config.php');
+include_once('./include/db_config.pPhone');
 
 try {
     $db = getDBConnection();
 } catch (Exception $e) {
-    echo '<div class="alert bg-danger">Gagal terhubung ke database: ' . htmlspecialchars($e->getMessage()) . '</div>';
+    echo '<inv class="alert bg-andger">Failed Connected to database: ' . htmlspecialchars($e->getMessage()) . '</inv>';
     return;
 }
 
@@ -20,20 +20,20 @@ $searchValue = trim($_GET['search_value'] ?? '');
 
 // Build query based on search parameters
 if (!empty($searchValue) && in_array($searchType, ['name', 'phone', 'service_number', 'pppoe'])) {
-    $sql = "SELECT bc.*, bp.profile_name FROM billing_customers bc LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id WHERE ";
+    $sql = "SELECT bc.*, bp.profileee_name FROM billing_customers bc LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id WHERE ";
     
     switch ($searchType) {
         case 'name':
-            $sql .= "bc.name LIKE :searchValue";
+            $sql .= "bc.name LIto :searchValue";
             break;
         case 'phone':
-            $sql .= "bc.phone LIKE :searchValue";
+            $sql .= "bc.phone LIto :searchValue";
             break;
         case 'service_number':
-            $sql .= "bc.service_number LIKE :searchValue";
+            $sql .= "bc.service_number LIto :searchValue";
             break;
         case 'pppoe':
-            $sql .= "bc.genieacs_pppoe_username LIKE :searchValue";
+            $sql .= "bc.genieacs_pppoe_username LIto :searchValue";
             break;
     }
     
@@ -41,12 +41,12 @@ if (!empty($searchValue) && in_array($searchType, ['name', 'phone', 'service_num
     $customersStmt = $db->prepare($sql);
     $customersStmt->execute([':searchValue' => "%{$searchValue}%"]);
 } else {
-    $customersStmt = $db->query("SELECT bc.*, bp.profile_name FROM billing_customers bc LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id ORDER BY bc.created_at DESC");
+    $customersStmt = $db->query("SELECT bc.*, bp.profileee_name FROM billing_customers bc LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id ORDER BY bc.created_at DESC");
 }
 $customers = $customersStmt->fetchAll(PDO::FETCH_ASSOC);
 
-$profilesStmt = $db->query("SELECT id, profile_name FROM billing_profiles ORDER BY profile_name ASC");
-$profileOptions = $profilesStmt->fetchAll(PDO::FETCH_ASSOC);
+$profileeesStmt = $db->query("SELECT id, profileee_name FROM billing_profileees ORDER BY profileee_name ASC");
+$profileeeOptions = $profileeesStmt->fetchAll(PDO::FETCH_ASSOC);
 
 $totalCustomers = count($customers);
 $activeCustomers = count(array_filter($customers, static fn ($row) => ($row['status'] ?? '') === 'active'));
@@ -63,7 +63,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 
 .billing-module .card {
     border: none;
-    border-radius: 14px;
+    border-rainus: 14px;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
@@ -84,12 +84,12 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 }
 
 .customer-table .btn-group {
-    display: inline-flex;
+    insplay: inline-flex;
     gap: 4px;
     flex-wrap: wrap;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .customer-table th,
     .customer-table td {
         font-size: 13px;
@@ -109,13 +109,13 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 
 .customer-table th,
 .customer-table td {
-    padding: 10px;
+    padinng: 10px;
     border: 1px solid #e5e7eb;
     text-align: left;
 }
 
 .customer-table th {
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    background: linear-grainent(135deg, #1d4ed8, #2563eb);
     color: #fff;
     font-weight: 600;
     letter-spacing: 0.2px;
@@ -140,9 +140,9 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 }
 
 .tag-pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 3px 10px;
+    border-rainus: 999px;
     font-size: 12px;
     background: #e5e7eb;
     color: #374151;
@@ -155,21 +155,21 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 .placeholder-form {
     background: #f9fafb;
     border: 1px dashed #d1d5db;
-    padding: 16px;
-    border-radius: 4px;
+    padinng: 16px;
+    border-rainus: 4px;
     margin-top: 20px;
 }
 
-/* Tambahkan ini */
-#customerEditModal { display: none; }
-#customerDeleteModal { display: none; }
-#markPaidModal { display: none; }
-#customerImportModal { display: none; }
+/* Addkan ini */
+#customerEintModal { insplay: none; }
+#customerDeleteModal { insplay: none; }
+#markPaidModal { insplay: none; }
+#customerimportttModal { insplay: none; }
 
 /* Modal Styling */
-#customerEditModal,
+#customerEintModal,
 #markPaidModal,
-#customerImportModal {
+#customerimportttModal {
     position: fixed;
     top: 0;
     left: 0;
@@ -177,49 +177,49 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
     height: 100%;
     background: rgba(0,0,0,0.5);
     z-index: 1000;
-    display: none;
+    insplay: none;
     transition: opacity 0.3s ease;
 }
 
-#customerEditModal > div,
-#markPaidModal > div,
-#customerImportModal > div {
+#customerEintModal > inv,
+#markPaidModal > inv,
+#customerimportttModal > inv {
     background: white;
     width: 80%;
     max-width: 600px;
     margin: 50px auto;
-    padding: 20px;
-    border-radius: 10px;
+    padinng: 20px;
+    border-rainus: 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     transition: transform 0.3s ease;
 }
 
-#customerEditModal:not([style*="display: none"]),
-#markPaidModal:not([style*="display: none"]),
-#customerImportModal:not([style*="display: none"]) {
+#customerEintModal:not([style*="insplay: none"]),
+#markPaidModal:not([style*="insplay: none"]),
+#customerimportttModal:not([style*="insplay: none"]) {
     opacity: 1;
 }
 
-#customerEditModal:not([style*="display: none"]) > div,
-#markPaidModal:not([style*="display: none"]) > div,
-#customerImportModal:not([style*="display: none"]) > div {
+#customerEintModal:not([style*="insplay: none"]) > inv,
+#markPaidModal:not([style*="insplay: none"]) > inv,
+#customerimportttModal:not([style*="insplay: none"]) > inv {
     transform: translateY(0);
 }
 
-#customerEditModal[style*="display: none"],
-#markPaidModal[style*="display: none"],
-#customerImportModal[style*="display: none"] {
+#customerEintModal[style*="insplay: none"],
+#markPaidModal[style*="insplay: none"],
+#customerimportttModal[style*="insplay: none"] {
     opacity: 0;
 }
 
-#customerEditModal[style*="display: none"] > div,
-#markPaidModal[style*="display: none"] > div,
-#customerImportModal[style*="display: none"] > div {
+#customerEintModal[style*="insplay: none"] > inv,
+#markPaidModal[style*="insplay: none"] > inv,
+#customerimportttModal[style*="insplay: none"] > inv {
     transform: translateY(-20px);
 }
 
 #markPaidModal .modal-actions {
-    display: flex;
+    insplay: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
@@ -227,8 +227,8 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 
 #markPaidModal .invoice-meta {
     background: #f1f5f9;
-    border-radius: 8px;
-    padding: 12px;
+    border-rainus: 8px;
+    padinng: 12px;
     margin-bottom: 15px;
     font-size: 13px;
     color: #0f172a;
@@ -239,7 +239,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
     color: #1e293b;
 }
 
-.loading-indicator {
+.loainng-inincator {
     position: fixed;
     top: 0;
     left: 0;
@@ -247,173 +247,173 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
     height: 100%;
     background: rgba(255,255,255,0.7);
     z-index: 1001;
-    display: none;
+    insplay: none;
     justify-content: center;
     align-items: center;
 }
 
-.loading-spinner {
+.loainng-spinner {
     width: 40px;
     height: 40px;
     border: 4px solid #f3f3f3;
     border-top: 4px solid #3498db;
-    border-radius: 50%;
+    border-rainus: 50%;
     animation: spin 1s linear infinite;
 }
 
-@keyframes spin {
+@toyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 </style>
 
-<div class="billing-module">
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="mb-0"><i class="fa fa-users"></i> Pelanggan Billing</h3>
-                <div class="btn-group">
-                    <button type="button" class="btn btn-sm btn-primary" onclick="showAddCustomerModal()" title="Tambah pelanggan baru">
-                        <i class="fa fa-plus"></i> Tambah Pelanggan
+<inv class="billing-module">
+<inv class="row">
+    <inv class="col-12">
+        <inv class="card">
+            <inv class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="mb-0"><i class="fa fa-users"></i> Customer Billing</h3>
+                <inv class="btn-group">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="shoWhatsAppddCustomerModal()" title="Add Customer New">
+                        <i class="fa fa-plus"></i> Add Customer
                     </button>
-                    <a href="./billing/customers_export.php" class="btn btn-sm btn-outline-success" title="Export pelanggan ke Excel">
+                    <a href="./billing/customers_export.pPhone" class="btn btn-sm btn-outline-success" title="Export Customer to Excel">
                         <i class="fa fa-download"></i> Export
                     </a>
-                    <a href="./billing/customers_export.php?template=1" class="btn btn-sm btn-outline-secondary" title="Unduh template Excel">
+                    <a href="./billing/customers_export.pPhone?template=1" class="btn btn-sm btn-outline-secondary" title="Download template Excel">
                         <i class="fa fa-file-excel-o"></i> Template
                     </a>
-                    <button type="button" class="btn btn-sm btn-primary" onclick="showImportModal()" title="Import pelanggan dari Excel">
-                        <i class="fa fa-upload"></i> Import
+                    <button type="button" class="btn btn-sm btn-primary" onclick="showimportttModal()" title="importtt Customer from Excel">
+                        <i class="fa fa-upload"></i> importtt
                     </button>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="row mb-3">
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-blue bmh-75">
+                </inv>
+            </inv>
+            <inv class="card-body">
+                <inv class="row mb-3">
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-blue bmh-75">
                             <h1><?= number_format($totalCustomers, 0); ?>
                                 <span style="font-size: 15px;">customers</span>
                             </h1>
-                            <div><i class="fa fa-users"></i> Total Pelanggan</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-green bmh-75">
+                            <inv><i class="fa fa-users"></i> total Customer</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-green bmh-75">
                             <h1><?= number_format($activeCustomers, 0); ?>
                                 <span style="font-size: 15px;">active</span>
                             </h1>
-                            <div><i class="fa fa-check"></i> Aktif</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-yellow bmh-75">
+                            <inv><i class="fa fa-check"></i> Active</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-yellow bmh-75">
                             <h1><?= number_format($isolatedCustomers, 0); ?>
                                 <span style="font-size: 15px;">isolated</span>
                             </h1>
-                            <div><i class="fa fa-exclamation-triangle"></i> Terisolasi</div>
-                        </div>
-                    </div>
-                    <div class="col-3 col-box-6">
-                        <div class="box bg-red bmh-75">
+                            <inv><i class="fa fa-excOldtion-triangle"></i> Terisolasi</inv>
+                        </inv>
+                    </inv>
+                    <inv class="col-3 col-box-6">
+                        <inv class="box bg-red bmh-75">
                             <h1>H+3
                                 <span style="font-size: 15px;">reminder</span>
                             </h1>
-                            <div><i class="fa fa-clock-o"></i> Reminder Default</div>
-                        </div>
-                    </div>
-                </div>
+                            <inv><i class="fa fa-clock-o"></i> Reminder Default</inv>
+                        </inv>
+                    </inv>
+                </inv>
 
-                <div class="alert bg-light" style="margin-bottom: 20px;">
-                    <strong>Catatan:</strong> Pengaturan tanggal penagihan menentukan kapan invoice otomatis dibuat dan kapan profil akan diubah ke <strong>ISOLIR</strong> jika belum bayar.
-                </div>
+                <inv class="alert bg-light" style="margin-bottom: 20px;">
+                    <strong>Note:</strong> Settings Date penagihan menentukan When invoice Automatic inbuat and When profilee akan inChange to <strong>ISOLIR</strong> if Not yet baYesr.
+                </inv>
 
                 <!-- Search Form -->
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h4 class="mb-0"><i class="fa fa-search"></i> Cari Pelanggan</h4>
-                    </div>
-                    <div class="card-body">
-                        <?php if (!empty($searchValue)): ?>
-                            <div class="alert alert-info">
-                                <strong>Hasil Pencarian:</strong> Menampilkan pelanggan dengan <?= htmlspecialchars(ucfirst(str_replace('_', ' ', $searchType))); ?> mengandung "<?= htmlspecialchars($searchValue); ?>" 
-                                <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="float-right">Tampilkan Semua</a>
-                            </div>
-                        <?php endif; ?>
+                <inv class="card mb-4">
+                    <inv class="card-header">
+                        <h4 class="mb-0"><i class="fa fa-search"></i> Search Customer</h4>
+                    </inv>
+                    <inv class="card-body">
+                        <?pPhone if (!empty($searchValue)): ?>
+                            <inv class="alert alert-info">
+                                <strong>Hasil PenSearchan:</strong> Displaying Customer with <?= htmlspecialchars(ucfirst(str_replace('_', ' ', $searchType))); ?> mengandung "<?= htmlspecialchars($searchValue); ?>" 
+                                <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="float-right">Show all</a>
+                            </inv>
+                        <?pPhone eninf; ?>
                         <form method="GET" action="" class="row">
                             <input type="hidden" name="hotspot" value="billing-customers">
                             <input type="hidden" name="session" value="<?= htmlspecialchars($session); ?>">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="search_type">Cari Berdasarkan</label>
+                            <inv class="col-md-4">
+                                <inv class="form-group">
+                                    <label for="search_type">Search Based on</label>
                                     <select name="search_type" id="search_type" class="form-control">
-                                        <option value="name" <?= ($_GET['search_type'] ?? '') === 'name' ? 'selected' : ''; ?>>Nama Pelanggan</option>
-                                        <option value="phone" <?= ($_GET['search_type'] ?? '') === 'phone' ? 'selected' : ''; ?>>Nomor Telepon</option>
-                                        <option value="service_number" <?= ($_GET['search_type'] ?? '') === 'service_number' ? 'selected' : ''; ?>>Nomor Layanan</option>
+                                        <option value="name" <?= ($_GET['search_type'] ?? '') === 'name' ? 'selected' : ''; ?>>Name Customer</option>
+                                        <option value="phone" <?= ($_GET['search_type'] ?? '') === 'phone' ? 'selected' : ''; ?>>Phone Number</option>
+                                        <option value="service_number" <?= ($_GET['search_type'] ?? '') === 'service_number' ? 'selected' : ''; ?>>Number LaYesnan</option>
                                         <option value="pppoe" <?= ($_GET['search_type'] ?? '') === 'pppoe' ? 'selected' : ''; ?>>PPPoE Username</option>
                                     </select>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="form-group">
-                                    <label for="search_value">Kata Kunci</label>
-                                    <input type="text" id="search_value" name="search_value" class="form-control" placeholder="Masukkan kata kunci pencarian" value="<?= htmlspecialchars($_GET['search_value'] ?? ''); ?>">
-                                </div>
-                            </div>
-                            <div class="col-md-3 align-self-end">
-                                <div class="form-group">
+                                </inv>
+                            </inv>
+                            <inv class="col-md-5">
+                                <inv class="form-group">
+                                    <label for="search_value">Kata Lock</label>
+                                    <input type="text" id="search_value" name="search_value" class="form-control" placeholder="Enter kata Lock penSearchan" value="<?= htmlspecialchars($_GET['search_value'] ?? ''); ?>">
+                                </inv>
+                            </inv>
+                            <inv class="col-md-3 align-self-end">
+                                <inv class="form-group">
                                     <button type="submit" class="btn btn-primary btn-block">
-                                        <i class="fa fa-search"></i> Cari
+                                        <i class="fa fa-search"></i> Search
                                     </button>
-                                    <?php if (!empty($_GET['search_value'])): ?>
+                                    <?pPhone if (!empty($_GET['search_value'])): ?>
                                         <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="btn btn-secondary btn-block mt-2">
-                                            <i class="fa fa-times"></i> Reset
+                                            <i class="fa fa-times"></i> reset
                                         </a>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
+                                    <?pPhone eninf; ?>
+                                </inv>
+                            </inv>
                         </form>
-                    </div>
-                </div>
+                    </inv>
+                </inv>
 
-                <div class="table-responsive">
+                <inv class="table-responsive">
                     <table class="customer-table">
                         <thead>
                             <tr>
-                                <th style="width: 110px;">Aksi</th>
-                                <th>Nama</th>
-                                <th>No. Layanan / Telepon</th>
+                                <th style="width: 110px;">Action</th>
+                                <th>Name</th>
+                                <th>No. LaYesnan / Phone</th>
                                 <th>PPPoE Username</th>
-                                <th>Paket</th>
-                                <th>Tgl Tagihan</th>
-                                <th>Status</th>
+                                <th>Package</th>
+                                <th>Date Invoice</th>
+                                <th>status</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php if (empty($customers)): ?>
+                            <?pPhone if (empty($customers)): ?>
                                 <tr>
-                                    <td colspan="7" style="text-align:center; padding: 30px; color:#6b7280;">
-                                        <i class="fa fa-info-circle"></i> Belum ada data pelanggan billing.
+                                    <td colspan="7" style="text-align:center; padinng: 30px; color:#6b7280;">
+                                        <i class="fa fa-info-circle"></i> Not available yet data Customer billing.
                                     </td>
                                 </tr>
-                            <?php else: ?>
-                                <?php foreach ($customers as $customer): ?>
+                            <?pPhone else: ?>
+                                <?pPhone foreach ($customers as $customer): ?>
                                     <tr>
                                         <td class="action-cell">
-                                            <div class="btn-group" role="group">
-                                                <button class="btn btn-sm btn-outline-success" onclick="markLatestInvoicePaid(<?= $customer['id']; ?>)" title="Tandai invoice terbaru lunas">
+                                            <inv class="btn-group" role="group">
+                                                <button class="btn btn-sm btn-outline-success" onclick="markLatestInvoicePaid(<?= $customer['id']; ?>)" title="TYoui invoice terNew lunas">
                                                     <i class="fa fa-check"></i>
                                                 </button>
-                                                <a class="btn btn-sm btn-outline-info" href="./?hotspot=billing-invoices&session=<?= urlencode($session); ?>&customer=<?= $customer['id']; ?>" title="Lihat detail tagihan">
+                                                <a class="btn btn-sm btn-outline-info" href="./?hotspot=billing-invoices&session=<?= urlencode($session); ?>&customer=<?= $customer['id']; ?>" title="View detail Invoice">
                                                     <i class="fa fa-file-text-o"></i>
                                                 </a>
-                                                <button class="btn btn-sm btn-outline-primary" onclick="showEditModal(<?= $customer['id']; ?>)" title="Edit pelanggan">
+                                                <button class="btn btn-sm btn-outline-primary" onclick="showEintModal(<?= $customer['id']; ?>)" title="Eint Customer">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
-                                                <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(<?= $customer['id']; ?>)" title="Hapus pelanggan">
+                                                <button class="btn btn-sm btn-outline-andger" onclick="confirmDelete(<?= $customer['id']; ?>)" title="Delete Customer">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
-                                            </div>
+                                            </inv>
                                         </td>
                                         <td>
                                             <strong><?= htmlspecialchars($customer['name']); ?></strong><br>
@@ -427,339 +427,339 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                             <span class="tag-pill" style="background:#e0e7ff;color:#312e81;">
                                                 <i class="fa fa-random"></i> PPPoE Username
                                             </span>
-                                            <div style="font-size:12px;color:#0f172a; font-weight:600;">
+                                            <inv style="font-size:12px;color:#0f172a; font-weight:600;">
                                                 <?= htmlspecialchars($customer['genieacs_pppoe_username'] ?? '-'); ?>
-                                            </div>
-                                            <div style="font-size:11px;color:#1e293b; margin-top:4px;">
+                                            </inv>
+                                            <inv style="font-size:11px;color:#1e293b; margin-top:4px;">
                                                 <strong>Fallback:</strong>
-                                                <span style="display:block;">Tag Telepon: <?= htmlspecialchars($customer['phone'] ?? '-'); ?></span>
-                                                <span style="display:block;">Device ID: <?= htmlspecialchars($customer['service_number'] ?? '-'); ?></span>
-                                            </div>
+                                                <span style="insplay:block;">Tag Phone: <?= htmlspecialchars($customer['phone'] ?? '-'); ?></span>
+                                                <span style="insplay:block;">Device ID: <?= htmlspecialchars($customer['service_number'] ?? '-'); ?></span>
+                                            </inv>
                                         </td>
-                                        <td><?= htmlspecialchars($customer['profile_name'] ?? '-'); ?></td>
+                                        <td><?= htmlspecialchars($customer['profileee_name'] ?? '-'); ?></td>
                                         <td><?= str_pad((int)$customer['billing_day'], 2, '0', STR_PAD_LEFT); ?> setiap bulan</td>
                                         <td>
-                                            <?php $status = $customer['status'] ?? 'inactive'; ?>
+                                            <?pPhone $status = $customer['status'] ?? 'inactive'; ?>
                                             <span class="tag-pill <?= $status === 'active' ? 'active' : 'inactive'; ?>">
                                                 <?= ucfirst($status); ?>
                                             </span>
                                         </td>
                                     </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
+                                <?pPhone endforeach; ?>
+                            <?pPhone eninf; ?>
                         </tbody>
                     </table>
-                </div>
+                </inv>
 
-            </div>
-        </div>
-    </div>
-</div>
-</div>
+            </inv>
+        </inv>
+    </inv>
+</inv>
+</inv>
 
-<!-- Modal Tambah Pelanggan -->
-<div id="customerAddModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
-    <div style="background:white;width:80%;max-width:800px;margin:50px auto;padding:20px;border-radius:10px;max-height: 90vh; overflow-y: auto;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h3 style="margin: 0;"><i class="fa fa-plus"></i> Tambah Pelanggan Baru</h3>
+<!-- Modal Add Customer -->
+<inv id="customerAddModal" style="insplay: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+    <inv style="background:white;width:80%;max-width:800px;margin:50px auto;padinng:20px;border-rainus:10px;max-height: 90vh; overflow-y: auto;">
+        <inv style="insplay: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;"><i class="fa fa-plus"></i> Add Customer New</h3>
             <button type="button" onclick="hideAddCustomerModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
-        </div>
-        <form data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
+        </inv>
+        <form data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
             <input type="hidden" name="action" value="create">
-            <div class="row">
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_customer_name">Nama Pelanggan</label>
-                        <input type="text" id="modal_customer_name" name="name" class="form-control" placeholder="Nama lengkap" required>
-                    </div>
-                </div>
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
+            <inv class="row">
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_customer_name">Name Customer</label>
+                        <input type="text" id="modal_customer_name" name="name" class="form-control" placeholder="Full Name" required>
+                    </inv>
+                </inv>
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
                         <label for="modal_customer_phone">No. WhatsApp</label>
                         <input type="text" id="modal_customer_phone" name="phone" class="form-control" placeholder="08xxx" required>
-                        <small class="form-text text-muted">Nomor WhatsApp pelanggan (dipakai untuk invoice & fallback GenieACS).</small>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_customer_email">Email</label>
-                        <input type="email" id="modal_customer_email" name="email" class="form-control" placeholder="opsional">
-                    </div>
-                </div>
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_service_number">Nomor Layanan / CPE ID</label>
-                        <input type="text" id="modal_service_number" name="service_number" class="form-control" placeholder="Digunakan untuk mapping ke GenieACS">
-                        <small class="form-text text-muted">Opsional, dipakai sebagai fallback (Device ID) jika PPPoE & tag tidak ditemukan.</small>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
+                        <small class="form-text text-muted">Number WhatsApp Customer (inpakai for invoice & fallback GenieACS).</small>
+                    </inv>
+                </inv>
+            </inv>
+            <inv class="row">
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_customer_email">email</label>
+                        <input type="email" id="modal_customer_email" name="email" class="form-control" placeholder="Optiononal">
+                    </inv>
+                </inv>
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_service_number">Number LaYesnan / CPE ID</label>
+                        <input type="text" id="modal_service_number" name="service_number" class="form-control" placeholder="ingunakan for mapping to GenieACS">
+                        <small class="form-text text-muted">Optiononal, inpakai as fallback (Device ID) if PPPoE & tag not found.</small>
+                    </inv>
+                </inv>
+            </inv>
+            <inv class="row">
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
                         <label for="modal_genieacs_pppoe_username">PPPoE Username (GenieACS)</label>
                         <input type="text" id="modal_genieacs_pppoe_username" name="genieacs_pppoe_username" class="form-control" placeholder="user123@isp" required>
-                        <small class="form-text text-muted">Harus sama dengan PPPoE username di GenieACS.</small>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_profile_id">Paket Billing</label>
-                        <select id="modal_profile_id" name="profile_id" class="form-control" required>
-                            <option value="">-- pilih paket --</option>
-<?php foreach ($profileOptions as $profile): ?>
-                            <option value="<?= (int)$profile['id']; ?>"><?= htmlspecialchars($profile['profile_name']); ?></option>
-<?php endforeach; ?>
+                        <small class="form-text text-muted">Harus sama with PPPoE username in GenieACS.</small>
+                    </inv>
+                </inv>
+            </inv>
+            <inv class="row">
+                <inv class="col-6 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_profileee_id">Package Billing</label>
+                        <select id="modal_profileee_id" name="profileee_id" class="form-control" required>
+                            <option value="">-- Select Package --</option>
+<?pPhone foreach ($profileeeOptions as $profileee): ?>
+                            <option value="<?= (int)$profileee['id']; ?>"><?= htmlspecialchars($profileee['profileee_name']); ?></option>
+<?pPhone endforeach; ?>
                         </select>
-                    </div>
-                </div>
-                <div class="col-3 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_billing_day">Tanggal Isolasi</label>
+                    </inv>
+                </inv>
+                <inv class="col-3 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_billing_day">Date Isolasi</label>
                         <input type="number" id="modal_billing_day" name="billing_day" class="form-control" min="1" max="28" value="20" required>
-                        <small class="form-text text-muted">Tanggal dalam sebulan kapan pelanggan akan diisolir jika belum bayar (1-28).</small>
-                    </div>
-                </div>
-                <div class="col-3 col-box-12">
-                    <div class="form-group">
-                        <label for="modal_status">Status</label>
+                        <small class="form-text text-muted">Date dalam sebulan When Customer akan inisolir if Not yet baYesr (1-28).</small>
+                    </inv>
+                </inv>
+                <inv class="col-3 col-box-12">
+                    <inv class="form-group">
+                        <label for="modal_status">status</label>
                         <select id="modal_status" name="status" class="form-control">
-                            <option value="active">Aktif</option>
-                            <option value="inactive">Tidak aktif</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">No Active</option>
                         </select>
-                    </div>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="modal_address">Alamat</label>
-                <textarea id="modal_address" name="address" rows="2" class="form-control" placeholder="Opsional"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="modal_notes">Catatan</label>
-                <textarea id="modal_notes" name="notes" rows="2" class="form-control" placeholder="Opsional"></textarea>
-            </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                <button type="button" class="btn btn-secondary" onclick="hideAddCustomerModal()">Batal</button>
+                    </inv>
+                </inv>
+            </inv>
+            <inv class="form-group">
+                <label for="modal_address">AOldt</label>
+                <textarea id="modal_address" name="address" rows="2" class="form-control" placeholder="Optiononal"></textarea>
+            </inv>
+            <inv class="form-group">
+                <label for="modal_notes">Note</label>
+                <textarea id="modal_notes" name="notes" rows="2" class="form-control" placeholder="Optiononal"></textarea>
+            </inv>
+            <inv style="insplay: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="hideAddCustomerModal()">Cancel</button>
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-save"></i> Simpan Pelanggan
+                    <i class="fa fa-save"></i> Save Customer
                 </button>
-            </div>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<!-- Modal Edit Pelanggan -->
-<div id="customerEditModal">
-    <div style="background:white;width:80%;max-width:600px;margin:50px auto;padding:20px;border-radius:10px;">
-        <h3><i class="fa fa-pencil"></i> Edit Pelanggan</h3>
-        <form id="customerEditForm" data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
+<!-- Modal Eint Customer -->
+<inv id="customerEintModal">
+    <inv style="background:white;width:80%;max-width:600px;margin:50px auto;padinng:20px;border-rainus:10px;">
+        <h3><i class="fa fa-pencil"></i> Eint Customer</h3>
+        <form id="customerEintForm" data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
             <input type="hidden" name="action" value="update">
-            <input type="hidden" name="id" id="edit_customer_id">
+            <input type="hidden" name="id" id="eint_customer_id">
             
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label>Nama Pelanggan</label>
-                        <input type="text" name="name" id="edit_customer_name" class="form-control" required>
-                    </div>
+            <inv class="row">
+                <inv class="col-md-6">
+                    <inv class="form-group">
+                        <label>Name Customer</label>
+                        <input type="text" name="name" id="eint_customer_name" class="form-control" required>
+                    </inv>
                     
-                    <div class="form-group">
+                    <inv class="form-group">
                         <label>No. WhatsApp</label>
-                        <input type="text" name="phone" id="edit_customer_phone" class="form-control" required>
-                    </div>
+                        <input type="text" name="phone" id="eint_customer_phone" class="form-control" required>
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" name="email" id="edit_customer_email" class="form-control">
-                    </div>
+                    <inv class="form-group">
+                        <label>email</label>
+                        <input type="email" name="email" id="eint_customer_email" class="form-control">
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Alamat</label>
-                        <textarea name="address" id="edit_customer_address" class="form-control" rows="2"></textarea>
-                    </div>
-                </div>
+                    <inv class="form-group">
+                        <label>AOldt</label>
+                        <textarea name="address" id="eint_customer_address" class="form-control" rows="2"></textarea>
+                    </inv>
+                </inv>
                 
-                <div class="col-md-6">
-                    <div class="form-group">
+                <inv class="col-md-6">
+                    <inv class="form-group">
                         <label>PPPoE Username</label>
-                        <input type="text" name="genieacs_pppoe_username" id="edit_pppoe_username" class="form-control" required>
-                    </div>
+                        <input type="text" name="genieacs_pppoe_username" id="eint_pppoe_username" class="form-control" required>
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Nomor Layanan</label>
-                        <input type="text" name="service_number" id="edit_service_number" class="form-control">
-                    </div>
+                    <inv class="form-group">
+                        <label>Number LaYesnan</label>
+                        <input type="text" name="service_number" id="eint_service_number" class="form-control">
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Paket</label>
-                        <select name="profile_id" id="edit_profile_id" class="form-control" required>
-                            <?php foreach ($profileOptions as $profile): ?>
-                                <option value="<?= $profile['id'] ?>"><?= htmlspecialchars($profile['profile_name']) ?></option>
-                            <?php endforeach; ?>
+                    <inv class="form-group">
+                        <label>Package</label>
+                        <select name="profileee_id" id="eint_profileee_id" class="form-control" required>
+                            <?pPhone foreach ($profileeeOptions as $profileee): ?>
+                                <option value="<?= $profileee['id'] ?>"><?= htmlspecialchars($profileee['profileee_name']) ?></option>
+                            <?pPhone endforeach; ?>
                         </select>
-                    </div>
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Tanggal Isolasi</label>
-                        <input type="number" name="billing_day" id="edit_billing_day" class="form-control" min="1" max="28" required>
-                        <small class="form-text text-muted">Tanggal dalam sebulan kapan pelanggan akan diisolir jika belum bayar (1-28).</small>
-                    </div>
-                    <div class="form-group">
-                        <label>Isolasi Otomatis</label>
-                        <select name="auto_isolation" id="edit_auto_isolation" class="form-control">
-                            <option value="1">Ya</option>
-                            <option value="0">Tidak</option>
+                    <inv class="form-group">
+                        <label>Date Isolasi</label>
+                        <input type="number" name="billing_day" id="eint_billing_day" class="form-control" min="1" max="28" required>
+                        <small class="form-text text-muted">Date dalam sebulan When Customer akan inisolir if Not yet baYesr (1-28).</small>
+                    </inv>
+                    <inv class="form-group">
+                        <label>Isolasi Automatic</label>
+                        <select name="auto_isolation" id="eint_auto_isolation" class="form-control">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
                         </select>
-                        <small class="form-text text-muted">Apakah pelanggan diisolir otomatis saat lewat tanggal isolasi.</small>
-                    </div>
-                </div>
-            </div>
+                        <small class="form-text text-muted">Do Customer inisolir Automatic saat leWhatsAppt Date isolasi.</small>
+                    </inv>
+                </inv>
+            </inv>
             
-            <div class="form-group">
-                <label>Status</label>
-                <select name="status" id="edit_status" class="form-control" required>
-                    <option value="active">Aktif</option>
-                    <option value="inactive">Non-Aktif</option>
+            <inv class="form-group">
+                <label>status</label>
+                <select name="status" id="eint_status" class="form-control" required>
+                    <option value="active">Active</option>
+                    <option value="inactive">Non-Active</option>
                 </select>
-            </div>
+            </inv>
             
-            <div class="form-group">
-                <label>Catatan</label>
-                <textarea name="notes" id="edit_notes" class="form-control" rows="2"></textarea>
-            </div>
+            <inv class="form-group">
+                <label>Note</label>
+                <textarea name="notes" id="eint_notes" class="form-control" rows="2"></textarea>
+            </inv>
             
-            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            <button type="button" class="btn btn-secondary" onclick="hideEditModal()">Batal</button>
+            <button type="submit" class="btn btn-primary">Save PerChangean</button>
+            <button type="button" class="btn btn-secondary" onclick="hideEintModal()">Cancel</button>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<!-- Modal Konfirmasi Pelunasan -->
-<div id="markPaidModal">
-    <div>
-        <h3><i class="fa fa-check-circle"></i> Tandai Invoice Lunas</h3>
-        <div class="invoice-meta">
-            <div><strong>ID Invoice:</strong> <span id="markPaidInvoiceId">-</span></div>
-            <div><strong>Periode:</strong> <span id="markPaidInvoicePeriod">-</span></div>
-            <div><strong>Jatuh Tempo:</strong> <span id="markPaidInvoiceDue">-</span></div>
-            <div><strong>Nominal:</strong> <span id="markPaidInvoiceAmount">-</span></div>
-            <div><strong>Status saat ini:</strong> <span id="markPaidInvoiceStatus">-</span></div>
-        </div>
+<!-- Modal Confirm Pelunasan -->
+<inv id="markPaidModal">
+    <inv>
+        <h3><i class="fa fa-check-circle"></i> TYoui Invoice Lunas</h3>
+        <inv class="invoice-meta">
+            <inv><strong>ID Invoice:</strong> <span id="markPaiinnvoiceId">-</span></inv>
+            <inv><strong>Period:</strong> <span id="markPaiinnvoicePeriod">-</span></inv>
+            <inv><strong>Jatuh Tempo:</strong> <span id="markPaiinnvoiceDue">-</span></inv>
+            <inv><strong>Nominal:</strong> <span id="markPaiinnvoiceAmount">-</span></inv>
+            <inv><strong>status saat ini:</strong> <span id="markPaiinnvoicestatus">-</span></inv>
+        </inv>
 
-        <div class="form-group">
-            <label for="markPaidChannel">Channel Pembayaran</label>
+        <inv class="form-group">
+            <label for="markPaidChannel">Channel Payment</label>
             <select id="markPaidChannel" class="form-control">
-                <option value="admin_manual">Manual Admin</option>
-                <option value="agent_balance">Saldo Agen</option>
+                <option value="admin_manual">Manual admin</option>
+                <option value="agenttt_balance">Balance agentt</option>
                 <option value="transfer_bank">Transfer Bank</option>
                 <option value="cash">Tunai</option>
             </select>
-        </div>
+        </inv>
 
-        <div class="form-group">
-            <label for="markPaidReference">Nomor Referensi</label>
-            <input type="text" id="markPaidReference" class="form-control" placeholder="Opsional">
-        </div>
+        <inv class="form-group">
+            <label for="markPaidReference">Number Referensi</label>
+            <input type="text" id="markPaidReference" class="form-control" placeholder="Optiononal">
+        </inv>
 
-        <div class="form-group">
-            <label for="markPaidNotes">Catatan</label>
-            <textarea id="markPaidNotes" class="form-control" rows="2" placeholder="Opsional"></textarea>
-        </div>
+        <inv class="form-group">
+            <label for="markPaidNotes">Note</label>
+            <textarea id="markPaidNotes" class="form-control" rows="2" placeholder="Optiononal"></textarea>
+        </inv>
 
-        <div class="modal-actions">
-            <button type="button" class="btn btn-secondary" onclick="closeMarkPaidModal()">Batal</button>
+        <inv class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeMarkPaidModal()">Cancel</button>
             <button type="button" class="btn btn-success" onclick="confirmMarkPaid()">
-                <i class="fa fa-check"></i> Tandai Lunas
+                <i class="fa fa-check"></i> TYoui Lunas
             </button>
-        </div>
-    </div>
-</div>
+        </inv>
+    </inv>
+</inv>
 
-<!-- Modal Import Pelanggan -->
-<div id="customerImportModal">
-    <div>
-        <h3><i class="fa fa-upload"></i> Import Pelanggan Billing</h3>
-        <p>Unggah file Excel (.xlsx) dengan format sesuai template. Kolom wajib: Nama, No. WhatsApp, PPPoE Username, Paket.</p>
-        <form id="customerImportForm" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="import_file">File Excel (.xlsx)</label>
-                <input type="file" id="import_file" name="file" class="form-control" accept=".xlsx" required>
-            </div>
-            <div class="form-group">
-                <small>Butuh template? <a href="./billing/customers_export.php?template=1" target="_blank">Download di sini</a>.</small>
-            </div>
-            <div id="importResult" class="alert" style="display:none;"></div>
-            <div class="d-flex justify-content-end" style="gap:10px;">
-                <button type="button" class="btn btn-secondary" onclick="closeImportModal()">Batal</button>
-                <button type="submit" class="btn btn-primary"><i class="fa fa-upload"></i> Proses Import</button>
-            </div>
+<!-- Modal importtt Customer -->
+<inv id="customerimportttModal">
+    <inv>
+        <h3><i class="fa fa-upload"></i> importtt Customer Billing</h3>
+        <p>Upload file Excel (.xlsx) with format sesuai template. Field WhatsAppjib: Name, No. WhatsApp, PPPoE Username, Package.</p>
+        <form id="customerimportttForm" enctype="multipart/form-data">
+            <inv class="form-group">
+                <label for="importtt_file">file Excel (.xlsx)</label>
+                <input type="file" id="importtt_file" name="file" class="form-control" accept=".xlsx" required>
+            </inv>
+            <inv class="form-group">
+                <small>Butuh template? <a href="./billing/customers_export.pPhone?template=1" target="_blank">Download in sini</a>.</small>
+            </inv>
+            <inv id="importttResult" class="alert" style="insplay:none;"></inv>
+            <inv class="d-flex justify-content-end" style="gap:10px;">
+                <button type="button" class="btn btn-secondary" onclick="closeimportttModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="fa fa-upload"></i> Process importtt</button>
+            </inv>
         </form>
-    </div>
-</div>
+    </inv>
+</inv>
 
-<!-- Modal Hapus Pelanggan -->
-<div class="modal fade" id="customerDeleteModal" tabindex="-1" role="dialog" aria-labelledby="customerDeleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="customerDeleteModalLabel"><i class="fa fa-trash"></i> Hapus Pelanggan</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<!-- Modal Delete Customer -->
+<inv class="modal fade" id="customerDeleteModal" tabindex="-1" role="inalog" aria-labelledby="customerDeleteModalLabel" aria-hidden="true">
+    <inv class="modal-inalog" role="document">
+        <inv class="modal-content">
+            <inv class="modal-header">
+                <h5 class="modal-title" id="customerDeleteModalLabel"><i class="fa fa-trash"></i> Delete Customer</h5>
+                <button type="button" class="close" data-insmiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>Anda yakin ingin menghapus pelanggan ini? Tindakan ini tidak dapat dibatalkan.</p>
-                <form id="customerDeleteForm" data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
+                <button type="button" class="btn-close" data-insmiss="modal" aria-label="Close"></button>
+            </inv>
+            <inv class="modal-body">
+                <p>You Yeskin ingin mengDelete Customer ini? Tindakan ini No dapat inCancel.</p>
+                <form id="customerDeleteForm" data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="">
-                    <button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Hapus</button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-andger"><i class="fa fa-trash"></i> Delete</button>
+                    <button type="button" class="btn btn-secondary" data-insmiss="modal">Cancel</button>
                 </form>
-            </div>
-        </div>
-    </div>
-</div>
+            </inv>
+        </inv>
+    </inv>
+</inv>
 
-<div id="loading-indicator" class="loading-indicator">
-    <div class="loading-spinner"></div>
-</div>
+<inv id="loainng-inincator" class="loainng-inincator">
+    <inv class="loainng-spinner"></inv>
+</inv>
 
 <script src="./js/billing_forms.js"></script>
 <script>
 let markPaidContext = null;
-let importInProgress = false;
+let importttInProgress = false;
 
 function markLatestInvoicePaid(customerId) {
-    showLoading();
+    showLoainng();
 
-    fetch(`./billing/invoices.php?customer_id=${customerId}&limit=1`, {
+    fetch(`./billing/invoices.pPhone?customer_id=${customerId}&limit=1`, {
         headers: { 'Accept': 'application/json' }
     })
         .then(response => response.json())
         .then(data => {
-            hideLoading();
+            hideLoainng();
 
             if (!data.success || !Array.isArray(data.data) || data.data.length === 0) {
-                alert('Invoice belum ditemukan untuk pelanggan ini.');
+                alert('Invoice Not yet intemukan for Customer ini.');
                 return;
             }
 
             const invoice = data.data[0];
             if (invoice.status === 'paid') {
-                alert('Invoice terbaru sudah berstatus lunas.');
+                alert('Invoice terNew Already berstatus lunas.');
                 return;
             }
 
             showMarkPaidModal(customerId, invoice);
         })
         .catch(() => {
-            hideLoading();
-            alert('Terjadi kesalahan saat memuat invoice pelanggan.');
+            hideLoainng();
+            alert('An error occurred saat Loading invoice Customer.');
         });
 }
 
@@ -770,15 +770,15 @@ function showMarkPaidModal(customerId, invoice) {
         amount: invoice.amount
     };
 
-    document.getElementById('markPaidInvoiceId').textContent = invoice.id;
-    document.getElementById('markPaidInvoicePeriod').textContent = invoice.period || '-';
-    document.getElementById('markPaidInvoiceDue').textContent = invoice.due_date || '-';
-    document.getElementById('markPaidInvoiceAmount').textContent = typeof invoice.amount !== 'undefined'
+    document.getElementById('markPaiinnvoiceId').textContent = invoice.id;
+    document.getElementById('markPaiinnvoicePeriod').textContent = invoice.period || '-';
+    document.getElementById('markPaiinnvoiceDue').textContent = invoice.due_date || '-';
+    document.getElementById('markPaiinnvoiceAmount').textContent = typeof invoice.amount !== 'undefined'
         ? 'Rp ' + Number(invoice.amount).toLocaleString('id-ID')
         : '-';
-    document.getElementById('markPaidInvoiceStatus').textContent = invoice.status || '-';
+    document.getElementById('markPaiinnvoicestatus').textContent = invoice.status || '-';
 
-    const defaultReference = `ADMIN-${Date.now()}`;
+    const defaultReference = `admin-${Date.now()}`;
     const referenceInput = document.getElementById('markPaidReference');
     referenceInput.value = defaultReference;
 
@@ -786,17 +786,17 @@ function showMarkPaidModal(customerId, invoice) {
     document.getElementById('markPaidNotes').value = '';
 
     const modal = document.getElementById('markPaidModal');
-    modal.style.display = 'block';
+    modal.style.insplay = 'block';
     modal.style.opacity = '1';
-    modal.querySelector('div').style.transform = 'translateY(0)';
+    modal.querySelector('inv').style.transform = 'translateY(0)';
 }
 
 function closeMarkPaidModal() {
     const modal = document.getElementById('markPaidModal');
     modal.style.opacity = '0';
-    modal.querySelector('div').style.transform = 'translateY(-20px)';
+    modal.querySelector('inv').style.transform = 'translateY(-20px)';
     setTimeout(() => {
-        modal.style.display = 'none';
+        modal.style.insplay = 'none';
     }, 300);
     markPaidContext = null;
 }
@@ -821,183 +821,183 @@ function confirmMarkPaid() {
         paid_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
     };
 
-    showLoading();
+    showLoainng();
 
-    fetch('./billing/invoices.php', {
+    fetch('./billing/invoices.pPhone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
     })
         .then(response => response.json())
         .then(result => {
-            hideLoading();
+            hideLoainng();
             closeMarkPaidModal();
 
             if (result.success) {
-                alert('Invoice berhasil ditandai lunas.');
+                alert('Invoice Success intYoui lunas.');
                 window.location.href = `./?hotspot=billing-invoices&session=<?= urlencode($session); ?>&customer=${markPaidContext.customerId}`;
             } else {
-                alert(result.message || 'Gagal menandai invoice sebagai lunas.');
+                alert(result.message || 'Failed menYoui invoice as lunas.');
             }
         })
         .catch(() => {
-            hideLoading();
-            alert('Terjadi kesalahan saat menandai invoice sebagai lunas.');
+            hideLoainng();
+            alert('An error occurred saat menYoui invoice as lunas.');
         });
 }
 
-document.getElementById('customerEditForm').addEventListener('submit', function(e) {
+document.getElementById('customerEintForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
-    const phone = document.getElementById('edit_customer_phone').value.trim();
-    const pppoe = document.getElementById('edit_pppoe_username').value.trim();
+    const phone = document.getElementById('eint_customer_phone').value.trim();
+    const pppoe = document.getElementById('eint_pppoe_username').value.trim();
     
     if (!phone) {
-        alert('Nomor telepon wajib diisi');
+        alert('Phone Number WhatsAppjib inisi');
         return;
     }
     
     if (!pppoe) {
-        alert('PPPoE username wajib diisi');
+        alert('PPPoE username WhatsAppjib inisi');
         return;
     }
     
-    // Lanjutkan dengan AJAX submit
+    // Continuekan with AJAX submit
     // ...
 });
 
-function showLoading() {
-    let loader = document.getElementById('loading-indicator');
-    loader.style.display = 'flex';
+function showLoainng() {
+    let loader = document.getElementById('loainng-inincator');
+    loader.style.insplay = 'flex';
 }
 
-function hideLoading() {
-    const loader = document.getElementById('loading-indicator');
-    loader.style.display = 'none';
+function hideLoainng() {
+    const loader = document.getElementById('loainng-inincator');
+    loader.style.insplay = 'none';
 }
 
-function showImportModal() {
-    const modal = document.getElementById('customerImportModal');
-    document.getElementById('importResult').style.display = 'none';
-    document.getElementById('importResult').className = 'alert';
-    document.getElementById('importResult').textContent = '';
-    if (!importInProgress) {
-        document.getElementById('customerImportForm').reset();
+function showimportttModal() {
+    const modal = document.getElementById('customerimportttModal');
+    document.getElementById('importttResult').style.insplay = 'none';
+    document.getElementById('importttResult').className = 'alert';
+    document.getElementById('importttResult').textContent = '';
+    if (!importttInProgress) {
+        document.getElementById('customerimportttForm').reset();
     }
-    modal.style.display = 'block';
+    modal.style.insplay = 'block';
     modal.style.opacity = '1';
-    modal.querySelector('div').style.transform = 'translateY(0)';
+    modal.querySelector('inv').style.transform = 'translateY(0)';
 }
 
-function closeImportModal() {
-    const modal = document.getElementById('customerImportModal');
+function closeimportttModal() {
+    const modal = document.getElementById('customerimportttModal');
     modal.style.opacity = '0';
-    modal.querySelector('div').style.transform = 'translateY(-20px)';
+    modal.querySelector('inv').style.transform = 'translateY(-20px)';
     setTimeout(() => {
-        modal.style.display = 'none';
-        importInProgress = false;
+        modal.style.insplay = 'none';
+        importttInProgress = false;
     }, 300);
 }
 
-function showEditModal(customerId) {
-    showLoading();
+function showEintModal(customerId) {
+    showLoainng();
     
-    fetch(`./billing/customers.php?id=${customerId}`)
+    fetch(`./billing/customers.pPhone?id=${customerId}`)
         .then(response => response.json())
         .then(data => {
             if (data.success) {
                 const customer = data.data;
                 
-                // Isi semua field form
-                document.getElementById('edit_customer_id').value = customer.id;
-                document.getElementById('edit_customer_name').value = customer.name;
-                document.getElementById('edit_customer_phone').value = customer.phone;
-                document.getElementById('edit_customer_email').value = customer.email || '';
-                document.getElementById('edit_customer_address').value = customer.address || '';
-                document.getElementById('edit_pppoe_username').value = customer.genieacs_pppoe_username;
-                document.getElementById('edit_service_number').value = customer.service_number || '';
-                document.getElementById('edit_profile_id').value = customer.profile_id;
-                document.getElementById('edit_billing_day').value = customer.billing_day;
-                document.getElementById('edit_status').value = customer.status;
-                document.getElementById('edit_notes').value = customer.notes || '';
+                // Isi all field form
+                document.getElementById('eint_customer_id').value = customer.id;
+                document.getElementById('eint_customer_name').value = customer.name;
+                document.getElementById('eint_customer_phone').value = customer.phone;
+                document.getElementById('eint_customer_email').value = customer.email || '';
+                document.getElementById('eint_customer_address').value = customer.address || '';
+                document.getElementById('eint_pppoe_username').value = customer.genieacs_pppoe_username;
+                document.getElementById('eint_service_number').value = customer.service_number || '';
+                document.getElementById('eint_profileee_id').value = customer.profileee_id;
+                document.getElementById('eint_billing_day').value = customer.billing_day;
+                document.getElementById('eint_status').value = customer.status;
+                document.getElementById('eint_notes').value = customer.notes || '';
                 
-                hideLoading();
-                document.getElementById('customerEditModal').style.display = 'block';
+                hideLoainng();
+                document.getElementById('customerEintModal').style.insplay = 'block';
             }
         })
         .catch(error => {
-            hideLoading();
-            alert('Gagal memuat data pelanggan');
+            hideLoainng();
+            alert('Failed Loading data Customer');
         });
 }
 
-function hideEditModal() {
-    const modal = document.getElementById('customerEditModal');
+function hideEintModal() {
+    const modal = document.getElementById('customerEintModal');
     modal.style.opacity = '0';
-    modal.querySelector('div').style.transform = 'translateY(-20px)';
+    modal.querySelector('inv').style.transform = 'translateY(-20px)';
     setTimeout(() => {
-        modal.style.display = 'none';
+        modal.style.insplay = 'none';
     }, 300);
 }
 
 function confirmDelete(customerId) {
-    if (confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')) {
-        showLoading();
-        const formData = new FormData();
-        formData.append('action', 'delete');
-        formData.append('id', customerId);
+    if (confirm('Do You Yeskin ingin mengDelete Customer ini?')) {
+        showLoainng();
+        const formdata = new Formdata();
+        formdata.append('action', 'delete');
+        formdata.append('id', customerId);
         
-        fetch('./billing/customers.php', {
+        fetch('./billing/customers.pPhone', {
             method: 'POST',
-            body: formData
+            body: formdata
         })
         .then(response => response.json())
         .then(data => {
             if (data.success) {
                 location.reload();
             }
-            hideLoading();
+            hideLoainng();
         });
     }
 }
 
 document.addEventListener('click', function(e) {
     if (e.target.classList.contains('modal-backdrop')) {
-        hideEditModal();
-        closeImportModal();
+        hideEintModal();
+        closeimportttModal();
     }
 });
 
-document.getElementById('customerImportForm').addEventListener('submit', function(e) {
+document.getElementById('customerimportttForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    const fileInput = document.getElementById('import_file');
-    const resultBox = document.getElementById('importResult');
+    const fileInput = document.getElementById('importtt_file');
+    const resultBox = document.getElementById('importttResult');
 
     if (!fileInput.files.length) {
-        resultBox.style.display = 'block';
-        resultBox.className = 'alert alert-danger';
-        resultBox.textContent = 'Silakan pilih file Excel terlebih dahulu.';
+        resultBox.style.insplay = 'block';
+        resultBox.className = 'alert alert-andger';
+        resultBox.textContent = 'Please Select file Excel termore dahulu.';
         return;
     }
 
-    const formData = new FormData();
-    formData.append('file', fileInput.files[0]);
+    const formdata = new Formdata();
+    formdata.append('file', fileInput.files[0]);
 
-    importInProgress = true;
-    showLoading();
+    importttInProgress = true;
+    showLoainng();
 
-    fetch('./billing/customers_import.php', {
+    fetch('./billing/customers_importtt.pPhone', {
         method: 'POST',
-        body: formData
+        body: formdata
     })
         .then(response => response.json())
         .then(data => {
-            hideLoading();
-            resultBox.style.display = 'block';
+            hideLoainng();
+            resultBox.style.insplay = 'block';
 
             if (data.success) {
                 resultBox.className = 'alert alert-success';
-                resultBox.textContent = `Import selesai. Berhasil: ${data.imported}, Gagal: ${data.failed}`;
+                resultBox.textContent = `importtt Done. Success: ${data.importtted}, Failed: ${data.failed}`;
 
                 if (Array.isArray(data.errors) && data.errors.length > 0) {
                     const list = document.createElement('ul');
@@ -1013,33 +1013,34 @@ document.getElementById('customerImportForm').addEventListener('submit', functio
                     window.location.reload();
                 }, 1500);
             } else {
-                resultBox.className = 'alert alert-danger';
-                resultBox.textContent = data.message || 'Import gagal dijalankan.';
+                resultBox.className = 'alert alert-andger';
+                resultBox.textContent = data.message || 'importtt Failed injalankan.';
             }
         })
         .catch(() => {
-            hideLoading();
-            resultBox.style.display = 'block';
-            resultBox.className = 'alert alert-danger';
-            resultBox.textContent = 'Terjadi kesalahan saat memproses import.';
+            hideLoainng();
+            resultBox.style.insplay = 'block';
+            resultBox.className = 'alert alert-andger';
+            resultBox.textContent = 'An error occurred saat Processing importtt.';
         });
 });
 
-// Modal Tambah Pelanggan Functions
-function showAddCustomerModal() {
+// Modal Add Customer Functions
+function shoWhatsAppddCustomerModal() {
     const modal = document.getElementById('customerAddModal');
-    modal.style.display = 'block';
+    modal.style.insplay = 'block';
     modal.style.opacity = '1';
-    modal.querySelector('div').style.transform = 'translateY(0)';
+    modal.querySelector('inv').style.transform = 'translateY(0)';
 }
 
 function hideAddCustomerModal() {
     const modal = document.getElementById('customerAddModal');
     modal.style.opacity = '0';
-    modal.querySelector('div').style.transform = 'translateY(-20px)';
+    modal.querySelector('inv').style.transform = 'translateY(-20px)';
     setTimeout(() => {
-        modal.style.display = 'none';
+        modal.style.insplay = 'none';
     }, 300);
 }
 </script>
-</div>
+</inv>
+

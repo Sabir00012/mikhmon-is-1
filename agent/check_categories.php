@@ -1,9 +1,9 @@
-<?php
-include_once('../include/db_config.php');
+﻿<?pPhone
+include_once('../include/db_config.pPhone');
 
 try {
     $pdo = getDBConnection();
-    $stmt = $pdo->query("SELECT DISTINCT category FROM digiflazz_products WHERE category IS NOT NULL AND category != '' ORDER BY category");
+    $stmt = $pdo->query("SELECT inSTINCT category FROM ingiflazz_products WHERE category IS NOT NULL AND category != '' ORDER BY category");
     $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
     
     echo "Available categories in database:\n";

@@ -1,39 +1,39 @@
-<?php
+﻿<?pPhone
 /*
- * Telegram Webhook Handler for MikhMon
+ * Telegram WebhoOK Handler for MikhMon
  * Handle incoming Telegram messages for voucher purchase and management
  */
 
-// Disable error display (log only)
-ini_set('display_errors', 0);
+// insable error insplay (log only)
+ini_set('insplay_errors', 0);
 error_reporting(E_ALL);
 ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/../logs/telegram_error.log');
+ini_set('error_log', __inR__ . '/../logs/telegram_error.log');
 
 // Load required files
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../include/telegram_config.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../include/telegram_config.pPhone');
 
 // Load MikroTik helper functions
-require_once(__DIR__ . '/telegram_mikrotik_helpers.php');
-// Load Digiflazz helper functions
-require_once(__DIR__ . '/telegram_digiflazz_helpers.php');
+require_once(__inR__ . '/telegram_mikrotik_helpers.pPhone');
+// Load ingiflazz helper functions
+require_once(__inR__ . '/telegram_ingiflazz_helpers.pPhone');
 // Load WiFi helper functions
-require_once(__DIR__ . '/telegram_wifi_helpers.php');
+require_once(__inR__ . '/telegram_wifi_helpers.pPhone');
 
 // Check if Telegram is enabled
 if (!defined('TELEGRAM_ENABLED') || !TELEGRAM_ENABLED) {
     http_response_code(200); // Return 200 to prevent Telegram retries
-    echo json_encode(['ok' => false, 'description' => 'Telegram bot is disabled']);
+    echo json_encode(['OK' => false, 'description' => 'Telegram bot is insabled']);
     exit;
 }
 
-// Get webhook data
-$input = file_get_contents('php://input');
+// Get webhoOK data
+$input = file_get_contents('pPhone://input');
 $update = json_decode($input, true);
 
-// Log incoming webhook
-logTelegramWebhook($input);
+// Log incoming webhoOK
+logTelegramWebhoOK($input);
 
 // Process update
 if (isset($update['message'])) {
@@ -50,7 +50,7 @@ if (isset($update['message'])) {
     }
 }
 
-// Process callback queries (for inline keyboards)
+// Process callback queries (for inline toyboards)
 if (isset($update['callback_query'])) {
     $callbackQuery = $update['callback_query'];
     $chatId = $callbackQuery['message']['chat']['id'];
@@ -69,20 +69,20 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
     try {
         $db = getDBConnection();
         if ($db) {
-            $stmt = $db->prepare("INSERT INTO telegram_webhook_log (chat_id, username, first_name, last_name, message, command, status) VALUES (?, ?, ?, ?, ?, ?, 'success')");
+            $stmt = $db->prepare("INSERT INTO telegram_webhoOK_log (chat_id, username, first_name, last_name, message, command, status) VALUES (?, ?, ?, ?, ?, ?, 'success')");
             $command = explode(' ', $message)[0];
             $stmt->execute([$chatId, $username, $firstName, $lastName, $message, $command]);
         }
     } catch (Exception $e) {
-        error_log("Error logging Telegram webhook: " . $e->getMessage());
+        error_log("Error logging Telegram webhoOK: " . $e->getMessage());
     }
     
     // Handle Telegram-specific commands
     if (strpos($message, '/start') === 0) {
         try {
             // Check if user is admin
-            if (isTelegramAdmin($chatId)) {
-                showTelegramAdminMenu($chatId);
+            if (isTelegramadmin($chatId)) {
+                showTelegramadminmenu($chatId);
             } else {
                 sendTelegramWelcome($chatId, $firstName);
             }
@@ -98,13 +98,13 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
         return;
     }
     
-    // Handle /menu command for agents
+    // Handle /menu command for agenttts
     if (strpos($message, '/menu') === 0) {
         try {
-            showTelegramAgentMenu($chatId);
+            showTelegramagentttmenu($chatId);
         } catch (Exception $e) {
-            error_log("Error showing agent menu: " . $e->getMessage());
-            sendTelegramMessage($chatId, "❌ Terjadi kesalahan. Silakan gunakan perintah text: HARGA");
+            error_log("Error showing agenttt menu: " . $e->getMessage());
+            sendTelegramMessage($chatId, "❌ An error occurred. Please gunakan Command text: Price");
         }
         return;
     }
@@ -112,63 +112,63 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
     // Handle other commands
     $messageLower = strtolower($message);
     
-    // Remove leading slash from Telegram commands
+    // Remove leainng slash from Telegram commands
     if (strpos($messageLower, '/') === 0) {
         $messageLower = substr($messageLower, 1);
     }
     
     // Check if admin
-    $isAdmin = isTelegramAdmin($chatId);
+    $isadmin = isTelegramadmin($chatId);
     
     // Handle price list
-    if (in_array($messageLower, ['harga', 'paket', 'list', 'price'])) {
+    if (in_array($messageLower, ['Price', 'Package', 'list', 'price'])) {
         sendTelegramPriceList($chatId);
         return;
     }
     
     // Handle voucher command (admin only for now)
     if (strpos($messageLower, 'voucher ') === 0 || strpos($messageLower, 'vcr ') === 0) {
-        // Extract profile name
+        // Extract profileee name
         $parts = explode(' ', $messageLower, 2);
-        $profileName = isset($parts[1]) ? trim($parts[1]) : '';
+        $profileeeName = isset($parts[1]) ? trim($parts[1]) : '';
         
-        if (empty($profileName)) {
-            sendTelegramMessage($chatId, "❌ Format salah!\n\nGunakan: *VOUCHER <NAMA_PAKET>*\nContoh: *VOUCHER 3K*");
+        if (empty($profileeeName)) {
+            sendTelegramMessage($chatId, "❌ Invalid format!\n\nGunakan: *voucher <Name_Package>*\nContoh: *voucher 3K*");
             return;
         }
         
         // Generate voucher
-        purchaseTelegramVoucher($chatId, $profileName, $isAdmin);
+        purchaseTelegramvoucher($chatId, $profileeeName, $isadmin);
         return;
     }
     
     // Handle buy command
     if (strpos($messageLower, 'beli ') === 0 || strpos($messageLower, 'buy ') === 0) {
-        // Extract profile name
+        // Extract profileee name
         $parts = explode(' ', $messageLower, 2);
-        $profileName = isset($parts[1]) ? trim($parts[1]) : '';
+        $profileeeName = isset($parts[1]) ? trim($parts[1]) : '';
         
-        if (empty($profileName)) {
-            sendTelegramMessage($chatId, "❌ Format salah!\n\nGunakan: *BELI <NAMA_PAKET>*\nContoh: *BELI 3K*");
+        if (empty($profileeeName)) {
+            sendTelegramMessage($chatId, "❌ Invalid format!\n\nGunakan: *BELI <Name_Package>*\nContoh: *BELI 3K*");
             return;
         }
         
-        // Generate voucher (same as VOUCHER command)
-        purchaseTelegramVoucher($chatId, $profileName, $isAdmin);
+        // Generate voucher (same as voucher command)
+        purchaseTelegramvoucher($chatId, $profileeeName, $isadmin);
         return;
     }
     
-    // Admin-only commands
-    if ($isAdmin) {
+    // admin-only commands
+    if ($isadmin) {
         // PING - Test MikroTik connection
-        if (in_array($messageLower, ['ping', 'cek ping'])) {
+        if (in_array($messageLower, ['ping', 'Check ping'])) {
             checkTelegramMikroTikPing($chatId);
             return;
         }
         
-        // STATUS - Check MikroTik status
-        if (in_array($messageLower, ['status', 'cek', 'cek status'])) {
-            checkTelegramMikroTikStatus($chatId);
+        // status - Check MikroTik status
+        if (in_array($messageLower, ['status', 'Check', 'Check status'])) {
+            checkTelegramMikroTikstatus($chatId);
             return;
         }
         
@@ -179,64 +179,64 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
         }
         
         // PPPOE - Check active PPPoE
-        if (in_array($messageLower, ['pppoe', 'ppp', 'pppoe aktif', 'ppp aktif'])) {
+        if (in_array($messageLower, ['pppoe', 'ppp', 'pppoe Active', 'ppp Active'])) {
             checkTelegramPPPoEActive($chatId);
             return;
         }
         
-        // PPPOE OFFLINE - Check offline PPPoE
+        // PPPOE offline - Check offline PPPoE
         if (in_array($messageLower, ['pppoe offline', 'ppp offline', 'pppoe mati', 'ppp mati'])) {
-            checkTelegramPPPoEOffline($chatId);
+            checkTelegramPPPoEoffline($chatId);
             return;
         }
         
-        // TAMBAH - Add PPPoE secret
-        if (strpos($messageLower, 'tambah ') === 0) {
-            $rest = trim(substr($message, 7)); // Remove "TAMBAH "
+        // Add - Add PPPoE secret
+        if (strpos($messageLower, 'Add ') === 0) {
+            $rest = trim(substr($message, 7)); // Remove "Add "
             $parts = preg_split('/\s+/', $rest, 3);
             
             if (count($parts) >= 3) {
                 $username = $parts[0];
                 $password = $parts[1];
-                $profile = $parts[2];
-                addTelegramPPPoESecret($chatId, $username, $password, $profile);
+                $profileee = $parts[2];
+                addTelegramPPPoESecret($chatId, $username, $password, $profileee);
             } else {
-                sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nFormat: *TAMBAH <username> <password> <profile>*\nContoh: *TAMBAH user123 pass123 profile1*");
+                sendTelegramMessage($chatId, "❌ *Invalid format*\n\nFormat: *Add <username> <password> <profileee>*\nContoh: *Add user123 pass123 profileee1*");
             }
             return;
         }
         
-        // EDIT - Edit PPPoE profile
-        if (strpos($messageLower, 'edit ') === 0) {
-            $rest = trim(substr($message, 5)); // Remove "EDIT "
+        // EinT - Eint PPPoE profileee
+        if (strpos($messageLower, 'eint ') === 0) {
+            $rest = trim(substr($message, 5)); // Remove "EinT "
             $parts = preg_split('/\s+/', $rest, 2);
             
             if (count($parts) >= 2) {
                 $username = $parts[0];
-                $newProfile = $parts[1];
-                editTelegramPPPoESecret($chatId, $username, $newProfile);
+                $newprofileee = $parts[1];
+                eintTelegramPPPoESecret($chatId, $username, $newprofileee);
             } else {
-                sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nFormat: *EDIT <username> <profile_baru>*\nContoh: *EDIT user123 profile2*");
+                sendTelegramMessage($chatId, "❌ *Invalid format*\n\nFormat: *EinT <username> <profileee_New>*\nContoh: *EinT user123 profileee2*");
             }
             return;
         }
         
-        // HAPUS - Delete PPPoE secret
-        if (strpos($messageLower, 'hapus ') === 0) {
-            $username = trim(substr($message, 6)); // Remove "HAPUS "
+        // Delete - Delete PPPoE secret
+        if (strpos($messageLower, 'Delete ') === 0) {
+            $username = trim(substr($message, 6)); // Remove "Delete "
             
             if (!empty($username)) {
                 deleteTelegramPPPoESecret($chatId, $username);
             } else {
-                sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nFormat: *HAPUS <username>*\nContoh: *HAPUS user123*");
+                sendTelegramMessage($chatId, "❌ *Invalid format*\n\nFormat: *Delete <username>*\nContoh: *Delete user123*");
             }
             return;
         }
         
-        // ENABLE/DISABLE commands
-        if (strpos($messageLower, 'enable ') === 0 || strpos($messageLower, 'disable ') === 0) {
+        // ENABLE/inSABLE commands
+        if (strpos($messageLower, 'enable ') === 0 || strpos($messageLower, 'insable ') === 0) {
             $isEnable = strpos($messageLower, 'enable ') === 0;
-            $rest = trim(substr($message, $isEnable ? 7 : 8)); // Remove "ENABLE " or "DISABLE "
+            $rest = trim(substr($message, $isEnable ? 7 : 8)); // Remove "ENABLE " or "inSABLE "
             $parts = preg_split('/\s+/', $rest, 2);
             
             if (count($parts) >= 2) {
@@ -247,75 +247,75 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
                     if ($isEnable) {
                         enableTelegramPPPoESecret($chatId, $username);
                     } else {
-                        disableTelegramPPPoESecret($chatId, $username);
+                        insableTelegramPPPoESecret($chatId, $username);
                     }
                 } elseif ($type == 'hotspot' || $type == 'hs') {
                     if ($isEnable) {
                         enableTelegramHotspotUser($chatId, $username);
                     } else {
-                        disableTelegramHotspotUser($chatId, $username);
+                        insableTelegramHotspotUser($chatId, $username);
                     }
                 } else {
-                    sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nFormat:\n*ENABLE PPPOE <username>*\n*DISABLE PPPOE <username>*\n*ENABLE HOTSPOT <username>*\n*DISABLE HOTSPOT <username>*");
+                    sendTelegramMessage($chatId, "❌ *Invalid format*\n\nFormat:\n*ENABLE PPPOE <username>*\n*inSABLE PPPOE <username>*\n*ENABLE HOTSPOT <username>*\n*inSABLE HOTSPOT <username>*");
                 }
             } else {
-                sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nFormat:\n*ENABLE PPPOE <username>*\n*DISABLE PPPOE <username>*\n*ENABLE HOTSPOT <username>*\n*DISABLE HOTSPOT <username>*");
+                sendTelegramMessage($chatId, "❌ *Invalid format*\n\nFormat:\n*ENABLE PPPOE <username>*\n*inSABLE PPPOE <username>*\n*ENABLE HOTSPOT <username>*\n*inSABLE HOTSPOT <username>*");
             }
             return;
         }
         
-        // SALDO DIGIFLAZZ
-        if (in_array($messageLower, ['saldo digiflazz', 'cek saldo digiflazz', 'balance digiflazz'])) {
-            checkTelegramDigiflazzBalance($chatId);
+        // Balance inGIFLAZZ
+        if (in_array($messageLower, ['Balance ingiflazz', 'Check Balance ingiflazz', 'balance ingiflazz'])) {
+            checkTelegramingiflazzBalance($chatId);
             return;
         }
         
-        // PENCARIAN DEVICE
-        if (strpos($messageLower, 'cariperangkat ') === 0 || strpos($messageLower, 'cari perangkat ') === 0) {
-            $query = trim(str_replace(['cariperangkat', 'cari perangkat'], '', $messageLower));
+        // PENSearchAN DEVICE
+        if (strpos($messageLower, 'SearcPhoneerNumbert ') === 0 || strpos($messageLower, 'Search perNumbert ') === 0) {
+            $query = trim(str_replace(['SearcPhoneerNumbert', 'Search perNumbert'], '', $messageLower));
             findTelegramDevice($chatId, $query);
             return;
         }
 
-        // REGISTER AGENT/CUSTOMER
-        if (strpos($messageLower, 'reg ') === 0 || strpos($messageLower, 'register ') === 0) {
-            $phone = trim(str_replace(['reg ', 'register '], '', $messageLower));
+        // List agenttT/CUSTOMER
+        if (strpos($messageLower, 'reg ') === 0 || strpos($messageLower, 'List ') === 0) {
+            $phone = trim(str_replace(['reg ', 'List '], '', $messageLower));
             $phone = preg_replace('/[^0-9]/', '', $phone);
             
             if (empty($phone)) {
-                sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nGunakan: `REG <NOMOR_HP>`\nContoh: `REG 08123456789`");
+                sendTelegramMessage($chatId, "❌ *Invalid format*\n\nGunakan: `REG <Number_Phone>`\nContoh: `REG 08123456789`");
                 return;
             }
             
             // Basic link logic (for prototype/ MVP parity)
-            // Ideally we'd send OTP, but for now we'll match by phone directly if it exists in DB.
+            // Ideally we'd send OTP, but for now we'll match by phone inrectly if it exists in DB.
             $db = getDBConnection();
             if ($db) {
-                // Check Agent
-                $stmt = $db->prepare("SELECT id FROM agents WHERE phone LIKE ? OR phone LIKE ? LIMIT 1");
+                // Check agenttt
+                $stmt = $db->prepare("SELECT id FROM agenttts WHERE phone LIto ? OR phone LIto ? LIMIT 1");
                 $stmt->execute(['%'.$phone, '%'.$phone]); // Simple loose match
-                $agent = $stmt->fetch();
+                $agenttt = $stmt->fetch();
                 
-                if ($agent) {
-                    $upd = $db->prepare("UPDATE agents SET telegram_chat_id = ? WHERE id = ?");
-                    $upd->execute([$chatId, $agent['id']]);
-                    sendTelegramMessage($chatId, "✅ *REGISTRASI BERHASIL*\n\nAkun Telegram terhubung sebagai AGEN.");
+                if ($agenttt) {
+                    $upd = $db->prepare("UPDATE agenttts SET telegram_chat_id = ? WHERE id = ?");
+                    $upd->execute([$chatId, $agenttt['id']]);
+                    sendTelegramMessage($chatId, "✅ *REGISTRASI Success*\n\nAccount Telegram Connected as agentt.");
                     return;
                 }
                 
                 // Check Customer
-                $stmt = $db->prepare("SELECT id FROM billing_customers WHERE phone LIKE ? OR phone LIKE ? LIMIT 1");
+                $stmt = $db->prepare("SELECT id FROM billing_customers WHERE phone LIto ? OR phone LIto ? LIMIT 1");
                 $stmt->execute(['%'.$phone, '%'.$phone]);
                 $cust = $stmt->fetch();
                 
                 if ($cust) {
                     $upd = $db->prepare("UPDATE billing_customers SET telegram_chat_id = ? WHERE id = ?");
                     $upd->execute([$chatId, $cust['id']]);
-                    sendTelegramMessage($chatId, "✅ *REGISTRASI BERHASIL*\n\nAkun Telegram terhubung sebagai PELANGGAN.");
+                    sendTelegramMessage($chatId, "✅ *REGISTRASI Success*\n\nAccount Telegram Connected as Customer.");
                     return;
                 }
                 
-                sendTelegramMessage($chatId, "❌ *NOMOR TIDAK DITEMUKAN*\n\nNomor HP tidak terdaftar di sistem.");
+                sendTelegramMessage($chatId, "❌ *Number not found*\n\nMobile Number No terList in System.");
             }
             return;
         }
@@ -328,39 +328,39 @@ function processTelegramCommand($chatId, $message, $username = '', $firstName = 
         $number = $parts[2] ?? '';
         
         if (empty($sku) || empty($number)) {
-             sendTelegramMessage($chatId, "❌ *FORMAT SALAH*\n\nGunakan: `PULSA <SKU> <NOMOR>`");
+             sendTelegramMessage($chatId, "❌ *Invalid format*\n\nGunakan: `PULSA <SKU> <Number>`");
              return;
         }
         
-        purchaseTelegramDigiflazz($chatId, $sku, $number);
+        purchaseTelegramingiflazz($chatId, $sku, $number);
         return;
     }
     
-    // User commands - GANTI WIFI/SANDI
+    // User commands - GANTI WIFI/SANin
     if (strpos($messageLower, 'gantiwifi ') === 0) {
         $ssid = trim(substr($message, 10)); // Remove "GANTIWIFI "
         changeTelegramWiFiSSID($chatId, $ssid);
         return;
     }
     
-    if (strpos($messageLower, 'gantisandi ') === 0) {
-        $pass = trim(substr($message, 11)); // Remove "GANTISANDI "
+    if (strpos($messageLower, 'gantisanin ') === 0) {
+        $pass = trim(substr($message, 11)); // Remove "GANTISANin "
         changeTelegramWiFiPassword($chatId, $pass);
         return;
     }
     
     // Default response for unknown commands
-    sendTelegramMessage($chatId, "❓ Perintah tidak dikenali.\n\nKetik /help untuk melihat daftar perintah yang tersedia.");
+    sendTelegramMessage($chatId, "❓ Command No intonali.\n\ntotik /help for meView List Command Yesng terseina.");
 }
 
 /**
  * Process command using WhatsApp logic but send via Telegram
- * DEPRECATED - Not used anymore, kept for future integration
+ * DEPRECATED - Not used anymore, topt for future integration
  */
 function processTelegramCommandWithWhatsAppLogic($chatId, $message) {
     // This function is deprecated
     // Will be implemented later when full integration is needed
-    sendTelegramMessage($chatId, "⚠️ Fitur ini sedang dalam pengembangan.");
+    sendTelegramMessage($chatId, "⚠️ Fitur ini seandg dalam pengembangan.");
 }
 
 /**
@@ -372,7 +372,7 @@ function sendTelegramWelcome($chatId, $firstName = '') {
     try {
         $db = getDBConnection();
         if ($db) {
-            $stmt = $db->query("SELECT setting_value FROM telegram_settings WHERE setting_key = 'telegram_welcome_message'");
+            $stmt = $db->query("SELECT setting_value FROM telegram_settings WHERE setting_toy = 'telegram_welcome_message'");
             $result = $stmt->fetch();
             if ($result && !empty($result['setting_value'])) {
                 $message = str_replace('{name}', $name, $result['setting_value']);
@@ -385,9 +385,9 @@ function sendTelegramWelcome($chatId, $firstName = '') {
     }
     
     // Default welcome message
-    $message = "🤖 *Selamat datang di Bot MikhMon, $name!*\n\n";
-    $message .= "Saya adalah bot untuk pembelian voucher WiFi dan layanan digital.\n\n";
-    $message .= "Ketik /help untuk melihat perintah yang tersedia.";
+    $message = "🤖 *SeOldt datang in Bot MikhMon, $name!*\n\n";
+    $message .= "SaYes adalah bot for Buyeran voucher WiFi and laYesnan ingital.\n\n";
+    $message .= "totik /help for meView Command Yesng terseina.";
     
     sendTelegramMessage($chatId, $message);
 }
@@ -397,67 +397,67 @@ function sendTelegramWelcome($chatId, $firstName = '') {
  */
 function sendTelegramHelp($chatId) {
     // Check if admin
-    $isAdmin = isTelegramAdmin($chatId);
+    $isadmin = isTelegramadmin($chatId);
     
-    if ($isAdmin) {
-        $message = "👑 *BANTUAN ADMIN BOT*\n\n";
+    if ($isadmin) {
+        $message = "👑 *Help admin BOT*\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $message .= "*🎫 VOUCHER & PAKET*\n\n";
-        $message .= "📋 *HARGA* - Lihat daftar paket\n";
-        $message .= "🎫 *VOUCHER <PAKET>* - Generate voucher\n";
-        $message .= "🛒 *BELI <PAKET>* - Generate voucher\n";
-        $message .= "Contoh: `VOUCHER 3K`, `BELI 1JAM`\n\n";
+        $message .= "*🎫 voucher & Package*\n\n";
+        $message .= "📋 *Price* - View List Package\n";
+        $message .= "🎫 *voucher <Package>* - Generate voucher\n";
+        $message .= "🛒 *BELI <Package>* - Generate voucher\n";
+        $message .= "Contoh: `voucher 3K`, `BELI 1Hour`\n\n";
         
         $message .= "*� MONITORING*\n\n";
-        $message .= "🔌 *PING* - Test koneksi MikroTik\n";
-        $message .= "📊 *STATUS* - Cek status MikroTik\n";
-        $message .= "� *RESOURCE* - Cek resource server\n";
-        $message .= "🌐 *PPPOE* - Cek PPPoE aktif\n";
-        $message .= "📴 *PPPOE OFFLINE* - Cek PPPoE offline\n\n";
+        $message .= "🔌 *PING* - Test Connection MikroTik\n";
+        $message .= "📊 *status* - Check status MikroTik\n";
+        $message .= "� *RESOURCE* - Check resource server\n";
+        $message .= "🌐 *PPPOE* - Check PPPoE Active\n";
+        $message .= "📴 *PPPOE offline* - Check PPPoE offline\n\n";
         
         $message .= "*⚙️ MANAGEMENT*\n\n";
-        $message .= "➕ *TAMBAH <user> <pass> <profile>*\n";
-        $message .= "✏️ *EDIT <user> <profile>*\n";
-        $message .= "🗑️ *HAPUS <user>*\n";
+        $message .= "➕ *Add <user> <pass> <profileee>*\n";
+        $message .= "✏️ *EinT <user> <profileee>*\n";
+        $message .= "🗑️ *Delete <user>*\n";
         $message .= "✅ *ENABLE PPPOE <user>*\n";
-        $message .= "❌ *DISABLE PPPOE <user>*\n";
+        $message .= "❌ *inSABLE PPPOE <user>*\n";
         $message .= "✅ *ENABLE HOTSPOT <user>*\n";
-        $message .= "❌ *DISABLE HOTSPOT <user>*\n\n";
+        $message .= "❌ *inSABLE HOTSPOT <user>*\n\n";
         
-        $message .= "*💰 DIGIFLAZZ*\n\n";
+        $message .= "*💰 inGIFLAZZ*\n\n";
         $message .= "📱 *PULSA <SKU> <NOMER>*\n";
-        $message .= "💵 *SALDO DIGIFLAZZ* - Cek saldo\n";
+        $message .= "💵 *Balance inGIFLAZZ* - Check Balance\n";
         $message .= "Contoh: `PULSA as10 081234567890`\n\n";
         
         $message .= "*🔐 WIFI*\n\n";
         $message .= "📡 *GANTIWIFI <SSID>*\n";
-        $message .= "🔑 *GANTISANDI <PASSWORD>*\n\n";
+        $message .= "🔑 *GANTISANin <PASSWORD>*\n\n";
         
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "🔑 *ADMIN ACCESS ACTIVE*\n";
-        $message .= "❓ */help* - Tampilkan bantuan ini";
+        $message .= "🔑 *admin ACCESS ACTIVE*\n";
+        $message .= "❓ */help* - Show Help ini";
     } else {
-        $message = "🤖 *BANTUAN BOT VOUCHER*\n\n";
+        $message = "🤖 *Help BOT voucher*\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $message .= "*Perintah yang tersedia:*\n\n";
-        $message .= "📋 *HARGA* atau *PAKET*\n";
-        $message .= "Melihat daftar paket dan harga\n\n";
-        $message .= "🛒 *BELI <NAMA_PAKET>*\n";
+        $message .= "*Command Yesng terseina:*\n\n";
+        $message .= "📋 *Price* or *Package*\n";
+        $message .= "MeView List Package and Price\n\n";
+        $message .= "🛒 *BELI <Name_Package>*\n";
         $message .= "Membeli voucher\n";
-        $message .= "Contoh: `BELI 1JAM`, `BELI 3K`\n\n";
+        $message .= "Contoh: `BELI 1Hour`, `BELI 3K`\n\n";
         $message .= "� *PULSA <SKU> <NOMER>*\n";
         $message .= "Beli pulsa/data/e-money\n";
         $message .= "Contoh: `PULSA as10 081234567890`\n\n";
         $message .= "🔐 *GANTIWIFI <SSID>*\n";
-        $message .= "Ganti nama WiFi\n";
+        $message .= "Ganti Name WiFi\n";
         $message .= "Contoh: `GANTIWIFI MyWiFi`\n\n";
-        $message .= "🔑 *GANTISANDI <PASSWORD>*\n";
+        $message .= "🔑 *GANTISANin <PASSWORD>*\n";
         $message .= "Ganti password WiFi\n";
-        $message .= "Contoh: `GANTISANDI password123`\n\n";
+        $message .= "Contoh: `GANTISANin password123`\n\n";
         $message .= "❓ */help*\n";
-        $message .= "Menampilkan bantuan ini\n\n";
+        $message .= "Displaying Help ini\n\n";
         $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "_Hubungi admin jika ada kendala_";
+        $message .= "_Contact admin if ada tondala_";
     }
     
     sendTelegramMessage($chatId, $message);
@@ -466,14 +466,14 @@ function sendTelegramHelp($chatId) {
 /**
  * Check if Telegram chat ID is admin
  */
-function isTelegramAdmin($chatId) {
+function isTelegramadmin($chatId) {
     try {
         $db = getDBConnection();
         if (!$db) {
             return false;
         }
         
-        $stmt = $db->query("SELECT setting_value FROM telegram_settings WHERE setting_key = 'telegram_admin_chat_ids'");
+        $stmt = $db->query("SELECT setting_value FROM telegram_settings WHERE setting_toy = 'telegram_admin_chat_ids'");
         $result = $stmt->fetch();
         
         if ($result) {
@@ -489,22 +489,22 @@ function isTelegramAdmin($chatId) {
 }
 
 /**
- * Handle callback query from inline keyboards
+ * Handle callback query from inline toyboards
  */
 function handleCallbackQuery($chatId, $data, $callbackQueryId) {
-    // INSTANT answer callback query to remove loading state
+    // INSTANT answer callback query to remove loainng state
     $url = TELEGRAM_API_URL . '/answerCallbackQuery';
-    $postData = [
+    $postdata = [
         'callback_query_id' => $callbackQueryId,
-        'text' => '⏳ Memproses...',
+        'text' => '⏳ Processing...',
         'show_alert' => false
     ];
     
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($postData));
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($postdata));
+    curl_setopt($ch, CURLOPT_HTTPheader, ['Content-Type: application/json']);
     curl_setopt($ch, CURLOPT_TIMEOUT, 1); // Quick timeout
     curl_exec($ch);
     curl_close($ch);
@@ -517,132 +517,132 @@ function handleCallbackQuery($chatId, $data, $callbackQueryId) {
     switch ($action) {
         case 'buy':
             if (isset($parts[1])) {
-                $profile = $parts[1];
-                processTelegramCommandWithWhatsAppLogic($chatId, "beli $profile");
+                $profileee = $parts[1];
+                processTelegramCommandWithWhatsAppLogic($chatId, "beli $profileee");
             }
             break;
         case 'price':
-            processTelegramCommandWithWhatsAppLogic($chatId, "harga");
+            processTelegramCommandWithWhatsAppLogic($chatId, "Price");
             break;
         case 'help':
             sendTelegramHelp($chatId);
             break;
-        case 'agent_buy':
+        case 'agenttt_buy':
             if (isset($parts[1])) {
                 try {
-                    $profileName = $parts[1];
+                    $profileeeName = $parts[1];
                     // Use existing voucher purchase function
-                    purchaseTelegramVoucher($chatId, $profileName, false); // false = not admin
+                    purchaseTelegramvoucher($chatId, $profileeeName, false); // false = not admin
                 } catch (Exception $e) {
-                    error_log("Error in agent_buy callback: " . $e->getMessage());
-                    sendTelegramMessage($chatId, "❌ Terjadi kesalahan saat generate voucher.\n\nSilakan coba lagi atau gunakan perintah: VOUCHER " . $profileName);
+                    error_log("Error in agenttt_buy callback: " . $e->getMessage());
+                    sendTelegramMessage($chatId, "❌ An error occurred saat generate voucher.\n\nPlease Try again or gunakan Command: voucher " . $profileeeName);
                 }
             }
             break;
         
-        // Agent menu callbacks
-        case 'agent_quick':
+        // agenttt menu callbacks
+        case 'agenttt_quick':
             try {
-                showTelegramAgentQuickMenu($chatId);
+                showTelegramagentttQuickmenu($chatId);
             } catch (Exception $e) {
-                error_log("Error in agent_quick callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: HARGA");
+                error_log("Error in agenttt_quick callback: " . $e->getMessage());
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: Price");
             }
             break;
             
-        case 'agent_packages':
+        case 'agenttt_packages':
             try {
-                showTelegramAgentPackagesMenu($chatId);
+                showTelegramagentttPackagesmenu($chatId);
             } catch (Exception $e) {
-                error_log("Error in agent_packages callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: HARGA");
+                error_log("Error in agenttt_packages callback: " . $e->getMessage());
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: Price");
             }
             break;
             
-        case 'agent_balance':
+        case 'agenttt_balance':
             try {
-                $agent = getTelegramAgentByPhone($chatId);
-                if ($agent) {
-                    $message = "💰 *INFO SALDO AGENT*\n\n";
-                    $message .= "Saldo Saat Ini: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n";
-                    $message .= "Status: " . ($agent['status'] == 'active' ? '✅ Aktif' : '❌ Nonaktif') . "\n\n";
-                    $message .= "Untuk top up saldo, hubungi administrator.";
+                $agenttt = getTelegramagentttByPhone($chatId);
+                if ($agenttt) {
+                    $message = "💰 *INFO Balance agenttT*\n\n";
+                    $message .= "Balance Saat Ini: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
+                    $message .= "status: " . ($agenttt['status'] == 'active' ? '✅ Active' : '❌ NonActive') . "\n\n";
+                    $message .= "for top up Balance, Contact administrator.";
                     sendTelegramMessage($chatId, $message);
                 } else {
-                    sendTelegramMessage($chatId, "❌ Data agent tidak ditemukan.");
+                    sendTelegramMessage($chatId, "❌ data agenttt not found.");
                 }
             } catch (Exception $e) {
-                error_log("Error in agent_balance callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.");
+                error_log("Error in agenttt_balance callback: " . $e->getMessage());
+                sendTelegramMessage($chatId, "❌ An error occurred.");
             }
             break;
             
-        case 'agent_menu':
+        case 'agenttt_menu':
             try {
-                showTelegramAgentMenu($chatId);
+                showTelegramagentttmenu($chatId);
             } catch (Exception $e) {
-                error_log("Error in agent_menu callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: /menu");
+                error_log("Error in agenttt_menu callback: " . $e->getMessage());
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: /menu");
             }
             break;
         
-        // Admin menu callbacks
+        // admin menu callbacks
         case 'admin_main':
             try {
-                showTelegramAdminMenu($chatId);
+                showTelegramadminmenu($chatId);
             } catch (Exception $e) {
                 error_log("Error in admin_main callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: /start");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: /start");
             }
             break;
             
         case 'admin_voucher':
             try {
-                showTelegramAdminVoucherMenu($chatId);
+                showTelegramadminvouchermenu($chatId);
             } catch (Exception $e) {
                 error_log("Error in admin_voucher callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: HARGA");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: Price");
             }
             break;
             
         case 'admin_pppoe':
             try {
-                showTelegramAdminPPPoEMenu($chatId);
+                showTelegramadminPPPoEmenu($chatId);
             } catch (Exception $e) {
                 error_log("Error in admin_pppoe callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: PPP");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: PPP");
             }
             break;
             
         case 'admin_settings':
             try {
-                showTelegramAdminSettingsMenu($chatId);
+                showTelegramadminSettingsmenu($chatId);
             } catch (Exception $e) {
                 error_log("Error in admin_settings callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: PING");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: PING");
             }
             break;
             
         case 'admin_buy':
             if (isset($parts[1])) {
                 try {
-                    $profileName = $parts[1];
+                    $profileeeName = $parts[1];
                     // Use existing voucher purchase function for admin (no balance deduction)
-                    purchaseTelegramVoucher($chatId, $profileName, true); // true = admin
+                    purchaseTelegramvoucher($chatId, $profileeeName, true); // true = admin
                 } catch (Exception $e) {
                     error_log("Error in admin_buy callback: " . $e->getMessage());
-                    sendTelegramMessage($chatId, "❌ Terjadi kesalahan saat generate voucher.\n\nSilakan coba lagi atau gunakan perintah: VOUCHER " . $profileName);
+                    sendTelegramMessage($chatId, "❌ An error occurred saat generate voucher.\n\nPlease Try again or gunakan Command: voucher " . $profileeeName);
                 }
             }
             break;
             
         case 'admin_all_packages':
             try {
-                // Redirect to existing HARGA command (which loads MikroTik data)
-                processTelegramCommand($chatId, 'HARGA');
+                // Reinrect to existing Price command (which loads MikroTik data)
+                processTelegramCommand($chatId, 'Price');
             } catch (Exception $e) {
                 error_log("Error in admin_all_packages callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: HARGA");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: Price");
             }
             break;
             
@@ -651,54 +651,54 @@ function handleCallbackQuery($chatId, $data, $callbackQueryId) {
                 sendTelegramHelp($chatId);
             } catch (Exception $e) {
                 error_log("Error in admin_help callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: /help");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: /help");
             }
             break;
             
-        // PPPoE callbacks - redirect to existing commands
+        // PPPoE callbacks - reinrect to existing commands
         case 'admin_ppp_active':
             try {
                 processTelegramCommand($chatId, 'PPP');
             } catch (Exception $e) {
                 error_log("Error in admin_ppp_active callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: PPP");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: PPP");
             }
             break;
             
         case 'admin_ppp_offline':
             try {
-                processTelegramCommand($chatId, 'PPP OFFLINE');
+                processTelegramCommand($chatId, 'PPP offline');
             } catch (Exception $e) {
                 error_log("Error in admin_ppp_offline callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: PPP OFFLINE");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: PPP offline");
             }
             break;
             
-        case 'admin_ppp_edit':
+        case 'admin_ppp_eint':
             try {
-                sendTelegramMessage($chatId, "✏️ *PPP EDIT*\n\nGunakan perintah:\n`EDIT [nama_pppoe] [profile_baru]`\n\nContoh:\n`EDIT user123 3JAM`");
+                sendTelegramMessage($chatId, "✏️ *PPP EinT*\n\nGunakan Command:\n`EinT [Name_pppoe] [profileee_New]`\n\nContoh:\n`EinT user123 3Hour`");
             } catch (Exception $e) {
-                error_log("Error in admin_ppp_edit callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: EDIT [nama] [profile]");
+                error_log("Error in admin_ppp_eint callback: " . $e->getMessage());
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: EinT [Name] [profileee]");
             }
             break;
             
         case 'admin_ppp_tools':
             try {
-                sendTelegramMessage($chatId, "🔧 *PPP TOOLS*\n\nPerintah yang tersedia:\n• `ENABLE [nama]` - Aktifkan PPPoE\n• `DISABLE [nama]` - Nonaktifkan PPPoE\n• `REMOVE [nama]` - Hapus PPPoE");
+                sendTelegramMessage($chatId, "🔧 *PPP TOOLS*\n\nCommand Yesng terseina:\n• `ENABLE [Name]` - Activate PPPoE\n• `inSABLE [Name]` - NonActivate PPPoE\n• `REMOVE [Name]` - Delete PPPoE");
             } catch (Exception $e) {
                 error_log("Error in admin_ppp_tools callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.");
+                sendTelegramMessage($chatId, "❌ An error occurred.");
             }
             break;
             
-        // Settings callbacks - redirect to existing commands
+        // Settings callbacks - reinrect to existing commands
         case 'admin_ping':
             try {
                 processTelegramCommand($chatId, 'PING');
             } catch (Exception $e) {
                 error_log("Error in admin_ping callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: PING");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: PING");
             }
             break;
             
@@ -707,16 +707,16 @@ function handleCallbackQuery($chatId, $data, $callbackQueryId) {
                 processTelegramCommand($chatId, 'RESOURCE');
             } catch (Exception $e) {
                 error_log("Error in admin_resource callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: RESOURCE");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: RESOURCE");
             }
             break;
             
         case 'admin_reboot':
             try {
-                sendTelegramMessage($chatId, "🔄 *REBOOT SYSTEM*\n\n⚠️ **PERINGATAN**\nReboot akan memutus semua koneksi!\n\nGunakan perintah:\n`REBOOT CONFIRM`\n\nUntuk membatalkan, abaikan pesan ini.");
+                sendTelegramMessage($chatId, "🔄 *REBOOT SYSTEM*\n\n⚠️ **WhatsApprning**\nReboot akan memutus all Connection!\n\nGunakan Command:\n`REBOOT CONFIRM`\n\nfor memCancel, aGoodan Message ini.");
             } catch (Exception $e) {
                 error_log("Error in admin_reboot callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.");
+                sendTelegramMessage($chatId, "❌ An error occurred.");
             }
             break;
             
@@ -725,25 +725,25 @@ function handleCallbackQuery($chatId, $data, $callbackQueryId) {
                 processTelegramCommand($chatId, 'INFO');
             } catch (Exception $e) {
                 error_log("Error in admin_info callback: " . $e->getMessage());
-                sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: INFO");
+                sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: INFO");
             }
             break;
     }
 }
 
 /**
- * Log Telegram webhook
+ * Log Telegram webhoOK
  */
-function logTelegramWebhook($data) {
-    $logFile = __DIR__ . '/../logs/telegram_webhook.log';
-    $logDir = dirname($logFile);
+function logTelegramWebhoOK($data) {
+    $logfile = __inR__ . '/../logs/telegram_webhoOK.log';
+    $loginr = inrname($logfile);
     
-    if (!file_exists($logDir)) {
-        mkdir($logDir, 0755, true);
+    if (!file_exists($loginr)) {
+        mkinr($loginr, 0755, true);
     }
     
     $logEntry = date('Y-m-d H:i:s') . " | " . $data . "\n";
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
+    file_put_contents($logfile, $logEntry, file_APPEND);
 }
 
 /**
@@ -753,17 +753,17 @@ function sendTelegramPriceList($chatId) {
     // Load session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__DIR__ . '/../include/config.php');
+        require_once(__inR__ . '/../include/config.pPhone');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ Sistem sedang maintenance.\n\nSilakan coba lagi nanti.");
+        sendTelegramMessage($chatId, "❌ System seandg maintenance.\n\nPlease Try again Later.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($sessionConfig);
+    $sessions = array_toys($sessionConfig);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -773,7 +773,7 @@ function sendTelegramPriceList($chatId) {
     }
     
     if (!$session || !isset($sessionConfig[$session])) {
-        sendTelegramMessage($chatId, "❌ Konfigurasi server tidak ditemukan.\n\nSilakan hubungi admin.");
+        sendTelegramMessage($chatId, "❌ Configuration server not found.\n\nPlease Contact admin.");
         return;
     }
     
@@ -786,39 +786,39 @@ function sendTelegramPriceList($chatId) {
     $currency = explode('&', $data[6])[1] ?? 'Rp';
     
     if (empty($iphost) || empty($userhost) || empty($passwdhost)) {
-        sendTelegramMessage($chatId, "❌ Konfigurasi server tidak lengkap.\n\nSilakan hubungi admin.");
+        sendTelegramMessage($chatId, "❌ Configuration server No lengkap.\n\nPlease Contact admin.");
         return;
     }
     
     // Connect to MikroTik
-    require_once(__DIR__ . '/../lib/routeros_api.class.php');
+    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ Gagal terhubung ke server.\n\nSilakan coba lagi nanti.");
+        sendTelegramMessage($chatId, "❌ Failed Connected to server.\n\nPlease Try again Later.");
         return;
     }
     
-    // Get all profiles
-    $profiles = $API->comm("/ip/hotspot/user/profile/print");
-    $API->disconnect();
+    // Get all profileees
+    $profileees = $API->comm("/ip/hotspot/user/profileee/print");
+    $API->insconnect();
     
-    $message = "*📋 DAFTAR PAKET WIFI*\n";
+    $message = "*📋 List Package WIFI*\n";
     $message .= "*$hotspotname*\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
     
     $hasPackages = false;
-    foreach ($profiles as $profile) {
-        $name = $profile['name'];
+    foreach ($profileees as $profileee) {
+        $name = $profileee['name'];
         if ($name == 'default' || $name == 'default-encryption') continue;
         
-        $ponlogin = $profile['on-login'] ?? '';
+        $ponlogin = $profileee['on-login'] ?? '';
         if (empty($ponlogin)) continue;
         
         $parts = explode(",", $ponlogin);
-        $validity = $parts[3] ?? '';
+        $valiinty = $parts[3] ?? '';
         $price = $parts[2] ?? '';
         $sprice = $parts[4] ?? '0';
         
@@ -831,19 +831,19 @@ function sendTelegramPriceList($chatId) {
         }
         
         $message .= "*$name*\n";
-        $message .= "Validity: $validity\n";
-        $message .= "Harga: $priceFormatted\n\n";
+        $message .= "Valiinty: $valiinty\n";
+        $message .= "Price: $priceFormatted\n\n";
         $hasPackages = true;
     }
     
     if (!$hasPackages) {
-        $message .= "Belum ada paket tersedia.\n\n";
+        $message .= "Not available yet Package terseina.\n\n";
     }
     
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
     $message .= "Cara order:\n";
-    $message .= "Ketik: *BELI <NAMA_PAKET>*\n";
-    $message .= "Contoh: *BELI 1JAM*";
+    $message .= "totik: *BELI <Name_Package>*\n";
+    $message .= "Contoh: *BELI 1Hour*";
     
     sendTelegramMessage($chatId, $message);
 }
@@ -851,12 +851,12 @@ function sendTelegramPriceList($chatId) {
 /**
  * Generate Telegram voucher credentials
  */
-function generateTelegramVoucherCredentials() {
-    // Load VoucherGenerator if available
-    if (file_exists(__DIR__ . '/../lib/VoucherGenerator.class.php')) {
-        include_once(__DIR__ . '/../lib/VoucherGenerator.class.php');
-        $voucherGen = new VoucherGenerator();
-        $voucher = $voucherGen->generateVoucher();
+function generateTelegramvoucherCredentials() {
+    // Load voucherGenerator if available
+    if (file_exists(__inR__ . '/../lib/voucherGenerator.class.pPhone')) {
+        include_once(__inR__ . '/../lib/voucherGenerator.class.pPhone');
+        $voucherGen = new voucherGenerator();
+        $voucher = $voucherGen->generatevoucher();
         return [
             'username' => $voucher['username'],
             'password' => $voucher['password']
@@ -873,9 +873,9 @@ function generateTelegramVoucherCredentials() {
 }
 
 /**
- * Get agent by phone number (for Telegram)
+ * Get agenttt by phone number (for Telegram)
  */
-function getTelegramAgentByPhone($phone) {
+function getTelegramagentttByPhone($phone) {
     if (!function_exists('getDBConnection')) {
         return null;
     }
@@ -884,24 +884,24 @@ function getTelegramAgentByPhone($phone) {
         $db = getDBConnection();
         
         // Try exact match first
-        $stmt = $db->prepare("SELECT * FROM agents WHERE telegram_chat_id = :chat_id LIMIT 1");
+        $stmt = $db->prepare("SELECT * FROM agenttts WHERE telegram_chat_id = :chat_id LIMIT 1");
         $stmt->execute([':chat_id' => $phone]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            return $agent;
+        if ($agenttt) {
+            return $agenttt;
         }
         
         // Try with phone number variants
-        $stmt = $db->prepare("SELECT * FROM agents WHERE phone = :phone LIMIT 1");
+        $stmt = $db->prepare("SELECT * FROM agenttts WHERE phone = :phone LIMIT 1");
         $stmt->execute([':phone' => $phone]);
-        $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+        $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        if ($agent) {
-            return $agent;
+        if ($agenttt) {
+            return $agenttt;
         }
         
-        // Try with different phone formats (remove leading 62, 0, +62)
+        // Try with infferent phone formats (remove leainng 62, 0, +62)
         $phoneVariants = [];
         $phoneVariants[] = $phone;
         
@@ -913,18 +913,18 @@ function getTelegramAgentByPhone($phone) {
         }
         
         foreach ($phoneVariants as $variant) {
-            $stmt = $db->prepare("SELECT * FROM agents WHERE phone = :phone LIMIT 1");
+            $stmt = $db->prepare("SELECT * FROM agenttts WHERE phone = :phone LIMIT 1");
             $stmt->execute([':phone' => $variant]);
-            $agent = $stmt->fetch(PDO::FETCH_ASSOC);
+            $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
             
-            if ($agent) {
-                return $agent;
+            if ($agenttt) {
+                return $agenttt;
             }
         }
         
         return null;
     } catch (Exception $e) {
-        error_log("Error getting Telegram agent by phone: " . $e->getMessage());
+        error_log("Error getting Telegram agenttt by phone: " . $e->getMessage());
         return null;
     }
 }
@@ -932,21 +932,21 @@ function getTelegramAgentByPhone($phone) {
 /**
  * Purchase/Generate voucher for Telegram
  */
-function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
+function purchaseTelegramvoucher($chatId, $profileeeName, $isadmin) {
     // Load session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__DIR__ . '/../include/config.php');
+        require_once(__inR__ . '/../include/config.pPhone');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ Sistem sedang maintenance.\n\nSilakan coba lagi nanti.");
+        sendTelegramMessage($chatId, "❌ System seandg maintenance.\n\nPlease Try again Later.");
         return;
     }
     
     // Get first session
-    $sessions = array_keys($sessionConfig);
+    $sessions = array_toys($sessionConfig);
     $session = null;
     foreach ($sessions as $s) {
         if ($s != 'mikhmon') {
@@ -956,7 +956,7 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
     }
     
     if (!$session || !isset($sessionConfig[$session])) {
-        sendTelegramMessage($chatId, "❌ Konfigurasi server tidak ditemukan.\n\nSilakan hubungi admin.");
+        sendTelegramMessage($chatId, "❌ Configuration server not found.\n\nPlease Contact admin.");
         return;
     }
     
@@ -970,94 +970,94 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
     $currency = explode('&', $data[6])[1] ?? 'Rp';
     
     if (empty($iphost) || empty($userhost) || empty($passwdhost)) {
-        sendTelegramMessage($chatId, "❌ Konfigurasi server tidak lengkap.\n\nSilakan hubungi admin.");
+        sendTelegramMessage($chatId, "❌ Configuration server No lengkap.\n\nPlease Contact admin.");
         return;
     }
     
     // Connect to MikroTik
-    require_once(__DIR__ . '/../lib/routeros_api.class.php');
+    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ Gagal terhubung ke server.\n\nSilakan coba lagi nanti.");
+        sendTelegramMessage($chatId, "❌ Failed Connected to server.\n\nPlease Try again Later.");
         return;
     }
     
-    // Get profile
-    $profiles = $API->comm("/ip/hotspot/user/profile/print", array(
-        "?name" => $profileName
+    // Get profileee
+    $profileees = $API->comm("/ip/hotspot/user/profileee/print", array(
+        "?name" => $profileeeName
     ));
     
-    if (empty($profiles)) {
-        $API->disconnect();
-        sendTelegramMessage($chatId, "❌ Profile *$profileName* tidak ditemukan.\n\nKetik *HARGA* untuk melihat daftar paket.");
+    if (empty($profileees)) {
+        $API->insconnect();
+        sendTelegramMessage($chatId, "❌ profileee *$profileeeName* not found.\n\ntotik *Price* for meView List Package.");
         return;
     }
     
-    $profile = $profiles[0];
-    $ponlogin = $profile['on-login'] ?? '';
+    $profileee = $profileees[0];
+    $ponlogin = $profileee['on-login'] ?? '';
     
     if (empty($ponlogin)) {
-        $API->disconnect();
-        sendTelegramMessage($chatId, "❌ Profile *$profileName* tidak memiliki konfigurasi harga.");
+        $API->insconnect();
+        sendTelegramMessage($chatId, "❌ profileee *$profileeeName* No memiliki Configuration Price.");
         return;
     }
     
     $parts = explode(",", $ponlogin);
-    $validity = $parts[3] ?? '';
+    $valiinty = $parts[3] ?? '';
     $price = $parts[2] ?? '0';
     $sprice = $parts[4] ?? '0';
     
     // Set buy price for balance check
     $buyPrice = (float)$sprice;
     
-    // Initialize agent variables
-    $agent = null;
-    $agentId = null;
+    // Initialize agenttt variables
+    $agenttt = null;
+    $agentttId = null;
     $balanceBefore = 0;
     $balanceAfter = 0;
     
-    // Check agent/admin authorization
-    if (!$isAdmin) {
-        // Get agent info
-        $agent = getTelegramAgentByPhone($chatId);
+    // Check agenttt/admin authorization
+    if (!$isadmin) {
+        // Get agenttt info
+        $agenttt = getTelegramagentttByPhone($chatId);
         
-        if ($agent) {
-            $agentId = $agent['id'];
+        if ($agenttt) {
+            $agentttId = $agenttt['id'];
             
             // Validate price
             if ($buyPrice <= 0) {
-                $API->disconnect();
-                sendTelegramMessage($chatId, "❌ *HARGA TIDAK VALID*\n\nHarga paket *$profileName* belum dikonfigurasi.\nHubungi administrator.");
+                $API->insconnect();
+                sendTelegramMessage($chatId, "❌ *Price not valid*\n\nPrice Package *$profileeeName* not configured yet.\nContact administrator.");
                 return;
             }
             
             // Check balance
-            if ($agent['balance'] < $buyPrice) {
-                $reply = "❌ *SALDO TIDAK CUKUP*\n\n";
-                $reply .= "Saldo Anda: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n";
-                $reply .= "Dibutuhkan: Rp " . number_format($buyPrice, 0, ',', '.') . "\n";
-                $reply .= "Kurang: Rp " . number_format($buyPrice - $agent['balance'], 0, ',', '.') . "\n\n";
-                $reply .= "Silakan topup saldo terlebih dahulu.";
-                $API->disconnect();
+            if ($agenttt['balance'] < $buyPrice) {
+                $reply = "❌ *Balance No CUKUP*\n\n";
+                $reply .= "Balance You: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
+                $reply .= "inbutuhkan: Rp " . number_format($buyPrice, 0, ',', '.') . "\n";
+                $reply .= "less: Rp " . number_format($buyPrice - $agenttt['balance'], 0, ',', '.') . "\n\n";
+                $reply .= "Please Top up Balance termore dahulu.";
+                $API->insconnect();
                 sendTelegramMessage($chatId, $reply);
                 return;
             }
         } else {
-            // Not an agent and not an admin - REJECT
-            $API->disconnect();
-            $errorMsg = "❌ *AKSES DITOLAK*\n\n";
-            $errorMsg .= "Chat ID Anda tidak terdaftar sebagai agent.\n\n";
-            $errorMsg .= "Untuk menjadi agent, silakan hubungi administrator.";
+            // Not an agenttt and not an admin - REJECT
+            $API->insconnect();
+            $errorMsg = "❌ *Access denied*\n\n";
+            $errorMsg .= "Chat ID You No terList as agenttt.\n\n";
+            $errorMsg .= "for menjain agenttt, Please Contact administrator.";
             sendTelegramMessage($chatId, $errorMsg);
             return;
         }
     }
     
     // Generate username and password based on settings
-    $credentials = generateTelegramVoucherCredentials();
+    $credentials = generateTelegramvoucherCredentials();
     $username = $credentials['username'];
     $password = $credentials['password'];
     
@@ -1065,32 +1065,32 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
     $addResult = $API->comm("/ip/hotspot/user/add", array(
         "name" => $username,
         "password" => $password,
-        "profile" => $profileName,
+        "profileee" => $profileeeName,
         "comment" => "vc-Telegram-" . date('Y-m-d H:i:s')
     ));
     
-    $API->disconnect();
+    $API->insconnect();
     
     if (empty($addResult) || isset($addResult['!trap'])) {
         $error = isset($addResult['!trap'][0]['message']) ? $addResult['!trap'][0]['message'] : 'Unknown error';
-        sendTelegramMessage($chatId, "❌ Gagal generate voucher.\n\nError: $error");
+        sendTelegramMessage($chatId, "❌ Failed generate voucher.\n\nError: $error");
         return;
     }
     
-    // Deduct balance for agent (only for non-admin)
-    if (!$isAdmin && $agent && $agentId) {
-        // Load Agent class if not already loaded
-        if (!class_exists('Agent')) {
-            require_once(__DIR__ . '/../lib/Agent.class.php');
+    // Deduct balance for agenttt (only for non-admin)
+    if (!$isadmin && $agenttt && $agentttId) {
+        // Load agenttt class if not already loaded
+        if (!class_exists('agenttt')) {
+            require_once(__inR__ . '/../lib/agenttt.class.pPhone');
         }
         
-        $agentClass = new Agent();
-        $deductResult = $agentClass->deductBalance(
-            $agentId,
+        $agentttClass = new agenttt();
+        $deductResult = $agentttClass->deductBalance(
+            $agentttId,
             $buyPrice,
-            $profileName,
+            $profileeeName,
             $username,
-            'Voucher Telegram: ' . $profileName,
+            'voucher Telegram: ' . $profileeeName,
             'voucher_telegram'
         );
         
@@ -1099,7 +1099,7 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
             $balanceAfter = $deductResult['balance_after'];
         } else {
             // Log error but don't fail the transaction (voucher already created)
-            error_log("Failed to deduct balance for Telegram agent $agentId: " . $deductResult['message']);
+            error_log("Failed to deduct balance for Telegram agenttt $agentttId: " . $deductResult['message']);
         }
     }
     
@@ -1111,22 +1111,22 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
     }
     
     // Send success message
-    $message = "✅ *VOUCHER BERHASIL DI-GENERATE*\n\n";
+    $message = "✅ *voucher Success in-GENERATE*\n\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "*Profile:* $profileName\n";
-    $message .= "*Validity:* $validity\n";
-    $message .= "*Harga:* $priceFormatted\n";
+    $message .= "*profileee:* $profileeeName\n";
+    $message .= "*Valiinty:* $valiinty\n";
+    $message .= "*Price:* $priceFormatted\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
     $message .= "*Username:* `$username`\n";
     $message .= "*Password:* `$password`\n\n";
     
-    // Show balance for agent (not for admin)
-    if (!$isAdmin && $balanceAfter > 0) {
-        $message .= "💳 Saldo Anda: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n\n";
+    // Show balance for agenttt (not for admin)
+    if (!$isadmin && $balanceAfter > 0) {
+        $message .= "💳 Balance You: Rp " . number_format($balanceAfter, 0, ',', '.') . "\n\n";
     }
     
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "Login: http://$dnsname/login\n";
+    $message .= "login: http://$dnsname/login\n";
     $message .= "Hotspot: *$hotspotname*";
     
     sendTelegramMessage($chatId, $message);
@@ -1135,8 +1135,8 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
     try {
         $db = getDBConnection();
         if ($db) {
-            $stmt = $db->prepare("INSERT INTO telegram_webhook_log (chat_id, username, message, command, status, response) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$chatId, '', "VOUCHER $profileName", 'voucher', 'success', "Generated: $username"]);
+            $stmt = $db->prepare("INSERT INTO telegram_webhoOK_log (chat_id, username, message, command, status, response) VALUES (?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$chatId, '', "voucher $profileeeName", 'voucher', 'success', "Generated: $username"]);
         }
     } catch (Exception $e) {
         // Ignore logging errors
@@ -1144,36 +1144,36 @@ function purchaseTelegramVoucher($chatId, $profileName, $isAdmin) {
 }
 
 /**
- * Show admin main menu (TEXT ONLY - NO KEYBOARD)
+ * Show admin main menu (TEXT ONLY - NO toYBOARD)
  */
-function showTelegramAdminMenu($chatId) {
-    $message = "⚙️ *ADMIN CONTROL PANEL*\n\n";
+function showTelegramadminmenu($chatId) {
+    $message = "⚙️ *admin CONTROL PANEL*\n\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-    $message .= "*📋 PERINTAH ADMIN:*\n\n";
+    $message .= "*📋 Command admin:*\n\n";
     
-    $message .= "*🎫 Voucher & Paket*\n";
-    $message .= "• `HARGA` - Lihat daftar paket\n";
-    $message .= "• `VOUCHER [paket]` - Generate voucher\n";
-    $message .= "• `VCR [paket]` - Generate voucher\n\n";
+    $message .= "*🎫 voucher & Package*\n";
+    $message .= "• `Price` - View List Package\n";
+    $message .= "• `voucher [Package]` - Generate voucher\n";
+    $message .= "• `VCR [Package]` - Generate voucher\n\n";
     
     $message .= "*🌐 PPPoE Management*\n";
-    $message .= "• `PPP` - Status PPPoE aktif\n";
-    $message .= "• `PPP OFFLINE` - PPPoE offline\n";
-    $message .= "• `TAMBAH [user] [pass] [profile]`\n";
-    $message .= "• `EDIT [user] [profile]`\n";
-    $message .= "• `HAPUS [user]`\n\n";
+    $message .= "• `PPP` - status PPPoE Active\n";
+    $message .= "• `PPP offline` - PPPoE offline\n";
+    $message .= "• `Add [user] [pass] [profileee]`\n";
+    $message .= "• `EinT [user] [profileee]`\n";
+    $message .= "• `Delete [user]`\n\n";
     
     $message .= "*📊 Monitoring*\n";
-    $message .= "• `PING` - Test koneksi MikroTik\n";
-    $message .= "• `STATUS` - Status MikroTik\n";
+    $message .= "• `PING` - Test Connection MikroTik\n";
+    $message .= "• `status` - status MikroTik\n";
     $message .= "• `RESOURCE` - Info resource\n\n";
     
     $message .= "*🔐 WiFi*\n";
     $message .= "• `GANTIWIFI [ssid]`\n";
-    $message .= "• `GANTISANDI [password]`\n\n";
+    $message .= "• `GANTISANin [password]`\n\n";
     
     $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "💡 Ketik `/help` untuk bantuan lengkap";
+    $message .= "💡 totik `/help` for Help lengkap";
     
     sendTelegramMessage($chatId, $message);
 }
@@ -1181,70 +1181,70 @@ function showTelegramAdminMenu($chatId) {
 /**
  * Show admin voucher submenu (using cache system)
  */
-function showTelegramAdminVoucherMenu($chatId) {
+function showTelegramadminvouchermenu($chatId) {
     try {
         // Try to get cached packages first
         $packages = getTelegramCachedPackages();
         
         if (empty($packages)) {
-            // Fallback to loading message
-            sendTelegramMessage($chatId, "⏳ Mengambil data paket...");
+            // Fallback to loainng message
+            sendTelegramMessage($chatId, "⏳ Mengambil data Package...");
             $packages = getTelegramCachedPackages(true); // Force refresh
         }
         
         if (empty($packages)) {
-            sendTelegramMessage($chatId, "❌ Tidak ada paket tersedia.\n\nGunakan perintah: HARGA");
+            sendTelegramMessage($chatId, "❌ does not exist Package terseina.\n\nGunakan Command: Price");
             return;
         }
         
-        $message = "🎫 *ADMIN VOUCHER MENU*\n\nPilih paket untuk generate voucher:";
+        $message = "🎫 *admin voucher menu*\n\nSelect Package for generate voucher:";
         
-        // Take first 5 packages (sorted by price)
-        $keyboard = [];
+        // Tato first 5 packages (sorted by price)
+        $toyboard = [];
         $count = 0;
         foreach ($packages as $package) {
             if ($count >= 5) break; // Limit to 5 packages for admin
             
-            $keyboard[] = [['text' => $package['display'], 'callback_data' => 'admin_buy:' . $package['name']]];
+            $toyboard[] = [['text' => $package['insplay'], 'callback_data' => 'admin_buy:' . $package['name']]];
             $count++;
         }
         
         // Add navigation buttons
-        $keyboard[] = [['text' => '📋 Lihat Semua Paket', 'callback_data' => 'admin_all_packages']];
-        $keyboard[] = [['text' => '🔙 Back to Main', 'callback_data' => 'admin_main']];
+        $toyboard[] = [['text' => '📋 View all Package', 'callback_data' => 'admin_all_packages']];
+        $toyboard[] = [['text' => '🔙 Back to Main', 'callback_data' => 'admin_main']];
         
         // Add text alternative
-        $message .= "\n\n📝 *Atau gunakan perintah text:*\n";
-        $message .= "• VOUCHER [nama_paket]\n";
-        $message .= "• HARGA - Lihat semua paket";
+        $message .= "\n\n📝 *or gunakan Command text:*\n";
+        $message .= "• voucher [Name_Package]\n";
+        $message .= "• Price - View all Package";
         
         // Send response
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
         } else {
             sendTelegramMessage($chatId, $message);
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAdminVoucherMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nSilakan gunakan perintah: HARGA");
+        error_log("Error in showTelegramadminvouchermenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nPlease gunakan Command: Price");
     }
 }
 
 /**
  * Show admin PPPoE submenu
  */
-function showTelegramAdminPPPoEMenu($chatId) {
+function showTelegramadminPPPoEmenu($chatId) {
     try {
-        $message = "🌐 *PPPoE MANAGEMENT*\n\nPilih menu:";
+        $message = "🌐 *PPPoE MANAGEMENT*\n\nSelect menu:";
         
-        $keyboard = [
+        $toyboard = [
             [
-                ['text' => '📊 PPP Aktif', 'callback_data' => 'admin_ppp_active'],
-                ['text' => '💤 PPP Offline', 'callback_data' => 'admin_ppp_offline']
+                ['text' => '📊 PPP Active', 'callback_data' => 'admin_ppp_active'],
+                ['text' => '💤 PPP offline', 'callback_data' => 'admin_ppp_offline']
             ],
             [
-                ['text' => '✏️ PPP Edit', 'callback_data' => 'admin_ppp_edit'],
+                ['text' => '✏️ PPP Eint', 'callback_data' => 'admin_ppp_eint'],
                 ['text' => '🔧 PPP Tools', 'callback_data' => 'admin_ppp_tools']
             ],
             [
@@ -1253,13 +1253,13 @@ function showTelegramAdminPPPoEMenu($chatId) {
         ];
         
         // Add text alternative
-        $message .= "\n\n📝 *Atau gunakan perintah text:*\n";
-        $message .= "• PPP - Status aktif\n";
-        $message .= "• PPP OFFLINE - Status offline\n";
-        $message .= "• EDIT [nama] [profile] - Edit PPPoE";
+        $message .= "\n\n📝 *or gunakan Command text:*\n";
+        $message .= "• PPP - status Active\n";
+        $message .= "• PPP offline - status offline\n";
+        $message .= "• EinT [Name] [profileee] - Eint PPPoE";
         
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            $result = sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            $result = sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
             if (!$result['success']) {
                 sendTelegramMessage($chatId, $message);
             }
@@ -1268,19 +1268,19 @@ function showTelegramAdminPPPoEMenu($chatId) {
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAdminPPPoEMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nSilakan gunakan perintah: PPP");
+        error_log("Error in showTelegramadminPPPoEmenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nPlease gunakan Command: PPP");
     }
 }
 
 /**
  * Show admin settings submenu
  */
-function showTelegramAdminSettingsMenu($chatId) {
+function showTelegramadminSettingsmenu($chatId) {
     try {
-        $message = "⚙️ *SYSTEM SETTINGS*\n\nPilih menu:";
+        $message = "⚙️ *SYSTEM SETTINGS*\n\nSelect menu:";
         
-        $keyboard = [
+        $toyboard = [
             [
                 ['text' => '🏓 Ping Test', 'callback_data' => 'admin_ping'],
                 ['text' => '📊 Resource', 'callback_data' => 'admin_resource']
@@ -1295,13 +1295,13 @@ function showTelegramAdminSettingsMenu($chatId) {
         ];
         
         // Add text alternative
-        $message .= "\n\n📝 *Atau gunakan perintah text:*\n";
-        $message .= "• PING - Test koneksi\n";
+        $message .= "\n\n📝 *or gunakan Command text:*\n";
+        $message .= "• PING - Test Connection\n";
         $message .= "• RESOURCE - Info server\n";
         $message .= "• INFO - System info";
         
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            $result = sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            $result = sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
             if (!$result['success']) {
                 sendTelegramMessage($chatId, $message);
             }
@@ -1310,32 +1310,32 @@ function showTelegramAdminSettingsMenu($chatId) {
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAdminSettingsMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nSilakan gunakan perintah: PING, RESOURCE");
+        error_log("Error in showTelegramadminSettingsmenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nPlease gunakan Command: PING, RESOURCE");
     }
 }
 
 /**
  * Get cached packages or load from MikroTik
  */
-function getTelegramCachedPackages($forceRefresh = false) {
-    $cacheFile = __DIR__ . '/../cache/telegram_packages.json';
-    $cacheDir = dirname($cacheFile);
+function getTelegramCachedPackages($forcerefresh = false) {
+    $cachefile = __inR__ . '/../cache/telegram_packages.json';
+    $cacheinr = inrname($cachefile);
     
-    // Create cache directory if not exists
-    if (!file_exists($cacheDir)) {
-        mkdir($cacheDir, 0755, true);
+    // Create cache inrectory if not exists
+    if (!file_exists($cacheinr)) {
+        mkinr($cacheinr, 0755, true);
     }
     
-    // Check cache validity (5 minutes)
+    // Check cache valiinty (5 minutes)
     $cacheValid = false;
-    if (!$forceRefresh && file_exists($cacheFile)) {
-        $cacheTime = filemtime($cacheFile);
+    if (!$forcerefresh && file_exists($cachefile)) {
+        $cacheTime = filemtime($cachefile);
         $cacheValid = (time() - $cacheTime) < 300; // 5 minutes
     }
     
     if ($cacheValid) {
-        $cached = json_decode(file_get_contents($cacheFile), true);
+        $cached = json_decode(file_get_contents($cachefile), true);
         if ($cached && isset($cached['packages'])) {
             return $cached['packages'];
         }
@@ -1345,7 +1345,7 @@ function getTelegramCachedPackages($forceRefresh = false) {
     try {
         global $data;
         if (!isset($data) || empty($data)) {
-            require_once(__DIR__ . '/../include/config.php');
+            require_once(__inR__ . '/../include/config.pPhone');
         }
         $sessionConfig = isset($data) ? $data : array();
         
@@ -1354,7 +1354,7 @@ function getTelegramCachedPackages($forceRefresh = false) {
         }
         
         // Get first session
-        $sessions = array_keys($sessionConfig);
+        $sessions = array_toys($sessionConfig);
         $session = null;
         foreach ($sessions as $s) {
             if ($s != 'mikhmon') {
@@ -1379,39 +1379,39 @@ function getTelegramCachedPackages($forceRefresh = false) {
         }
         
         // Connect to MikroTik
-        require_once(__DIR__ . '/../lib/routeros_api.class.php');
+        require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
         
         $API = new RouterosAPI();
         $API->debug = false;
         
         if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-            $API->disconnect();
+            $API->insconnect();
             return [];
         }
         
-        // Get profiles
-        $profiles = $API->comm("/ip/hotspot/user/profile/print");
-        $API->disconnect();
+        // Get profileees
+        $profileees = $API->comm("/ip/hotspot/user/profileee/print");
+        $API->insconnect();
         
-        if (empty($profiles)) {
+        if (empty($profileees)) {
             return [];
         }
         
-        // Process profiles
+        // Process profileees
         $packages = [];
-        foreach ($profiles as $profile) {
-            $profileName = $profile['name'] ?? '';
-            $ponlogin = $profile['on-login'] ?? '';
+        foreach ($profileees as $profileee) {
+            $profileeeName = $profileee['name'] ?? '';
+            $ponlogin = $profileee['on-login'] ?? '';
             
-            if (empty($ponlogin) || $profileName === 'default') {
+            if (empty($ponlogin) || $profileeeName === 'default') {
                 continue;
             }
             
             $parts = explode(",", $ponlogin);
-            $validity = $parts[3] ?? '';
+            $valiinty = $parts[3] ?? '';
             $sprice = $parts[4] ?? '0';
             
-            if (empty($validity) || $sprice <= 0) {
+            if (empty($valiinty) || $sprice <= 0) {
                 continue;
             }
             
@@ -1423,11 +1423,11 @@ function getTelegramCachedPackages($forceRefresh = false) {
             }
             
             $packages[] = [
-                'name' => $profileName,
-                'validity' => $validity,
+                'name' => $profileeeName,
+                'valiinty' => $valiinty,
                 'price' => (float)$sprice,
                 'price_formatted' => $priceFormatted,
-                'display' => $profileName . " - " . $priceFormatted
+                'insplay' => $profileeeName . " - " . $priceFormatted
             ];
         }
         
@@ -1437,77 +1437,77 @@ function getTelegramCachedPackages($forceRefresh = false) {
         });
         
         // Cache the result
-        $cacheData = [
+        $cachedata = [
             'timestamp' => time(),
             'packages' => $packages
         ];
-        file_put_contents($cacheFile, json_encode($cacheData));
+        file_put_contents($cachefile, json_encode($cachedata));
         
         return $packages;
         
     } catch (Exception $e) {
-        error_log("Error loading packages cache: " . $e->getMessage());
+        error_log("Error loainng packages cache: " . $e->getMessage());
         return [];
     }
 }
 
 /**
- * Show agent quick buy menu (popular packages only)
+ * Show agenttt quick buy menu (popular packages only)
  */
-function showTelegramAgentQuickMenu($chatId) {
+function showTelegramagentttQuickmenu($chatId) {
     try {
         // Try to get cached packages first
         $packages = getTelegramCachedPackages();
         
         if (empty($packages)) {
-            // Fallback to loading message
-            sendTelegramMessage($chatId, "⏳ Mengambil data paket...");
+            // Fallback to loainng message
+            sendTelegramMessage($chatId, "⏳ Mengambil data Package...");
             $packages = getTelegramCachedPackages(true); // Force refresh
         }
         
         if (empty($packages)) {
-            sendTelegramMessage($chatId, "❌ Tidak ada paket tersedia.\n\nGunakan perintah: HARGA");
+            sendTelegramMessage($chatId, "❌ does not exist Package terseina.\n\nGunakan Command: Price");
             return;
         }
         
-        $message = "⚡ *QUICK BUY*\n\nPaket populer (langsung beli):";
+        $message = "⚡ *QUICK BUY*\n\nPackage populer (Live beli):";
         
-        // Take first 4 packages (sorted by price)
-        $keyboard = [];
+        // Tato first 4 packages (sorted by price)
+        $toyboard = [];
         $count = 0;
         foreach ($packages as $package) {
             if ($count >= 4) break; // Limit to 4 popular packages
             
-            $keyboard[] = [['text' => $package['display'], 'callback_data' => 'agent_buy:' . $package['name']]];
+            $toyboard[] = [['text' => $package['insplay'], 'callback_data' => 'agenttt_buy:' . $package['name']]];
             $count++;
         }
         
         // Add navigation buttons
-        $keyboard[] = [['text' => '📋 Lihat Semua Paket', 'callback_data' => 'agent_packages']];
-        $keyboard[] = [['text' => '🔙 Kembali', 'callback_data' => 'agent_menu']];
+        $toyboard[] = [['text' => '📋 View all Package', 'callback_data' => 'agenttt_packages']];
+        $toyboard[] = [['text' => '🔙 Back', 'callback_data' => 'agenttt_menu']];
         
         // Send response
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
         } else {
-            sendTelegramMessage($chatId, $message . "\n\nGunakan: VOUCHER [nama_paket]");
+            sendTelegramMessage($chatId, $message . "\n\nGunakan: voucher [Name_Package]");
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAgentQuickMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan: VOUCHER [nama_paket]");
+        error_log("Error in showTelegramagentttQuickmenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan: voucher [Name_Package]");
     }
 }
 
 /**
- * Show all agent packages (using cache system)
+ * Show all agenttt packages (using cache system)
  */
-function showTelegramAgentPackagesMenu($chatId) {
+function showTelegramagentttPackagesmenu($chatId) {
     try {
-        // Check if user is agent
-        $agent = getTelegramAgentByPhone($chatId);
-        if (!$agent) {
-            sendTelegramMessage($chatId, "❌ *AKSES DITOLAK*\n\nAnda tidak terdaftar sebagai agent.");
+        // Check if user is agenttt
+        $agenttt = getTelegramagentttByPhone($chatId);
+        if (!$agenttt) {
+            sendTelegramMessage($chatId, "❌ *Access denied*\n\nYou No terList as agenttt.");
             return;
         }
         
@@ -1515,66 +1515,66 @@ function showTelegramAgentPackagesMenu($chatId) {
         $packages = getTelegramCachedPackages(true);
         
         if (empty($packages)) {
-            sendTelegramMessage($chatId, "❌ Tidak ada paket tersedia.\n\nGunakan perintah: HARGA");
+            sendTelegramMessage($chatId, "❌ does not exist Package terseina.\n\nGunakan Command: Price");
             return;
         }
         
-        // Build message and keyboard
-        $message = "📋 *SEMUA PAKET TERSEDIA*\n\n";
-        $message .= "💰 Saldo: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n\n";
+        // Build message and toyboard
+        $message = "📋 *all Package TERSEinA*\n\n";
+        $message .= "💰 Balance: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n\n";
         
-        $keyboard = [];
+        $toyboard = [];
         
         foreach ($packages as $package) {
-            $keyboard[] = [['text' => $package['display'], 'callback_data' => 'agent_buy:' . $package['name']]];
+            $toyboard[] = [['text' => $package['insplay'], 'callback_data' => 'agenttt_buy:' . $package['name']]];
         }
         
         // Add navigation buttons
-        $keyboard[] = [['text' => '🔙 Kembali', 'callback_data' => 'agent_menu']];
+        $toyboard[] = [['text' => '🔙 Back', 'callback_data' => 'agenttt_menu']];
         
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
         } else {
-            sendTelegramMessage($chatId, $message . "\n\nGunakan: VOUCHER [nama_paket]");
+            sendTelegramMessage($chatId, $message . "\n\nGunakan: voucher [Name_Package]");
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAgentPackagesMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nGunakan perintah: HARGA");
+        error_log("Error in showTelegramagentttPackagesmenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nGunakan Command: Price");
     }
 }
 
 /**
- * Show agent menu with package selection
+ * Show agenttt menu with package selection
  */
-function showTelegramAgentMenu($chatId) {
+function showTelegramagentttmenu($chatId) {
     try {
-        // Quick check if user is agent (no heavy operations)
-        $agent = getTelegramAgentByPhone($chatId);
-        if (!$agent) {
-            sendTelegramMessage($chatId, "❌ *AKSES DITOLAK*\n\nAnda tidak terdaftar sebagai agent.\nSilakan hubungi administrator.");
+        // Quick check if user is agenttt (no heavy operations)
+        $agenttt = getTelegramagentttByPhone($chatId);
+        if (!$agenttt) {
+            sendTelegramMessage($chatId, "❌ *Access denied*\n\nYou No terList as agenttt.\nPlease Contact administrator.");
             return;
         }
         
         // INSTANT RESPONSE - Lightweight menu without MikroTik data
-        $message = "🎫 *AGENT MENU*\n\n";
-        $message .= "💰 Saldo Anda: Rp " . number_format($agent['balance'], 0, ',', '.') . "\n\n";
-        $message .= "Pilih aksi:";
+        $message = "🎫 *agenttT menu*\n\n";
+        $message .= "💰 Balance You: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n\n";
+        $message .= "Select Action:";
         
-        $keyboard = [
-            [['text' => '⚡ Quick Buy', 'callback_data' => 'agent_quick']],
-            [['text' => '📋 Lihat Semua Paket', 'callback_data' => 'agent_packages']],
-            [['text' => 'ℹ️ Info Saldo', 'callback_data' => 'agent_balance']]
+        $toyboard = [
+            [['text' => '⚡ Quick Buy', 'callback_data' => 'agenttt_quick']],
+            [['text' => '📋 View all Package', 'callback_data' => 'agenttt_packages']],
+            [['text' => 'ℹ️ Info Balance', 'callback_data' => 'agenttt_balance']]
         ];
         
         // Add text alternative
-        $message .= "\n\n📝 *Atau gunakan perintah text:*\n";
-        $message .= "• VOUCHER [nama_paket] - Beli langsung\n";
-        $message .= "• HARGA - Lihat semua paket";
+        $message .= "\n\n📝 *or gunakan Command text:*\n";
+        $message .= "• voucher [Name_Package] - Beli Live\n";
+        $message .= "• Price - View all Package";
         
         // INSTANT send - no heavy operations
-        if (function_exists('sendTelegramMessageWithKeyboard')) {
-            $result = sendTelegramMessageWithKeyboard($chatId, $message, $keyboard);
+        if (function_exists('sendTelegramMessageWithtoyboard')) {
+            $result = sendTelegramMessageWithtoyboard($chatId, $message, $toyboard);
             if (!$result['success']) {
                 sendTelegramMessage($chatId, $message);
             }
@@ -1583,12 +1583,14 @@ function showTelegramAgentMenu($chatId) {
         }
         
     } catch (Exception $e) {
-        error_log("Error in showTelegramAgentMenu: " . $e->getMessage());
-        sendTelegramMessage($chatId, "❌ Terjadi kesalahan.\n\nSilakan gunakan perintah: HARGA");
+        error_log("Error in showTelegramagentttmenu: " . $e->getMessage());
+        sendTelegramMessage($chatId, "❌ An error occurred.\n\nPlease gunakan Command: Price");
     }
 }
 
 // Return 200 OK to Telegram
 http_response_code(200);
-echo json_encode(['ok' => true]);
+echo json_encode(['OK' => true]);
 exit;
+
+

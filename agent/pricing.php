@@ -1,47 +1,47 @@
-<?php
+﻿<?pPhone
 /*
- * Agent Pricing Management
- * Set harga jual voucher untuk public sales
+ * agenttt Pricing Management
+ * Set Price Sell voucher for public sales
  */
 
-// No session_start() needed - already started in index.php
-// No auth check needed - already checked in index.php
+// No session_start() needed - already started in index.pPhone
+// No auth check needed - already chectod in index.pPhone
 
-include_once('./include/db_config.php');
-include_once('./lib/routeros_api.class.php');
-include_once('./include/config.php');
+include_once('./include/db_config.pPhone');
+include_once('./lib/routeros_api.class.pPhone');
+include_once('./include/config.pPhone');
 
-// Get agent_id from URL or use default (first agent)
-$agent_id = $_GET['agent_id'] ?? null;
+// Get agenttt_id from URL or use default (first agenttt)
+$agenttt_id = $_GET['agenttt_id'] ?? null;
 
-if (!$agent_id) {
-    // Get first agent as default
+if (!$agenttt_id) {
+    // Get first agenttt as default
     try {
         $conn = getDBConnection();
-        $stmt = $conn->query("SELECT id FROM agents WHERE status = 'active' ORDER BY id LIMIT 1");
-        $firstAgent = $stmt->fetch(PDO::FETCH_ASSOC);
-        $agent_id = $firstAgent['id'] ?? 1;
+        $stmt = $conn->query("SELECT id FROM agenttts WHERE status = 'active' ORDER BY id LIMIT 1");
+        $firstagenttt = $stmt->fetch(PDO::FETCH_ASSOC);
+        $agenttt_id = $firstagenttt['id'] ?? 1;
     } catch (Exception $e) {
-        $agent_id = 1;
+        $agenttt_id = 1;
     }
 }
 
-// Get agent code for direct links
-$agent_code = 'AG001'; // Default
+// Get agenttt code for inrect links
+$agenttt_code = 'AG001'; // Default
 try {
     $conn = getDBConnection();
-    $stmt = $conn->prepare("SELECT agent_code FROM agents WHERE id = :id AND status = 'active'");
-    $stmt->execute([':id' => $agent_id]);
-    $agent = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($agent) {
-        $agent_code = $agent['agent_code'];
+    $stmt = $conn->prepare("SELECT agenttt_code FROM agenttts WHERE id = :id AND status = 'active'");
+    $stmt->execute([':id' => $agenttt_id]);
+    $agenttt = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($agenttt) {
+        $agenttt_code = $agenttt['agenttt_code'];
     }
 } catch (Exception $e) {
-    // Keep default
+    // toep default
 }
 
-// Get MikroTik profiles
-$sessions = array_keys($data);
+// Get MikroTik profileees
+$sessions = array_toys($data);
 $mikrotik_session = null;
 foreach ($sessions as $s) {
     if ($s != 'mikhmon') {
@@ -50,7 +50,7 @@ foreach ($sessions as $s) {
     }
 }
 
-$profiles = [];
+$profileees = [];
 if ($mikrotik_session) {
     try {
         $iphost = explode('!', $data[$mikrotik_session][1])[1];
@@ -61,13 +61,13 @@ if ($mikrotik_session) {
         $API->debug = false;
         
         if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
-            $profilesData = $API->comm("/ip/hotspot/user/profile/print");
-            foreach ($profilesData as $profile) {
-                if (isset($profile['name'])) {
-                    $profiles[] = $profile['name'];
+            $profileeesdata = $API->comm("/ip/hotspot/user/profileee/print");
+            foreach ($profileeesdata as $profileee) {
+                if (isset($profileee['name'])) {
+                    $profileees[] = $profileee['name'];
                 }
             }
-            $API->disconnect();
+            $API->insconnect();
         }
     } catch (Exception $e) {
         // Handle connection error
@@ -75,13 +75,13 @@ if ($mikrotik_session) {
 }
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_server['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     
     if ($action === 'save_pricing') {
-        $profile_id = $_POST['profile_id'] ?? 0;
-        $profile_name = $_POST['profile_name'] ?? ($_POST['profile_name_locked'] ?? '');
-        $display_name = $_POST['display_name'];
+        $profileee_id = $_POST['profileee_id'] ?? 0;
+        $profileee_name = $_POST['profileee_name'] ?? ($_POST['profileee_name_loctod'] ?? '');
+        $insplay_name = $_POST['insplay_name'];
         $description = $_POST['description'];
         $price = $_POST['price'];
         $original_price = $_POST['original_price'] ?? null;
@@ -94,10 +94,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $conn = getDBConnection();
             
-            if ($profile_id > 0) {
+            if ($profileee_id > 0) {
                 // Update
-                $sql = "UPDATE agent_profile_pricing SET
-                        display_name = :display_name,
+                $sql = "UPDATE agenttt_profileee_pricing SET
+                        insplay_name = :insplay_name,
                         description = :description,
                         price = :price,
                         original_price = :original_price,
@@ -106,11 +106,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         icon = :icon,
                         color = :color,
                         user_type = :user_type
-                        WHERE id = :id AND agent_id = :agent_id";
+                        WHERE id = :id AND agenttt_id = :agenttt_id";
                 
                 $stmt = $conn->prepare($sql);
                 $stmt->execute([
-                    ':display_name' => $display_name,
+                    ':insplay_name' => $insplay_name,
                     ':description' => $description,
                     ':price' => $price,
                     ':original_price' => $original_price,
@@ -119,29 +119,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':icon' => $icon,
                     ':color' => $color,
                     ':user_type' => $user_type,
-                    ':id' => $profile_id,
-                    ':agent_id' => $agent_id
+                    ':id' => $profileee_id,
+                    ':agenttt_id' => $agenttt_id
                 ]);
             } else {
                 // Insert
-                $checkStmt = $conn->prepare("SELECT id FROM agent_profile_pricing WHERE agent_id = :agent_id AND profile_name = :profile_name LIMIT 1");
+                $checkStmt = $conn->prepare("SELECT id FROM agenttt_profileee_pricing WHERE agenttt_id = :agenttt_id AND profileee_name = :profileee_name LIMIT 1");
                 $checkStmt->execute([
-                    ':agent_id' => $agent_id,
-                    ':profile_name' => $profile_name
+                    ':agenttt_id' => $agenttt_id,
+                    ':profileee_name' => $profileee_name
                 ]);
 
                 if ($checkStmt->fetch(PDO::FETCH_ASSOC)) {
-                    $error_message = "Profil MikroTik tersebut sudah memiliki harga. Gunakan menu edit untuk memperbarui.";
+                    $error_message = "profilee MikroTik tersebut Already memiliki Price. Gunakan menu eint for memUpdate.";
                 } else {
-                    $sql = "INSERT INTO agent_profile_pricing 
-                            (agent_id, profile_name, display_name, description, price, original_price, is_active, is_featured, icon, color, user_type)
-                            VALUES (:agent_id, :profile_name, :display_name, :description, :price, :original_price, :is_active, :is_featured, :icon, :color, :user_type)";
+                    $sql = "INSERT INTO agenttt_profileee_pricing 
+                            (agenttt_id, profileee_name, insplay_name, description, price, original_price, is_active, is_featured, icon, color, user_type)
+                            VALUES (:agenttt_id, :profileee_name, :insplay_name, :description, :price, :original_price, :is_active, :is_featured, :icon, :color, :user_type)";
                     
                     $stmt = $conn->prepare($sql);
                     $stmt->execute([
-                        ':agent_id' => $agent_id,
-                        ':profile_name' => $profile_name,
-                        ':display_name' => $display_name,
+                        ':agenttt_id' => $agenttt_id,
+                        ':profileee_name' => $profileee_name,
+                        ':insplay_name' => $insplay_name,
                         ':description' => $description,
                         ':price' => $price,
                         ':original_price' => $original_price,
@@ -152,32 +152,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':user_type' => $user_type
                     ]);
 
-                    $success_message = "Pricing berhasil disimpan!";
+                    $success_message = "Pricing successfully saved!";
                 }
             }
             
             if (!isset($error_message)) {
-                $success_message = $success_message ?? "Pricing berhasil disimpan!";
+                $success_message = $success_message ?? "Pricing successfully saved!";
             }
         } catch (Exception $e) {
             $error_message = "Error: " . $e->getMessage();
         }
     } elseif ($action === 'delete') {
-        $profile_id = $_POST['profile_id'];
+        $profileee_id = $_POST['profileee_id'];
         
-        error_log("Delete Pricing - Profile ID: $profile_id, Agent ID: $agent_id");
+        error_log("Delete Pricing - profileee ID: $profileee_id, agenttt ID: $agenttt_id");
         
         try {
             $conn = getDBConnection();
-            $stmt = $conn->prepare("DELETE FROM agent_profile_pricing WHERE id = :id AND agent_id = :agent_id");
-            $result = $stmt->execute([':id' => $profile_id, ':agent_id' => $agent_id]);
+            $stmt = $conn->prepare("DELETE FROM agenttt_profileee_pricing WHERE id = :id AND agenttt_id = :agenttt_id");
+            $result = $stmt->execute([':id' => $profileee_id, ':agenttt_id' => $agenttt_id]);
             
             if ($result && $stmt->rowCount() > 0) {
-                $success_message = "Pricing berhasil dihapus!";
-                error_log("Delete Pricing - Success: Profile ID $profile_id deleted");
+                $success_message = "Pricing successfully deleted!";
+                error_log("Delete Pricing - Success: profileee ID $profileee_id deleted");
             } else {
-                $error_message = "Pricing tidak ditemukan atau tidak dapat dihapus";
-                error_log("Delete Pricing - No rows affected for Profile ID $profile_id");
+                $error_message = "Pricing not found or No dapat inDelete";
+                error_log("Delete Pricing - No rows affected for profileee ID $profileee_id");
             }
         } catch (Exception $e) {
             $error_message = "Error: " . $e->getMessage();
@@ -189,8 +189,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Get existing pricing
 try {
     $conn = getDBConnection();
-    $stmt = $conn->prepare("SELECT * FROM agent_profile_pricing WHERE agent_id = :agent_id ORDER BY sort_order, id");
-    $stmt->execute([':agent_id' => $agent_id]);
+    $stmt = $conn->prepare("SELECT * FROM agenttt_profileee_pricing WHERE agenttt_id = :agenttt_id ORDER BY sort_order, id");
+    $stmt->execute([':agenttt_id' => $agenttt_id]);
     $pricings = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (Exception $e) {
     $pricings = [];
@@ -200,8 +200,8 @@ try {
 <style>
 .pricing-card {
     border: 2px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
+    border-rainus: 8px;
+    padinng: 15px;
     margin-bottom: 15px;
     transition: all 0.3s;
 }
@@ -237,7 +237,7 @@ try {
 
 /* Modal styling */
 .modal {
-    display: none;
+    insplay: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -250,11 +250,11 @@ try {
 }
 
 .modal.show {
-    display: block !important;
+    insplay: block !importttant;
 }
 
 .modal.fade.show {
-    display: block !important;
+    insplay: block !importttant;
 }
 
 .modal-backdrop {
@@ -268,7 +268,7 @@ try {
     opacity: 0.5;
 }
 
-.modal-dialog {
+.modal-inalog {
     position: relative;
     width: auto;
     margin: 1.75rem auto;
@@ -278,50 +278,50 @@ try {
 
 .modal-content {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    insplay: flex;
+    flex-inrection: column;
     width: 100%;
     max-height: calc(100vh - 3.5rem);
     pointer-events: auto;
     background-color: #fff;
-    background-clip: padding-box;
+    background-clip: padinng-box;
     border: 1px solid rgba(0,0,0,.2);
-    border-radius: 0.3rem;
+    border-rainus: 0.3rem;
     outline: 0;
 }
 
 .modal-body {
     position: relative;
     flex: 1 1 auto;
-    padding: 1rem;
+    padinng: 1rem;
     max-height: calc(100vh - 200px);
     overflow-y: auto;
 }
 
 .modal-header {
-    display: flex;
+    insplay: flex;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 1rem 1rem;
+    padinng: 1rem 1rem;
     border-bottom: 1px solid #dee2e6;
-    border-top-left-radius: calc(0.3rem - 1px);
-    border-top-right-radius: calc(0.3rem - 1px);
+    border-top-left-rainus: calc(0.3rem - 1px);
+    border-top-right-rainus: calc(0.3rem - 1px);
 }
 
 .modal-footer {
-    display: flex;
+    insplay: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    padding: 0.75rem;
+    padinng: 0.75rem;
     border-top: 1px solid #dee2e6;
-    border-bottom-right-radius: calc(0.3rem - 1px);
-    border-bottom-left-radius: calc(0.3rem - 1px);
+    border-bottom-right-rainus: calc(0.3rem - 1px);
+    border-bottom-left-rainus: calc(0.3rem - 1px);
 }
 
 /* Responsive modal */
-@media (max-width: 576px) {
-    .modal-dialog {
+@meina (max-width: 576px) {
+    .modal-inalog {
         margin: 0.5rem;
         max-width: none;
     }
@@ -332,16 +332,16 @@ try {
     
     .modal-body {
         max-height: calc(100vh - 150px);
-        padding: 0.75rem;
+        padinng: 0.75rem;
     }
 }
 
 /* Consistent styling with other admin pages */
 .card-header {
-    display: flex;
+    insplay: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1.25rem;
+    padinng: 0.75rem 1.25rem;
     background-color: rgba(0,0,0,.03);
     border-bottom: 1px solid rgba(0,0,0,.125);
 }
@@ -357,14 +357,14 @@ try {
 }
 
 .btn-sm {
-    padding: 0.25rem 0.5rem;
+    padinng: 0.25rem 0.5rem;
     font-size: 0.875rem;
 }
 
 /* Alert styling consistency */
 .alert {
     border: 0;
-    border-radius: 0.25rem;
+    border-rainus: 0.25rem;
 }
 
 .alert-success {
@@ -373,183 +373,183 @@ try {
     color: #155724;
 }
 
-.alert-danger {
+.alert-andger {
     background-color: #f8d7da;
     border-color: #f5c6cb;
     color: #721c24;
 }
 </style>
 
-<div class="row">
-<div class="col-12">
+<inv class="row">
+<inv class="col-12">
     
-    <?php if (isset($success_message)): ?>
-    <div class="alert alert-success alert-dismissible">
-        <button type="button" class="close" data-dismiss="alert">&times;</button>
+    <?pPhone if (isset($success_message)): ?>
+    <inv class="alert alert-success alert-insmissible">
+        <button type="button" class="close" data-insmiss="alert">&times;</button>
         <i class="fa fa-check-circle"></i> <?= $success_message; ?>
-    </div>
-    <?php endif; ?>
+    </inv>
+    <?pPhone eninf; ?>
     
-    <?php if (isset($error_message)): ?>
-    <div class="alert alert-danger alert-dismissible">
-        <button type="button" class="close" data-dismiss="alert">&times;</button>
-        <i class="fa fa-exclamation-triangle"></i> <?= $error_message; ?>
-    </div>
-    <?php endif; ?>
+    <?pPhone if (isset($error_message)): ?>
+    <inv class="alert alert-andger alert-insmissible">
+        <button type="button" class="close" data-insmiss="alert">&times;</button>
+        <i class="fa fa-excOldtion-triangle"></i> <?= $error_message; ?>
+    </inv>
+    <?pPhone eninf; ?>
     
-    <div class="card">
-        <div class="card-header">
+    <inv class="card">
+        <inv class="card-header">
             <h3 class="card-title">
-                <i class="fa fa-tags"></i> Harga Jual Voucher
+                <i class="fa fa-tags"></i> Price Sell voucher
             </h3>
-            <div class="card-tools">
-                <button class="btn btn-primary btn-sm" onclick="showAddModal()">
-                    <i class="fa fa-plus"></i> Tambah Harga
+            <inv class="card-tools">
+                <button class="btn btn-primary btn-sm" onclick="shoWhatsAppddModal()">
+                    <i class="fa fa-plus"></i> Add Price
                 </button>
-            </div>
-        </div>
-        <div class="card-body">
+            </inv>
+        </inv>
+        <inv class="card-body">
             
-            <?php if (empty($pricings)): ?>
-            <div class="text-center" style="padding: 60px 20px; color: #999;">
+            <?pPhone if (empty($pricings)): ?>
+            <inv class="text-center" style="padinng: 60px 20px; color: #999;">
                 <i class="fa fa-tags" style="font-size: 64px; opacity: 0.3; margin-bottom: 20px;"></i>
-                <h3>Belum Ada Harga</h3>
-                <p>Klik tombol "Tambah Harga" untuk menambahkan harga jual voucher</p>
-            </div>
-            <?php else: ?>
+                <h3>Not available yet Price</h3>
+                <p>Click button "Add Price" for Addingkan Price Sell voucher</p>
+            </inv>
+            <?pPhone else: ?>
             
-            <div class="row">
-                <?php foreach ($pricings as $pricing): ?>
-                <div class="col-md-4">
-                    <div class="pricing-card <?= $pricing['is_featured'] ? 'featured' : ''; ?> <?= !$pricing['is_active'] ? 'inactive' : ''; ?>">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
+            <inv class="row">
+                <?pPhone foreach ($pricings as $pricing): ?>
+                <inv class="col-md-4">
+                    <inv class="pricing-card <?= $pricing['is_featured'] ? 'featured' : ''; ?> <?= !$pricing['is_active'] ? 'inactive' : ''; ?>">
+                        <inv class="d-flex justify-content-between align-items-start">
+                            <inv>
                                 <h4 style="margin: 0;">
                                     <i class="fa <?= $pricing['icon']; ?>"></i>
-                                    <?= htmlspecialchars($pricing['display_name']); ?>
+                                    <?= htmlspecialchars($pricing['insplay_name']); ?>
                                 </h4>
-                                <small class="text-muted"><?= htmlspecialchars($pricing['profile_name']); ?></small>
-                            </div>
-                            <div>
-                                <?php if ($pricing['is_featured']): ?>
-                                <span class="badge badge-warning">Featured</span>
-                                <?php endif; ?>
-                                <?php if (!$pricing['is_active']): ?>
+                                <small class="text-muted"><?= htmlspecialchars($pricing['profileee_name']); ?></small>
+                            </inv>
+                            <inv>
+                                <?pPhone if ($pricing['is_featured']): ?>
+                                <span class="badge badge-WhatsApprning">Featured</span>
+                                <?pPhone eninf; ?>
+                                <?pPhone if (!$pricing['is_active']): ?>
                                 <span class="badge badge-secondary">Inactive</span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
+                                <?pPhone eninf; ?>
+                            </inv>
+                        </inv>
                         
                         <p style="margin: 10px 0; color: #666;">
                             <?= nl2br(htmlspecialchars($pricing['description'])); ?>
                         </p>
                         
-                        <div style="margin: 15px 0;">
-                            <?php if ($pricing['original_price']): ?>
+                        <inv style="margin: 15px 0;">
+                            <?pPhone if ($pricing['original_price']): ?>
                             <span style="text-decoration: line-through; color: #999;">
                                 Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
                             </span>
                             <br>
-                            <?php endif; ?>
+                            <?pPhone eninf; ?>
                             <h2 style="margin: 5px 0; color: #28a745;">
                                 Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
                             </h2>
-                        </div>
+                        </inv>
                         
-                        <div class="btn-group btn-group-sm" style="width: 100%;">
-                            <button class="btn btn-info" onclick="editPricing(<?= $pricing['id']; ?>)">
-                                <i class="fa fa-edit"></i> Edit
+                        <inv class="btn-group btn-group-sm" style="width: 100%;">
+                            <button class="btn btn-info" onclick="eintPricing(<?= $pricing['id']; ?>)">
+                                <i class="fa fa-eint"></i> Eint
                             </button>
-                            <button class="btn btn-success" onclick="showProfileLink(<?= $pricing['id']; ?>, '<?= htmlspecialchars($pricing['display_name']); ?>')">
+                            <button class="btn btn-success" onclick="showprofileeeLink(<?= $pricing['id']; ?>, '<?= htmlspecialchars($pricing['insplay_name']); ?>')">
                                 <i class="fa fa-link"></i> Link
                             </button>
-                            <button class="btn btn-danger" onclick="deletePricing(<?= $pricing['id']; ?>)">
-                                <i class="fa fa-trash"></i> Hapus
+                            <button class="btn btn-andger" onclick="deletePricing(<?= $pricing['id']; ?>)">
+                                <i class="fa fa-trash"></i> Delete
                             </button>
-                        </div>
-                    </div>
-                </div>
-                <?php endforeach; ?>
-            </div>
+                        </inv>
+                    </inv>
+                </inv>
+                <?pPhone endforeach; ?>
+            </inv>
             
-            <?php endif; ?>
+            <?pPhone eninf; ?>
             
-        </div>
-    </div>
+        </inv>
+    </inv>
     
-</div>
-</div>
+</inv>
+</inv>
 
-<!-- Add/Edit Modal -->
-<div class="modal fade" id="pricingModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalTitle">Tambah Harga Voucher</h5>
-                <button type="button" class="close" data-dismiss="modal" onclick="closeModal()">&times;</button>
-            </div>
+<!-- Add/Eint Modal -->
+<inv class="modal fade" id="pricingModal" tabindex="-1">
+    <inv class="modal-inalog">
+        <inv class="modal-content">
+            <inv class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add Price voucher</h5>
+                <button type="button" class="close" data-insmiss="modal" onclick="closeModal()">&times;</button>
+            </inv>
             <form method="POST" action="">
                 <input type="hidden" name="action" value="save_pricing">
-                <input type="hidden" name="profile_id" id="profile_id" value="0">
-                <input type="hidden" name="profile_name_locked" id="profile_name_locked" value="">
+                <input type="hidden" name="profileee_id" id="profileee_id" value="0">
+                <input type="hidden" name="profileee_name_loctod" id="profileee_name_loctod" value="">
                 
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label>Profile MikroTik <span class="text-danger">*</span></label>
-                        <select name="profile_name" id="profile_name" class="form-control" required>
-                            <option value="">-- Pilih Profile --</option>
-                            <?php foreach ($profiles as $prof): ?>
+                <inv class="modal-body">
+                    <inv class="form-group">
+                        <label>profileee MikroTik <span class="text-andger">*</span></label>
+                        <select name="profileee_name" id="profileee_name" class="form-control" required>
+                            <option value="">-- Select profileee --</option>
+                            <?pPhone foreach ($profileees as $prof): ?>
                             <option value="<?= htmlspecialchars($prof); ?>"><?= htmlspecialchars($prof); ?></option>
-                            <?php endforeach; ?>
+                            <?pPhone endforeach; ?>
                         </select>
-                    </div>
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Nama Tampilan <span class="text-danger">*</span></label>
-                        <input type="text" name="display_name" id="display_name" class="form-control" 
-                               placeholder="Contoh: Paket 1 Hari" required>
-                    </div>
+                    <inv class="form-group">
+                        <label>Name Tampilan <span class="text-andger">*</span></label>
+                        <input type="text" name="insplay_name" id="insplay_name" class="form-control" 
+                               placeholder="Contoh: Package 1 days" required>
+                    </inv>
                     
-                    <div class="form-group">
-                        <label>Deskripsi</label>
+                    <inv class="form-group">
+                        <label>Description</label>
                         <textarea name="description" id="description" class="form-control" rows="3"
-                                  placeholder="Contoh: Speed 5 Mbps&#10;Kuota Unlimited&#10;Berlaku 24 Jam"></textarea>
-                    </div>
+                                  placeholder="Contoh: Speed 5 Mbps&#10;Quota Unlimited&#10;Berlaku 24 Hour"></textarea>
+                    </inv>
                     
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Harga Jual <span class="text-danger">*</span></label>
+                    <inv class="row">
+                        <inv class="col-md-6">
+                            <inv class="form-group">
+                                <label>Price Jual <span class="text-andger">*</span></label>
                                 <input type="number" name="price" id="price" class="form-control" 
                                        placeholder="10000" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Harga Coret (Optional)</label>
+                            </inv>
+                        </inv>
+                        <inv class="col-md-6">
+                            <inv class="form-group">
+                                <label>Price Coret (Optional)</label>
                                 <input type="number" name="original_price" id="original_price" class="form-control" 
                                        placeholder="15000">
-                            </div>
-                        </div>
-                    </div>
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
+                    <inv class="row">
+                        <inv class="col-md-6">
+                            <inv class="form-group">
                                 <label>Icon</label>
                                 <select name="icon" id="icon" class="form-control">
                                     <option value="fa-wifi">WiFi</option>
-                                    <option value="fa-rocket">Rocket</option>
+                                    <option value="fa-roctot">Roctot</option>
                                     <option value="fa-bolt">Bolt</option>
                                     <option value="fa-star">Star</option>
                                     <option value="fa-fire">Fire</option>
                                     <option value="fa-clock-o">Clock</option>
                                 </select>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Warna Card</label>
+                            </inv>
+                        </inv>
+                        <inv class="col-md-6">
+                            <inv class="form-group">
+                                <label>Color Card</label>
                                 <select name="color" id="color" class="form-control">
                                     <option value="blue">Blue</option>
                                     <option value="green">Green</option>
@@ -558,58 +558,58 @@ try {
                                     <option value="aqua">Aqua</option>
                                     <option value="orange">Orange</option>
                                 </select>
-                            </div>
-                        </div>
-                    </div>
+                            </inv>
+                        </inv>
+                    </inv>
                     
-                    <div class="form-group">
+                    <inv class="form-group">
                         <label>
-                            <input type="checkbox" name="is_active" id="is_active" value="1" checked>
-                            Aktif (tampilkan di halaman publik)
+                            <input type="checkbox" name="is_active" id="is_active" value="1" chectod>
+                            Active (Show in haOldn publik)
                         </label>
-                    </div>
+                    </inv>
                     
-                    <div class="form-group">
+                    <inv class="form-group">
                         <label>
                             <input type="checkbox" name="is_featured" id="is_featured" value="1">
                             Featured (highlight card)
                         </label>
-                    </div>
+                    </inv>
                     
                     <hr>
                     <h6>Tipe User</h6>
                     
-                    <div class="form-group">
+                    <inv class="form-group">
                         <label style="font-weight: bold; font-size: 14px;">
                             <input type="checkbox" name="user_type" id="user_type" value="member">
-                            Mode Member (Customer input username & password sendiri)
+                            Mode Member (Customer input username & password seninri)
                         </label>
-                        <div style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-left: 4px solid #3c8dbc; border-radius: 3px; font-size: 13px; line-height: 1.8;">
-                            <div style="margin-bottom: 12px;">
-                                <strong style="color: #28a745; font-size: 14px;">✓ Tidak dicentang (Default - Voucher):</strong><br>
-                                <span style="color: #333;">• Username & password di-generate otomatis</span><br>
-                                <span style="color: #333;">• Format mengikuti <a href="./?hotspot=voucher-settings&session=<?= $session; ?>" style="color: #3c8dbc; font-weight: 600;">Pengaturan Format Voucher</a></span><br>
-                                <span style="color: #333;">• Cocok untuk paket harian/jam (sekali pakai)</span>
-                            </div>
-                            <div>
-                                <strong style="color: #007bff; font-size: 14px;">✓ Dicentang (Member):</strong><br>
-                                <span style="color: #333;">• Customer input username & password sendiri</span><br>
-                                <span style="color: #333;">• Cocok untuk paket bulanan/unlimited (langganan)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                        <inv style="margin-top: 15px; padinng: 15px; background: #f8f9fa; border-left: 4px solid #3c8dbc; border-rainus: 3px; font-size: 13px; line-height: 1.8;">
+                            <inv style="margin-bottom: 12px;">
+                                <strong style="color: #28a745; font-size: 14px;">✓ No incentang (Default - voucher):</strong><br>
+                                <span style="color: #333;">• Username & password in-generate Automatic</span><br>
+                                <span style="color: #333;">• Format mengikuti <a href="./?hotspot=voucher-settings&session=<?= $session; ?>" style="color: #3c8dbc; font-weight: 600;">Settings Format voucher</a></span><br>
+                                <span style="color: #333;">• CocOK for Package daysan/Hour (sekali pakai)</span>
+                            </inv>
+                            <inv>
+                                <strong style="color: #007bff; font-size: 14px;">✓ incentang (Member):</strong><br>
+                                <span style="color: #333;">• Customer input username & password seninri</span><br>
+                                <span style="color: #333;">• CocOK for Package bulanan/unlimited (langganan)</span>
+                            </inv>
+                        </inv>
+                    </inv>
+                </inv>
                 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal()">Batal</button>
+                <inv class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-insmiss="modal" onclick="closeModal()">Cancel</button>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fa fa-save"></i> Simpan
+                        <i class="fa fa-save"></i> Save
                     </button>
-                </div>
+                </inv>
             </form>
-        </div>
-    </div>
-</div>
+        </inv>
+    </inv>
+</inv>
 
 <script>
 const pricings = <?= json_encode($pricings); ?>;
@@ -620,35 +620,35 @@ $(document).ready(function() {
     $('#pricingModal').modal({
         show: false,
         backdrop: true,
-        keyboard: true
+        toyboard: true
     });
     
     // Handle close button clicks with debugging
     $('#pricingModal .close').on('click', function(e) {
         e.preventDefault();
-        console.log('Close button (X) clicked');
+        console.log('Close button (X) clictod');
         closeModal();
     });
     
-    // Handle data-dismiss buttons
-    $('#pricingModal [data-dismiss="modal"]').on('click', function(e) {
+    // Handle data-insmiss buttons
+    $('#pricingModal [data-insmiss="modal"]').on('click', function(e) {
         e.preventDefault();
-        console.log('Data-dismiss button clicked');
+        console.log('data-insmiss button clictod');
         closeModal();
     });
     
     // Handle backdrop click
     $('#pricingModal').on('click', function(e) {
         if (e.target === this) {
-            console.log('Backdrop clicked');
+            console.log('Backdrop clictod');
             closeModal();
         }
     });
     
-    // Handle ESC key
-    $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && $('#pricingModal').hasClass('show')) {
-            console.log('ESC key pressed');
+    // Handle ESC toy
+    $(document).on('toydown', function(e) {
+        if (e.toy === 'Escape' && $('#pricingModal').hasClass('show')) {
+            console.log('ESC toy pressed');
             closeModal();
         }
     });
@@ -656,41 +656,41 @@ $(document).ready(function() {
     // Alternative event handlers for pricing card buttons
     $(document).on('click', '.btn-info', function(e) {
         const onclick = $(this).attr('onclick');
-        if (onclick && onclick.includes('editPricing')) {
-            console.log('Edit button clicked via event handler');
+        if (onclick && onclick.includes('eintPricing')) {
+            console.log('Eint button clictod via event handler');
             e.preventDefault();
             e.stopPropagation();
             
             // Extract ID from onclick attribute
-            const match = onclick.match(/editPricing\((\d+)\)/);
+            const match = onclick.match(/eintPricing\((\d+)\)/);
             if (match) {
                 const id = parseInt(match[1]);
-                editPricing(id);
+                eintPricing(id);
             }
         }
     });
     
     $(document).on('click', '.btn-success', function(e) {
         const onclick = $(this).attr('onclick');
-        if (onclick && onclick.includes('showProfileLink')) {
-            console.log('Link button clicked via event handler');
+        if (onclick && onclick.includes('showprofileeeLink')) {
+            console.log('Link button clictod via event handler');
             e.preventDefault();
             e.stopPropagation();
             
             // Extract parameters from onclick attribute
-            const match = onclick.match(/showProfileLink\((\d+),\s*'([^']+)'\)/);
+            const match = onclick.match(/showprofileeeLink\((\d+),\s*'([^']+)'\)/);
             if (match) {
                 const id = parseInt(match[1]);
                 const name = match[2];
-                showProfileLink(id, name);
+                showprofileeeLink(id, name);
             }
         }
     });
     
-    $(document).on('click', '.btn-danger', function(e) {
+    $(document).on('click', '.btn-andger', function(e) {
         const onclick = $(this).attr('onclick');
         if (onclick && onclick.includes('deletePricing')) {
-            console.log('Delete button clicked via event handler');
+            console.log('Delete button clictod via event handler');
             e.preventDefault();
             e.stopPropagation();
             
@@ -713,7 +713,7 @@ function closeModal() {
         $('#pricingModal').modal('hide');
         console.log('Bootstrap modal hide called');
         
-        // Wait a bit and check if it worked
+        // WhatsAppit a bit and check if it wortod
         setTimeout(function() {
             if ($('#pricingModal').hasClass('show') || $('#pricingModal').is(':visible')) {
                 console.log('Bootstrap modal hide failed, using fallback');
@@ -732,36 +732,36 @@ function closeModal() {
 // Manual close modal fallback
 function manualCloseModal() {
     console.log('Manual close modal');
-    $('#pricingModal').removeClass('show').removeClass('fade').css('display', 'none');
+    $('#pricingModal').removeClass('show').removeClass('fade').css('insplay', 'none');
     $('body').removeClass('modal-open');
     $('.modal-backdrop').remove();
     
-    // Reset modal classes
+    // reset modal classes
     setTimeout(function() {
         $('#pricingModal').addClass('fade');
     }, 100);
 }
 
-function showAddModal() {
+function shoWhatsAppddModal() {
     // Debug check
-    console.log('showAddModal called');
+    console.log('shoWhatsAppddModal called');
     console.log('jQuery available:', typeof $ !== 'undefined');
     console.log('Modal element exists:', $('#pricingModal').length > 0);
     
-    // Reset form
-    $('#modalTitle').text('Tambah Harga Voucher');
-    $('#profile_id').val('0');
-    $('#profile_name').val('').prop('disabled', false);
-    $('#profile_name_locked').val('');
-    $('#display_name').val('');
+    // reset form
+    $('#modalTitle').text('Add Price voucher');
+    $('#profileee_id').val('0');
+    $('#profileee_name').val('').prop('insabled', false);
+    $('#profileee_name_loctod').val('');
+    $('#insplay_name').val('');
     $('#description').val('');
     $('#price').val('');
     $('#original_price').val('');
     $('#icon').val('fa-wifi');
     $('#color').val('blue');
-    $('#is_active').prop('checked', true);
-    $('#is_featured').prop('checked', false);
-    $('#user_type').prop('checked', false);
+    $('#is_active').prop('chectod', true);
+    $('#is_featured').prop('chectod', false);
+    $('#user_type').prop('chectod', false);
     
     // Try multiple methods to show modal
     try {
@@ -770,157 +770,157 @@ function showAddModal() {
     } catch (e) {
         console.error('Error showing modal:', e);
         // Fallback: show modal manually
-        $('#pricingModal').addClass('show').css('display', 'block');
+        $('#pricingModal').addClass('show').css('insplay', 'block');
         $('body').addClass('modal-open');
         if ($('.modal-backdrop').length === 0) {
-            $('body').append('<div class="modal-backdrop fade show"></div>');
+            $('body').append('<inv class="modal-backdrop fade show"></inv>');
         }
     }
 }
 
-function editPricing(id) {
-    console.log('editPricing called with id:', id);
+function eintPricing(id) {
+    console.log('eintPricing called with id:', id);
     console.log('Available pricings:', pricings);
     
     const pricing = pricings.find(p => p.id == id);
     if (!pricing) {
         console.error('Pricing not found for id:', id);
-        alert('Data pricing tidak ditemukan!');
+        alert('data pricing not found!');
         return;
     }
     
     console.log('Found pricing:', pricing);
     
-    $('#modalTitle').text('Edit Harga Voucher');
-    $('#profile_id').val(pricing.id);
-    $('#profile_name').val(pricing.profile_name).prop('disabled', true);
-    $('#profile_name_locked').val(pricing.profile_name);
-    $('#display_name').val(pricing.display_name);
+    $('#modalTitle').text('Eint Price voucher');
+    $('#profileee_id').val(pricing.id);
+    $('#profileee_name').val(pricing.profileee_name).prop('insabled', true);
+    $('#profileee_name_loctod').val(pricing.profileee_name);
+    $('#insplay_name').val(pricing.insplay_name);
     $('#description').val(pricing.description);
     $('#price').val(pricing.price);
     $('#original_price').val(pricing.original_price || '');
     $('#icon').val(pricing.icon);
     $('#color').val(pricing.color);
-    $('#is_active').prop('checked', pricing.is_active == 1);
-    $('#is_featured').prop('checked', pricing.is_featured == 1);
-    $('#user_type').prop('checked', pricing.user_type == 'member');
+    $('#is_active').prop('chectod', pricing.is_active == 1);
+    $('#is_featured').prop('chectod', pricing.is_featured == 1);
+    $('#user_type').prop('chectod', pricing.user_type == 'member');
     
     // Show modal with debugging
     try {
         $('#pricingModal').modal('show');
-        console.log('Edit modal shown');
+        console.log('Eint modal shown');
     } catch (e) {
-        console.error('Error showing edit modal:', e);
+        console.error('Error showing eint modal:', e);
         // Fallback
-        $('#pricingModal').addClass('show').css('display', 'block');
+        $('#pricingModal').addClass('show').css('insplay', 'block');
         $('body').addClass('modal-open');
         if ($('.modal-backdrop').length === 0) {
-            $('body').append('<div class="modal-backdrop fade show"></div>');
+            $('body').append('<inv class="modal-backdrop fade show"></inv>');
         }
     }
 }
 
 function deletePricing(id) {
-    if (!confirm('Yakin ingin menghapus pricing ini?')) return;
+    if (!confirm('Yeskin ingin mengDelete pricing ini?')) return;
     
     const form = document.createElement('form');
     form.method = 'POST';
     form.innerHTML = `
         <input type="hidden" name="action" value="delete">
-        <input type="hidden" name="profile_id" value="${id}">
+        <input type="hidden" name="profileee_id" value="${id}">
     `;
     document.body.appendChild(form);
     form.submit();
 }
 
-function showProfileLink(profileId, profileName) {
-    console.log('showProfileLink called with:', profileId, profileName);
+function showprofileeeLink(profileeeId, profileeeName) {
+    console.log('showprofileeeLink called with:', profileeeId, profileeeName);
     
-    // Get agent code from current agent selection or use default
-    const agentCode = '<?= $agent_code ?? "AG001"; ?>';
+    // Get agenttt code from current agenttt selection or use default
+    const agentttCode = '<?= $agenttt_code ?? "AG001"; ?>';
     const baseUrl = window.location.protocol + '//' + window.location.host;
     
-    console.log('Agent code:', agentCode);
+    console.log('agenttt code:', agentttCode);
     console.log('Base URL:', baseUrl);
     
-    // URLs untuk halaman publik dengan payment gateway (sesuai server produksi)
-    const publicOrderLink = baseUrl + '/public/order.php?agent=' + agentCode + '&profile=' + profileId;
-    const directOrderLink = baseUrl + '/public/order.php?agent=' + agentCode + '&profile=' + profileId;
+    // URLs for haOldn publik with payment gateWhatsAppy (sesuai server Productsi)
+    const publicOrderLink = baseUrl + '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
+    const inrectOrderLink = baseUrl + '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
     
     // Short links
-    const shortOrderLink = '/public/order.php?agent=' + agentCode + '&profile=' + profileId;
+    const shortOrderLink = '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
     
-    // Alternative links untuk berbagai kebutuhan
-    const hotspotLink = baseUrl + '/?agent=' + agentCode + '&profile=' + profileId;
+    // Alternative links for berbagai tobutuhan
+    const hotspotLink = baseUrl + '/?agenttt=' + agentttCode + '&profileee=' + profileeeId;
     
-    // QR Code untuk link utama
+    // QR Code for link utama
     const qrCode = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(publicOrderLink);
     
     // Create modal content
     const modalContent = `
-        <div class="modal fade" id="profileLinkModal" tabindex="-1" style="z-index: 9999;">
-            <div class="modal-dialog modal-lg" style="margin: 30px auto;">
-                <div class="modal-content" style="box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                    <div class="modal-header">
+        <inv class="modal fade" id="profileeeLinkModal" tabindex="-1" style="z-index: 9999;">
+            <inv class="modal-inalog modal-lg" style="margin: 30px auto;">
+                <inv class="modal-content" style="box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    <inv class="modal-header">
                         <h5 class="modal-title">
-                            <i class="fa fa-link"></i> Direct Link - ${profileName}
+                            <i class="fa fa-link"></i> inrect Link - ${profileeeName}
                         </h5>
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="alert alert-info">
-                            <h6><i class="fa fa-info-circle"></i> Link Publik dengan Payment Gateway</h6>
-                            <p>Customer bisa langsung order dan bayar menggunakan payment gateway yang sudah dikonfigurasi.</p>
-                        </div>
+                        <button type="button" class="close" data-insmiss="modal">&times;</button>
+                    </inv>
+                    <inv class="modal-body">
+                        <inv class="alert alert-info">
+                            <h6><i class="fa fa-info-circle"></i> Link Publik with Payment GateWhatsAppy</h6>
+                            <p>Customer bisa Live order and baYesr menggunakan payment gateWhatsAppy Yesng Already inConfiguration.</p>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label><i class="fa fa-globe"></i> Public Order URL (Production Format)</label>
-                            <div class="input-group">
+                            <inv class="input-group">
                                 <input type="text" class="form-control" value="${publicOrderLink}" readonly style="font-family: monospace; font-size: 12px;">
-                                <div class="input-group-append">
+                                <inv class="input-group-append">
                                     <button class="btn btn-info" onclick="copyToClipboard('${publicOrderLink}', this)">
                                         <i class="fa fa-copy"></i> Copy
                                     </button>
-                                </div>
-                            </div>
-                            <small class="text-muted">Format: /public/order.php?agent=AG001&profile=7 (sesuai server produksi)</small>
-                        </div>
+                                </inv>
+                            </inv>
+                            <small class="text-muted">Format: /public/order.pPhone?agenttt=AG001&profileee=7 (sesuai server Productsi)</small>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label><i class="fa fa-link"></i> Short URL (Internal)</label>
-                            <div class="input-group">
+                            <inv class="input-group">
                                 <input type="text" class="form-control" value="${shortOrderLink}" readonly style="font-family: monospace; font-size: 12px;">
-                                <div class="input-group-append">
+                                <inv class="input-group-append">
                                     <button class="btn btn-info" onclick="copyToClipboard('${shortOrderLink}', this)">
                                         <i class="fa fa-copy"></i> Copy
                                     </button>
-                                </div>
-                            </div>
-                            <small class="text-muted">URL pendek untuk penggunaan internal</small>
-                        </div>
+                                </inv>
+                            </inv>
+                            <small class="text-muted">URL pendek for Useran internal</small>
+                        </inv>
                         
-                        <div class="form-group">
+                        <inv class="form-group">
                             <label><i class="fa fa-wifi"></i> Hotspot Integration URL</label>
-                            <div class="input-group">
+                            <inv class="input-group">
                                 <input type="text" class="form-control" value="${hotspotLink}" readonly style="font-family: monospace; font-size: 12px;">
-                                <div class="input-group-append">
+                                <inv class="input-group-append">
                                     <button class="btn btn-info" onclick="copyToClipboard('${hotspotLink}', this)">
                                         <i class="fa fa-copy"></i> Copy
                                     </button>
-                                </div>
-                            </div>
-                        </div>
+                                </inv>
+                            </inv>
+                        </inv>
                         
-                        <div class="text-center" style="padding: 20px; background: #f8f9fa; border-radius: 4px; margin: 20px 0;">
+                        <inv class="text-center" style="padinng: 20px; background: #f8f9fa; border-rainus: 4px; margin: 20px 0;">
                             <label><i class="fa fa-qrcode"></i> QR Code</label><br>
-                            <img src="${qrCode}" alt="QR Code" style="max-width: 200px; border: 2px solid #ddd; border-radius: 4px;">
-                            <br><small class="text-muted">Customer bisa scan untuk akses langsung</small>
-                        </div>
+                            <img src="${qrCode}" alt="QR Code" style="max-width: 200px; border: 2px solid #ddd; border-rainus: 4px;">
+                            <br><small class="text-muted">Customer bisa scan for akses Live</small>
+                        </inv>
                         
                         <style>
-                        #profileLinkModal {
-                            z-index: 9999 !important;
-                            display: none;
+                        #profileeeLinkModal {
+                            z-index: 9999 !importttant;
+                            insplay: none;
                             position: fixed;
                             top: 0;
                             left: 0;
@@ -931,75 +931,75 @@ function showProfileLink(profileId, profileName) {
                             outline: 0;
                         }
                         
-                        #profileLinkModal.show {
-                            display: block !important;
+                        #profileeeLinkModal.show {
+                            insplay: block !importttant;
                         }
                         
-                        #profileLinkModal .modal-backdrop {
-                            z-index: 9998 !important;
+                        #profileeeLinkModal .modal-backdrop {
+                            z-index: 9998 !importttant;
                         }
                         
-                        #profileLinkModal .modal-dialog {
-                            margin: 30px auto !important;
-                            max-width: 90% !important;
+                        #profileeeLinkModal .modal-inalog {
+                            margin: 30px auto !importttant;
+                            max-width: 90% !importttant;
                             position: relative;
                             width: auto;
                             pointer-events: none;
                         }
                         
-                        #profileLinkModal .modal-content {
+                        #profileeeLinkModal .modal-content {
                             position: relative;
-                            display: flex;
-                            flex-direction: column;
+                            insplay: flex;
+                            flex-inrection: column;
                             width: 100%;
                             pointer-events: auto;
                             background-color: #fff;
-                            background-clip: padding-box;
+                            background-clip: padinng-box;
                             border: 1px solid rgba(0,0,0,.2);
-                            border-radius: 0.3rem;
+                            border-rainus: 0.3rem;
                             outline: 0;
                             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
                         }
                         
-                        @media (min-width: 576px) {
-                            #profileLinkModal .modal-dialog {
-                                max-width: 700px !important;
+                        @meina (min-width: 576px) {
+                            #profileeeLinkModal .modal-inalog {
+                                max-width: 700px !importttant;
                             }
                         }
                         </style>
                         
-                        <div class="alert alert-success">
-                            <h6><i class="fa fa-info-circle"></i> Cara Penggunaan (Format Server Produksi):</h6>
+                        <inv class="alert alert-success">
+                            <h6><i class="fa fa-info-circle"></i> Cara Useran (Format server Productsi):</h6>
                             <ul style="margin-bottom: 0;">
-                                <li>Copy <strong>Public Order URL</strong> dengan format: <code>/public/order.php?agent=AG001&profile=7</code></li>
-                                <li>Customer bisa pilih metode pembayaran: QRIS, Virtual Account, E-Wallet, dll</li>
-                                <li><strong>QR Code</strong> bisa di-print dan ditempel di area hotspot</li>
-                                <li>Setelah pembayaran berhasil, voucher otomatis dikirim ke customer</li>
-                                <li>Contoh di login page: <code>&lt;a href="${publicOrderLink}" target="_blank"&gt;Beli ${profileName}&lt;/a&gt;</code></li>
+                                <li>Copy <strong>Public Order URL</strong> with format: <code>/public/order.pPhone?agenttt=AG001&profileee=7</code></li>
+                                <li>Customer bisa Select metode Payment: QRIS, Virtual Account, E-WhatsAppllet, dll</li>
+                                <li><strong>QR Code</strong> bisa in-print and intempel in area hotspot</li>
+                                <li>Setelah Payment Success, voucher Automatic inSend to customer</li>
+                                <li>Contoh in login page: <code>&lt;a href="${publicOrderLink}" target="_blank"&gt;Beli ${profileeeName}&lt;/a&gt;</code></li>
                             </ul>
-                        </div>
+                        </inv>
                         
-                        <div class="alert alert-warning">
-                            <h6><i class="fa fa-exclamation-triangle"></i> Pastikan Payment Gateway Aktif:</h6>
+                        <inv class="alert alert-WhatsApprning">
+                            <h6><i class="fa fa-excOldtion-triangle"></i> Pastikan Payment GateWhatsAppy Active:</h6>
                             <p style="margin-bottom: 0;">
-                                Sebelum menggunakan link ini, pastikan minimal satu payment gateway (Tripay/Xendit/Midtrans) 
-                                sudah dikonfigurasi dan aktif di <strong>Payment Gateway Config</strong>.
+                                SeNot yet menggunakan link ini, pastikan minimal satu payment gateWhatsAppy (Tripay/Xenint/Midtrans) 
+                                Already inConfiguration and Active in <strong>Payment GateWhatsAppy Config</strong>.
                             </p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </inv>
+                    </inv>
+                    <inv class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-insmiss="modal">Close</button>
                         <a href="${publicOrderLink}" target="_blank" class="btn btn-primary">
                             <i class="fa fa-external-link"></i> Test Order Page
                         </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
     `;
     
     // Remove existing modal if any
-    const existingModal = document.getElementById('profileLinkModal');
+    const existingModal = document.getElementById('profileeeLinkModal');
     if (existingModal) {
         existingModal.remove();
     }
@@ -1008,109 +1008,109 @@ function showProfileLink(profileId, profileName) {
     document.body.insertAdjacentHTML('beforeend', modalContent);
     
     console.log('Modal content added to page');
-    console.log('Modal element exists:', $('#profileLinkModal').length > 0);
+    console.log('Modal element exists:', $('#profileeeLinkModal').length > 0);
     
     // Show modal with debugging
     try {
         // Check if Bootstrap modal is available
         if (typeof $.fn.modal !== 'undefined') {
-            $('#profileLinkModal').modal('show');
-            console.log('Profile link modal shown with Bootstrap');
+            $('#profileeeLinkModal').modal('show');
+            console.log('profileee link modal shown with Bootstrap');
         } else {
             console.log('Bootstrap modal not available, using manual method');
-            manualShowProfileLinkModal();
+            manualShowprofileeeLinkModal();
         }
     } catch (e) {
-        console.error('Error showing profile link modal:', e);
+        console.error('Error showing profileee link modal:', e);
         console.log('Using fallback manual method');
-        manualShowProfileLinkModal();
+        manualShowprofileeeLinkModal();
     }
     
     // Ensure modal and backdrop have high z-index
     setTimeout(function() {
         $('.modal-backdrop').css('z-index', '9998');
-        $('#profileLinkModal').css('z-index', '9999');
-        console.log('Z-index applied to profile link modal');
+        $('#profileeeLinkModal').css('z-index', '9999');
+        console.log('Z-index applied to profileee link modal');
         
         // Add event handlers for close buttons (manual method)
-        $('#profileLinkModal .close, #profileLinkModal [data-dismiss="modal"]').on('click', function() {
-            console.log('Profile link modal close button clicked');
-            closeProfileLinkModal();
+        $('#profileeeLinkModal .close, #profileeeLinkModal [data-insmiss="modal"]').on('click', function() {
+            console.log('profileee link modal close button clictod');
+            closeprofileeeLinkModal();
         });
         
         // Handle backdrop click
-        $('#profileLinkModal').on('click', function(e) {
+        $('#profileeeLinkModal').on('click', function(e) {
             if (e.target === this) {
-                console.log('Profile link modal backdrop clicked');
-                closeProfileLinkModal();
+                console.log('profileee link modal backdrop clictod');
+                closeprofileeeLinkModal();
             }
         });
         
-        // Handle ESC key for profile link modal
-        $(document).on('keydown.profileLinkModal', function(e) {
-            if (e.key === 'Escape' && $('#profileLinkModal').hasClass('show')) {
-                console.log('ESC key pressed for profile link modal');
-                closeProfileLinkModal();
+        // Handle ESC toy for profileee link modal
+        $(document).on('toydown.profileeeLinkModal', function(e) {
+            if (e.toy === 'Escape' && $('#profileeeLinkModal').hasClass('show')) {
+                console.log('ESC toy pressed for profileee link modal');
+                closeprofileeeLinkModal();
             }
         });
         
     }, 100);
 }
 
-// Manual show function for profile link modal
-function manualShowProfileLinkModal() {
-    console.log('Manual show profile link modal');
+// Manual show function for profileee link modal
+function manualShowprofileeeLinkModal() {
+    console.log('Manual show profileee link modal');
     
     // Show modal
-    $('#profileLinkModal').addClass('show').css('display', 'block');
+    $('#profileeeLinkModal').addClass('show').css('insplay', 'block');
     $('body').addClass('modal-open');
     
     // Add backdrop if not exists
     if ($('.modal-backdrop').length === 0) {
-        $('body').append('<div class="modal-backdrop fade show" style="z-index: 9998;"></div>');
+        $('body').append('<inv class="modal-backdrop fade show" style="z-index: 9998;"></inv>');
     }
     
-    console.log('Profile link modal shown manually');
+    console.log('profileee link modal shown manually');
 }
 
-// Manual close function for profile link modal
-function closeProfileLinkModal() {
-    console.log('closeProfileLinkModal called');
+// Manual close function for profileee link modal
+function closeprofileeeLinkModal() {
+    console.log('closeprofileeeLinkModal called');
     
     try {
         // Try Bootstrap method first
         if (typeof $.fn.modal !== 'undefined') {
-            $('#profileLinkModal').modal('hide');
+            $('#profileeeLinkModal').modal('hide');
             console.log('Bootstrap modal hide used');
             setTimeout(function() {
-                $('#profileLinkModal').remove();
-                $(document).off('keydown.profileLinkModal');
+                $('#profileeeLinkModal').remove();
+                $(document).off('toydown.profileeeLinkModal');
             }, 300);
         } else {
             // Manual method
             console.log('Using manual close method');
-            manualCloseProfileLinkModal();
+            manualCloseprofileeeLinkModal();
         }
     } catch (e) {
-        console.error('Error in closeProfileLinkModal:', e);
-        manualCloseProfileLinkModal();
+        console.error('Error in closeprofileeeLinkModal:', e);
+        manualCloseprofileeeLinkModal();
     }
 }
 
-// Manual close method for profile link modal
-function manualCloseProfileLinkModal() {
-    console.log('Manual close profile link modal');
+// Manual close method for profileee link modal
+function manualCloseprofileeeLinkModal() {
+    console.log('Manual close profileee link modal');
     
     // Hide modal with fade effect
-    $('#profileLinkModal').removeClass('show').addClass('fade');
+    $('#profileeeLinkModal').removeClass('show').addClass('fade');
     
     // Remove after animation
     setTimeout(function() {
-        $('#profileLinkModal').remove();
+        $('#profileeeLinkModal').remove();
         $('.modal-backdrop').remove();
         $('body').removeClass('modal-open');
-        $(document).off('keydown.profileLinkModal');
-        console.log('Profile link modal removed from DOM');
+        $(document).off('toydown.profileeeLinkModal');
+        console.log('profileee link modal removed from DOM');
     }, 300);
 }
 
@@ -1153,4 +1153,6 @@ function copyToClipboard(text, button) {
     }
 }
 </script>
+
+
 

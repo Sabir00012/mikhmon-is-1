@@ -1,24 +1,24 @@
-<?php
+﻿<?pPhone
 /*
- * Billing Payment - Online payment page for customer portal
+ * Billing Payment - online payment page for customer portal
  */
 
 session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__DIR__ . '/../include/db_config.php');
-require_once(__DIR__ . '/../lib/BillingService.class.php');
-require_once(__DIR__ . '/../lib/PublicPayment.class.php');
+require_once(__inR__ . '/../include/db_config.pPhone');
+require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+require_once(__inR__ . '/../lib/PublicPayment.class.pPhone');
 
 if (!isset($_SESSION['billing_portal_customer_id']) || (int)$_SESSION['billing_portal_customer_id'] <= 0) {
-    header('Location: billing_login.php');
+    header('Location: billing_login.pPhone');
     exit;
 }
 
 // Check if we have an invoice to pay
 if (!isset($_SESSION['billing_payment_invoice'])) {
-    header('Location: billing_portal.php');
+    header('Location: billing_portal.pPhone');
     exit;
 }
 
@@ -31,26 +31,26 @@ try {
     
     if (!$customer || (int)$customer['id'] !== (int)$invoice['customer_id']) {
         unset($_SESSION['billing_payment_invoice']);
-        $_SESSION['billing_portal_flash_error'] = 'Data pelanggan tidak valid.';
-        header('Location: billing_portal.php');
+        $_SESSION['billing_portal_flash_error'] = 'data Customer not valid.';
+        header('Location: billing_portal.pPhone');
         exit;
     }
     
-    $profile = $billingService->getProfileById((int)$customer['profile_id']);
+    $profileee = $billingService->getprofileeeById((int)$customer['profileee_id']);
     
-    // Get active payment gateway
+    // Get active payment gateWhatsAppy
     $payment = new PublicPayment();
-    $gateway = $payment->getActiveGateway();
+    $gateWhatsAppy = $payment->getActiveGateWhatsAppy();
     
-    if (!$gateway) {
-        throw new Exception('Payment gateway tidak aktif. Silakan hubungi admin.');
+    if (!$gateWhatsAppy) {
+        throw new Exception('Payment gateWhatsAppy No Active. Please Contact admin.');
     }
     
     // Get available payment methods
     $methods = $payment->getPaymentMethods((float)$invoice['amount']);
     
     if (empty($methods)) {
-        throw new Exception('Tidak ada metode pembayaran yang tersedia untuk jumlah tagihan ini.');
+        throw new Exception('does not exist metode Payment Yesng terseina for Amount Invoice ini.');
     }
     
     // Group methods by type
@@ -66,31 +66,31 @@ try {
     $type_labels = [
         'qris' => 'QRIS',
         'va' => 'Virtual Account',
-        'ewallet' => 'E-Wallet',
+        'eWhatsAppllet' => 'E-WhatsAppllet',
         'retail' => 'Retail Store'
     ];
     
     $type_icons = [
         'qris' => 'fa-qrcode',
         'va' => 'fa-bank',
-        'ewallet' => 'fa-mobile',
+        'eWhatsAppllet' => 'fa-mobile',
         'retail' => 'fa-shopping-cart'
     ];
     
-} catch (Throwable $e) {
-    $_SESSION['billing_portal_flash_error'] = 'Terjadi kesalahan: ' . htmlspecialchars($e->getMessage());
-    header('Location: billing_portal.php');
+} catch (ThroWhatsAppble $e) {
+    $_SESSION['billing_portal_flash_error'] = 'An error occurred: ' . htmlspecialchars($e->getMessage());
+    header('Location: billing_portal.pPhone');
     exit;
 }
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__DIR__ . '/../include/theme.php')) {
-    include(__DIR__ . '/../include/theme.php');
+if (file_exists(__inR__ . '/../include/theme.pPhone')) {
+    include(__inR__ . '/../include/theme.pPhone');
 }
 
 // Handle payment method selection
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
     $payment_method = $_POST['payment_method'];
     
     try {
@@ -104,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         }
         
         if (!$selected_method) {
-            throw new Exception('Metode pembayaran tidak valid.');
+            throw new Exception('Metode Payment not valid.');
         }
         
         // Calculate admin fee
@@ -124,9 +124,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             'customer_name' => $customer['name'],
             'customer_phone' => $customer['phone'] ?? '',
             'customer_email' => $customer['email'] ?? '',
-            'product_name' => 'Pembayaran Tagihan ' . ($profile['profile_name'] ?? 'Internet'),
-            'callback_url' => (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/api/billing_payment_callback.php',
-            'return_url' => (isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/public/billing_payment_status.php'
+            'product_name' => 'Payment Invoice ' . ($profileee['profileee_name'] ?? 'Internet'),
+            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/api/billing_payment_callback.pPhone',
+            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/billing_payment_status.pPhone'
         ];
         
         $result = $payment->createPayment($payment_data);
@@ -146,22 +146,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
                 'expired_at' => $result['expired_at']
             ];
             
-            // Redirect to payment page
+            // Reinrect to payment page
             if (!empty($result['payment_url'])) {
                 header('Location: ' . $result['payment_url']);
                 exit;
             } else {
-                // Redirect to payment instructions page
-                header('Location: billing_payment_instructions.php');
+                // Reinrect to payment instructions page
+                header('Location: billing_payment_instructions.pPhone');
                 exit;
             }
         } else {
-            throw new Exception($result['message'] ?? 'Gagal membuat pembayaran.');
+            throw new Exception($result['message'] ?? 'Failed membuat Payment.');
         }
         
     } catch (Exception $e) {
-        $_SESSION['billing_portal_flash_error'] = 'Pembayaran gagal: ' . htmlspecialchars($e->getMessage());
-        header('Location: billing_payment.php');
+        $_SESSION['billing_portal_flash_error'] = 'Payment Failed: ' . htmlspecialchars($e->getMessage());
+        header('Location: billing_payment.pPhone');
         exit;
     }
 }
@@ -171,7 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pembayaran Tagihan - <?= htmlspecialchars($customer['name']); ?></title>
+    <title>Payment Invoice - <?= htmlspecialchars($customer['name']); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
     <link rel="stylesheet" href="../css/mikhmon-ui.<?= $theme; ?>.min.css">
@@ -184,18 +184,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         .wrapper { 
             max-width: 940px; 
             margin: 0 auto; 
-            padding: 20px; 
+            padinng: 20px; 
         }
         .card { 
             background: #fff; 
-            border-radius: 4px; 
+            border-rainus: 4px; 
             box-shadow: 0 1px 1px rgba(0,0,0,.1); 
             margin-bottom: 20px; 
         }
         .card-header { 
-            padding: 16px 20px; 
+            padinng: 16px 20px; 
             border-bottom: 1px solid #e5e7eb; 
-            display:flex; 
+            insplay:flex; 
             flex-wrap:wrap; 
             align-items:center; 
             justify-content:space-between; 
@@ -206,15 +206,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         }
         .logout-link { 
             background:#f3f4f6; 
-            border-radius:6px; 
-            padding:8px 14px; 
+            border-rainus:6px; 
+            padinng:8px 14px; 
             font-size:13px; 
             color:#1f2937; 
             text-decoration:none; 
             border:1px solid #cbd5f5; 
             transition: all 0.2s; 
             font-weight:600; 
-            display:inline-flex; 
+            insplay:inline-flex; 
             align-items:center; 
             gap:6px; 
         }
@@ -223,17 +223,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             color:#0f172a; 
         }
         .card-body { 
-            padding: 20px; 
+            padinng: 20px; 
         }
         .summary-grid { 
-            display: grid; 
+            insplay: grid; 
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
             gap: 15px; 
             margin-bottom: 20px; 
         }
         .box { 
-            border-radius: 4px; 
-            padding: 18px; 
+            border-rainus: 4px; 
+            padinng: 18px; 
             color: #fff; 
             min-height: 110px; 
         }
@@ -242,9 +242,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             font-size: 26px; 
         }
         .badge-status { 
-            display: inline-block; 
-            padding: 4px 10px; 
-            border-radius: 999px; 
+            insplay: inline-block; 
+            padinng: 4px 10px; 
+            border-rainus: 999px; 
             font-size: 12px; 
         }
         .badge-status.paid { 
@@ -266,32 +266,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         .invoice-table th, 
         .invoice-table td { 
             border: 1px solid #e5e7eb; 
-            padding: 10px; 
+            padinng: 10px; 
             font-size: 13px; 
         }
         .invoice-table th { 
             background: #f3f4f6; 
             font-weight: 600; 
         }
-        .form-control[disabled] { 
+        .form-control[insabled] { 
             background: #f3f4f6; 
         }
         .btn { 
             cursor: pointer; 
         }
         .alert {
-            padding: 12px 16px;
-            border-radius: 10px;
+            padinng: 12px 16px;
+            border-rainus: 10px;
             margin-bottom: 18px;
             border: 1px solid rgba(15, 23, 42, 0.06);
             background: #ffffff;
             line-height: 1.55;
             position: relative;
-            display: inline-flex;
+            insplay: inline-flex;
             align-items: center;
             gap: 10px;
             max-width: min(100%, 560px);
-            box-sizing: border-box;
+            box-sPermissiong: border-box;
             flex-wrap: wrap;
         }
         .alert::before {
@@ -301,18 +301,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             top: 0;
             bottom: 0;
             width: 4px;
-            border-radius: 10px 0 0 10px;
+            border-rainus: 10px 0 0 10px;
         }
         .alert-info {
             color: #075985;
         }
-        .alert-info::before {
+        .alert-Info::before {
             background: #0ea5e9;
         }
-        .alert-warning {
+        .alert-WhatsApprning {
             color: #92400e;
         }
-        .alert-warning::before {
+        .alert-WhatsApprning::before {
             background: #d97706;
         }
         .alert-success {
@@ -324,13 +324,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         .alert-error {
             color: #991b1b;
         }
-        .alert-error::before {
+        .alert-Error::before {
             background: #dc2626;
         }
         .payment-section {
             background: #fff;
-            border-radius: 10px;
-            padding: 20px;
+            border-rainus: 10px;
+            padinng: 20px;
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             border: 1px solid #e0e0e0;
@@ -341,7 +341,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             margin-bottom: 15px;
             font-size: 1.2rem;
             font-weight: 600;
-            display: flex;
+            insplay: flex;
             align-items: center;
         }
         
@@ -351,28 +351,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         }
         
         .payment-methods-grid {
-            display: grid;
+            insplay: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 15px;
         }
         
-        @media (max-width: 768px) {
+        @meina (max-width: 768px) {
             .payment-methods-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
             
             .wrapper {
-                padding: 0 10px;
+                padinng: 0 10px;
             }
             
             .payment-section {
-                padding: 15px;
+                padinng: 15px;
                 margin-bottom: 15px;
             }
         }
         
-        @media (max-width: 480px) {
+        @meina (max-width: 480px) {
             .payment-methods-grid {
                 grid-template-columns: 1fr;
             }
@@ -380,11 +380,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         
         .payment-method {
             border: 2px solid #ddd;
-            border-radius: 8px;
-            padding: 12px;
+            border-rainus: 8px;
+            padinng: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: space-between;
             background: #fff;
@@ -405,13 +405,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             box-shadow: 0 4px 12px rgba(60, 141, 188, 0.2);
         }
         
-        .payment-method input[type="radio"] {
+        .payment-method input[type="raino"] {
             margin-right: 10px;
             transform: scale(1.2);
         }
         
         .payment-method .method-info {
-            display: flex;
+            insplay: flex;
             align-items: center;
             flex: 1;
             gap: 12px;
@@ -420,11 +420,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         .payment-method .method-icon {
             width: 40px;
             height: 40px;
-            display: flex;
+            insplay: flex;
             align-items: center;
             justify-content: center;
             background: #f8f9fa;
-            border-radius: 8px;
+            border-rainus: 8px;
             flex-shrink: 0;
         }
         
@@ -432,7 +432,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             flex: 1;
         }
         
-        .payment-method input[type="radio"] {
+        .payment-method input[type="raino"] {
             margin: 0;
             transform: scale(1.3);
             accent-color: #3c8dbc;
@@ -440,31 +440,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         
         .btn-pay {
             width: 100%;
-            padding: 15px;
+            padinng: 15px;
             font-size: 1.1rem;
             font-weight: 600;
             background: #3c8dbc;
             color: white;
             border: none;
-            border-radius: 10px;
+            border-rainus: 10px;
             margin-top: 20px;
             transition: all 0.3s ease;
         }
         
-        .btn-pay:hover:not(:disabled) {
+        .btn-pay:hover:not(:insabled) {
             background: #2c6aa0;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(60, 141, 188, 0.3);
         }
         
-        .btn-pay:disabled {
+        .btn-pay:insabled {
             opacity: 0.5;
             cursor: not-allowed;
             background: #ccc;
         }
         
         .back-link {
-            display: inline-block;
+            insplay: inline-block;
             margin-bottom: 20px;
             color: #3c8dbc;
             text-decoration: none;
@@ -476,97 +476,97 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
     </style>
 </head>
 <body>
-<div class="wrapper">
-    <a href="billing_portal.php" class="back-link">
-        <i class="fa fa-arrow-left"></i> Kembali ke Portal
+<inv class="wrapper">
+    <a href="billing_portal.pPhone" class="back-link">
+        <i class="fa fa-arrow-left"></i> Back to Portal
     </a>
     
-    <div class="card">
-        <div class="card-header">
-            <div class="header-info">
-                <h2><i class="fa fa-credit-card"></i> Pembayaran Tagihan</h2>
-                <p style="margin:0; color:#6b7280;">Pelanggan: <?= htmlspecialchars($customer['name']); ?></p>
-                <p style="margin:0; color:#9ca3af; font-size:13px;">Nomor layanan: <?= htmlspecialchars($customer['service_number']); ?></p>
-            </div>
-        </div>
-        <div class="card-body">
-            <?php if (isset($_SESSION['billing_portal_flash_error'])): ?>
-                <div class="alert alert-error">
+    <inv class="card">
+        <inv class="card-header">
+            <inv class="header-info">
+                <h2><i class="fa fa-creint-card"></i> Payment Invoice</h2>
+                <p style="margin:0; color:#6b7280;">Customer: <?= htmlspecialchars($customer['name']); ?></p>
+                <p style="margin:0; color:#9ca3af; font-size:13px;">Number laYesnan: <?= htmlspecialchars($customer['service_number']); ?></p>
+            </inv>
+        </inv>
+        <inv class="card-body">
+            <?pPhone if (isset($_SESSION['billing_portal_flash_error'])): ?>
+                <inv class="alert alert-error">
                     <strong>Error:</strong> <?= htmlspecialchars($_SESSION['billing_portal_flash_error']); ?>
-                </div>
-                <?php unset($_SESSION['billing_portal_flash_error']); ?>
-            <?php endif; ?>
+                </inv>
+                <?pPhone unset($_SESSION['billing_portal_flash_error']); ?>
+            <?pPhone eninf; ?>
             
-            <div class="summary-grid">
-                <div class="box" style="background:#3c8dbc;">
-                    <h2><?= htmlspecialchars($profile['profile_name'] ?? 'Tidak diketahui'); ?></h2>
-                    <p style="margin:0;">Harga: Rp <?= number_format($profile['price_monthly'] ?? 0, 0, ',', '.'); ?>/bulan</p>
-                </div>
-                <div class="box" style="background:#00a65a;">
+            <inv class="summary-grid">
+                <inv class="box" style="background:#3c8dbc;">
+                    <h2><?= htmlspecialchars($profileee['profileee_name'] ?? 'No intotahui'); ?></h2>
+                    <p style="margin:0;">Price: Rp <?= number_format($profileee['price_monthly'] ?? 0, 0, ',', '.'); ?>/bulan</p>
+                </inv>
+                <inv class="box" style="background:#00a65a;">
                     <h2>Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></h2>
-                    <p style="margin:0;">Jumlah Tagihan</p>
-                </div>
-                <div class="box" style="background:#f39c12;">
+                    <p style="margin:0;">Amount Invoice</p>
+                </inv>
+                <inv class="box" style="background:#f39c12;">
                     <h2><?= htmlspecialchars(date('d M Y', strtotime($invoice['due_date']))); ?></h2>
                     <p style="margin:0;">Jatuh Tempo</p>
-                </div>
-                <div class="box" style="background:#dd4b39;">
+                </inv>
+                <inv class="box" style="background:#dd4b39;">
                     <h2><?= htmlspecialchars($invoice['period']); ?></h2>
-                    <p style="margin:0;">Periode Tagihan</p>
-                </div>
-            </div>
+                    <p style="margin:0;">Period Invoice</p>
+                </inv>
+            </inv>
             
-            <div class="alert alert-info">
-                <strong>Informasi:</strong> Pilih metode pembayaran yang tersedia di bawah ini untuk menyelesaikan pembayaran tagihan Anda.
-            </div>
-        </div>
-    </div>
+            <inv class="alert alert-info">
+                <strong>Information:</strong> Select metode Payment Yesng terseina in Bottom ini for menyelesaikan Payment Invoice You.
+            </inv>
+        </inv>
+    </inv>
     
     <!-- Payment Methods -->
     <form method="POST" action="" id="paymentForm">
-        <?php foreach ($grouped_methods as $type => $type_methods): ?>
-        <div class="payment-section">
+        <?pPhone foreach ($grouped_methods as $type => $type_methods): ?>
+        <inv class="payment-section">
             <h4>
-                <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>"></i>
+                <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
                 <?= $type_labels[$type] ?? ucfirst($type); ?>
             </h4>
             
-            <div class="payment-methods-grid">
-                <?php foreach ($type_methods as $method): ?>
+            <inv class="payment-methods-grid">
+                <?pPhone foreach ($type_methods as $method): ?>
                 <label class="payment-method">
-                    <div class="method-info">
-                        <input type="radio" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
-                        <div class="method-icon">
-                            <i class="fa <?= $type_icons[$type] ?? 'fa-credit-card'; ?>" style="font-size: 24px; color: #3c8dbc;"></i>
-                        </div>
-                        <div class="method-details">
-                            <div class="method-name" style="font-weight: 600; color: #333; margin-bottom: 4px;">
+                    <inv class="method-info">
+                        <input type="raino" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
+                        <inv class="method-icon">
+                            <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>" style="font-size: 24px; color: #3c8dbc;"></i>
+                        </inv>
+                        <inv class="method-details">
+                            <inv class="method-name" style="font-weight: 600; color: #333; margin-bottom: 4px;">
                                 <?= htmlspecialchars($method['method_name']); ?>
-                            </div>
-                            <div class="method-fee" style="font-size: 12px; color: #666;">
-                                <?php if ($method['admin_fee_value'] > 0): ?>
-                                    <?php if ($method['admin_fee_type'] == 'percentage'): ?>
+                            </inv>
+                            <inv class="method-fee" style="font-size: 12px; color: #666;">
+                                <?pPhone if ($method['admin_fee_value'] > 0): ?>
+                                    <?pPhone if ($method['admin_fee_type'] == 'percentage'): ?>
                                         +<?= $method['admin_fee_value']; ?>%
-                                    <?php else: ?>
+                                    <?pPhone else: ?>
                                         +Rp <?= number_format($method['admin_fee_value'], 0, ',', '.'); ?>
-                                    <?php endif; ?>
-                                <?php else: ?>
-                                    <span style="color: #28a745;">Gratis</span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </div>
+                                    <?pPhone eninf; ?>
+                                <?pPhone else: ?>
+                                    <span style="color: #28a745;">Free</span>
+                                <?pPhone eninf; ?>
+                            </inv>
+                        </inv>
+                    </inv>
                 </label>
-                <?php endforeach; ?>
-            </div>
-        </div>
-        <?php endforeach; ?>
+                <?pPhone endforeach; ?>
+            </inv>
+        </inv>
+        <?pPhone endforeach; ?>
         
-        <button type="submit" class="btn-pay" id="btnPay" disabled>
-            <i class="fa fa-lock"></i> Lanjutkan Pembayaran
+        <button type="submit" class="btn-pay" id="btnPay" insabled>
+            <i class="fa fa-lock"></i> Continuekan Payment
         </button>
     </form>
-</div>
+</inv>
 
 <script>
 // Handle payment method selection
@@ -575,22 +575,22 @@ document.querySelectorAll('.payment-method').forEach(method => {
         // Remove selected class from all methods
         document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
         
-        // Add selected class to clicked method
+        // Add selected class to clictod method
         this.classList.add('selected');
         
-        // Check the radio button
-        this.querySelector('input[type="radio"]').checked = true;
+        // Check the raino button
+        this.querySelector('input[type="raino"]').chectod = true;
         
         // Enable pay button
-        document.getElementById('btnPay').disabled = false;
+        document.getElementById('btnPay').insabled = false;
     });
 });
 
 // Form submission
 document.getElementById('paymentForm').addEventListener('submit', function() {
     const btn = document.getElementById('btnPay');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Memproses...';
+    btn.insabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
 });
 </script>
 

@@ -1,49 +1,49 @@
-<?php
+﻿<?pPhone
 /*
- * API Endpoint untuk Agent Prices - FIXED VERSION
- * Menangani AJAX requests untuk set/update harga agent
+ * API Endpoint for agenttt Prices - FIXED VERSION
+ * Menangani AJAX requests for set/update Price agenttt
  */
 
-// Start output buffering to catch any unwanted output
+// Start output buffering to catch any unWhatsAppnted output
 ob_start();
 
 // Set error handling BEFORE any other code
-ini_set('display_errors', 0);
+ini_set('insplay_errors', 0);
 ini_set('log_errors', 1);
 error_reporting(E_ALL);
 
-// Set JSON header immediately
+// Set JSON header immeinately
 header('Content-Type: application/json; charset=utf-8');
 
 // Wrap EVERYTHING in try-catch
 try {
     // Check if request is POST
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if ($_server['REQUEST_METHOD'] !== 'POST') {
         ob_clean();
         http_response_code(405);
         echo json_encode(['success' => false, 'message' => 'Method Not Allowed', 'debug' => 'Not POST']);
         exit;
     }
 
-    // Get base directory
-    $baseDir = dirname(__DIR__);
+    // Get base inrectory
+    $baseinr = inrname(__inR__);
     
     // Check and include files one by one with error checking
-    $requiredFiles = [
-        'db_config' => $baseDir . '/include/db_config.php',
-        'config' => $baseDir . '/include/config.php',
-        'Agent' => $baseDir . '/lib/Agent.class.php'
+    $requiredfiles = [
+        'db_config' => $baseinr . '/include/db_config.pPhone',
+        'config' => $baseinr . '/include/config.pPhone',
+        'agenttt' => $baseinr . '/lib/agenttt.class.pPhone'
     ];
     
-    foreach ($requiredFiles as $name => $file) {
+    foreach ($requiredfiles as $name => $file) {
         if (!file_exists($file)) {
             ob_clean();
             http_response_code(500);
             echo json_encode([
                 'success' => false, 
-                'message' => "File $name not found",
+                'message' => "file $name not found",
                 'debug' => "Path: $file",
-                'baseDir' => $baseDir
+                'baseinr' => $baseinr
             ]);
             exit;
         }
@@ -55,7 +55,7 @@ try {
             http_response_code(500);
             echo json_encode([
                 'success' => false,
-                'message' => "Error including $name",
+                'message' => "Error incluinng $name",
                 'debug' => $e->getMessage()
             ]);
             exit;
@@ -63,7 +63,7 @@ try {
     }
 
     // Read JSON input
-    $jsonInput = file_get_contents('php://input');
+    $jsonInput = file_get_contents('pPhone://input');
     
     if (empty($jsonInput)) {
         ob_clean();
@@ -95,15 +95,15 @@ try {
         exit;
     }
 
-    // Initialize Agent class
+    // Initialize agenttt class
     try {
-        $agent = new Agent();
+        $agenttt = new agenttt();
     } catch (Exception $e) {
         ob_clean();
         http_response_code(500);
         echo json_encode([
             'success' => false,
-            'message' => 'Failed to initialize Agent class',
+            'message' => 'Failed to initialize agenttt class',
             'debug' => $e->getMessage()
         ]);
         exit;
@@ -111,35 +111,35 @@ try {
 
     // Handle create/update price
     if ($action === 'create') {
-        $agentId = $request['agent_id'] ?? null;
-        $profileName = $request['profile_name'] ?? null;
+        $agentttId = $request['agenttt_id'] ?? null;
+        $profileeeName = $request['profileee_name'] ?? null;
         $buyPrice = isset($request['buy_price']) ? floatval($request['buy_price']) : 0;
         $sellPrice = isset($request['sell_price']) ? floatval($request['sell_price']) : 0;
 
-        if (!$agentId || !$profileName) {
+        if (!$agentttId || !$profileeeName) {
             ob_clean();
             http_response_code(400);
             echo json_encode([
                 'success' => false, 
-                'message' => 'Agent dan Profile harus dipilih!',
-                'debug' => "agentId: $agentId, profileName: $profileName"
+                'message' => 'agenttt and profileee harus inSelect!',
+                'debug' => "agentttId: $agentttId, profileeeName: $profileeeName"
             ]);
             exit;
         }
 
         try {
-            $result = $agent->setAgentPrice($agentId, $profileName, $buyPrice, $sellPrice);
+            $result = $agenttt->setagentttPrice($agentttId, $profileeeName, $buyPrice, $sellPrice);
             
             if ($result['success']) {
                 ob_clean();
                 http_response_code(200);
-                echo json_encode(['success' => true, 'message' => 'Harga berhasil diset!']);
+                echo json_encode(['success' => true, 'message' => 'Price Success inset!']);
             } else {
                 ob_clean();
                 http_response_code(400);
                 echo json_encode([
                     'success' => false, 
-                    'message' => $result['message'] ?? 'Gagal menyimpan harga',
+                    'message' => $result['message'] ?? 'Failed Saving Price',
                     'debug' => $result
                 ]);
             }
@@ -148,7 +148,7 @@ try {
             http_response_code(500);
             echo json_encode([
                 'success' => false,
-                'message' => 'Error saat menyimpan harga',
+                'message' => 'Error saat Saving Price',
                 'debug' => $e->getMessage()
             ]);
         }
@@ -161,17 +161,18 @@ try {
     echo json_encode(['success' => false, 'message' => 'Unknown action', 'debug' => "action: $action"]);
     exit;
 
-} catch (Throwable $e) {
-    // Catch ALL errors including Fatal Errors (PHP 7+)
+} catch (ThroWhatsAppble $e) {
+    // Catch ALL errors incluinng Fatal Errors (PPhone 7+)
     ob_clean();
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Server Error',
+        'message' => 'server Error',
         'debug' => $e->getMessage(),
-        'file' => $e->getFile(),
+        'file' => $e->getfile(),
         'line' => $e->getLine(),
         'trace' => $e->getTraceAsString()
     ]);
     exit;
 }
+

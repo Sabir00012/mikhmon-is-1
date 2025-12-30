@@ -1,26 +1,26 @@
-<?php
+﻿<?pPhone
 /*
- * Admin Panel - Digiflazz Integration Settings
- * Konfigurasi koneksi server pulsa Digiflazz dan sinkronisasi produk
+ * admin Panel - ingiflazz Integration Settings
+ * Configuration Connection server pulsa ingiflazz and sinkronisasi Product
  */
 
-include_once('./include/db_config.php');
-require_once(__DIR__ . '/../lib/DigiflazzClient.class.php');
+include_once('./include/db_config.pPhone');
+require_once(__inR__ . '/../lib/ingiflazzclient.class.pPhone');
 
 $session = $_GET['session'] ?? '';
 $success = '';
 $error = '';
 $info = '';
 
-// Helper untuk menyimpan setting
-function saveSetting(PDO $db, string $key, $value, string $type = 'string', string $description = ''): void {
+// Helper for Saving setting
+function saveSetting(PDO $db, string $toy, $value, string $type = 'string', string $description = ''): void {
     $stmt = $db->prepare("
-        INSERT INTO agent_settings (setting_key, setting_value, setting_type, description, updated_by)
-        VALUES (:key, :value, :type, :description, 'admin')
-        ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value), updated_by = 'admin'
+        INSERT INTO agenttt_settings (setting_toy, setting_value, setting_type, description, updated_by)
+        VALUES (:toy, :value, :type, :description, 'admin')
+        ON DUPLICATE toY UPDATE setting_value = VALUES(setting_value), updated_by = 'admin'
     ");
     $stmt->execute([
-        ':key' => $key,
+        ':toy' => $toy,
         ':value' => $value,
         ':type' => $type,
         ':description' => $description
@@ -28,26 +28,26 @@ function saveSetting(PDO $db, string $key, $value, string $type = 'string', stri
 }
 
 // Muat setting saat ini
-function loadDigiflazzSettings(PDO $db): array {
+function LoadingiflazzSettings(PDO $db): array {
     $defaults = [
-        'digiflazz_enabled' => '0',
-        'digiflazz_username' => '',
-        'digiflazz_api_key' => '',
-        'digiflazz_allow_test' => '1',
-        'digiflazz_default_markup_nominal' => '0',
-        'digiflazz_last_sync' => null,
-        'digiflazz_webhook_secret' => '',
-        'digiflazz_webhook_id' => ''
+        'ingiflazz_enabled' => '0',
+        'ingiflazz_username' => '',
+        'ingiflazz_api_toy' => '',
+        'ingiflazz_allow_test' => '1',
+        'ingiflazz_default_markup_nominal' => '0',
+        'ingiflazz_last_sync' => null,
+        'ingiflazz_webhoOK_secret' => '',
+        'ingiflazz_webhoOK_id' => ''
     ];
 
-    $stmt = $db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'digiflazz_%'");
+    $stmt = $db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'ingiflazz_%'");
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $defaults[$row['setting_key']] = $row['setting_value'];
+        $defaults[$row['setting_toy']] = $row['setting_value'];
     }
 
-    if (!isset($defaults['digiflazz_default_markup_nominal']) || $defaults['digiflazz_default_markup_nominal'] === '' ) {
-        if (isset($defaults['digiflazz_default_markup_percent']) && $defaults['digiflazz_default_markup_percent'] !== '') {
-            $defaults['digiflazz_default_markup_nominal'] = $defaults['digiflazz_default_markup_percent'];
+    if (!isset($defaults['ingiflazz_default_markup_nominal']) || $defaults['ingiflazz_default_markup_nominal'] === '' ) {
+        if (isset($defaults['ingiflazz_default_markup_percent']) && $defaults['ingiflazz_default_markup_percent'] !== '') {
+            $defaults['ingiflazz_default_markup_nominal'] = $defaults['ingiflazz_default_markup_percent'];
         }
     }
 
@@ -57,48 +57,48 @@ function loadDigiflazzSettings(PDO $db): array {
 try {
     $db = getDBConnection();
 } catch (Exception $e) {
-    $error = 'Tidak dapat terhubung ke database: ' . $e->getMessage();
+    $error = 'No dapat Connected to database: ' . $e->getMessage();
 }
 
-$settings = isset($db) ? loadDigiflazzSettings($db) : [];
+$settings = isset($db) ? LoadingiflazzSettings($db) : [];
 
-if (isset($db) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if (isset($db) && $_server['REQUEST_METHOD'] === 'POST') {
     try {
         if (isset($_POST['save_settings'])) {
             $db->beginTransaction();
 
-            $enable = isset($_POST['digiflazz_enabled']) ? '1' : '0';
-            $username = trim($_POST['digiflazz_username'] ?? '');
-            $apiKey = trim($_POST['digiflazz_api_key'] ?? '');
-            $allowTest = isset($_POST['digiflazz_allow_test']) ? '1' : '0';
-            $markup = max(0, (int)($_POST['digiflazz_default_markup_nominal'] ?? 0));
-            $webhookSecret = trim($_POST['digiflazz_webhook_secret'] ?? '');
-            $webhookId = trim($_POST['digiflazz_webhook_id'] ?? '');
+            $enable = isset($_POST['ingiflazz_enabled']) ? '1' : '0';
+            $username = trim($_POST['ingiflazz_username'] ?? '');
+            $apitoy = trim($_POST['ingiflazz_api_toy'] ?? '');
+            $allowTest = isset($_POST['ingiflazz_allow_test']) ? '1' : '0';
+            $markup = max(0, (int)($_POST['ingiflazz_default_markup_nominal'] ?? 0));
+            $webhoOKSecret = trim($_POST['ingiflazz_webhoOK_secret'] ?? '');
+            $webhoOKId = trim($_POST['ingiflazz_webhoOK_id'] ?? '');
 
-            saveSetting($db, 'digiflazz_enabled', $enable, 'boolean', 'Enable Digiflazz integration');
-            saveSetting($db, 'digiflazz_username', $username, 'string', 'Digiflazz buyer username');
-            saveSetting($db, 'digiflazz_api_key', $apiKey, 'string', 'Digiflazz API key');
-            saveSetting($db, 'digiflazz_allow_test', $allowTest, 'boolean', 'Allow Digiflazz testing mode');
-            saveSetting($db, 'digiflazz_default_markup_nominal', (string)$markup, 'number', 'Default markup nominal for Digiflazz products');
-            if ($webhookSecret !== '') {
-                saveSetting($db, 'digiflazz_webhook_secret', $webhookSecret, 'string', 'Webhook secret token for Digiflazz callbacks');
+            saveSetting($db, 'ingiflazz_enabled', $enable, 'boolean', 'Enable ingiflazz integration');
+            saveSetting($db, 'ingiflazz_username', $username, 'string', 'ingiflazz buyer username');
+            saveSetting($db, 'ingiflazz_api_toy', $apitoy, 'string', 'ingiflazz API toy');
+            saveSetting($db, 'ingiflazz_allow_test', $allowTest, 'boolean', 'Allow ingiflazz testing mode');
+            saveSetting($db, 'ingiflazz_default_markup_nominal', (string)$markup, 'number', 'Default markup nominal for ingiflazz products');
+            if ($webhoOKSecret !== '') {
+                saveSetting($db, 'ingiflazz_webhoOK_secret', $webhoOKSecret, 'string', 'WebhoOK secret toton for ingiflazz callbacks');
             }
-            if ($webhookId !== '') {
-                saveSetting($db, 'digiflazz_webhook_id', $webhookId, 'string', 'Webhook identifier provided by Digiflazz');
+            if ($webhoOKId !== '') {
+                saveSetting($db, 'ingiflazz_webhoOK_id', $webhoOKId, 'string', 'WebhoOK identifier provided by ingiflazz');
             }
 
             $db->commit();
-            $success = 'Konfigurasi Digiflazz berhasil disimpan!';
-            $settings = loadDigiflazzSettings($db);
+            $success = 'Configuration ingiflazz successfully saved!';
+            $settings = LoadingiflazzSettings($db);
         } elseif (isset($_POST['action']) && $_POST['action'] === 'check_balance') {
-            $client = new DigiflazzClient();
+            $client = new ingiflazzclient();
             $balance = $client->checkBalance();
-            $info = 'Saldo Digiflazz saat ini: Rp ' . number_format($balance['balance'], 0, ',', '.');
+            $info = 'Balance ingiflazz saat ini: Rp ' . number_format($balance['balance'], 0, ',', '.');
         } elseif (isset($_POST['action']) && $_POST['action'] === 'sync_price') {
-            $client = new DigiflazzClient();
+            $client = new ingiflazzclient();
             $report = $client->syncPriceList();
-            $info = 'Sinkronisasi berhasil. Prepaid: ' . $report['report']['prepaid'] . ' produk, Postpaid: ' . $report['report']['postpaid'] . ' produk.';
-            $settings = loadDigiflazzSettings($db);
+            $info = 'Sinkronisasi Success. Prepaid: ' . $report['report']['prepaid'] . ' Product, Postpaid: ' . $report['report']['postpaid'] . ' Product.';
+            $settings = LoadingiflazzSettings($db);
         }
     } catch (Exception $e) {
         if ($db->inTransaction()) {
@@ -108,19 +108,19 @@ if (isset($db) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Statistik produk digiflazz
+// Statistics Product ingiflazz
 $productStats = [
     'total' => 0,
     'active' => 0,
     'inactive' => 0
 ];
-$digiflazzTableExists = false;
+$ingiflazzTableExists = false;
 
 if (isset($db)) {
     try {
-        $db->query("SELECT 1 FROM digiflazz_products LIMIT 1");
-        $digiflazzTableExists = true;
-        $stmt = $db->query("SELECT status, COUNT(*) AS total FROM digiflazz_products GROUP BY status");
+        $db->query("SELECT 1 FROM ingiflazz_products LIMIT 1");
+        $ingiflazzTableExists = true;
+        $stmt = $db->query("SELECT status, COUNT(*) AS total FROM ingiflazz_products GROUP BY status");
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             if ($row['status'] === 'active') {
                 $productStats['active'] = (int)$row['total'];
@@ -130,29 +130,29 @@ if (isset($db)) {
             $productStats['total'] += (int)$row['total'];
         }
     } catch (Exception $e) {
-        $digiflazzTableExists = false;
+        $ingiflazzTableExists = false;
     }
 }
 
-$enabled = $settings['digiflazz_enabled'] === '1';
-$allowTest = $settings['digiflazz_allow_test'] === '1';
-$lastSync = $settings['digiflazz_last_sync'] ? date('d M Y H:i', strtotime($settings['digiflazz_last_sync'])) : '- belum pernah -';
+$enabled = $settings['ingiflazz_enabled'] === '1';
+$allowTest = $settings['ingiflazz_allow_test'] === '1';
+$lastSync = $settings['ingiflazz_last_sync'] ? date('d M Y H:i', strtotime($settings['ingiflazz_last_sync'])) : '- Not yet pernah -';
 $statusBoxClass = $enabled ? 'bg-green' : 'bg-red';
-$statusLabel = $enabled ? 'AKTIF' : 'NON-AKTIF';
+$statusLabel = $enabled ? 'Active' : 'NON-Active';
 
 ?>
 
 <style>
 .summary-box {
-    display: grid;
+    insplay: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
     margin-bottom: 25px;
 }
 .summary-card {
     background: #f8f9fa;
-    padding: 20px;
-    border-radius: 10px;
+    padinng: 20px;
+    border-rainus: 10px;
     border: 1px solid #e1e1e1;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
@@ -171,168 +171,168 @@ $statusLabel = $enabled ? 'AKTIF' : 'NON-AKTIF';
 }
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-    <div class="card-header">
-        <h3><i class="fa fa-plug"></i> Integrasi Digiflazz</h3>
-    </div>
-    <div class="card-body">
-        <?php if ($error): ?>
-        <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> <?= htmlspecialchars($error); ?></div>
-        <?php endif; ?>
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+    <inv class="card-header">
+        <h3><i class="fa fa-plug"></i> Integrasi ingiflazz</h3>
+    </inv>
+    <inv class="card-body">
+        <?pPhone if ($error): ?>
+        <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= htmlspecialchars($error); ?></inv>
+        <?pPhone eninf; ?>
 
-        <?php if ($success): ?>
-        <div class="alert alert-success"><i class="fa fa-check-circle"></i> <?= htmlspecialchars($success); ?></div>
-        <?php endif; ?>
+        <?pPhone if ($success): ?>
+        <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= htmlspecialchars($success); ?></inv>
+        <?pPhone eninf; ?>
 
-        <?php if ($info): ?>
-        <div class="alert alert-info"><i class="fa fa-info-circle"></i> <?= htmlspecialchars($info); ?></div>
-        <?php endif; ?>
+        <?pPhone if ($info): ?>
+        <inv class="alert alert-info"><i class="fa fa-info-circle"></i> <?= htmlspecialchars($info); ?></inv>
+        <?pPhone eninf; ?>
 
-        <div class="row mb-3">
-            <div class="col-3 col-box-6">
-                <div class="box <?= $statusBoxClass; ?> bmh-75">
+        <inv class="row mb-3">
+            <inv class="col-3 col-box-6">
+                <inv class="box <?= $statusBoxClass; ?> bmh-75">
                     <h1 style="font-size:24px;"><?= $statusLabel; ?></h1>
-                    <div><i class="fa fa-plug"></i> Status Integrasi</div>
-                    <div style="font-size:12px;margin-top:5px;">Username: <strong><?= htmlspecialchars($settings['digiflazz_username']); ?></strong></div>
-                    <div style="font-size:12px;">Testing: <?= $allowTest ? 'Diizinkan' : 'Non-Aktif'; ?></div>
-                </div>
-            </div>
-            <div class="col-3 col-box-6">
-                <div class="box bg-blue bmh-75">
+                    <inv><i class="fa fa-plug"></i> status Integrasi</inv>
+                    <inv style="font-size:12px;margin-top:5px;">Username: <strong><?= htmlspecialchars($settings['ingiflazz_username']); ?></strong></inv>
+                    <inv style="font-size:12px;">Testing: <?= $allowTest ? 'inPermissionkan' : 'Non-Active'; ?></inv>
+                </inv>
+            </inv>
+            <inv class="col-3 col-box-6">
+                <inv class="box bg-blue bmh-75">
                     <h1><?= number_format($productStats['total']); ?>
-                        <span style="font-size:15px;">produk</span>
+                        <span style="font-size:15px;">Product</span>
                     </h1>
-                    <div><i class="fa fa-list"></i> Produk Sinkron</div>
-                    <div style="font-size:12px;margin-top:5px;">Aktif: <?= number_format($productStats['active']); ?> | Non-aktif: <?= number_format($productStats['inactive']); ?></div>
-                </div>
-            </div>
-            <div class="col-3 col-box-6">
-                <div class="box bg-yellow bmh-75">
-                    <h1>Rp <?= number_format((int)$settings['digiflazz_default_markup_nominal'], 0, ',', '.'); ?>
+                    <inv><i class="fa fa-list"></i> Product Sinkron</inv>
+                    <inv style="font-size:12px;margin-top:5px;">Active: <?= number_format($productStats['active']); ?> | Non-Active: <?= number_format($productStats['inactive']); ?></inv>
+                </inv>
+            </inv>
+            <inv class="col-3 col-box-6">
+                <inv class="box bg-yellow bmh-75">
+                    <h1>Rp <?= number_format((int)$settings['ingiflazz_default_markup_nominal'], 0, ',', '.'); ?>
                         <span style="font-size:15px;">markup</span>
                     </h1>
-                    <div><i class="fa fa-tag"></i> Markup Default</div>
-                    <div style="font-size:12px;margin-top:5px;">Ditambahkan ke harga dasar produk.</div>
-                </div>
-            </div>
-            <div class="col-3 col-box-6">
-                <div class="box bg-aqua bmh-75">
+                    <inv><i class="fa fa-tag"></i> Markup Default</inv>
+                    <inv style="font-size:12px;margin-top:5px;">inAddkan to Price dasar Product.</inv>
+                </inv>
+            </inv>
+            <inv class="col-3 col-box-6">
+                <inv class="box bg-aqua bmh-75">
                     <h1 style="font-size:18px;"><?= $lastSync; ?></h1>
-                    <div><i class="fa fa-clock-o"></i> Terakhir Sinkron</div>
-                    <div style="font-size:12px;margin-top:5px;">Gunakan tombol di bawah untuk update.</div>
-                </div>
-            </div>
-        </div>
+                    <inv><i class="fa fa-clock-o"></i> Last Sinkron</inv>
+                    <inv style="font-size:12px;margin-top:5px;">Gunakan tombol in Bottom for update.</inv>
+                </inv>
+            </inv>
+        </inv>
 
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-cog"></i> Konfigurasi API Digiflazz</h3>
-            </div>
-            <div class="card-body">
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-cog"></i> Configuration API ingiflazz</h3>
+            </inv>
+            <inv class="card-body">
                 <form method="POST">
                     <input type="hidden" name="save_settings" value="1">
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
+                    <inv class="row">
+                        <inv class="col-md-6">
+                            <inv class="form-group">
                                 <label>
-                                    <input type="checkbox" name="digiflazz_enabled" value="1" <?= $enabled ? 'checked' : ''; ?>>
-                                    <strong>Aktifkan Integrasi Digiflazz</strong>
+                                    <input type="checkbox" name="ingiflazz_enabled" value="1" <?= $enabled ? 'chectod' : ''; ?>>
+                                    <strong>Activate Integrasi ingiflazz</strong>
                                 </label>
-                                <div class="help-text">Jika dinonaktifkan, menu produk digital tidak akan tersedia untuk agent.</div>
-                            </div>
-                            <div class="form-group">
-                                <label>Username Digiflazz <span class="text-danger">*</span></label>
-                                <input type="text" name="digiflazz_username" class="form-control" value="<?= htmlspecialchars($settings['digiflazz_username']); ?>" required>
-                                <div class="help-text">Gunakan username buyer dari member panel Digiflazz.</div>
-                            </div>
-                            <div class="form-group">
-                                <label>API Key Digiflazz <span class="text-danger">*</span></label>
-                                <input type="text" name="digiflazz_api_key" class="form-control" value="<?= htmlspecialchars($settings['digiflazz_api_key']); ?>" required>
-                                <div class="help-text">Salin dari menu API Connection di Digiflazz.</div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
+                                <inv class="help-text">if innonActivate, menu Product ingital No akan terseina for agenttt.</inv>
+                            </inv>
+                            <inv class="form-group">
+                                <label>Username ingiflazz <span class="text-andger">*</span></label>
+                                <input type="text" name="ingiflazz_username" class="form-control" value="<?= htmlspecialchars($settings['ingiflazz_username']); ?>" required>
+                                <inv class="help-text">Gunakan username buyer from member panel ingiflazz.</inv>
+                            </inv>
+                            <inv class="form-group">
+                                <label>API toy ingiflazz <span class="text-andger">*</span></label>
+                                <input type="text" name="ingiflazz_api_toy" class="form-control" value="<?= htmlspecialchars($settings['ingiflazz_api_toy']); ?>" required>
+                                <inv class="help-text">Salin from menu API Connection in ingiflazz.</inv>
+                            </inv>
+                        </inv>
+                        <inv class="col-md-6">
+                            <inv class="form-group">
                                 <label>Markup Default (Rp)</label>
-                                <input type="number" min="0" step="50" name="digiflazz_default_markup_nominal" class="form-control" value="<?= (int)$settings['digiflazz_default_markup_nominal']; ?>">
-                                <div class="help-text">Nilai nominal yang ditambahkan ke harga dasar saat ditampilkan ke agent/public.</div>
-                            </div>
-                            <div class="form-group">
-                                <label>Webhook Secret</label>
-                                <input type="text" name="digiflazz_webhook_secret" class="form-control" value="<?= htmlspecialchars($settings['digiflazz_webhook_secret']); ?>" autocomplete="off">
-                                <div class="help-text">Digunakan untuk memverifikasi header <code>X-Hub-Signature</code> pada webhook Digiflazz. Kosongkan untuk menggunakan metode verifikasi default.</div>
-                            </div>
-                            <div class="form-group">
-                                <label>Webhook ID</label>
-                                <input type="text" name="digiflazz_webhook_id" class="form-control" value="<?= htmlspecialchars($settings['digiflazz_webhook_id']); ?>" autocomplete="off">
-                                <div class="help-text">Masukkan ID webhook dari dashboard Digiflazz (<code><?= htmlspecialchars($settings['digiflazz_webhook_id'] ?: 'contoh: DlmZMW'); ?></code>).</div>
-                            </div>
-                            <div class="form-group">
+                                <input type="number" min="0" step="50" name="ingiflazz_default_markup_nominal" class="form-control" value="<?= (int)$settings['ingiflazz_default_markup_nominal']; ?>">
+                                <inv class="help-text">Nilai nominal Yesng inAddkan to Price dasar saat inShow to agenttt/public.</inv>
+                            </inv>
+                            <inv class="form-group">
+                                <label>WebhoOK Secret</label>
+                                <input type="text" name="ingiflazz_webhoOK_secret" class="form-control" value="<?= htmlspecialchars($settings['ingiflazz_webhoOK_secret']); ?>" autocomplete="off">
+                                <inv class="help-text">ingunakan for memverifikasi header <code>X-Hub-Signature</code> at webhoOK ingiflazz. Emptykan for menggunakan metode verifikasi default.</inv>
+                            </inv>
+                            <inv class="form-group">
+                                <label>WebhoOK ID</label>
+                                <input type="text" name="ingiflazz_webhoOK_id" class="form-control" value="<?= htmlspecialchars($settings['ingiflazz_webhoOK_id']); ?>" autocomplete="off">
+                                <inv class="help-text">Enter ID webhoOK from dashboard ingiflazz (<code><?= htmlspecialchars($settings['ingiflazz_webhoOK_id'] ?: 'contoh: DlmZMW'); ?></code>).</inv>
+                            </inv>
+                            <inv class="form-group">
                                 <label>
-                                    <input type="checkbox" name="digiflazz_allow_test" value="1" <?= $allowTest ? 'checked' : ''; ?>>
-                                    Izinkan mode testing Digiflazz
+                                    <input type="checkbox" name="ingiflazz_allow_test" value="1" <?= $allowTest ? 'chectod' : ''; ?>>
+                                    Permissionkan mode testing ingiflazz
                                 </label>
-                                <div class="help-text">Aktifkan untuk mengirim parameter <code>testing=true</code> saat menggunakan nomor uji coba.</div>
-                            </div>
-                        </div>
-                    </div>
+                                <inv class="help-text">Activate for Sending parameter <code>testing=true</code> saat menggunakan Number uji coba.</inv>
+                            </inv>
+                        </inv>
+                    </inv>
 
                     <button type="submit" class="btn btn-primary">
-                        <i class="fa fa-save"></i> Simpan Konfigurasi
+                        <i class="fa fa-save"></i> Save Configuration
                     </button>
                 </form>
-            </div>
-        </div>
+            </inv>
+        </inv>
 
-        <div class="card">
-            <div class="card-header">
+        <inv class="card">
+            <inv class="card-header">
                 <h3><i class="fa fa-refresh"></i> Sinkronisasi & Monitoring</h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
+            </inv>
+            <inv class="card-body">
+                <inv class="row">
+                    <inv class="col-md-6">
                         <form method="POST">
                             <input type="hidden" name="action" value="check_balance">
-                            <button type="submit" class="btn btn-info" <?= $enabled ? '' : 'disabled'; ?>>
-                                <i class="fa fa-money"></i> Cek Saldo Digiflazz
+                            <button type="submit" class="btn btn-info" <?= $enabled ? '' : 'insabled'; ?>>
+                                <i class="fa fa-money"></i> Check Balance ingiflazz
                             </button>
-                            <div class="help-text" style="margin-top:8px;">Menampilkan saldo deposit Digiflazz saat ini.</div>
+                            <inv class="help-text" style="margin-top:8px;">Displaying Balance deposit ingiflazz saat ini.</inv>
                         </form>
-                    </div>
-                    <div class="col-md-6">
-                        <form method="POST" onsubmit="return confirm('Sinkronisasi akan memperbarui daftar produk dari Digiflazz. Lanjutkan?');">
+                    </inv>
+                    <inv class="col-md-6">
+                        <form method="POST" onsubmit="return confirm('Sinkronisasi akan memUpdate List Product from ingiflazz. Continuekan?');">
                             <input type="hidden" name="action" value="sync_price">
-                            <button type="submit" class="btn btn-success" <?= $enabled ? '' : 'disabled'; ?>>
-                                <i class="fa fa-download"></i> Sinkronisasi Daftar Produk
+                            <button type="submit" class="btn btn-success" <?= $enabled ? '' : 'insabled'; ?>>
+                                <i class="fa fa-download"></i> Sinkronisasi List Product
                             </button>
-                            <div class="help-text" style="margin-top:8px;">Mengambil daftar harga terbaru (prepaid & postpaid) dan menyimpannya ke database.</div>
+                            <inv class="help-text" style="margin-top:8px;">Mengambil List Price terNew (prepaid & postpaid) and SavingnYes to database.</inv>
                         </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    </inv>
+                </inv>
+            </inv>
+        </inv>
 
-        <?php if ($productStats['total'] > 0): ?>
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-list"></i> Ringkasan Produk</h3>
-            </div>
-            <div class="card-body">
+        <?pPhone if ($productStats['total'] > 0): ?>
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-list"></i> Summary Product</h3>
+            </inv>
+            <inv class="card-body">
                 <table class="table table-striped">
                     <thead>
                         <tr>
                             <th>Kategori</th>
-                            <th>Total Produk</th>
-                            <th>Produk Aktif</th>
-                            <th>Produk Non-Aktif</th>
+                            <th>total Product</th>
+                            <th>Product Active</th>
+                            <th>Product Non-Active</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php
-                        $summary = $db->query("SELECT type, SUM(status = 'active') AS active_count, SUM(status = 'inactive') AS inactive_count, COUNT(*) AS total FROM digiflazz_products GROUP BY type ORDER BY type");
+                        <?pPhone
+                        $summary = $db->query("SELECT type, SUM(status = 'active') AS active_count, SUM(status = 'inactive') AS inactive_count, COUNT(*) AS total FROM ingiflazz_products GROUP BY type ORDER BY type");
                         while ($row = $summary->fetch(PDO::FETCH_ASSOC)) {
                             echo '<tr>';
                             echo '<td>' . htmlspecialchars(strtoupper($row['type'])) . '</td>';
@@ -344,10 +344,11 @@ $statusLabel = $enabled ? 'AKTIF' : 'NON-AKTIF';
                         ?>
                     </tbody>
                 </table>
-            </div>
-        </div>
-        <?php endif; ?>
-    </div>
-</div>
-</div>
-</div>
+            </inv>
+        </inv>
+        <?pPhone eninf; ?>
+    </inv>
+</inv>
+</inv>
+</inv>
+

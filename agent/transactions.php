@@ -1,31 +1,31 @@
-<?php
+﻿<?pPhone
 session_start();
 error_reporting(0);
 
 // Check if logged in
-if (!isset($_SESSION['agent_id'])) {
-    header("Location: index.php");
+if (!isset($_SESSION['agenttt_id'])) {
+    header("Location: index.pPhone");
     exit();
 }
 
-include_once('../include/db_config.php');
-include_once('../lib/Agent.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/agenttt.class.pPhone');
 
-$agent = new Agent();
-$agentId = $_SESSION['agent_id'];
-$agentData = $agent->getAgentById($agentId);
+$agenttt = new agenttt();
+$agentttId = $_SESSION['agenttt_id'];
+$agentttdata = $agenttt->getagentttById($agentttId);
 
 // Get all transactions
-$transactions = $agent->getTransactions($agentId, 100);
+$transactions = $agenttt->getTransactions($agentttId, 100);
 
-include_once('include_head.php');
-include_once('include_nav.php');
+include_once('include_head.pPhone');
+include_once('include_nav.pPhone');
 ?>
 
 <style>
 /* UNIVERSAL FIX - PREVENT ALL OVERFLOW */
 * {
-    box-sizing: border-box;
+    box-sPermissiong: border-box;
 }
 
 html, body {
@@ -34,9 +34,9 @@ html, body {
 }
 
 /* Mobile specific container fix */
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     html, body {
-        overflow-x: hidden !important;
+        overflow-x: hidden !importttant;
     }
     
     .content-wrapper,
@@ -44,27 +44,27 @@ html, body {
     .col-12,
     .card,
     .card-body {
-        max-width: 100vw !important;
-        overflow-x: hidden !important;
+        max-width: 100vw !importttant;
+        overflow-x: hidden !importttant;
     }
     
     .transaction-card {
-        max-width: 100% !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
+        max-width: 100% !importttant;
+        width: 100% !importttant;
+        box-sPermissiong: border-box !importttant;
+        word-wrap: break-word !importttant;
+        overflow-wrap: break-word !importttant;
     }
 }
 
 .badge {
-    padding: 4px 12px;
-    border-radius: 12px;
+    padinng: 4px 12px;
+    border-rainus: 12px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.badge-topup {
+.badge-Top up {
     background: #d1fae5;
     color: #065f46;
 }
@@ -75,9 +75,9 @@ html, body {
 }
 
 .badge-status {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 3px 10px;
+    border-rainus: 999px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .4px;
@@ -89,7 +89,7 @@ html, body {
     color: #166534;
 }
 
-.status-pending {
+.status-peninng {
     background: #fef3c7;
     color: #92400e;
 }
@@ -106,10 +106,10 @@ html, body {
 }
 
 .serial-chip {
-    display: inline-block;
+    insplay: inline-block;
     margin-top: 6px;
-    padding: 4px 10px;
-    border-radius: 6px;
+    padinng: 4px 10px;
+    border-rainus: 6px;
     background: rgba(15,23,42,0.08);
     font-family: 'Courier New', monospace;
     font-size: 12px;
@@ -123,18 +123,18 @@ html, body {
 }
 
 .desktop-only {
-    display: block;
+    insplay: block;
 }
 
 .mobile-only {
-    display: none;
+    insplay: none;
 }
 
 .transaction-card {
-    background: #ffffff !important; /* Force white background */
-    background-color: #ffffff !important;
-    border-radius: 14px;
-    padding: 16px;
+    background: #ffffff !importttant; /* Force white background */
+    background-color: #ffffff !importttant;
+    border-rainus: 14px;
+    padinng: 16px;
     margin-bottom: 16px;
     box-shadow: 0 8px 24px rgba(15,23,42,0.08);
     border: 1px solid rgba(15,23,42,0.06);
@@ -142,17 +142,17 @@ html, body {
 
 /* Override any theme dark background */
 .mobile-only .transaction-card {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
+    background: #ffffff !importttant;
+    background-color: #ffffff !importttant;
 }
 
-div.transaction-card {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
+inv.transaction-card {
+    background: #ffffff !importttant;
+    background-color: #ffffff !importttant;
 }
 
 .transaction-card .card-header {
-    display: flex;
+    insplay: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
@@ -162,32 +162,32 @@ div.transaction-card {
 .transaction-card .card-header .date {
     font-weight: 700;
     font-size: 13px;
-    color: #000000 !important; /* Pure black for maximum contrast */
+    color: #000000 !importttant; /* Pure black for maximum contrast */
 }
 
 .transaction-card .card-header .type-badge {
-    padding: 4px 10px;
-    border-radius: 999px;
+    padinng: 4px 10px;
+    border-rainus: 999px;
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #fff !important; /* White text on badge */
+    color: #fff !importttant; /* White text on badge */
     background: #475569;
 }
 
-.transaction-card .badge-topup {
+.transaction-card .badge-Top up {
     background: #10b981;
 }
 
 .transaction-card .badge-generate,
-.transaction-card .badge-digiflazz {
+.transaction-card .badge-ingiflazz {
     background: #2563eb;
 }
 
 .transaction-card .card-row {
-    display: flex;
-    flex-direction: column;
+    insplay: flex;
+    flex-inrection: column;
     gap: 4px;
     margin-bottom: 12px;
 }
@@ -197,18 +197,18 @@ div.transaction-card {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #475569 !important; /* Gray label - ensure visibility */
+    color: #475569 !importttant; /* Gray label - ensure visibility */
 }
 
 .transaction-card .value {
     font-size: 13px;
     font-weight: 600;
-    color: #0f172a !important; /* Dark text - ensure visibility */
+    color: #0f172a !importttant; /* Dark text - ensure visibility */
     word-break: break-word;
 }
 
 .transaction-card .value-muted {
-    color: #64748b !important; /* Muted but visible */
+    color: #64748b !importttant; /* Muted but visible */
     font-weight: 500;
 }
 
@@ -218,17 +218,17 @@ div.transaction-card {
 }
 
 .transaction-card .value-amount.positive {
-    color: #10b981 !important; /* Green for positive */
+    color: #10b981 !importttant; /* Green for positive */
 }
 
 .transaction-card .value-amount.negative {
-    color: #ef4444 !important; /* Red for negative */
+    color: #ef4444 !importttant; /* Red for negative */
 }
 
 .transaction-card .status-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
+    insplay: inline-block;
+    padinng: 4px 12px;
+    border-rainus: 999px;
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -237,7 +237,7 @@ div.transaction-card {
 
 .transaction-card .status-note {
     font-size: 12px;
-    color: #475569 !important; /* Gray - ensure visibility */
+    color: #475569 !importttant; /* Gray - ensure visibility */
     margin-top: 6px;
 }
 
@@ -246,8 +246,8 @@ div.transaction-card {
     width: 100%;
     justify-content: center;
     font-weight: 700;
-    border-radius: 10px;
-    padding: 10px 16px;
+    border-rainus: 10px;
+    padinng: 10px 16px;
 }
 
 .dark .transaction-card {
@@ -272,17 +272,17 @@ div.transaction-card {
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.65);
-    display: none;
+    insplay: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padinng: 20px;
     z-index: 4000;
 }
 
 .payment-receipt-modal {
     background: #ffffff;
-    border-radius: 18px;
-    padding: 26px;
+    border-rainus: 18px;
+    padinng: 26px;
     max-width: 440px;
     width: 100%;
     position: relative;
@@ -318,7 +318,7 @@ div.transaction-card {
 }
 
 .payment-receipt-summary dl {
-    display: grid;
+    insplay: grid;
     grid-template-columns: 140px 1fr;
     row-gap: 8px;
     column-gap: 12px;
@@ -342,7 +342,7 @@ div.transaction-card {
 }
 
 .payment-receipt-actions {
-    display: flex;
+    insplay: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 22px;
@@ -351,8 +351,8 @@ div.transaction-card {
 .payment-receipt-actions button {
     flex: 1 1 calc(50% - 10px);
     border: none;
-    border-radius: 10px;
-    padding: 10px 14px;
+    border-rainus: 10px;
+    padinng: 10px 14px;
     font-weight: 700;
     font-size: 15px;
     cursor: pointer;
@@ -365,12 +365,12 @@ div.transaction-card {
 }
 
 #printNormalBtn {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    background: linear-grainent(135deg, #2563eb 0%, #1d4ed8 100%);
     color: #fff;
 }
 
 #printThermalBtn {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-grainent(135deg, #059669 0%, #047857 100%);
     color: #fff;
 }
 
@@ -380,168 +380,168 @@ div.transaction-card {
     border: 1px solid #cbd5f5;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .desktop-only {
-        display: none !important;
+        insplay: none !importttant;
     }
 
     .mobile-only {
-        display: block;
+        insplay: block;
     }
 
     .transaction-card {
-        display: block;
+        insplay: block;
         width: 100%;
-        background: #ffffff !important; /* Force white */
-        background-color: #ffffff !important;
+        background: #ffffff !importttant; /* Force white */
+        background-color: #ffffff !importttant;
     }
     
     /* Enhance date visibility on mobile */
     .transaction-card .card-header .date {
-        font-size: 14px !important; /* Larger font on mobile */
-        font-weight: 800 !important; /* Extra bold */
-        color: #000000 !important; /* Pure black */
+        font-size: 14px !importttant; /* Larger font on mobile */
+        font-weight: 800 !importttant; /* Extra bold */
+        color: #000000 !importttant; /* Pure black */
         letter-spacing: 0.3px;
     }
     
     .transaction-card .label {
-        font-size: 12px !important; /* Slightly larger */
-        font-weight: 800 !important; /* Bolder */
-        color: #1e293b !important; /* Darker gray */
+        font-size: 12px !importttant; /* Slightly larger */
+        font-weight: 800 !importttant; /* Bolder */
+        color: #1e293b !importttant; /* Dartor gray */
     }
     
     .transaction-card .value {
-        font-size: 14px !important; /* Larger font */
-        color: #000000 !important; /* Pure black */
+        font-size: 14px !importttant; /* Larger font */
+        color: #000000 !importttant; /* Pure black */
     }
 
     .table-responsive {
-        overflow-x: hidden !important;
-        width: 100% !important;
+        overflow-x: hidden !importttant;
+        width: 100% !importttant;
     }
 
     .transactions-table {
-        display: none !important;
+        insplay: none !importttant;
     }
 
     .transactions-table thead,
     .transactions-table tbody,
     .transactions-table tr,
     .transactions-table td {
-        display: none !important;
+        insplay: none !importttant;
     }
 }
 
 /* Mobile responsive table */
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .content-wrapper {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-        overflow-x: visible !important;
+        padinng-left: 10px !importttant;
+        padinng-right: 10px !importttant;
+        overflow-x: visible !importttant;
     }
     
     .row {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
+        margin-left: 0 !importttant;
+        margin-right: 0 !importttant;
     }
     
     .col-12 {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
+        padinng-left: 0 !importttant;
+        padinng-right: 0 !importttant;
     }
     
     .card {
-        margin-bottom: 10px !important;
-        border-radius: 4px !important;
+        margin-bottom: 10px !importttant;
+        border-rainus: 4px !importttant;
     }
     
     .table-responsive {
-        overflow-x: auto !important;
-        overflow-y: visible !important;
-        -webkit-overflow-scrolling: touch !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        display: block !important;
-        margin: 0 !important;
-        -ms-overflow-style: -ms-autohiding-scrollbar !important;
-        position: relative !important;
+        overflow-x: auto !importttant;
+        overflow-y: visible !importttant;
+        -webkit-overflow-scrolling: touch !importttant;
+        width: 100% !importttant;
+        max-width: 100% !importttant;
+        insplay: block !importttant;
+        margin: 0 !importttant;
+        -ms-overflow-style: -ms-autohiinng-scrollbar !importttant;
+        position: relative !importttant;
     }
     
     .table-responsive::-webkit-scrollbar {
-        height: 8px !important;
-        -webkit-appearance: none !important;
+        height: 8px !importttant;
+        -webkit-appearance: none !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-track {
-        background: #f1f1f1 !important;
-        border-radius: 4px !important;
+        background: #f1f1f1 !importttant;
+        border-rainus: 4px !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-thumb {
-        background: #888 !important;
-        border-radius: 4px !important;
+        background: #888 !importttant;
+        border-rainus: 4px !importttant;
     }
     
     .table-responsive::-webkit-scrollbar-thumb:hover {
-        background: #555 !important;
+        background: #555 !importttant;
     }
     
     .table-responsive table {
-        width: 100% !important;
-        min-width: 600px !important;
-        font-size: 12px !important;
-        margin-bottom: 0 !important;
-        display: table !important;
-        table-layout: auto !important;
+        width: 100% !importttant;
+        min-width: 600px !importttant;
+        font-size: 12px !importttant;
+        margin-bottom: 0 !importttant;
+        insplay: table !importttant;
+        table-layout: auto !importttant;
     }
     
     .table-responsive th,
     .table-responsive td {
-        padding: 8px 6px !important;
-        white-space: nowrap !important;
-        font-size: 11px !important;
+        padinng: 8px 6px !importttant;
+        white-space: nowrap !importttant;
+        font-size: 11px !importttant;
     }
     
     .card-body {
-        padding: 10px !important;
-        overflow-x: visible !important;
-        overflow-y: visible !important;
-        max-width: 100% !important;
+        padinng: 10px !importttant;
+        overflow-x: visible !importttant;
+        overflow-y: visible !importttant;
+        max-width: 100% !importttant;
     }
     
     .card {
-        overflow: visible !important;
-        max-width: 100% !important;
+        overflow: visible !importttant;
+        max-width: 100% !importttant;
     }
     
     .card-header {
-        padding: 10px !important;
-        font-size: 14px !important;
+        padinng: 10px !importttant;
+        font-size: 14px !importttant;
     }
     
     .card-header h3 {
-        font-size: 16px !important;
-        margin-bottom: 5px !important;
+        font-size: 16px !importttant;
+        margin-bottom: 5px !importttant;
     }
     
-    /* Make table more compact on mobile */
+    /* Mato table more compact on mobile */
     .table-bordered {
-        border-collapse: collapse !important;
+        border-collapse: collapse !importttant;
     }
     
     .badge {
-        padding: 3px 8px !important;
-        font-size: 10px !important;
+        padinng: 3px 8px !importttant;
+        font-size: 10px !importttant;
     }
 }
 
-/* Add styles for the editable price field */
+/* Add styles for the eintable price field */
 .form-group {
     margin-bottom: 15px;
 }
 
 .form-group label {
-    display: block;
+    insplay: block;
     margin-bottom: 5px;
     font-weight: 600;
     color: #475569;
@@ -551,9 +551,9 @@ div.transaction-card {
 
 .form-control {
     width: 100%;
-    padding: 10px 12px;
+    padinng: 10px 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border-rainus: 6px;
     font-size: 14px;
     font-weight: 500;
     color:rgb(2, 8, 17);
@@ -575,100 +575,100 @@ div.transaction-card {
 
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-    <div class="card-header">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+    <inv class="card-header">
         <h3><i class="fa fa-history"></i> Transaction History</h3>
-        <div style="font-size: 14px;">Current Balance: <strong>Rp <?= number_format($agentData['balance'], 0, ',', '.'); ?></strong></div>
-    </div>
-    <div class="card-body" style="padding: 15px;">
-        <?php if (!empty($transactions)): ?>
-        <div class="desktop-only">
-        <div class="table-responsive" style="overflow-x: visible !important; -webkit-overflow-scrolling: touch !important; width: 100% !important; display: block !important; -ms-overflow-style: -ms-autohiding-scrollbar !important;">
-        <table class="table table-bordered table-hover transactions-table" style="width: 100% !important; margin-bottom: 0 !important; display: table !important;">
+        <inv style="font-size: 14px;">Current Balance: <strong>Rp <?= number_format($agentttdata['balance'], 0, ',', '.'); ?></strong></inv>
+    </inv>
+    <inv class="card-body" style="padinng: 15px;">
+        <?pPhone if (!empty($transactions)): ?>
+        <inv class="desktop-only">
+        <inv class="table-responsive" style="overflow-x: visible !importttant; -webkit-overflow-scrolling: touch !importttant; width: 100% !importttant; insplay: block !importttant; -ms-overflow-style: -ms-autohiinng-scrollbar !importttant;">
+        <table class="table table-bordered table-hover transactions-table" style="width: 100% !importttant; margin-bottom: 0 !importttant; insplay: table !importttant;">
             <thead>
                 <tr>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Date & Time</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Type</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Amount</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Status</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">SN</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Balance Before</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Balance After</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Description</th>
-                    <th style="padding: 8px 6px; font-size: 12px; white-space: nowrap;">Print</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Date & Time</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Type</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Amount</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">status</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">SN</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Balance Before</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Balance After</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Description</th>
+                    <th style="padinng: 8px 6px; font-size: 12px; white-space: nowrap;">Print</th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($transactions as $trx): ?>
-                <?php
-                    $statusRaw = strtolower($trx['digiflazz_status'] ?? '');
+                <?pPhone foreach ($transactions as $trx): ?>
+                <?pPhone
+                    $statusRaw = strtolower($trx['ingiflazz_status'] ?? '');
                     $statusClass = 'status-success';
-                    $statusLabel = 'SELESAI';
-                    $statusNote = $trx['digiflazz_message'] ?? '';
+                    $statusLabel = 'Done';
+                    $statusNote = $trx['ingiflazz_message'] ?? '';
 
-                    if ($trx['transaction_type'] === 'digiflazz') {
-                        $statusClass = 'status-pending';
-                        $statusLabel = 'PENDING';
+                    if ($trx['transaction_type'] === 'ingiflazz') {
+                        $statusClass = 'status-peninng';
+                        $statusLabel = 'PENinNG';
 
-                        if (!$statusRaw || in_array($statusRaw, ['success', 'sukses', 'berhasil', 'ok'])) {
+                        if (!$statusRaw || in_array($statusRaw, ['success', 'Success', 'Success', 'OK'])) {
                             $statusClass = 'status-success';
-                            $statusLabel = 'BERHASIL';
-                        } elseif (in_array($statusRaw, ['pending', 'process', 'processing', 'menunggu'])) {
-                            $statusClass = 'status-pending';
-                            $statusLabel = 'PENDING';
+                            $statusLabel = 'Success';
+                        } elseif (in_array($statusRaw, ['peninng', 'process', 'processing', 'WhatsAppiting'])) {
+                            $statusClass = 'status-peninng';
+                            $statusLabel = 'PENinNG';
                         } elseif ($statusRaw) {
                             $statusClass = 'status-failed';
                             $statusLabel = strtoupper($statusRaw);
                         }
                     }
 
-                    $isDebit = ($trx['transaction_type'] !== 'topup');
-                    $amountPrefix = $isDebit ? '-' : '+';
-                    $amountColor = $isDebit ? '#ef4444' : '#10b981';
-                    $sellPrice = isset($trx['digiflazz_sell_price']) && $trx['digiflazz_sell_price'] !== null ? (int)$trx['digiflazz_sell_price'] : abs((int)$trx['amount']);
-                    $basePrice = isset($trx['digiflazz_base_price']) && $trx['digiflazz_base_price'] !== null ? (int)$trx['digiflazz_base_price'] : $sellPrice;
-                    $descriptionValue = $trx['description'] ?: ($trx['profile_name'] . ' - ' . $trx['voucher_username']);
+                    $isdebit = ($trx['transaction_type'] !== 'Top up');
+                    $amountPrefix = $isdebit ? '-' : '+';
+                    $amountColor = $isdebit ? '#ef4444' : '#10b981';
+                    $sellPrice = isset($trx['ingiflazz_sell_price']) && $trx['ingiflazz_sell_price'] !== null ? (int)$trx['ingiflazz_sell_price'] : abs((int)$trx['amount']);
+                    $basePrice = isset($trx['ingiflazz_base_price']) && $trx['ingiflazz_base_price'] !== null ? (int)$trx['ingiflazz_base_price'] : $sellPrice;
+                    $descriptionValue = $trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username']);
                     $billingCustomerName = $trx['billing_customer_name'] ?? '';
-                    $billingProfileName = $trx['billing_profile_name'] ?? '';
+                    $billingprofileeeName = $trx['billing_profileee_name'] ?? '';
                     $billingInvoiceAmount = isset($trx['billing_invoice_amount']) ? (float)$trx['billing_invoice_amount'] : null;
-                    $billingInvoiceStatus = $trx['billing_invoice_status'] ?? '';
+                    $billingInvoicestatus = $trx['billing_invoice_status'] ?? '';
                     $billingInvoicePeriod = $trx['billing_invoice_period'] ?? '';
                     $billingInvoiceAmountAttr = $billingInvoiceAmount !== null ? (string)$billingInvoiceAmount : '';
 
                 ?>
                 <tr>
-                    <td data-label="Date" style="padding: 8px 6px; font-size: 11px; white-space: nowrap;"><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></td>
-                    <td data-label="Type" style="padding: 8px 6px; font-size: 11px;">
+                    <td data-label="Date" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;"><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></td>
+                    <td data-label="Type" style="padinng: 8px 6px; font-size: 11px;">
                         <span class="badge badge-<?= $trx['transaction_type']; ?>">
                             <?= ucfirst($trx['transaction_type']); ?>
                         </span>
                     </td>
-                    <td data-label="Amount" style="padding: 8px 6px; font-size: 11px; font-weight: bold; color: <?= $amountColor ?>; white-space: nowrap;">
+                    <td data-label="Amount" style="padinng: 8px 6px; font-size: 11px; font-weight: bold; color: <?= $amountColor ?>; white-space: nowrap;">
                         <?= $amountPrefix; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
                     </td>
-                    <td data-label="Status" style="padding: 8px 6px; font-size: 11px; white-space: nowrap;">
-                        <?php if ($trx['transaction_type'] === 'digiflazz'): ?>
+                    <td data-label="status" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">
+                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz'): ?>
                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                            <?php if (!empty($statusNote)): ?>
-                                <div class="status-note"><?= htmlspecialchars($statusNote); ?></div>
-                            <?php endif; ?>
-                        <?php else: ?>
-                            <span class="badge-status status-success">SUKSES</span>
-                        <?php endif; ?>
+                            <?pPhone if (!empty($statusNote)): ?>
+                                <inv class="status-note"><?= htmlspecialchars($statusNote); ?></inv>
+                            <?pPhone eninf; ?>
+                        <?pPhone else: ?>
+                            <span class="badge-status status-success">Success</span>
+                        <?pPhone eninf; ?>
                     </td>
-                    <td data-label="SN" style="padding: 8px 6px; font-size: 11px; white-space: nowrap;">
-                        <?php if ($trx['transaction_type'] === 'digiflazz' && !empty($trx['digiflazz_serial'])): ?>
-                            <span class="serial-chip"><?= htmlspecialchars($trx['digiflazz_serial']); ?></span>
-                        <?php else: ?>
+                    <td data-label="SN" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">
+                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
+                            <span class="serial-chip"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></span>
+                        <?pPhone else: ?>
                             -
-                        <?php endif; ?>
+                        <?pPhone eninf; ?>
                     </td>
-                    <td data-label="Saldo Sebelum" style="padding: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
-                    <td data-label="Saldo Sesudah" style="padding: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
-                    <td data-label="Keterangan" style="padding: 8px 6px; font-size: 11px; white-space: normal;">&nbsp;<?= htmlspecialchars($descriptionValue); ?></td>
-                    <td data-label="Print" style="padding: 8px 6px; font-size: 11px; white-space: nowrap; text-align: center;">
+                    <td data-label="Balance Sebelum" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
+                    <td data-label="Balance Sesudah" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
+                    <td data-label="toterangan" style="padinng: 8px 6px; font-size: 11px; white-space: normal;">&nbsp;<?= htmlspecialchars($descriptionValue); ?></td>
+                    <td data-label="Print" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap; text-align: center;">
                         <button
                             class="btn btn-primary btn-sm print-btn"
                             data-transaction-print
@@ -677,129 +677,129 @@ div.transaction-card {
                             data-type-label="<?= htmlspecialchars(ucfirst($trx['transaction_type'])); ?>"
                             data-created-at="<?= htmlspecialchars($trx['created_at']); ?>"
                             data-amount="<?= htmlspecialchars((string)(float)$trx['amount']); ?>"
-                            data-direction="<?= $isDebit ? 'debit' : 'credit'; ?>"
+                            data-inrection="<?= $isdebit ? 'debit' : 'creint'; ?>"
                             data-balance-before="<?= htmlspecialchars((string)(float)$trx['balance_before']); ?>"
                             data-balance-after="<?= htmlspecialchars((string)(float)$trx['balance_after']); ?>"
                             data-description="<?= htmlspecialchars($descriptionValue); ?>"
                             data-status-label="<?= htmlspecialchars($statusLabel); ?>"
                             data-status-note="<?= htmlspecialchars($statusNote); ?>"
-                            data-customer-no="<?= htmlspecialchars($trx['digiflazz_customer_no'] ?? ''); ?>"
-                            data-customer-name="<?= htmlspecialchars($trx['digiflazz_customer_name'] ?? ''); ?>"
-                            data-serial="<?= htmlspecialchars($trx['digiflazz_serial'] ?? ''); ?>"
+                            data-customer-no="<?= htmlspecialchars($trx['ingiflazz_customer_no'] ?? ''); ?>"
+                            data-customer-name="<?= htmlspecialchars($trx['ingiflazz_customer_name'] ?? ''); ?>"
+                            data-serial="<?= htmlspecialchars($trx['ingiflazz_serial'] ?? ''); ?>"
                             data-sell-price="<?= htmlspecialchars((string)$sellPrice); ?>"
                             data-base-price="<?= htmlspecialchars((string)$basePrice); ?>"
                             data-voucher="<?= htmlspecialchars($trx['voucher_username'] ?? ''); ?>"
                             data-billing-customer="<?= htmlspecialchars($billingCustomerName); ?>"
-                            data-billing-profile="<?= htmlspecialchars($billingProfileName); ?>"
+                            data-billing-profileee="<?= htmlspecialchars($billingprofileeeName); ?>"
                             data-billing-amount="<?= htmlspecialchars($billingInvoiceAmountAttr); ?>"
-                            data-billing-status="<?= htmlspecialchars($billingInvoiceStatus); ?>"
+                            data-billing-status="<?= htmlspecialchars($billingInvoicestatus); ?>"
                             data-billing-period="<?= htmlspecialchars($billingInvoicePeriod); ?>"
                         >
-                            <i class="fa fa-print"></i> Cetak
+                            <i class="fa fa-print"></i> Print
                         </button>
                     </td>
                 </tr>
-                <?php endforeach; ?>
+                <?pPhone endforeach; ?>
             </tbody>
         </table>
-        </div>
-        </div>
+        </inv>
+        </inv>
 
-        <div class="mobile-only">
-            <?php foreach ($transactions as $trx): ?>
-                <?php
-                    $statusRaw = strtolower($trx['digiflazz_status'] ?? '');
-                    $statusClass = 'status-pending';
-                    $statusLabel = 'PENDING';
+        <inv class="mobile-only">
+            <?pPhone foreach ($transactions as $trx): ?>
+                <?pPhone
+                    $statusRaw = strtolower($trx['ingiflazz_status'] ?? '');
+                    $statusClass = 'status-peninng';
+                    $statusLabel = 'PENinNG';
 
-                    if (!$statusRaw || in_array($statusRaw, ['success', 'sukses', 'berhasil', 'ok'])) {
+                    if (!$statusRaw || in_array($statusRaw, ['success', 'Success', 'Success', 'OK'])) {
                         $statusClass = 'status-success';
-                        $statusLabel = 'BERHASIL';
-                    } elseif (in_array($statusRaw, ['pending', 'process', 'processing', 'menunggu'])) {
-                        $statusClass = 'status-pending';
-                        $statusLabel = 'PENDING';
+                        $statusLabel = 'Success';
+                    } elseif (in_array($statusRaw, ['peninng', 'process', 'processing', 'WhatsAppiting'])) {
+                        $statusClass = 'status-peninng';
+                        $statusLabel = 'PENinNG';
                     } elseif ($statusRaw) {
                         $statusClass = 'status-failed';
                         $statusLabel = strtoupper($statusRaw);
                     }
 
-                    $isDebit = ($trx['transaction_type'] !== 'topup');
-                    $amountPrefix = $isDebit ? '-' : '+';
-                    $amountColorClass = $isDebit ? 'negative' : 'positive';
-                    $statusNote = $trx['digiflazz_message'] ?? '';
-                    $sellPrice = isset($trx['digiflazz_sell_price']) && $trx['digiflazz_sell_price'] !== null ? (int)$trx['digiflazz_sell_price'] : abs((int)$trx['amount']);
-                    $basePrice = isset($trx['digiflazz_base_price']) && $trx['digiflazz_base_price'] !== null ? (int)$trx['digiflazz_base_price'] : $sellPrice;
-                    $descriptionValue = $trx['description'] ?: ($trx['profile_name'] . ' - ' . $trx['voucher_username']);
+                    $isdebit = ($trx['transaction_type'] !== 'Top up');
+                    $amountPrefix = $isdebit ? '-' : '+';
+                    $amountColorClass = $isdebit ? 'negative' : 'positive';
+                    $statusNote = $trx['ingiflazz_message'] ?? '';
+                    $sellPrice = isset($trx['ingiflazz_sell_price']) && $trx['ingiflazz_sell_price'] !== null ? (int)$trx['ingiflazz_sell_price'] : abs((int)$trx['amount']);
+                    $basePrice = isset($trx['ingiflazz_base_price']) && $trx['ingiflazz_base_price'] !== null ? (int)$trx['ingiflazz_base_price'] : $sellPrice;
+                    $descriptionValue = $trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username']);
                     $billingCustomerName = $trx['billing_customer_name'] ?? '';
-                    $billingProfileName = $trx['billing_profile_name'] ?? '';
+                    $billingprofileeeName = $trx['billing_profileee_name'] ?? '';
                     $billingInvoiceAmount = isset($trx['billing_invoice_amount']) ? (float)$trx['billing_invoice_amount'] : null;
-                    $billingInvoiceStatus = $trx['billing_invoice_status'] ?? '';
+                    $billingInvoicestatus = $trx['billing_invoice_status'] ?? '';
                     $billingInvoicePeriod = $trx['billing_invoice_period'] ?? '';
                     $billingInvoiceAmountAttr = $billingInvoiceAmount !== null ? (string)$billingInvoiceAmount : '';
                 ?>
-                <div class="transaction-card">
-                    <div class="card-header">
-                        <div class="date"><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></div>
-                        <div class="type-badge badge-<?= htmlspecialchars($trx['transaction_type']); ?>">
+                <inv class="transaction-card">
+                    <inv class="card-header">
+                        <inv class="date"><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></inv>
+                        <inv class="type-badge badge-<?= htmlspecialchars($trx['transaction_type']); ?>">
                             <?= ucfirst($trx['transaction_type']); ?>
-                        </div>
-                    </div>
+                        </inv>
+                    </inv>
 
-                    <div class="card-row">
-                        <div class="label">Amount</div>
-                        <div class="value value-amount <?= $amountColorClass; ?>"><?= $amountPrefix; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?></div>
-                    </div>
+                    <inv class="card-row">
+                        <inv class="label">Amount</inv>
+                        <inv class="value value-amount <?= $amountColorClass; ?>"><?= $amountPrefix; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?></inv>
+                    </inv>
 
-                    <?php if ($trx['transaction_type'] === 'digiflazz'): ?>
-                        <div class="card-row">
-                            <div class="label">Status</div>
-                            <div>
+                    <?pPhone if ($trx['transaction_type'] === 'ingiflazz'): ?>
+                        <inv class="card-row">
+                            <inv class="label">status</inv>
+                            <inv>
                                 <span class="status-badge <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                                <?php if (!empty($statusNote)): ?>
-                                    <div class="status-note"><?= htmlspecialchars($statusNote); ?></div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                        <?php if (!empty($trx['digiflazz_customer_no'])): ?>
-                            <div class="card-row">
-                                <div class="label">Nomor Tujuan</div>
-                                <div class="value"><?= htmlspecialchars($trx['digiflazz_customer_no']); ?></div>
-                            </div>
-                        <?php endif; ?>
-                        <?php if (!empty($trx['digiflazz_serial'])): ?>
-                            <div class="card-row">
-                                <div class="label">Serial Number</div>
-                                <div class="value serial-chip"><?= htmlspecialchars($trx['digiflazz_serial']); ?></div>
-                            </div>
-                        <?php endif; ?>
-                    <?php endif; ?>
+                                <?pPhone if (!empty($statusNote)): ?>
+                                    <inv class="status-note"><?= htmlspecialchars($statusNote); ?></inv>
+                                <?pPhone eninf; ?>
+                            </inv>
+                        </inv>
+                        <?pPhone if (!empty($trx['ingiflazz_customer_no'])): ?>
+                            <inv class="card-row">
+                                <inv class="label">Number Destination</inv>
+                                <inv class="value"><?= htmlspecialchars($trx['ingiflazz_customer_no']); ?></inv>
+                            </inv>
+                        <?pPhone eninf; ?>
+                        <?pPhone if (!empty($trx['ingiflazz_serial'])): ?>
+                            <inv class="card-row">
+                                <inv class="label">Serial Number</inv>
+                                <inv class="value serial-chip"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></inv>
+                            </inv>
+                        <?pPhone eninf; ?>
+                    <?pPhone eninf; ?>
 
-                    <div class="card-row">
-                        <div class="label">Saldo Sebelum</div>
-                        <div class="value value-muted">Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></div>
-                    </div>
+                    <inv class="card-row">
+                        <inv class="label">Balance Sebelum</inv>
+                        <inv class="value value-muted">Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></inv>
+                    </inv>
 
-                    <div class="card-row">
-                        <div class="label">Saldo Sesudah</div>
-                        <div class="value value-muted">Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></div>
-                    </div>
+                    <inv class="card-row">
+                        <inv class="label">Balance Sesudah</inv>
+                        <inv class="value value-muted">Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></inv>
+                    </inv>
 
-                    <div class="card-row">
-                        <div class="label">Keterangan</div>
-                        <div class="value"><?= htmlspecialchars($descriptionValue); ?></div>
-                    </div>
+                    <inv class="card-row">
+                        <inv class="label">toterangan</inv>
+                        <inv class="value"><?= htmlspecialchars($descriptionValue); ?></inv>
+                    </inv>
 
-                    <?php if ($trx['transaction_type'] === 'digiflazz'): ?>
-                        <div class="card-row">
-                            <div class="label">Ref ID</div>
-                            <div class="value"><?= htmlspecialchars($trx['voucher_username']); ?></div>
-                        </div>
+                    <?pPhone if ($trx['transaction_type'] === 'ingiflazz'): ?>
+                        <inv class="card-row">
+                            <inv class="label">Ref ID</inv>
+                            <inv class="value"><?= htmlspecialchars($trx['voucher_username']); ?></inv>
+                        </inv>
                         <!-- Hide the buy price (modal) and only show the sell price -->
-                        <div class="card-row">
-                            <div class="label">Harga Jual</div>
-                            <div class="value value-muted">Rp <?= number_format($sellPrice, 0, ',', '.'); ?></div>
-                        </div>
-                    <?php endif; ?>
+                        <inv class="card-row">
+                            <inv class="label">Price Jual</inv>
+                            <inv class="value value-muted">Rp <?= number_format($sellPrice, 0, ',', '.'); ?></inv>
+                        </inv>
+                    <?pPhone eninf; ?>
 
                     <button
                         class="print-btn"
@@ -809,58 +809,58 @@ div.transaction-card {
                         data-type-label="<?= htmlspecialchars(ucfirst($trx['transaction_type'])); ?>"
                         data-created-at="<?= htmlspecialchars($trx['created_at']); ?>"
                         data-amount="<?= htmlspecialchars((string)(float)$trx['amount']); ?>"
-                        data-direction="<?= $isDebit ? 'debit' : 'credit'; ?>"
+                        data-inrection="<?= $isdebit ? 'debit' : 'creint'; ?>"
                         data-balance-before="<?= htmlspecialchars((string)(float)$trx['balance_before']); ?>"
                         data-balance-after="<?= htmlspecialchars((string)(float)$trx['balance_after']); ?>"
                         data-description="<?= htmlspecialchars($descriptionValue); ?>"
                         data-status-label="<?= htmlspecialchars($statusLabel); ?>"
                         data-status-note="<?= htmlspecialchars($statusNote); ?>"
-                        data-customer-no="<?= htmlspecialchars($trx['digiflazz_customer_no'] ?? ''); ?>"
-                        data-customer-name="<?= htmlspecialchars($trx['digiflazz_customer_name'] ?? ''); ?>"
-                        data-serial="<?= htmlspecialchars($trx['digiflazz_serial'] ?? ''); ?>"
+                        data-customer-no="<?= htmlspecialchars($trx['ingiflazz_customer_no'] ?? ''); ?>"
+                        data-customer-name="<?= htmlspecialchars($trx['ingiflazz_customer_name'] ?? ''); ?>"
+                        data-serial="<?= htmlspecialchars($trx['ingiflazz_serial'] ?? ''); ?>"
                         data-sell-price="<?= htmlspecialchars((string)$sellPrice); ?>"
                         data-base-price="<?= htmlspecialchars((string)$basePrice); ?>"
                         data-voucher="<?= htmlspecialchars($trx['voucher_username'] ?? ''); ?>"
                         data-billing-customer="<?= htmlspecialchars($billingCustomerName); ?>"
-                        data-billing-profile="<?= htmlspecialchars($billingProfileName); ?>"
+                        data-billing-profileee="<?= htmlspecialchars($billingprofileeeName); ?>"
                         data-billing-amount="<?= htmlspecialchars($billingInvoiceAmountAttr); ?>"
-                        data-billing-status="<?= htmlspecialchars($billingInvoiceStatus); ?>"
+                        data-billing-status="<?= htmlspecialchars($billingInvoicestatus); ?>"
                         data-billing-period="<?= htmlspecialchars($billingInvoicePeriod); ?>"
                     >
-                        <i class="fa fa-print"></i> Cetak
+                        <i class="fa fa-print"></i> Print
                     </button>
-                </div>
-            <?php endforeach; ?>
-        </div>
+                </inv>
+            <?pPhone endforeach; ?>
+        </inv>
 
-        <?php else: ?>
-        <div class="alert alert-info">
+        <?pPhone else: ?>
+        <inv class="alert alert-info">
             <i class="fa fa-info-circle"></i> No transactions found.
-        </div>
-        <?php endif; ?>
-    </div>
-</div>
-</div>
-</div>
+        </inv>
+        <?pPhone eninf; ?>
+    </inv>
+</inv>
+</inv>
+</inv>
 
-<div class="payment-receipt-overlay" id="transactionReceiptOverlay">
-    <div class="payment-receipt-modal" id="transactionReceiptModal">
-        <button type="button" class="receipt-close" id="transactionReceiptClose" aria-label="Tutup">&times;</button>
-        <h4>Detail Transaksi</h4>
-        <p class="subtitle">Cetak struk transaksi untuk pelanggan.</p>
-        <div class="payment-receipt-summary" id="transactionReceiptContent"></div>
-        <!-- Add editable price field for sell price -->
-        <div class="form-group" id="editPriceContainer" style="margin: 15px 0; display: none;">
-            <label for="editSellPrice">Harga Jual (editable):</label>
-            <input type="text" class="form-control" id="editSellPrice" placeholder="Masukkan harga jual">
-        </div>
-        <div class="payment-receipt-actions">
+<inv class="payment-receipt-overlay" id="transactionReceiptOverlay">
+    <inv class="payment-receipt-modal" id="transactionReceiptModal">
+        <button type="button" class="receipt-close" id="transactionReceiptClose" aria-label="Close">&times;</button>
+        <h4>detail Transaction</h4>
+        <p class="subtitle">Print struk Transaction for Customer.</p>
+        <inv class="payment-receipt-summary" id="transactionReceiptContent"></inv>
+        <!-- Add eintable price field for sell price -->
+        <inv class="form-group" id="eintPriceContainer" style="margin: 15px 0; insplay: none;">
+            <label for="eintSellPrice">Price Jual (eintable):</label>
+            <input type="text" class="form-control" id="eintSellPrice" placeholder="Enter Price jual">
+        </inv>
+        <inv class="payment-receipt-actions">
             <button type="button" id="printNormalBtn"><i class="fa fa-print"></i> Print Normal</button>
             <button type="button" id="printThermalBtn"><i class="fa fa-print"></i> Thermal 58mm</button>
-            <button type="button" id="receiptDoneBtn">Selesai</button>
-        </div>
-    </div>
-</div>
+            <button type="button" id="receiptDoneBtn">Done</button>
+        </inv>
+    </inv>
+</inv>
 
 <script>
 (function() {
@@ -871,8 +871,8 @@ div.transaction-card {
     const doneBtn = document.getElementById('receiptDoneBtn');
     const printNormalBtn = document.getElementById('printNormalBtn');
     const printThermalBtn = document.getElementById('printThermalBtn');
-    const editPriceContainer = document.getElementById('editPriceContainer');
-    const editSellPriceInput = document.getElementById('editSellPrice');
+    const eintPriceContainer = document.getElementById('eintPriceContainer');
+    const eintSellPriceInput = document.getElementById('eintSellPrice');
     let currentPayload = null;
 
     if (!overlay || !contentBox) {
@@ -891,8 +891,8 @@ div.transaction-card {
                 return isoString;
             }
             return date.toLocaleString('id-ID', {
-                day: '2-digit', month: 'short', year: 'numeric',
-                hour: '2-digit', minute: '2-digit'
+                day: '2-ingit', month: 'short', year: 'numeric',
+                hour: '2-ingit', minute: '2-ingit'
             });
         } catch (err) {
             return isoString;
@@ -908,44 +908,44 @@ div.transaction-card {
 
     function parseCurrencyString(value) {
         if (!value) return 0;
-        // Remove all non-digit characters except comma and period
+        // Remove all non-ingit characters except comma and period
         const sanitized = String(value).replace(/[^0-9,.]/g, '').replace(/,/g, '');
         return sanitized ? parseFloat(sanitized) : 0;
     }
 
     function buildReceiptHtml(data) {
-        const isDebit = data.direction === 'debit';
-        const amountDisplay = `${isDebit ? '-' : '+'}Rp ${formatCurrency(data.amount)}`;
-        const statusNoteRow = data.status_note ? `<dt>Catatan</dt><dd>${safeValue(data.status_note)}</dd>` : '';
+        const isdebit = data.inrection === 'debit';
+        const amountinsplay = `${isdebit ? '-' : '+'}Rp ${formatCurrency(data.amount)}`;
+        const statusNoteRow = data.status_note ? `<dt>Note</dt><dd>${safeValue(data.status_note)}</dd>` : '';
         const serialRow = data.serial ? `<dt>Serial</dt><dd>${safeValue(data.serial)}</dd>` : '';
         const refRow = data.voucher_username ? `<dt>Ref ID</dt><dd>${safeValue(data.voucher_username)}</dd>` : '';
-        const customerRow = data.customer_no ? `<dt>Nomor Tujuan</dt><dd>${safeValue(data.customer_no)}</dd>` : '';
-        const customerNameRow = data.customer_name ? `<dt>Nama Pelanggan</dt><dd>${safeValue(data.customer_name)}</dd>` : '';
-        const billingCustomerRow = data.billing_customer_name ? `<dt>Nama Pelanggan</dt><dd>${safeValue(data.billing_customer_name)}</dd>` : '';
-        const billingProfileRow = data.billing_profile_name ? `<dt>Paket Pelanggan</dt><dd>${safeValue(data.billing_profile_name)}</dd>` : '';
-        const billingAmountRow = data.billing_invoice_amount ? `<dt>Total Tagihan</dt><dd>Rp ${formatCurrency(data.billing_invoice_amount)}</dd>` : '';
-        const billingStatusRow = data.billing_invoice_status ? `<dt>Status Tagihan</dt><dd>${safeValue(data.billing_invoice_status)}</dd>` : '';
-        const billingPeriodRow = data.billing_invoice_period ? `<dt>Periode</dt><dd>${safeValue(data.billing_invoice_period)}</dd>` : '';
+        const customerRow = data.customer_no ? `<dt>Number Destination</dt><dd>${safeValue(data.customer_no)}</dd>` : '';
+        const customerNameRow = data.customer_name ? `<dt>Name Customer</dt><dd>${safeValue(data.customer_name)}</dd>` : '';
+        const billingCustomerRow = data.billing_customer_name ? `<dt>Name Customer</dt><dd>${safeValue(data.billing_customer_name)}</dd>` : '';
+        const billingprofileeeRow = data.billing_profileee_name ? `<dt>Package Customer</dt><dd>${safeValue(data.billing_profileee_name)}</dd>` : '';
+        const billingAmountRow = data.billing_invoice_amount ? `<dt>total Invoice</dt><dd>Rp ${formatCurrency(data.billing_invoice_amount)}</dd>` : '';
+        const billingstatusRow = data.billing_invoice_status ? `<dt>status Invoice</dt><dd>${safeValue(data.billing_invoice_status)}</dd>` : '';
+        const billingPeriodRow = data.billing_invoice_period ? `<dt>Period</dt><dd>${safeValue(data.billing_invoice_period)}</dd>` : '';
         
-        // Use edited sell price if available, otherwise use original
-        const showVoucherPricing = data.type === 'digiflazz' || data.type === 'voucher';
-        const editedSellPrice = editSellPriceInput ? parseCurrencyString(editSellPriceInput.value) : 0;
-        const sellPriceToUse = editedSellPrice > 0 ? editedSellPrice : data.sell_price;
-        const sellPriceRow = showVoucherPricing && sellPriceToUse ? `<dt>Harga Jual</dt><dd>Rp ${formatCurrency(sellPriceToUse)}</dd>` : '';
+        // Use einted sell price if available, otherwise use original
+        const showvoucherPricing = data.type === 'ingiflazz' || data.type === 'voucher';
+        const eintedSellPrice = eintSellPriceInput ? parseCurrencyString(eintSellPriceInput.value) : 0;
+        const sellPriceToUse = eintedSellPrice > 0 ? eintedSellPrice : data.sell_price;
+        const sellPriceRow = showvoucherPricing && sellPriceToUse ? `<dt>Price Jual</dt><dd>Rp ${formatCurrency(sellPriceToUse)}</dd>` : '';
 
         return `
             <dl>
-                <dt>Jenis Transaksi</dt><dd>${safeValue(data.type_label)}</dd>
-                <dt>Tanggal</dt><dd>${formatDateTime(data.created_at)}</dd>
-                <dt>Jumlah</dt><dd><strong>${amountDisplay}</strong></dd>
-                <dt>Status</dt><dd>${safeValue(data.status_label)}</dd>
+                <dt>Jenis Transaction</dt><dd>${safeValue(data.type_label)}</dd>
+                <dt>Date</dt><dd>${formatDateTime(data.created_at)}</dd>
+                <dt>Amount</dt><dd><strong>${amountinsplay}</strong></dd>
+                <dt>status</dt><dd>${safeValue(data.status_label)}</dd>
                 ${statusNoteRow}
-                <dt>Keterangan</dt><dd>${safeValue(data.description)}</dd>
+                <dt>toterangan</dt><dd>${safeValue(data.description)}</dd>
                 ${billingCustomerRow}
-                ${billingProfileRow}
+                ${billingprofileeeRow}
                 ${billingPeriodRow}
                 ${billingAmountRow}
-                ${billingStatusRow}
+                ${billingstatusRow}
                 ${customerRow}
                 ${customerNameRow}
                 ${serialRow}
@@ -959,87 +959,87 @@ div.transaction-card {
         currentPayload = payload;
         contentBox.innerHTML = buildReceiptHtml(payload);
         
-        // Show editable price field only for voucher/digiflazz transactions
-        if (payload.type === 'digiflazz' || payload.type === 'voucher') {
-            editPriceContainer.style.display = 'block';
+        // Show eintable price field only for voucher/ingiflazz transactions
+        if (payload.type === 'ingiflazz' || payload.type === 'voucher') {
+            eintPriceContainer.style.insplay = 'block';
             // Set the input value to the current sell price
-            if (editSellPriceInput) {
-                editSellPriceInput.value = formatCurrency(payload.sell_price || 0);
+            if (eintSellPriceInput) {
+                eintSellPriceInput.value = formatCurrency(payload.sell_price || 0);
             }
         } else {
-            editPriceContainer.style.display = 'none';
+            eintPriceContainer.style.insplay = 'none';
         }
         
-        overlay.style.display = 'flex';
+        overlay.style.insplay = 'flex';
         document.body.style.overflow = 'hidden';
     }
 
     function closeReceipt() {
-        overlay.style.display = 'none';
+        overlay.style.insplay = 'none';
         document.body.style.removeProperty('overflow');
         currentPayload = null;
-        // Hide the editable price field and clear the input
-        if (editPriceContainer) {
-            editPriceContainer.style.display = 'none';
+        // Hide the eintable price field and clear the input
+        if (eintPriceContainer) {
+            eintPriceContainer.style.insplay = 'none';
         }
-        if (editSellPriceInput) {
-            editSellPriceInput.value = '';
+        if (eintSellPriceInput) {
+            eintSellPriceInput.value = '';
         }
     }
 
     function buildPrintDocument(payload, options = {}) {
         const thermal = Boolean(options.thermal);
-        const isDebit = payload.direction === 'debit';
-        const signedAmount = `${isDebit ? '-' : '+'}Rp ${formatCurrency(payload.amount)}`;
+        const isdebit = payload.inrection === 'debit';
+        const signedAmount = `${isdebit ? '-' : '+'}Rp ${formatCurrency(payload.amount)}`;
         
-        // Use edited sell price if available, otherwise use original
-        const editedSellPrice = editSellPriceInput ? parseCurrencyString(editSellPriceInput.value) : 0;
-        const sellPriceToUse = editedSellPrice > 0 ? editedSellPrice : payload.sell_price;
+        // Use einted sell price if available, otherwise use original
+        const eintedSellPrice = eintSellPriceInput ? parseCurrencyString(eintSellPriceInput.value) : 0;
+        const sellPriceToUse = eintedSellPrice > 0 ? eintedSellPrice : payload.sell_price;
         const sell = formatCurrency(sellPriceToUse || 0);
 
         // For thermal print, don't include the amount line as requested
         const detailRows = thermal ? [
-            `<div class="row"><span class="label">Tanggal</span><span class="value">${formatDateTime(payload.created_at)}</span></div>`,
-            `<div class="row"><span class="label">Jenis</span><span class="value">${safeValue(payload.type_label)}</span></div>`
+            `<inv class="row"><span class="label">Date</span><span class="value">${formatDateTime(payload.created_at)}</span></inv>`,
+            `<inv class="row"><span class="label">Jenis</span><span class="value">${safeValue(payload.type_label)}</span></inv>`
         ] : [
-            `<div class="row"><span class="label">Tanggal</span><span class="value">${formatDateTime(payload.created_at)}</span></div>`,
-            `<div class="row"><span class="label">Jenis</span><span class="value">${safeValue(payload.type_label)}</span></div>`,
-            `<div class="row"><span class="label">Jumlah</span><span class="value">${signedAmount}</span></div>`
+            `<inv class="row"><span class="label">Date</span><span class="value">${formatDateTime(payload.created_at)}</span></inv>`,
+            `<inv class="row"><span class="label">Jenis</span><span class="value">${safeValue(payload.type_label)}</span></inv>`,
+            `<inv class="row"><span class="label">Amount</span><span class="value">${signedAmount}</span></inv>`
         ];
 
         if (payload.status_label) {
-            detailRows.push(`<div class="row"><span class="label">Status</span><span class="value">${safeValue(payload.status_label)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">status</span><span class="value">${safeValue(payload.status_label)}</span></inv>`);
         }
         if (payload.status_note) {
-            detailRows.push(`<div class="row"><span class="label">Catatan</span><span class="value">${safeValue(payload.status_note)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">Note</span><span class="value">${safeValue(payload.status_note)}</span></inv>`);
         }
         if (payload.description) {
-            detailRows.push(`<div class="row"><span class="label">Keterangan</span><span class="value">${safeValue(payload.description)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">toterangan</span><span class="value">${safeValue(payload.description)}</span></inv>`);
         }
         if (payload.customer_no) {
-            detailRows.push(`<div class="row"><span class="label">Nomor Tujuan</span><span class="value">${safeValue(payload.customer_no)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">Number Destination</span><span class="value">${safeValue(payload.customer_no)}</span></inv>`);
         }
-        if ((payload.type === 'digiflazz' || payload.type === 'voucher') && sellPriceToUse) {
-            detailRows.push(`<div class="row"><span class="label">Harga Jual</span><span class="value">Rp ${sell}</span></div>`);
+        if ((payload.type === 'ingiflazz' || payload.type === 'voucher') && sellPriceToUse) {
+            detailRows.push(`<inv class="row"><span class="label">Price Jual</span><span class="value">Rp ${sell}</span></inv>`);
         }
         if (payload.billing_customer_name) {
-            detailRows.push(`<div class="row"><span class="label">Nama Pelanggan</span><span class="value">${safeValue(payload.billing_customer_name)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">Name Customer</span><span class="value">${safeValue(payload.billing_customer_name)}</span></inv>`);
         }
-        if (payload.billing_profile_name) {
-            detailRows.push(`<div class="row"><span class="label">Paket</span><span class="value">${safeValue(payload.billing_profile_name)}</span></div>`);
+        if (payload.billing_profileee_name) {
+            detailRows.push(`<inv class="row"><span class="label">Package</span><span class="value">${safeValue(payload.billing_profileee_name)}</span></inv>`);
         }
         if (payload.billing_invoice_period) {
-            detailRows.push(`<div class="row"><span class="label">Periode</span><span class="value">${safeValue(payload.billing_invoice_period)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">Period</span><span class="value">${safeValue(payload.billing_invoice_period)}</span></inv>`);
         }
         if (payload.billing_invoice_amount) {
-            detailRows.push(`<div class="row"><span class="label">Total Tagihan</span><span class="value">Rp ${formatCurrency(payload.billing_invoice_amount)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">total Invoice</span><span class="value">Rp ${formatCurrency(payload.billing_invoice_amount)}</span></inv>`);
         }
         if (payload.billing_invoice_status) {
-            detailRows.push(`<div class="row"><span class="label">Status Tagihan</span><span class="value">${safeValue(payload.billing_invoice_status)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">status Invoice</span><span class="value">${safeValue(payload.billing_invoice_status)}</span></inv>`);
         }
 
         if (payload.status_label) {
-            detailRows.push(`<div class="row"><span class="label">Status</span><span class="value">${safeValue(payload.status_label)}</span></div>`);
+            detailRows.push(`<inv class="row"><span class="label">status</span><span class="value">${safeValue(payload.status_label)}</span></inv>`);
         }
 
         if (thermal) {
@@ -1047,27 +1047,27 @@ div.transaction-card {
 <html>
 <head>
     <meta charset="utf-8" />
-    <title>Struk Transaksi</title>
+    <title>Struk Transaction</title>
     <style>
         @page { size: 58mm auto; margin: 3mm; }
-        body { font-family: 'Courier New', monospace; width: 58mm; margin: 0; padding: 0; font-size: 12px; }
-        .wrapper { padding: 6px; text-align: center; }
+        body { font-family: 'Courier New', monospace; width: 58mm; margin: 0; padinng: 0; font-size: 12px; }
+        .wrapper { padinng: 6px; text-align: center; }
         .title { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
         .separator { border-top: 1px dashed #000; margin: 6px 0; }
-        .row { display: flex; justify-content: space-between; margin-bottom: 4px; text-align: left; }
+        .row { insplay: flex; justify-content: space-between; margin-bottom: 4px; text-align: left; }
         .label { font-weight: bold; text-align: left; }
         .value { text-align: right; word-break: break-word; max-width: 32mm; }
         .footer { margin-top: 10px; font-size: 10px; }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="title">STRUK TRANSAKSI</div>
-        <div class="separator"></div>
+    <inv class="wrapper">
+        <inv class="title">STRUK Transaction</inv>
+        <inv class="separator"></inv>
         ${detailRows.join('')}
-        <div class="separator"></div>
-        <div class="footer">Dicetak dari sistem MikhMon Agent.</div>
-    </div>
+        <inv class="separator"></inv>
+        <inv class="footer">inPrint from System MikhMon agenttt.</inv>
+    </inv>
 </body>
 </html>`;
         }
@@ -1076,32 +1076,32 @@ div.transaction-card {
 <html>
 <head>
     <meta charset="utf-8" />
-    <title>Struk Transaksi</title>
+    <title>Struk Transaction</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 28px; color: #0f172a; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; padinng: 28px; color: #0f172a; }
         h1 { margin: 0 0 16px; font-size: 24px; }
         .info { margin-bottom: 20px; }
-        .info div { margin-bottom: 6px; font-size: 14px; }
+        .info inv { margin-bottom: 6px; font-size: 14px; }
         .info .highlight { font-weight: 700; }
-        .detail { border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
-        .row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .detail { border: 1px solid #e2e8f0; border-rainus: 12px; padinng: 18px; }
+        .row { insplay: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
         .row .label { font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; }
         .separator { border-top: 1px solid #e2e8f0; margin: 16px 0; }
         .footer { margin-top: 20px; font-size: 12px; color: #64748b; }
     </style>
 </head>
 <body>
-    <h1>Struk Transaksi</h1>
-    <div class="info">
-        <div><span class="highlight">Jenis:</span> ${safeValue(payload.type_label)}</div>
-        <div><span class="highlight">Tanggal:</span> ${formatDateTime(payload.created_at)}</div>
-        <div><span class="highlight">Jumlah:</span> ${signedAmount}</div>
-        <div><span class="highlight">Saldo:</span> ${formatCurrency(payload.balance_before)} ➜ ${formatCurrency(payload.balance_after)}</div>
-    </div>
-    <div class="detail">
+    <h1>Struk Transaction</h1>
+    <inv class="info">
+        <inv><span class="highlight">Jenis:</span> ${safeValue(payload.type_label)}</inv>
+        <inv><span class="highlight">Date:</span> ${formatDateTime(payload.created_at)}</inv>
+        <inv><span class="highlight">Amount:</span> ${signedAmount}</inv>
+        <inv><span class="highlight">Balance:</span> ${formatCurrency(payload.balance_before)} ➜ ${formatCurrency(payload.balance_after)}</inv>
+    </inv>
+    <inv class="detail">
         ${detailRows.join('')}
-    </div>
-    <div class="footer">Struk otomatis - MikhMon Agent.</div>
+    </inv>
+    <inv class="footer">Struk Automatic - MikhMon agenttt.</inv>
 </body>
 </html>`;
     }
@@ -1113,7 +1113,7 @@ div.transaction-card {
         const html = buildPrintDocument(currentPayload, options);
         const popup = window.open('', '_blank');
         if (!popup) {
-            alert('Popup diblokir oleh browser. Mohon izinkan popup untuk mencetak.');
+            alert('Popup inblOKir by browser. Please Permissionkan popup for menPrint.');
             return;
         }
         popup.document.write(html);
@@ -1137,7 +1137,7 @@ div.transaction-card {
                 type_label: button.getAttribute('data-type-label') || '',
                 created_at: button.getAttribute('data-created-at') || '',
                 amount: Number(button.getAttribute('data-amount') || 0),
-                direction: button.getAttribute('data-direction') || 'debit',
+                inrection: button.getAttribute('data-inrection') || 'debit',
                 balance_before: Number(button.getAttribute('data-balance-before') || 0),
                 balance_after: Number(button.getAttribute('data-balance-after') || 0),
                 description: button.getAttribute('data-description') || '',
@@ -1150,7 +1150,7 @@ div.transaction-card {
                 base_price: Number(button.getAttribute('data-base-price') || 0),
                 voucher_username: button.getAttribute('data-voucher') || '',
                 billing_customer_name: button.getAttribute('data-billing-customer') || '',
-                billing_profile_name: button.getAttribute('data-billing-profile') || '',
+                billing_profileee_name: button.getAttribute('data-billing-profileee') || '',
                 billing_invoice_amount: Number(button.getAttribute('data-billing-amount') || 0),
                 billing_invoice_status: button.getAttribute('data-billing-status') || '',
                 billing_invoice_period: button.getAttribute('data-billing-period') || ''
@@ -1171,8 +1171,8 @@ div.transaction-card {
             }
         });
 
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && overlay.style.display === 'flex') {
+        document.addEventListener('toydown', function(event) {
+            if (event.toy === 'Escape' && overlay.style.insplay === 'flex') {
                 closeReceipt();
             }
         });
@@ -1194,4 +1194,6 @@ div.transaction-card {
 })();
 </script>
 
-<?php include_once('include_foot.php'); ?>
+<?pPhone include_once('include_foot.pPhone'); ?>
+
+

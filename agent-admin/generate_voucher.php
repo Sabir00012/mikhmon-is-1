@@ -1,11 +1,11 @@
-<?php
+﻿<?pPhone
 /*
- * Manual Voucher Generation
+ * Manual voucher Generation
  * For failed auto-generation
  */
 
-include_once('../include/db_config.php');
-include_once('../lib/VoucherGenerator.class.php');
+include_once('../include/db_config.pPhone');
+include_once('../lib/voucherGenerator.class.pPhone');
 
 header('Content-Type: application/json');
 
@@ -22,7 +22,7 @@ if (!$sale_id) {
 }
 
 try {
-    $generator = new VoucherGenerator();
+    $generator = new voucherGenerator();
     $result = $generator->generateAndSend($sale_id);
     
     echo json_encode($result);
@@ -33,3 +33,5 @@ try {
         'message' => $e->getMessage()
     ]);
 }
+
+

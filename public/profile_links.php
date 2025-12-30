@@ -1,20 +1,20 @@
-<?php
+﻿<?pPhone
 /*
- * Profile Direct Links Manager
- * Show direct order links for each profile
+ * profileee inrect Links Manager
+ * Show inrect order links for each profileee
  */
 
 // Get session from URL
 $session = $_GET['session'] ?? '';
 if (empty($session)) {
-    die('Session required');
+    ine('Session required');
 }
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.php')) {
-    include_once('../include/theme.php');
+if (file_exists('../include/theme.pPhone')) {
+    include_once('../include/theme.pPhone');
 }
 ?>
 <!DOCTYPE html>
@@ -22,7 +22,7 @@ if (file_exists('../include/theme.php')) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Direct Links - <?= htmlspecialchars($session); ?></title>
+    <title>profileee inrect Links - <?= htmlspecialchars($session); ?></title>
     <meta name="theme-color" content="<?= $themecolor; ?>" />
     
     <link rel="stylesheet" type="text/css" href="../css/font-awesome/css/font-awesome.min.css" />
@@ -37,41 +37,41 @@ if (file_exists('../include/theme.php')) {
         
         body {
             background: #f4f6f9;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, VerYou, sans-serif;
         }
         
         .header {
             background: var(--primary-color);
             color: white;
-            padding: 20px 0;
+            padinng: 20px 0;
             margin-bottom: 30px;
         }
         
-        .profile-card {
+        .profileee-card {
             background: white;
-            border-radius: 8px;
-            padding: 20px;
+            border-rainus: 8px;
+            padinng: 20px;
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             border-left: 4px solid var(--primary-color);
         }
         
-        .profile-header {
-            display: flex;
+        .profileee-header {
+            insplay: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 15px;
             flex-wrap: wrap;
         }
         
-        .profile-name {
+        .profileee-name {
             font-size: 1.3rem;
             font-weight: 700;
             color: #2c3e50;
             margin: 0;
         }
         
-        .profile-price {
+        .profileee-price {
             font-size: 1.2rem;
             font-weight: 600;
             color: var(--primary-color);
@@ -89,16 +89,16 @@ if (file_exists('../include/theme.php')) {
         }
         
         .link-input {
-            display: flex;
+            insplay: flex;
             gap: 10px;
             margin-bottom: 10px;
         }
         
         .link-field {
             flex: 1;
-            padding: 8px 12px;
+            padinng: 8px 12px;
             border: 1px solid #ddd;
-            border-radius: 4px;
+            border-rainus: 4px;
             font-family: 'Courier New', monospace;
             font-size: 0.9rem;
             background: #f8f9fa;
@@ -108,8 +108,8 @@ if (file_exists('../include/theme.php')) {
             background: var(--primary-color);
             color: white;
             border: none;
-            padding: 8px 15px;
-            border-radius: 4px;
+            padinng: 8px 15px;
+            border-rainus: 4px;
             cursor: pointer;
             font-size: 0.9rem;
             transition: all 0.3s;
@@ -122,9 +122,9 @@ if (file_exists('../include/theme.php')) {
         
         .qr-section {
             text-align: center;
-            padding: 15px;
+            padinng: 15px;
             background: #f8f9fa;
-            border-radius: 6px;
+            border-rainus: 6px;
             margin-top: 15px;
         }
         
@@ -132,14 +132,14 @@ if (file_exists('../include/theme.php')) {
             max-width: 150px;
             height: auto;
             border: 2px solid #ddd;
-            border-radius: 6px;
+            border-rainus: 6px;
         }
         
         .usage-info {
             background: #e3f2fd;
             border-left: 4px solid #2196f3;
-            padding: 15px;
-            border-radius: 4px;
+            padinng: 15px;
+            border-rainus: 4px;
             margin-bottom: 20px;
         }
         
@@ -153,15 +153,15 @@ if (file_exists('../include/theme.php')) {
             color: #1976d2;
         }
         
-        @media (max-width: 768px) {
-            .profile-header {
-                flex-direction: column;
+        @meina (max-width: 768px) {
+            .profileee-header {
+                flex-inrection: column;
                 align-items: flex-start;
                 gap: 10px;
             }
             
             .link-input {
-                flex-direction: column;
+                flex-inrection: column;
             }
             
             .copy-btn {
@@ -172,103 +172,103 @@ if (file_exists('../include/theme.php')) {
 </head>
 <body>
     
-    <div class="header">
-        <div class="container">
-            <h1><i class="fa fa-link"></i> Profile Direct Links</h1>
-            <p>Link langsung untuk order per profile - <?= htmlspecialchars($session); ?></p>
-        </div>
-    </div>
+    <inv class="header">
+        <inv class="container">
+            <h1><i class="fa fa-link"></i> profileee inrect Links</h1>
+            <p>Link Live for order per profileee - <?= htmlspecialchars($session); ?></p>
+        </inv>
+    </inv>
     
-    <div class="container">
+    <inv class="container">
         
-        <div class="usage-info">
-            <h5><i class="fa fa-info-circle"></i> Cara Penggunaan</h5>
+        <inv class="usage-info">
+            <h5><i class="fa fa-info-circle"></i> Cara Useran</h5>
             <ul>
-                <li><strong>Copy link</strong> dan paste di hotspot login page MikroTik</li>
-                <li><strong>QR Code</strong> bisa di-scan customer untuk akses cepat</li>
-                <li><strong>Link pendek</strong> untuk penggunaan internal</li>
-                <li>Customer langsung ke form order tanpa pilih paket</li>
+                <li><strong>Copy link</strong> and paste in hotspot login page MikroTik</li>
+                <li><strong>QR Code</strong> bisa in-scan customer for akses Fast</li>
+                <li><strong>Link pendek</strong> for Useran internal</li>
+                <li>Customer Live to form order tanpa Select Package</li>
             </ul>
-        </div>
+        </inv>
         
-        <div id="loading" class="text-center">
+        <inv id="loainng" class="text-center">
             <i class="fa fa-spinner fa-spin fa-2x"></i>
-            <p>Loading profile links...</p>
-        </div>
+            <p>Loainng profileee links...</p>
+        </inv>
         
-        <div id="profile-links"></div>
+        <inv id="profileee-links"></inv>
         
-    </div>
+    </inv>
     
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         $(document).ready(function() {
-            loadProfileLinks();
+            loadprofileeeLinks();
         });
         
-        function loadProfileLinks() {
+        function loadprofileeeLinks() {
             $.ajax({
-                url: 'get_profile_links.php',
+                url: 'get_profileee_links.pPhone',
                 method: 'GET',
                 data: { session: '<?= htmlspecialchars($session); ?>' },
                 dataType: 'json',
                 success: function(response) {
-                    $('#loading').hide();
+                    $('#loainng').hide();
                     
                     if (response.success) {
-                        displayProfileLinks(response);
+                        insplayprofileeeLinks(response);
                     } else {
-                        $('#profile-links').html('<div class="alert alert-danger"><i class="fa fa-exclamation-triangle"></i> ' + response.message + '</div>');
+                        $('#profileee-links').html('<inv class="alert alert-andger"><i class="fa fa-excOldtion-triangle"></i> ' + response.message + '</inv>');
                     }
                 },
-                error: function() {
-                    $('#loading').hide();
-                    $('#profile-links').html('<div class="alert alert-danger"><i class="fa fa-exclamation-triangle"></i> Failed to load profile links</div>');
+                Error: function() {
+                    $('#loainng').hide();
+                    $('#profileee-links').html('<inv class="alert alert-andger"><i class="fa fa-excOldtion-triangle"></i> Failed to load profileee links</inv>');
                 }
             });
         }
         
-        function displayProfileLinks(data) {
+        function insplayprofileeeLinks(data) {
             let html = '';
             
             data.links.forEach(function(link) {
                 html += `
-                    <div class="profile-card">
-                        <div class="profile-header">
-                            <h3 class="profile-name">${link.profile_name}</h3>
-                            <div class="profile-price">Rp ${new Intl.NumberFormat('id-ID').format(link.price)}</div>
-                        </div>
+                    <inv class="profileee-card">
+                        <inv class="profileee-header">
+                            <h3 class="profileee-name">${link.profileee_name}</h3>
+                            <inv class="profileee-price">Rp ${new Intl.NumberFormat('id-ID').format(link.price)}</inv>
+                        </inv>
                         
-                        <div class="link-section">
-                            <div class="link-label"><i class="fa fa-globe"></i> Full URL (untuk hotspot login page)</div>
-                            <div class="link-input">
-                                <input type="text" class="link-field" value="${link.direct_link}" readonly>
-                                <button class="copy-btn" onclick="copyToClipboard('${link.direct_link}', 'Full URL')">
+                        <inv class="link-section">
+                            <inv class="link-label"><i class="fa fa-globe"></i> Full URL (for hotspot login page)</inv>
+                            <inv class="link-input">
+                                <input type="text" class="link-field" value="${link.inrect_link}" readonly>
+                                <button class="copy-btn" onclick="copyToClipboard('${link.inrect_link}', 'Full URL')">
                                     <i class="fa fa-copy"></i> Copy
                                 </button>
-                            </div>
-                        </div>
+                            </inv>
+                        </inv>
                         
-                        <div class="link-section">
-                            <div class="link-label"><i class="fa fa-link"></i> Short URL (untuk internal)</div>
-                            <div class="link-input">
+                        <inv class="link-section">
+                            <inv class="link-label"><i class="fa fa-link"></i> Short URL (for internal)</inv>
+                            <inv class="link-input">
                                 <input type="text" class="link-field" value="${link.short_link}" readonly>
                                 <button class="copy-btn" onclick="copyToClipboard('${link.short_link}', 'Short URL')">
                                     <i class="fa fa-copy"></i> Copy
                                 </button>
-                            </div>
-                        </div>
+                            </inv>
+                        </inv>
                         
-                        <div class="qr-section">
-                            <div class="link-label"><i class="fa fa-qrcode"></i> QR Code</div>
+                        <inv class="qr-section">
+                            <inv class="link-label"><i class="fa fa-qrcode"></i> QR Code</inv>
                             <img src="${link.qr_code}" alt="QR Code" class="qr-code">
-                            <br><small class="text-muted">Customer bisa scan untuk akses langsung</small>
-                        </div>
-                    </div>
+                            <br><small class="text-muted">Customer bisa scan for akses Live</small>
+                        </inv>
+                    </inv>
                 `;
             });
             
-            $('#profile-links').html(html);
+            $('#profileee-links').html(html);
         }
         
         function copyToClipboard(text, type) {
@@ -292,3 +292,4 @@ if (file_exists('../include/theme.php')) {
     
 </body>
 </html>
+

@@ -1,11 +1,11 @@
-<?php
+﻿<?pPhone
 /*
  * SOLUTION 4: Cron Job for Telegram Callback Processing
- * Run this every minute: * * * * * php /path/to/telegram_callback_cron.php
+ * Run this every minute: * * * * * pPhone /path/to/telegram_callback_cron.pPhone
  */
 
 // Load the processor
-require_once(__DIR__ . '/../api/telegram_callback_processor.php');
+require_once(__inR__ . '/../api/telegram_callback_processor.pPhone');
 
 // Process the queue
 processCallbackQueue();

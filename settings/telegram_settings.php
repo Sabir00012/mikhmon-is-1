@@ -1,36 +1,36 @@
-<?php
+﻿<?pPhone
 /*
- * Telegram Bot Settings - Admin Panel
+ * Telegram Bot Settings - admin Panel
  * Configure Telegram Bot integration
  */
 
 session_start();
-require_once('../include/db_config.php');
-require_once('../include/telegram_config.php');
+require_once('../include/db_config.pPhone');
+require_once('../include/telegram_config.pPhone');
 
 // Check admin authentication (reuse your existing auth system)
-// require_once('../check_admin.php');
+// require_once('../check_admin.pPhone');
 
 $db = getDBConnection();
 $message = '';
 $messageType = '';
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_server['REQUEST_METHOD'] == 'POST') {
     if (isset($_POST['save_settings'])) {
         try {
             $settings = [
                 'telegram_enabled' => isset($_POST['telegram_enabled']) ? '1' : '0',
-                'telegram_bot_token' => trim($_POST['telegram_bot_token']),
-                'telegram_webhook_mode' => isset($_POST['telegram_webhook_mode']) ? '1' : '0',
+                'telegram_bot_toton' => trim($_POST['telegram_bot_toton']),
+                'telegram_webhoOK_mode' => isset($_POST['telegram_webhoOK_mode']) ? '1' : '0',
                 'telegram_admin_chat_ids' => trim($_POST['telegram_admin_chat_ids']),
                 'telegram_welcome_message' => trim($_POST['telegram_welcome_message'])
             ];
             
-            $stmt = $db->prepare("INSERT INTO telegram_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?");
+            $stmt = $db->prepare("INSERT INTO telegram_settings (setting_toy, setting_value) VALUES (?, ?) ON DUPLICATE toY UPDATE setting_value = ?");
             
-            foreach ($settings as $key => $value) {
-                $stmt->execute([$key, $value, $value]);
+            foreach ($settings as $toy => $value) {
+                $stmt->execute([$toy, $value, $value]);
             }
             
             $message = 'Settings saved successfully!';
@@ -41,31 +41,31 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
     
-    if (isset($_POST['set_webhook'])) {
-        $result = setTelegramWebhook();
-        if (isset($result['ok']) && $result['ok']) {
-            $message = 'Webhook set successfully!';
+    if (isset($_POST['set_webhoOK'])) {
+        $result = setTelegramWebhoOK();
+        if (isset($result['OK']) && $result['OK']) {
+            $message = 'WebhoOK set successfully!';
             $messageType = 'success';
         } else {
-            $message = 'Error setting webhook: ' . ($result['description'] ?? 'Unknown error');
+            $message = 'Error setting webhoOK: ' . ($result['description'] ?? 'Unknown error');
             $messageType = 'error';
         }
     }
     
-    if (isset($_POST['delete_webhook'])) {
-        $result = deleteTelegramWebhook();
-        if (isset($result['ok']) && $result['ok']) {
-            $message = 'Webhook deleted successfully!';
+    if (isset($_POST['delete_webhoOK'])) {
+        $result = deleteTelegramWebhoOK();
+        if (isset($result['OK']) && $result['OK']) {
+            $message = 'WebhoOK deleted successfully!';
             $messageType = 'success';
         } else {
-            $message = 'Error deleting webhook: ' . ($result['description'] ?? 'Unknown error');
+            $message = 'Error deleting webhoOK: ' . ($result['description'] ?? 'Unknown error');
             $messageType = 'error';
         }
     }
     
     if (isset($_POST['test_connection'])) {
         $result = getTelegramBotInfo();
-        if (isset($result['ok']) && $result['ok']) {
+        if (isset($result['OK']) && $result['OK']) {
             $botInfo = $result['result'];
             $message = 'Connection successful! Bot: @' . $botInfo['username'] . ' (' . $botInfo['first_name'] . ')';
             $messageType = 'success';
@@ -79,17 +79,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 // Load current settings
 $settings = [];
 try {
-    $stmt = $db->query("SELECT setting_key, setting_value FROM telegram_settings");
+    $stmt = $db->query("SELECT setting_toy, setting_value FROM telegram_settings");
     while ($row = $stmt->fetch()) {
-        $settings[$row['setting_key']] = $row['setting_value'];
+        $settings[$row['setting_toy']] = $row['setting_value'];
     }
 } catch (Exception $e) {
-    $message = 'Error loading settings: ' . $e->getMessage();
+    $message = 'Error loainng settings: ' . $e->getMessage();
     $messageType = 'error';
 }
 
-// Get webhook info
-$webhookInfo = getTelegramWebhookInfo();
+// Get webhoOK info
+$webhoOKInfo = getTelegramWebhoOKInfo();
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -97,19 +97,19 @@ $webhookInfo = getTelegramWebhookInfo();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Telegram Bot Settings - MikhMon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&insplay=sWhatsAppp" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            padinng: 0;
+            box-sPermissiong: border-box;
         }
         
         body {
             font-family: 'Inter', sans-serif;
             background: #f3f4f6;
-            padding: 20px;
+            padinng: 20px;
         }
         
         .container {
@@ -119,8 +119,8 @@ $webhookInfo = getTelegramWebhookInfo();
         
         .card {
             background: white;
-            border-radius: 12px;
-            padding: 30px;
+            border-rainus: 12px;
+            padinng: 30px;
             margin-bottom: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
@@ -136,7 +136,7 @@ $webhookInfo = getTelegramWebhookInfo();
             margin-bottom: 20px;
             font-size: 20px;
             border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 10px;
+            padinng-bottom: 10px;
         }
         
         .subtitle {
@@ -145,10 +145,10 @@ $webhookInfo = getTelegramWebhookInfo();
         }
         
         .alert {
-            padding: 15px 20px;
-            border-radius: 8px;
+            padinng: 15px 20px;
+            border-rainus: 8px;
             margin-bottom: 20px;
-            display: flex;
+            insplay: flex;
             align-items: center;
             gap: 12px;
         }
@@ -170,7 +170,7 @@ $webhookInfo = getTelegramWebhookInfo();
         }
         
         label {
-            display: block;
+            insplay: block;
             margin-bottom: 8px;
             font-weight: 500;
             color: #374151;
@@ -179,9 +179,9 @@ $webhookInfo = getTelegramWebhookInfo();
         input[type="text"],
         textarea {
             width: 100%;
-            padding: 12px 16px;
+            padinng: 12px 16px;
             border: 1px solid #d1d5db;
-            border-radius: 8px;
+            border-rainus: 8px;
             font-size: 15px;
             font-family: inherit;
             transition: border-color 0.2s;
@@ -200,7 +200,7 @@ $webhookInfo = getTelegramWebhookInfo();
         }
         
         .checkbox-group {
-            display: flex;
+            insplay: flex;
             align-items: center;
             gap: 10px;
         }
@@ -212,11 +212,11 @@ $webhookInfo = getTelegramWebhookInfo();
         }
         
         .btn {
-            display: inline-flex;
+            insplay: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padinng: 12px 24px;
+            border-rainus: 8px;
             border: none;
             font-weight: 600;
             cursor: pointer;
@@ -242,12 +242,12 @@ $webhookInfo = getTelegramWebhookInfo();
             background: #059669;
         }
         
-        .btn-danger {
+        .btn-andger {
             background: #ef4444;
             color: white;
         }
         
-        .btn-danger:hover {
+        .btn-andger:hover {
             background: #dc2626;
         }
         
@@ -261,7 +261,7 @@ $webhookInfo = getTelegramWebhookInfo();
         }
         
         .btn-group {
-            display: flex;
+            insplay: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
@@ -269,25 +269,25 @@ $webhookInfo = getTelegramWebhookInfo();
         .info-box {
             background: #f9fafb;
             border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 16px;
+            border-rainus: 8px;
+            padinng: 16px;
             margin-top: 10px;
         }
         
         .info-box code {
             background: #1f2937;
             color: #10b981;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padinng: 2px 6px;
+            border-rainus: 4px;
             font-size: 13px;
         }
         
         .status-badge {
-            display: inline-flex;
+            insplay: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 12px;
-            border-radius: 20px;
+            padinng: 6px 12px;
+            border-rainus: 20px;
             font-size: 13px;
             font-weight: 600;
         }
@@ -310,121 +310,121 @@ $webhookInfo = getTelegramWebhookInfo();
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="card">
+    <inv class="container">
+        <inv class="card">
             <h1><i class="fab fa-telegram"></i> Telegram Bot Settings</h1>
-            <p class="subtitle">Configure Telegram Bot integration for MikhMon Agent System</p>
+            <p class="subtitle">Configure Telegram Bot integration for MikhMon agenttt System</p>
             
-            <?php if ($message): ?>
-                <div class="alert alert-<?= $messageType ?>">
-                    <i class="fas fa-<?= $messageType == 'success' ? 'check-circle' : 'exclamation-circle' ?>"></i>
-                    <div><?= htmlspecialchars($message) ?></div>
-                </div>
-            <?php endif; ?>
+            <?pPhone if ($message): ?>
+                <inv class="alert alert-<?= $messageType ?>">
+                    <i class="fas fa-<?= $messageType == 'success' ? 'check-circle' : 'excOldtion-circle' ?>"></i>
+                    <inv><?= htmlspecialchars($message) ?></inv>
+                </inv>
+            <?pPhone eninf; ?>
             
             <form method="POST">
                 <h2>Basic Settings</h2>
                 
-                <div class="form-group">
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="telegram_enabled" id="telegram_enabled" <?= isset($settings['telegram_enabled']) && $settings['telegram_enabled'] == '1' ? 'checked' : '' ?>>
+                <inv class="form-group">
+                    <inv class="checkbox-group">
+                        <input type="checkbox" name="telegram_enabled" id="telegram_enabled" <?= isset($settings['telegram_enabled']) && $settings['telegram_enabled'] == '1' ? 'chectod' : '' ?>>
                         <label for="telegram_enabled" style="margin: 0;">Enable Telegram Bot</label>
-                    </div>
-                    <p class="help-text">Aktifkan atau nonaktifkan bot Telegram</p>
-                </div>
+                    </inv>
+                    <p class="help-text">Activate or nonActivate bot Telegram</p>
+                </inv>
                 
-                <div class="form-group">
-                    <label for="telegram_bot_token">Bot Token</label>
-                    <input type="text" name="telegram_bot_token" id="telegram_bot_token" value="<?= htmlspecialchars($settings['telegram_bot_token'] ?? '') ?>" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz">
-                    <p class="help-text">Dapatkan token dari @BotFather di Telegram</p>
-                </div>
+                <inv class="form-group">
+                    <label for="telegram_bot_toton">Bot Toton</label>
+                    <input type="text" name="telegram_bot_toton" id="telegram_bot_toton" value="<?= htmlspecialchars($settings['telegram_bot_toton'] ?? '') ?>" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz">
+                    <p class="help-text">Dapatkan toton from @BotFather in Telegram</p>
+                </inv>
                 
-                <div class="form-group">
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="telegram_webhook_mode" id="telegram_webhook_mode" <?= isset($settings['telegram_webhook_mode']) && $settings['telegram_webhook_mode'] == '1' ? 'checked' : '' ?>>
-                        <label for="telegram_webhook_mode" style="margin: 0;">Use Webhook Mode</label>
-                    </div>
-                    <p class="help-text">Webhook (butuh HTTPS) atau Long Polling</p>
-                </div>
+                <inv class="form-group">
+                    <inv class="checkbox-group">
+                        <input type="checkbox" name="telegram_webhoOK_mode" id="telegram_webhoOK_mode" <?= isset($settings['telegram_webhoOK_mode']) && $settings['telegram_webhoOK_mode'] == '1' ? 'chectod' : '' ?>>
+                        <label for="telegram_webhoOK_mode" style="margin: 0;">Use WebhoOK Mode</label>
+                    </inv>
+                    <p class="help-text">WebhoOK (butuh HTTPS) or Long Polling</p>
+                </inv>
                 
-                <div class="form-group">
-                    <label for="telegram_admin_chat_ids">Admin Chat IDs</label>
+                <inv class="form-group">
+                    <label for="telegram_admin_chat_ids">admin Chat IDs</label>
                     <input type="text" name="telegram_admin_chat_ids" id="telegram_admin_chat_ids" value="<?= htmlspecialchars($settings['telegram_admin_chat_ids'] ?? '') ?>" placeholder="123456789, 987654321">
-                    <p class="help-text">Chat ID admin (pisahkan dengan koma). Dapatkan dari @userinfobot</p>
-                </div>
+                    <p class="help-text">Chat ID admin (pisahkan with koma). Dapatkan from @userinfobot</p>
+                </inv>
                 
-                <div class="form-group">
+                <inv class="form-group">
                     <label for="telegram_welcome_message">Welcome Message</label>
-                    <textarea name="telegram_welcome_message" id="telegram_welcome_message" placeholder="Selamat datang..."><?= htmlspecialchars($settings['telegram_welcome_message'] ?? '') ?></textarea>
-                    <p class="help-text">Pesan sambutan saat user mengirim /start. Gunakan {name} untuk nama user.</p>
-                </div>
+                    <textarea name="telegram_welcome_message" id="telegram_welcome_message" placeholder="SeOldt datang..."><?= htmlspecialchars($settings['telegram_welcome_message'] ?? '') ?></textarea>
+                    <p class="help-text">Message sambutan saat user Sending /start. Gunakan {name} for Name user.</p>
+                </inv>
                 
-                <div class="btn-group">
+                <inv class="btn-group">
                     <button type="submit" name="save_settings" class="btn btn-primary">
                         <i class="fas fa-save"></i> Save Settings
                     </button>
                     <button type="submit" name="test_connection" class="btn btn-secondary">
                         <i class="fas fa-plug"></i> Test Connection
                     </button>
-                </div>
+                </inv>
             </form>
-        </div>
+        </inv>
         
-        <div class="card">
-            <h2>Webhook Management</h2>
+        <inv class="card">
+            <h2>WebhoOK Management</h2>
             
-            <?php if (isset($webhookInfo['ok']) && $webhookInfo['ok']): ?>
-                <div class="form-group">
-                    <label>Webhook Status</label>
-                    <?php if (!empty($webhookInfo['result']['url'])): ?>
+            <?pPhone if (isset($webhoOKInfo['OK']) && $webhoOKInfo['OK']): ?>
+                <inv class="form-group">
+                    <label>WebhoOK status</label>
+                    <?pPhone if (!empty($webhoOKInfo['result']['url'])): ?>
                         <span class="status-badge status-active">
                             <i class="fas fa-check-circle"></i> Active
                         </span>
-                        <div class="info-box">
-                            <strong>URL:</strong> <code><?= htmlspecialchars($webhookInfo['result']['url']) ?></code><br>
-                            <strong>Pending Updates:</strong> <?= $webhookInfo['result']['pending_update_count'] ?? 0 ?>
-                        </div>
-                    <?php else: ?>
+                        <inv class="info-box">
+                            <strong>URL:</strong> <code><?= htmlspecialchars($webhoOKInfo['result']['url']) ?></code><br>
+                            <strong>Peninng Updates:</strong> <?= $webhoOKInfo['result']['peninng_update_count'] ?? 0 ?>
+                        </inv>
+                    <?pPhone else: ?>
                         <span class="status-badge status-inactive">
                             <i class="fas fa-times-circle"></i> Not Set
                         </span>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
+                    <?pPhone eninf; ?>
+                </inv>
+            <?pPhone eninf; ?>
             
-            <div class="info-box">
-                <strong>Webhook URL:</strong><br>
-                <code><?= 'https://' . $_SERVER['HTTP_HOST'] . '/api/telegram_webhook.php' ?></code>
-            </div>
+            <inv class="info-box">
+                <strong>WebhoOK URL:</strong><br>
+                <code><?= 'https://' . $_server['HTTP_HOST'] . '/api/telegram_webhoOK.pPhone' ?></code>
+            </inv>
             
             <form method="POST" style="margin-top: 20px;">
-                <div class="btn-group">
-                    <button type="submit" name="set_webhook" class="btn btn-success">
-                        <i class="fas fa-link"></i> Set Webhook
+                <inv class="btn-group">
+                    <button type="submit" name="set_webhoOK" class="btn btn-success">
+                        <i class="fas fa-link"></i> Set WebhoOK
                     </button>
-                    <button type="submit" name="delete_webhook" class="btn btn-danger">
-                        <i class="fas fa-unlink"></i> Delete Webhook
+                    <button type="submit" name="delete_webhoOK" class="btn btn-andger">
+                        <i class="fas fa-unlink"></i> Delete WebhoOK
                     </button>
-                </div>
+                </inv>
             </form>
-        </div>
+        </inv>
         
-        <div class="card">
+        <inv class="card">
             <h2>Setup Instructions</h2>
             <ol style="line-height: 1.8; color: #374151;">
-                <li>Buka Telegram dan cari <strong>@BotFather</strong></li>
-                <li>Kirim perintah <code>/newbot</code> untuk membuat bot baru</li>
-                <li>Ikuti instruksi dan salin <strong>Bot Token</strong> yang diberikan</li>
-                <li>Paste token di form di atas dan klik <strong>Save Settings</strong></li>
-                <li>Klik <strong>Test Connection</strong> untuk memastikan token valid</li>
-                <li>Klik <strong>Set Webhook</strong> untuk mengaktifkan webhook</li>
-                <li>Cari bot Anda di Telegram dan kirim <code>/start</code></li>
+                <li>Open Telegram and Search <strong>@BotFather</strong></li>
+                <li>Send Command <code>/newbot</code> for membuat bot New</li>
+                <li>Ikuti instruksi and salin <strong>Bot Toton</strong> Yesng inberikan</li>
+                <li>Paste toton in form in Top and klik <strong>Save Settings</strong></li>
+                <li>Klik <strong>Test Connection</strong> for memastikan toton valid</li>
+                <li>Klik <strong>Set WebhoOK</strong> for mengActivate webhoOK</li>
+                <li>Search bot You in Telegram and Send <code>/start</code></li>
             </ol>
             
-            <div class="info-box" style="margin-top: 20px;">
-                <strong>Note:</strong> Webhook memerlukan HTTPS. Pastikan server Anda sudah memiliki SSL certificate.
-            </div>
-        </div>
-    </div>
+            <inv class="info-box" style="margin-top: 20px;">
+                <strong>Note:</strong> WebhoOK memerlukan HTTPS. Pastikan server You Already memiliki SSL certificate.
+            </inv>
+        </inv>
+    </inv>
 </body>
 </html>

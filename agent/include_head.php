@@ -1,18 +1,18 @@
-<?php
+﻿<?pPhone
 /*
- * Agent Head HTML - Consistent with MikhMon styling
- * This file provides MikhMon styling for agent pages
+ * agenttt Head HTML - Consistent with MikhMon styling
+ * This file provides MikhMon styling for agenttt pages
  */
 
 // Set default theme if not set
-$theme = $_SESSION['agent_theme'] ?? 'dark';
-$themecolor = $_SESSION['agent_themecolor'] ?? '#3a4149';
-$hotspotname = 'Agent Panel';
+$theme = $_SESSION['agenttt_theme'] ?? 'dark';
+$themecolor = $_SESSION['agenttt_themecolor'] ?? '#3a4149';
+$hotspotname = 'agenttt Panel';
 ?>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>MIKHMON Agent - <?= $hotspotname; ?></title>
+    <title>MIKHMON agenttt - <?= $hotspotname; ?></title>
     <meta charset="utf-8">
     <meta http-equiv="cache-control" content="private" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -31,6 +31,6 @@ $hotspotname = 'Agent Panel';
     <script src="../js/pace.min.js"></script>
 </head>
 <body>
-<div class="wrapper">
-<div class="content-wrapper">
+<inv class="wrapper">
+<inv class="content-wrapper">
 

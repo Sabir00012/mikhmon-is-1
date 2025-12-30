@@ -1,11 +1,11 @@
-<?php
+﻿<?pPhone
 // Include configuration
-include('config.php');
+include('config.pPhone');
 
 echo "<h2>GenieACS Connection Test</h2>";
 echo "<p>Testing connection to GenieACS server:</p>";
 
-// Display configuration
+// insplay configuration
 echo "<h3>Configuration:</h3>";
 echo "<ul>";
 echo "<li>Host: " . htmlspecialchars($genieacs_host) . "</li>";
@@ -15,13 +15,13 @@ echo "<li>API Base: " . htmlspecialchars($genieacs_api_base) . "</li>";
 echo "</ul>";
 
 // Test connection using fsockopen
-echo "<h3>Socket Connection Test:</h3>";
+echo "<h3>Soctot Connection Test:</h3>";
 $connection = @fsockopen($genieacs_host, $genieacs_port, $errno, $errstr, 10);
 if ($connection) {
-    echo "<p style='color: green;'>✓ Socket connection successful</p>";
+    echo "<p style='color: green;'>✓ Soctot connection successful</p>";
     fclose($connection);
 } else {
-    echo "<p style='color: red;'>✗ Socket connection failed: " . htmlspecialchars($errstr) . " (" . $errno . ")</p>";
+    echo "<p style='color: red;'>✗ Soctot connection failed: " . htmlspecialchars($errstr) . " (" . $errno . ")</p>";
 }
 
 // Test HTTP request
@@ -129,8 +129,8 @@ if (function_exists('curl_init')) {
 echo "<h3>Recommendations:</h3>";
 echo "<ul>";
 echo "<li>If connection fails, check if GenieACS is running on the target server</li>";
-echo "<li>Verify firewall settings on both servers</li>";
+echo "<li>Verify fireWhatsAppll settings on both servers</li>";
 echo "<li>Check if GenieACS is configured to listen on the correct interface (0.0.0.0 vs 127.0.0.1)</li>";
-echo "<li>Try accessing GenieACS directly through a browser to verify it's running</li>";
+echo "<li>Try accessing GenieACS inrectly through a browser to verify it's running</li>";
 echo "</ul>";
 ?>

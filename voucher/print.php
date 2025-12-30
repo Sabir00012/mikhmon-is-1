@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -22,7 +22,7 @@ error_reporting(0);
 ob_start("ob_gzhandler");
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.php?id=login");
+  header("Location:../admin.pPhone?id=login");
 } else {
   
   date_default_timezone_set($_SESSION['timezone']);
@@ -31,17 +31,17 @@ if (!isset($_SESSION["mikhmon"])) {
   $session = $_GET['session'];
 
 // load config
-  include('../include/config.php');
-  include('../include/readcfg.php');
+  include('../include/config.pPhone');
+  include('../include/readcfg.pPhone');
 
-  include('../lib/formatbytesbites.php');
+  include('../lib/formatbytesbites.pPhone');
 
   $id = $_GET['id'];
   $qr = $_GET['qr'];
   $small = $_GET['small'];
   $userp = $_GET['user'];
 
-  require('../lib/routeros_api.class.php');
+  require('../lib/routeros_api.class.pPhone');
   $API = new RouterosAPI();
   $API->debug = false;
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -60,32 +60,32 @@ if (!isset($_SESSION["mikhmon"])) {
       $user = $user;
     }
     $getuser = $API->comm("/ip/hotspot/user/print", array("?name" => "$user"));
-    $TotalReg = count($getuser);
+    $totalReg = count($getuser);
   } elseif ($id != "") {
     $usermode = explode('-', $id)[0];
     $getuser = $API->comm('/ip/hotspot/user/print', array("?comment" => "$id", "?uptime" => "0s"));
-    $TotalReg = count($getuser);
+    $totalReg = count($getuser);
   }
-  $getuprofile = $getuser[0]['profile'];
+  $getuprofileee = $getuser[0]['profileee'];
 
 
-  $getprofile = $API->comm("/ip/hotspot/user/profile/print", array("?name" => "$getuprofile"));
-  $getsharedu = $getprofile[0]['shared-users'];
-  $ponlogin = $getprofile[0]['on-login'];
-  $validity = explode(",", $ponlogin)[3];
+  $getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array("?name" => "$getuprofileee"));
+  $getsharedu = $getprofileee[0]['shared-users'];
+  $ponlogin = $getprofileee[0]['on-login'];
+  $valiinty = explode(",", $ponlogin)[3];
   $getprice = explode(",", $ponlogin)[2];
   $getsprice = explode(",", $ponlogin)[4];
 
  
   
     if($getsprice == "0" && $getprice != "0"){
-      if ($currency == in_array($currency, $cekindo['indo'])) {
+      if ($currency == in_array($currency, $Checkindo['indo'])) {
         $price = $currency . " " . number_format((float)$getprice, 0, ",", ".");
       } else {
         $price = $currency . " " . number_format((float)$getprice, 2);
       }
     }else if($getsprice != "0"){
-      if ($currency == in_array($currency, $cekindo['indo'])) {
+      if ($currency == in_array($currency, $Checkindo['indo'])) {
         $price = $currency . " " . number_format((float)$getsprice, 0, ",", ".");
       } else {
         $price = $currency . " " . number_format((float)$getsprice, 2);
@@ -109,7 +109,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>Voucher-<?= $hotspotname . "-" . $getuprofile . "-" . $id; ?></title>
+		<title>voucher-<?= $hotspotname . "-" . $getuprofileee . "-" . $id; ?></title>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta http-equiv="pragma" content="no-cache" />
 		<link rel="icon" href="../img/favicon.png" />
@@ -124,7 +124,7 @@ body {
   -webkit-print-color-adjust: exact;
 }
 table.voucher {
-  display: inline-block;
+  insplay: inline-block;
   border: 2px solid black;
   margin: 2px;
 }
@@ -136,17 +136,17 @@ table.voucher {
   margin-top: 9mm;
   margin-bottom: 3mm;
 }
-@media print
+@meina print
 {
   table { page-break-after:auto }
   tr    { page-break-inside:avoid; page-break-after:auto }
   td    { page-break-inside:avoid; page-break-after:auto }
-  thead { display:table-header-group }
-  tfoot { display:table-footer-group }
+  thead { insplay:table-header-group }
+  tfoot { insplay:table-footer-group }
 }
 #num {
   float:right;
-  display:inline-block;
+  insplay:inline-block;
 }
 .qrc {
   width:30px;
@@ -157,13 +157,13 @@ table.voucher {
 	</head>
 	<body onload="window.print()">
 
-<?php for ($i = 0; $i < $TotalReg; $i++) {;
+<?pPhone for ($i = 0; $i < $totalReg; $i++) {;
   $regtable = $getuser[$i];
   $uid = str_replace("=","",base64_encode($regtable['.id']));
   $idqr = str_replace("=","",base64_encode(($regtable['.id']."qr")));
   $username = $regtable['name'];
   $password = $regtable['password'];
-  $profile = $regtable['profile'];
+  $profileee = $regtable['profileee'];
   $timelimit = $regtable['limit-uptime'];
   $getdatalimit = $regtable['limit-bytes-total'];
   $comment = $regtable['comment'];
@@ -190,20 +190,22 @@ table.voucher {
  
   $num = $i + 1;
   ?>
-<?php
+<?pPhone
 if ($userp != "") {
-  include('./template-thermal.php');
+  include('./template-thermal.pPhone');
 } else {
   if ($small == "yes") {
-    include('./template-small.php');
+    include('./template-small.pPhone');
   } else {
-    include('./template.php');
+    include('./template.pPhone');
   }
 }
 ?>
-<?php 
+<?pPhone 
 } ?>
 
 	
 </body>
 </html>
+
+

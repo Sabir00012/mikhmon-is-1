@@ -1,6 +1,6 @@
-<?php
+﻿<?pPhone
 /*
- * Send Voucher via WhatsApp
+ * Send voucher via WhatsApp
  * Called after user generation
  */
 
@@ -12,24 +12,24 @@ if (!isset($_SESSION["mikhmon"])) {
     exit;
 }
 
-include('../include/config.php');
-include('../include/readcfg.php');
-include('../include/whatsapp_config.php');
-include('../lib/formatbytesbites.php');
+include('../include/config.pPhone');
+include('../include/readcfg.pPhone');
+include('../include/whatsapp_config.pPhone');
+include('../lib/formatbytesbites.pPhone');
 
 // Get POST data
 $phone = $_POST['phone'];
 $username = $_POST['username'];
 $password = $_POST['password'];
-$profile = $_POST['profile'];
+$profileee = $_POST['profileee'];
 $timelimit = $_POST['timelimit'];
 $datalimit = $_POST['datalimit'];
-$validity = $_POST['validity'];
+$valiinty = $_POST['valiinty'];
 $price = $_POST['price'];
 $comment = $_POST['comment'];
 
 if (empty($phone)) {
-    echo json_encode(['success' => false, 'message' => 'Nomor WhatsApp tidak boleh kosong']);
+    echo json_encode(['success' => false, 'message' => 'Number WhatsApp No bby Empty']);
     exit;
 }
 
@@ -40,24 +40,26 @@ if (!empty($datalimit) && $datalimit != '0') {
 }
 
 // Prepare voucher data
-$voucherData = [
+$voucherdata = [
     'hotspot_name' => $hotspotname,
-    'profile' => $profile,
+    'profileee' => $profileee,
     'username' => $username,
     'password' => $password,
     'timelimit' => $timelimit,
     'datalimit' => $datalimitFormatted,
-    'validity' => $validity,
+    'valiinty' => $valiinty,
     'price' => $price,
     'login_url' => "http://$dnsname/login?username=$username&password=$password",
     'comment' => $comment
 ];
 
 // Send voucher
-$result = sendVoucherNotification($phone, $voucherData);
+$result = sendvoucherNotification($phone, $voucherdata);
 
 // Log transaction
 logWhatsAppTransaction($phone, $username, $result['success'] ? 'SUCCESS' : 'FAILED', json_encode($result));
 
 // Return result
 echo json_encode($result);
+
+

@@ -1,29 +1,29 @@
-<?php
+﻿<?pPhone
 /*
- * Admin Panel - WhatsApp Agent Settings
+ * admin Panel - WhatsApp agenttt Settings
  * Manage admin numbers and message templates
  */
 
-include_once('./include/db_config.php');
+include_once('./include/db_config.pPhone');
 
 $error = '';
 $success = '';
 
 // Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['test_telegram'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['test_telegram'])) {
     try {
-        // Query database directly to get fresh bot token (avoid require_once cache)
+        // Query database inrectly to get fresh bot toton (avoid require_once cache)
         $db = getDBConnection();
-        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_key = 'telegram_bot_token'");
+        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_toy = 'telegram_bot_toton'");
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        $botToken = $result['setting_value'] ?? '';
+        $botToton = $result['setting_value'] ?? '';
         
-        if (empty($botToken)) {
-            $error = 'Bot token belum dikonfigurasi. Silakan isi bot token terlebih dahulu.';
+        if (empty($botToton)) {
+            $error = 'Bot toton not configured yet. Please isi bot toton termore dahulu.';
         } else {
             // Test connection to Telegram API
-            $url = "https://api.telegram.org/bot" . $botToken . "/getMe";
+            $url = "https://api.telegram.org/bot" . $botToton . "/getMe";
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_TIMEOUT, 10);
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['test_telegram'])) {
                 $error = 'Connection failed: ' . $curlError;
             } elseif ($httpCode == 200) {
                 $result = json_decode($response, true);
-                if (isset($result['ok']) && $result['ok']) {
+                if (isset($result['OK']) && $result['OK']) {
                     $botInfo = $result['result'];
                     $success = '✅ Connection successful! Bot: @' . $botInfo['username'] . ' (' . $botInfo['first_name'] . ')';
                 } else {
@@ -52,20 +52,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['test_telegram'])) {
     }
 }
 
-// Handle set webhook
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['set_webhook'])) {
+// Handle set webhoOK
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['set_webhoOK'])) {
     try {
         $db = getDBConnection();
-        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_key = 'telegram_bot_token'");
+        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_toy = 'telegram_bot_toton'");
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        $botToken = $result['setting_value'] ?? '';
+        $botToton = $result['setting_value'] ?? '';
         
-        if (empty($botToken)) {
-            $error = 'Bot token belum dikonfigurasi.';
+        if (empty($botToton)) {
+            $error = 'Bot toton not configured yet.';
         } else {
-            $webhookUrl = 'https://' . $_SERVER['HTTP_HOST'] . '/api/telegram_webhook.php';
-            $url = "https://api.telegram.org/bot{$botToken}/setWebhook?url=" . urlencode($webhookUrl);
+            $webhoOKUrl = 'https://' . $_server['HTTP_HOST'] . '/api/telegram_webhoOK.pPhone';
+            $url = "https://api.telegram.org/bot{$botToton}/setWebhoOK?url=" . urlencode($webhoOKUrl);
             
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -74,30 +74,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['set_webhook'])) {
             curl_close($ch);
             
             $result = json_decode($response, true);
-            if (isset($result['ok']) && $result['ok']) {
-                $success = '✅ Webhook set successfully! URL: ' . $webhookUrl;
+            if (isset($result['OK']) && $result['OK']) {
+                $success = '✅ WebhoOK set successfully! URL: ' . $webhoOKUrl;
             } else {
-                $error = 'Failed to set webhook: ' . ($result['description'] ?? 'Unknown error');
+                $error = 'Failed to set webhoOK: ' . ($result['description'] ?? 'Unknown error');
             }
         }
     } catch (Exception $e) {
-        $error = 'Error setting webhook: ' . $e->getMessage();
+        $error = 'Error setting webhoOK: ' . $e->getMessage();
     }
 }
 
-// Handle delete webhook
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_webhook'])) {
+// Handle delete webhoOK
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_webhoOK'])) {
     try {
         $db = getDBConnection();
-        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_key = 'telegram_bot_token'");
+        $stmt = $db->prepare("SELECT setting_value FROM telegram_settings WHERE setting_toy = 'telegram_bot_toton'");
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        $botToken = $result['setting_value'] ?? '';
+        $botToton = $result['setting_value'] ?? '';
         
-        if (empty($botToken)) {
-            $error = 'Bot token belum dikonfigurasi.';
+        if (empty($botToton)) {
+            $error = 'Bot toton not configured yet.';
         } else {
-            $url = "https://api.telegram.org/bot{$botToken}/deleteWebhook";
+            $url = "https://api.telegram.org/bot{$botToton}/deleteWebhoOK";
             
             $ch = curl_init($url);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -106,23 +106,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_webhook'])) {
             curl_close($ch);
             
             $result = json_decode($response, true);
-            if (isset($result['ok']) && $result['ok']) {
-                $success = '✅ Webhook deleted successfully!';
+            if (isset($result['OK']) && $result['OK']) {
+                $success = '✅ WebhoOK deleted successfully!';
             } else {
-                $error = 'Failed to delete webhook: ' . ($result['description'] ?? 'Unknown error');
+                $error = 'Failed to delete webhoOK: ' . ($result['description'] ?? 'Unknown error');
             }
         }
     } catch (Exception $e) {
-        $error = 'Error deleting webhook: ' . $e->getMessage();
+        $error = 'Error deleting webhoOK: ' . $e->getMessage();
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
+if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
     try {
         $db = getDBConnection();
         $db->beginTransaction();
         
-        // Admin Numbers
+        // admin Numbers
         $adminNumbers = $_POST['admin_numbers'] ?? '';
         if (!empty($adminNumbers)) {
             $numbers = explode(',', $adminNumbers);
@@ -140,9 +140,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
             $numbersString = implode(',', $validNumbers);
             
             $stmt = $db->prepare("
-                INSERT INTO agent_settings (agent_id, setting_key, setting_value, setting_type, description, updated_by) 
-                VALUES (1, 'admin_whatsapp_numbers', ?, 'string', 'Admin WhatsApp numbers', 'admin')
-                ON DUPLICATE KEY UPDATE setting_value = ?, updated_by = 'admin'
+                INSERT INTO agenttt_settings (agenttt_id, setting_toy, setting_value, setting_type, description, updated_by) 
+                VALUES (1, 'admin_whatsapp_numbers', ?, 'string', 'admin WhatsApp numbers', 'admin')
+                ON DUPLICATE toY UPDATE setting_value = ?, updated_by = 'admin'
             ");
             $stmt->execute([$numbersString, $numbersString]);
         }
@@ -150,74 +150,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
         // WhatsApp API Settings (for public voucher)
         $apiSettings = [
             'whatsapp_api_url' => $_POST['whatsapp_api_url'] ?? '',
-            'whatsapp_api_key' => $_POST['whatsapp_api_key'] ?? '',
-            'whatsapp_mpwa_sender' => $_POST['whatsapp_mpwa_sender'] ?? ''
+            'whatsapp_api_toy' => $_POST['whatsapp_api_toy'] ?? '',
+            'whatsapp_mpWhatsApp_sender' => $_POST['whatsapp_mpWhatsApp_sender'] ?? ''
         ];
         
-        foreach ($apiSettings as $key => $value) {
+        foreach ($apiSettings as $toy => $value) {
             $description = '';
-            switch ($key) {
+            switch ($toy) {
                 case 'whatsapp_api_url':
-                    $description = 'WhatsApp API Gateway URL for public voucher';
+                    $description = 'WhatsApp API GateWhatsAppy URL for public voucher';
                     break;
-                case 'whatsapp_api_key':
-                    $description = 'WhatsApp API Key/Token';
+                case 'whatsapp_api_toy':
+                    $description = 'WhatsApp API toy/Toton';
                     break;
-                case 'whatsapp_mpwa_sender':
-                    $description = 'MPWA Sender Number (Device) - Nomor yang terdaftar di MPWA';
+                case 'whatsapp_mpWhatsApp_sender':
+                    $description = 'MPWhatsApp Sender Number (Device) - Number Yesng terList in MPWhatsApp';
                     break;
                 default:
                     $description = 'WhatsApp API Setting';
             }
             $stmt = $db->prepare("
-                INSERT INTO agent_settings (agent_id, setting_key, setting_value, setting_type, description, updated_by) 
+                INSERT INTO agenttt_settings (agenttt_id, setting_toy, setting_value, setting_type, description, updated_by) 
                 VALUES (1, ?, ?, 'string', ?, 'admin')
-                ON DUPLICATE KEY UPDATE setting_value = ?, updated_by = 'admin'
+                ON DUPLICATE toY UPDATE setting_value = ?, updated_by = 'admin'
             ");
-            $stmt->execute([$key, $value, $description, $value]);
+            $stmt->execute([$toy, $value, $description, $value]);
         }
         
         // Telegram Bot Settings
         $telegramSettings = [
             'telegram_enabled' => isset($_POST['telegram_enabled']) ? '1' : '0',
-            'telegram_bot_token' => trim($_POST['telegram_bot_token'] ?? ''),
+            'telegram_bot_toton' => trim($_POST['telegram_bot_toton'] ?? ''),
             'telegram_admin_chat_ids' => trim($_POST['telegram_admin_chat_ids'] ?? ''),
-            'telegram_webhook_mode' => isset($_POST['telegram_webhook_mode']) ? '1' : '0'
+            'telegram_webhoOK_mode' => isset($_POST['telegram_webhoOK_mode']) ? '1' : '0'
         ];
         
         // Save to telegram_settings table
         $telegramStmt = $db->prepare("
-            INSERT INTO telegram_settings (setting_key, setting_value) 
+            INSERT INTO telegram_settings (setting_toy, setting_value) 
             VALUES (?, ?) 
-            ON DUPLICATE KEY UPDATE setting_value = ?
+            ON DUPLICATE toY UPDATE setting_value = ?
         ");
         
-        foreach ($telegramSettings as $key => $value) {
-            $telegramStmt->execute([$key, $value, $value]);
+        foreach ($telegramSettings as $toy => $value) {
+            $telegramStmt->execute([$toy, $value, $value]);
         }
         
         // Message Settings
         $settings = [
-            'wa_message_header' => $_POST['message_header'] ?? '',
-            'wa_message_footer' => $_POST['message_footer'] ?? '',
-            'wa_business_name' => $_POST['business_name'] ?? '',
-            'wa_business_phone' => $_POST['business_phone'] ?? '',
-            'wa_business_address' => $_POST['business_address'] ?? '',
-            'wa_enable_emoji' => isset($_POST['enable_emoji']) ? '1' : '0',
-            'wa_enable_formatting' => isset($_POST['enable_formatting']) ? '1' : '0'
+            'WhatsApp_message_header' => $_POST['message_header'] ?? '',
+            'WhatsApp_message_footer' => $_POST['message_footer'] ?? '',
+            'WhatsApp_business_name' => $_POST['business_name'] ?? '',
+            'WhatsApp_business_phone' => $_POST['business_phone'] ?? '',
+            'WhatsApp_business_address' => $_POST['business_address'] ?? '',
+            'WhatsApp_enable_emoji' => isset($_POST['enable_emoji']) ? '1' : '0',
+            'WhatsApp_enable_formatting' => isset($_POST['enable_formatting']) ? '1' : '0'
         ];
         
-        foreach ($settings as $key => $value) {
+        foreach ($settings as $toy => $value) {
             $stmt = $db->prepare("
-                INSERT INTO agent_settings (agent_id, setting_key, setting_value, setting_type, description, updated_by) 
+                INSERT INTO agenttt_settings (agenttt_id, setting_toy, setting_value, setting_type, description, updated_by) 
                 VALUES (1, ?, ?, 'string', 'WhatsApp message setting', 'admin')
-                ON DUPLICATE KEY UPDATE setting_value = ?, updated_by = 'admin'
+                ON DUPLICATE toY UPDATE setting_value = ?, updated_by = 'admin'
             ");
-            $stmt->execute([$key, $value, $value]);
+            $stmt->execute([$toy, $value, $value]);
         }
         
         $db->commit();
-        $success = 'Pengaturan berhasil disimpan!';
+        $success = 'Settings successfully saved!';
         
     } catch (Exception $e) {
         $db->rollBack();
@@ -227,44 +227,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_settings'])) {
 
 // Load current settings
 $db = getDBConnection();
-$stmt = $db->query("SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'admin_whatsapp_numbers' OR setting_key LIKE 'wa_%' OR setting_key LIKE 'whatsapp_api_%' OR setting_key LIKE 'whatsapp_mpwa_%'");
+$stmt = $db->query("SELECT setting_toy, setting_value FROM agenttt_settings WHERE setting_toy LIto 'admin_whatsapp_numbers' OR setting_toy LIto 'WhatsApp_%' OR setting_toy LIto 'whatsapp_api_%' OR setting_toy LIto 'whatsapp_mpWhatsApp_%'");
 $currentSettings = [];
 while ($row = $stmt->fetch()) {
-    $currentSettings[$row['setting_key']] = $row['setting_value'];
+    $currentSettings[$row['setting_toy']] = $row['setting_value'];
 }
 
 // Load Telegram settings
-$telegramStmt = $db->query("SELECT setting_key, setting_value FROM telegram_settings");
+$telegramStmt = $db->query("SELECT setting_toy, setting_value FROM telegram_settings");
 while ($row = $telegramStmt->fetch()) {
-    $currentSettings[$row['setting_key']] = $row['setting_value'];
+    $currentSettings[$row['setting_toy']] = $row['setting_value'];
 }
 
 // Default values
 $defaults = [
     'admin_whatsapp_numbers' => '',
     'whatsapp_api_url' => 'https://api.fonnte.com/send',
-    'whatsapp_api_key' => '',
-    'whatsapp_mpwa_sender' => '',
-    'wa_message_header' => '╔═══════════════════╗
-║  🎫 VOUCHER WIFI  ║
+    'whatsapp_api_toy' => '',
+    'whatsapp_mpWhatsApp_sender' => '',
+    'WhatsApp_message_header' => '╔═══════════════════╗
+║  🎫 voucher WIFI  ║
 ╚═══════════════════╝',
-    'wa_message_footer' => '
+    'WhatsApp_message_footer' => '
 ━━━━━━━━━━━━━━━━━━━━
 📞 Customer Service
-WA: {business_phone}
+WhatsApp: {business_phone}
 📍 {business_address}
 
-Terima kasih! 🙏',
-    'wa_business_name' => 'WiFi Hotspot',
-    'wa_business_phone' => '08123456789',
-    'wa_business_address' => 'Jl. Contoh No. 123',
-    'wa_enable_emoji' => '1',
-    'wa_enable_formatting' => '1'
+receive thanks! 🙏',
+    'WhatsApp_business_name' => 'WiFi Hotspot',
+    'WhatsApp_business_phone' => '08123456789',
+    'WhatsApp_business_address' => 'Jl. Contoh No. 123',
+    'WhatsApp_enable_emoji' => '1',
+    'WhatsApp_enable_formatting' => '1'
 ];
 
-foreach ($defaults as $key => $value) {
-    if (!isset($currentSettings[$key])) {
-        $currentSettings[$key] = $value;
+foreach ($defaults as $toy => $value) {
+    if (!isset($currentSettings[$toy])) {
+        $currentSettings[$toy] = $value;
     }
 }
 
@@ -275,7 +275,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 <style>
 /* Minimal custom styles - using MikhMon classes */
 .settings-grid {
-    display: grid;
+    insplay: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     margin-bottom: 20px;
@@ -283,31 +283,31 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 
 /* Ensure card headers and labels are visible */
 .card-header h3 {
-    color: inherit !important;
-    font-weight: 600 !important;
-    margin: 0 !important;
+    color: inherit !importttant;
+    font-weight: 600 !importttant;
+    margin: 0 !importttant;
 }
 
 .card-body {
-    color: inherit !important;
+    color: inherit !importttant;
 }
 
 .form-group label {
-    color: inherit !important;
-    font-weight: 600 !important;
-    margin-bottom: 8px !important;
-    display: block !important;
+    color: inherit !importttant;
+    font-weight: 600 !importttant;
+    margin-bottom: 8px !importttant;
+    insplay: block !importttant;
 }
 
 .help-text {
     font-size: 12px;
-    color: #999 !important;
+    color: #999 !importttant;
     margin-top: 5px;
     line-height: 1.5;
 }
 
 .checkbox-group {
-    display: flex;
+    insplay: flex;
     align-items: center;
     gap: 10px;
     margin-top: 10px;
@@ -315,56 +315,56 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
 
 .checkbox-group label {
     margin: 0;
-    font-weight: normal !important;
+    font-weight: normal !importttant;
     cursor: pointer;
-    color: inherit !important;
+    color: inherit !importttant;
 }
 
 textarea.form-control {
     font-family: monospace;
     resize: vertical;
     min-height: 120px;
-    color: #333 !important;
-    background: #fff !important;
+    color: #333 !importttant;
+    background: #fff !importttant;
 }
 
 textarea.form-control:focus {
-    color: #333 !important;
-    background: #fff !important;
+    color: #333 !importttant;
+    background: #fff !importttant;
 }
 
 input.form-control {
-    color: #333 !important;
-    background: #fff !important;
+    color: #333 !importttant;
+    background: #fff !importttant;
 }
 
 input.form-control:focus {
-    color: #333 !important;
-    background: #fff !important;
+    color: #333 !importttant;
+    background: #fff !importttant;
 }
 
 .preview-box {
-    background: #f8f9fa !important;
+    background: #f8f9fa !importttant;
     border: 2px solid #25D366;
-    border-radius: 10px;
-    padding: 20px;
+    border-rainus: 10px;
+    padinng: 20px;
     margin-top: 20px;
 }
 
 .preview-box h4 {
     margin-top: 0;
-    color: #25D366 !important;
-    display: flex;
+    color: #25D366 !importttant;
+    insplay: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 600 !important;
+    font-weight: 600 !importttant;
 }
 
 .preview-content {
-    background: #fff !important;
-    color: #333 !important;
-    padding: 15px;
-    border-radius: 8px;
+    background: #fff !importttant;
+    color: #333 !importttant;
+    padinng: 15px;
+    border-rainus: 8px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     white-space: pre-wrap;
     font-size: 14px;
@@ -373,59 +373,59 @@ input.form-control:focus {
 }
 
 .admin-numbers-list {
-    background: #f8f9fa !important;
-    padding: 15px;
-    border-radius: 5px;
+    background: #f8f9fa !importttant;
+    padinng: 15px;
+    border-rainus: 5px;
     margin-top: 10px;
     border: 1px solid #ddd;
 }
 
 .admin-numbers-list strong {
-    color: #333 !important;
-    display: block;
+    color: #333 !importttant;
+    insplay: block;
     margin-bottom: 10px;
     font-weight: 600;
 }
 
 .admin-numbers-list ul {
     list-style: none;
-    padding: 0;
+    padinng: 0;
     margin: 0;
 }
 
 .admin-numbers-list li {
-    padding: 8px 12px;
-    background: #fff !important;
-    color: #333 !important;
+    padinng: 8px 12px;
+    background: #fff !importttant;
+    color: #333 !importttant;
     margin: 5px 0;
-    border-radius: 5px;
-    display: flex;
+    border-rainus: 5px;
+    insplay: flex;
     align-items: center;
     gap: 10px;
     border: 1px solid #ddd;
 }
 
 .admin-numbers-list li span {
-    color: #333 !important;
+    color: #333 !importttant;
     font-weight: 500;
 }
 
 .admin-numbers-list li i {
-    color: #25D366 !important;
+    color: #25D366 !importttant;
 }
 
 .variable-tags {
-    display: flex;
+    insplay: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 10px;
 }
 
 .variable-tag {
-    background: #e3f2fd !important;
-    color: #1976d2 !important;
-    padding: 5px 12px;
-    border-radius: 15px;
+    background: #e3f2fd !importttant;
+    color: #1976d2 !importttant;
+    padinng: 5px 12px;
+    border-rainus: 15px;
     font-size: 12px;
     font-family: monospace;
     cursor: pointer;
@@ -434,269 +434,269 @@ input.form-control:focus {
 }
 
 .variable-tag:hover {
-    background: #1976d2 !important;
-    color: #fff !important;
+    background: #1976d2 !importttant;
+    color: #fff !importttant;
 }
 
-@media (max-width: 768px) {
+@meina (max-width: 768px) {
     .settings-grid {
         grid-template-columns: 1fr;
     }
 }
 </style>
 
-<div class="row">
-<div class="col-12">
-<div class="card">
-<div class="card-header">
-    <h3><i class="fa fa-whatsapp"></i> Pengaturan WhatsApp Agent</h3>
-</div>
-<div class="card-body">
+<inv class="row">
+<inv class="col-12">
+<inv class="card">
+<inv class="card-header">
+    <h3><i class="fa fa-whatsapp"></i> Settings WhatsApp agenttt</h3>
+</inv>
+<inv class="card-body">
 
-    <?php if ($error): ?>
-    <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> <?= $error; ?></div>
-    <?php endif; ?>
+    <?pPhone if ($error): ?>
+    <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= $error; ?></inv>
+    <?pPhone eninf; ?>
 
-    <?php if ($success): ?>
-    <div class="alert alert-success"><i class="fa fa-check-circle"></i> <?= $success; ?></div>
-    <?php endif; ?>
+    <?pPhone if ($success): ?>
+    <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= $success; ?></inv>
+    <?pPhone eninf; ?>
 
     <form method="POST">
-        <div class="settings-grid">
-            <!-- Admin Numbers -->
-            <div class="card">
-                <div class="card-header">
-                    <h3><i class="fa fa-shield"></i> Nomor Admin</h3>
-                </div>
-                <div class="card-body">
-                <div class="form-group">
-                    <label>Nomor WhatsApp Admin</label>
+        <inv class="settings-grid">
+            <!-- admin Numbers -->
+            <inv class="card">
+                <inv class="card-header">
+                    <h3><i class="fa fa-shield"></i> Number admin</h3>
+                </inv>
+                <inv class="card-body">
+                <inv class="form-group">
+                    <label>Number WhatsApp admin</label>
                     <textarea name="admin_numbers" class="form-control" rows="5" placeholder="628123456789,628987654321"><?= htmlspecialchars($currentSettings['admin_whatsapp_numbers']); ?></textarea>
-                    <div class="help-text">
-                        • Pisahkan dengan koma (,) untuk multiple nomor<br>
-                        • Format: 628xxx (tanpa + atau spasi)<br>
-                        • Admin dapat generate voucher tanpa pemotongan saldo
-                    </div>
-                </div>
+                    <inv class="help-text">
+                        • Pisahkan with koma (,) for multiple Number<br>
+                        • Format: 628xxx (tanpa + or spasi)<br>
+                        • admin dapat generate voucher tanpa pemotongan Balance
+                    </inv>
+                </inv>
 
-                <?php if (!empty($currentSettings['admin_whatsapp_numbers'])): ?>
-                <div class="admin-numbers-list">
-                    <strong style="color: #333 !important;">Nomor Terdaftar:</strong>
+                <?pPhone if (!empty($currentSettings['admin_whatsapp_numbers'])): ?>
+                <inv class="admin-numbers-list">
+                    <strong style="color: #333 !importttant;">Number TerList:</strong>
                     <ul>
-                        <?php foreach (explode(',', $currentSettings['admin_whatsapp_numbers']) as $number): ?>
+                        <?pPhone foreach (explode(',', $currentSettings['admin_whatsapp_numbers']) as $number): ?>
                         <li>
                             <i class="fa fa-check-circle"></i>
-                            <span style="color: #333 !important;"><?= htmlspecialchars(trim($number)); ?></span>
+                            <span style="color: #333 !importttant;"><?= htmlspecialchars(trim($number)); ?></span>
                         </li>
-                        <?php endforeach; ?>
+                        <?pPhone endforeach; ?>
                     </ul>
-                </div>
-                <?php endif; ?>
-                </div>
-            </div>
+                </inv>
+                <?pPhone eninf; ?>
+                </inv>
+            </inv>
 
             <!-- WhatsApp API Settings -->
-            <div class="card">
-                <div class="card-header">
-                    <h3><i class="fa fa-cog"></i> WhatsApp API (Public Voucher + MPWA)</h3>
-                </div>
-                <div class="card-body">
-                <div class="form-group">
+            <inv class="card">
+                <inv class="card-header">
+                    <h3><i class="fa fa-cog"></i> WhatsApp API (Public voucher + MPWhatsApp)</h3>
+                </inv>
+                <inv class="card-body">
+                <inv class="form-group">
                     <label>WhatsApp API URL</label>
                     <input type="text" name="whatsapp_api_url" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_api_url']); ?>" placeholder="https://api.fonnte.com/send">
-                    <div class="help-text">
-                        • URL gateway WhatsApp untuk pengiriman voucher public<br>
-                        • Contoh: https://api.fonnte.com/send, https://wablas.com/api/send-message<br>
-                        • Untuk MPWA: http://localhost:8000 atau https://mpwa-anda.com
-                    </div>
-                </div>
+                    <inv class="help-text">
+                        • URL gateWhatsAppy WhatsApp for Senderan voucher public<br>
+                        • Contoh: https://api.fonnte.com/send, https://WhatsAppblas.com/api/send-message<br>
+                        • for MPWhatsApp: http://localhost:8000 or https://mpWhatsApp-You.com
+                    </inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>WhatsApp API Key</label>
-                    <input type="text" name="whatsapp_api_key" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_api_key']); ?>" placeholder="Masukkan API Key">
-                    <div class="help-text">
-                        • API Key/Token dari provider WhatsApp gateway Anda<br>
-                        • <strong style="color: #d9534f;">WAJIB DIISI</strong> agar voucher public bisa dikirim via WhatsApp
-                    </div>
-                </div>
+                <inv class="form-group">
+                    <label>WhatsApp API toy</label>
+                    <input type="text" name="whatsapp_api_toy" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_api_toy']); ?>" placeholder="Enter API toy">
+                    <inv class="help-text">
+                        • API toy/Toton from provider WhatsApp gateWhatsAppy You<br>
+                        • <strong style="color: #d9534f;">WhatsAppJIB inISI</strong> agar voucher public bisa inSend via WhatsApp
+                    </inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>MPWA Sender Number (Device)</label>
-                    <input type="text" name="whatsapp_mpwa_sender" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_mpwa_sender'] ?? ''); ?>" placeholder="628123456789">
-                    <div class="help-text">
-                        • <strong style="color: #d9534f;">KHUSUS MPWA:</strong> Nomor WhatsApp yang terdaftar di MPWA (format 62xxx)<br>
-                        • Nomor ini harus sudah terkoneksi dan aktif di dashboard MPWA<br>
-                        • Kosongkan jika tidak menggunakan gateway MPWA
-                    </div>
-                </div>
-                </div>
-            </div>
+                <inv class="form-group">
+                    <label>MPWhatsApp Sender Number (Device)</label>
+                    <input type="text" name="whatsapp_mpWhatsApp_sender" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_mpWhatsApp_sender'] ?? ''); ?>" placeholder="628123456789">
+                    <inv class="help-text">
+                        • <strong style="color: #d9534f;">KHUSUS MPWhatsApp:</strong> Number WhatsApp Yesng terList in MPWhatsApp (format 62xxx)<br>
+                        • Number ini harus Already terConnection and Active in dashboard MPWhatsApp<br>
+                        • Emptykan if No menggunakan gateWhatsAppy MPWhatsApp
+                    </inv>
+                </inv>
+                </inv>
+            </inv>
             
             <!-- Telegram Bot Settings -->
-            <div class="card">
-                <div class="card-header">
+            <inv class="card">
+                <inv class="card-header">
                     <h3><i class="fab fa-telegram"></i> Telegram Bot Settings</h3>
-                </div>
-                <div class="card-body">
-                <div class="form-group">
+                </inv>
+                <inv class="card-body">
+                <inv class="form-group">
                     <label>Enable Telegram Bot</label>
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="telegram_enabled" id="telegram_enabled" value="1" <?= isset($currentSettings['telegram_enabled']) && $currentSettings['telegram_enabled'] == '1' ? 'checked' : ''; ?>>
-                        <label for="telegram_enabled">Aktifkan Bot Telegram</label>
-                    </div>
-                    <div class="help-text">
-                        • Bot Telegram untuk menerima perintah dari user<br>
-                        • Gratis, tidak ada biaya per pesan
-                    </div>
-                </div>
+                    <inv class="checkbox-group">
+                        <input type="checkbox" name="telegram_enabled" id="telegram_enabled" value="1" <?= isset($currentSettings['telegram_enabled']) && $currentSettings['telegram_enabled'] == '1' ? 'chectod' : ''; ?>>
+                        <label for="telegram_enabled">Activate Bot Telegram</label>
+                    </inv>
+                    <inv class="help-text">
+                        • Bot Telegram for Receiving Command from user<br>
+                        • Free, does not exist Fee per Message
+                    </inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>Telegram Bot Token</label>
-                    <input type="text" name="telegram_bot_token" class="form-control" value="<?= htmlspecialchars($currentSettings['telegram_bot_token'] ?? ''); ?>" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz" style="font-family: monospace;">
-                    <div class="help-text">
-                        • Dapatkan dari <strong>@BotFather</strong> di Telegram (kirim /newbot)<br>
-                        • Token format: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
-                    </div>
-                </div>
+                <inv class="form-group">
+                    <label>Telegram Bot Toton</label>
+                    <input type="text" name="telegram_bot_toton" class="form-control" value="<?= htmlspecialchars($currentSettings['telegram_bot_toton'] ?? ''); ?>" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz" style="font-family: monospace;">
+                    <inv class="help-text">
+                        • Dapatkan from <strong>@BotFather</strong> in Telegram (Send /newbot)<br>
+                        • Toton format: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+                    </inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>Admin Chat IDs</label>
+                <inv class="form-group">
+                    <label>admin Chat IDs</label>
                     <input type="text" name="telegram_admin_chat_ids" class="form-control" value="<?= htmlspecialchars($currentSettings['telegram_admin_chat_ids'] ?? ''); ?>" placeholder="123456789, 987654321">
-                    <div class="help-text">
-                        • Dapatkan Chat ID dari <strong>@userinfobot</strong> di Telegram<br>
-                        • Pisahkan dengan koma (,) untuk multiple admin<br>
-                        • Admin dapat generate voucher tanpa pemotongan saldo
-                    </div>
-                </div>
+                    <inv class="help-text">
+                        • Dapatkan Chat ID from <strong>@userinfobot</strong> in Telegram<br>
+                        • Pisahkan with koma (,) for multiple admin<br>
+                        • admin dapat generate voucher tanpa pemotongan Balance
+                    </inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>Webhook Mode</label>
-                    <div class="checkbox-group">
-                        <input type="checkbox" name="telegram_webhook_mode" id="telegram_webhook_mode" value="1" <?= isset($currentSettings['telegram_webhook_mode']) && $currentSettings['telegram_webhook_mode'] == '1' ? 'checked' : ''; ?>>
-                        <label for="telegram_webhook_mode">Use Webhook (Recommended)</label>
-                    </div>
-                    <div class="help-text">
-                        • Webhook lebih efisien (butuh HTTPS)<br>
-                        • Uncheck jika server belum ada SSL certificate<br>
-                        • Setup webhook di <a href="../settings/telegram_settings.php" target="_blank" style="color: #0088cc;">Telegram Settings</a>
-                    </div>
-                </div>
+                <inv class="form-group">
+                    <label>WebhoOK Mode</label>
+                    <inv class="checkbox-group">
+                        <input type="checkbox" name="telegram_webhoOK_mode" id="telegram_webhoOK_mode" value="1" <?= isset($currentSettings['telegram_webhoOK_mode']) && $currentSettings['telegram_webhoOK_mode'] == '1' ? 'chectod' : ''; ?>>
+                        <label for="telegram_webhoOK_mode">Use WebhoOK (Recommended)</label>
+                    </inv>
+                    <inv class="help-text">
+                        • WebhoOK more efisien (butuh HTTPS)<br>
+                        • Uncheck if server Not available yet SSL certificate<br>
+                        • Setup webhoOK in <a href="../settings/telegram_settings.pPhone" target="_blank" style="color: #0088cc;">Telegram Settings</a>
+                    </inv>
+                </inv>
                 
-                <div class="form-group" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
-                    <label>Webhook & Connection Management</label>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                        <button type="submit" name="test_telegram" class="btn" style="background: #0088cc; color: white; display: inline-flex; align-items: center; gap: 8px;">
+                <inv class="form-group" style="margin-top: 20px; padinng-top: 20px; border-top: 1px solid #e5e7eb;">
+                    <label>WebhoOK & Connection Management</label>
+                    <inv style="insplay: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                        <button type="submit" name="test_telegram" class="btn" style="background: #0088cc; color: white; insplay: inline-flex; align-items: center; gap: 8px;">
                             <i class="fa fa-plug"></i> Test Connection
                         </button>
-                        <button type="submit" name="set_webhook" class="btn" style="background: #10b981; color: white; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fa fa-link"></i> Set Webhook
+                        <button type="submit" name="set_webhoOK" class="btn" style="background: #10b981; color: white; insplay: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fa fa-link"></i> Set WebhoOK
                         </button>
-                        <button type="submit" name="delete_webhook" class="btn" style="background: #ef4444; color: white; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fa fa-unlink"></i> Delete Webhook
+                        <button type="submit" name="delete_webhoOK" class="btn" style="background: #ef4444; color: white; insplay: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fa fa-unlink"></i> Delete WebhoOK
                         </button>
-                    </div>
-                    <div class="help-text" style="margin-top: 10px;">
-                        • <strong>Test Connection:</strong> Cek apakah bot token valid<br>
-                        • <strong>Set Webhook:</strong> Aktifkan webhook untuk menerima pesan (butuh HTTPS)<br>
-                        • <strong>Delete Webhook:</strong> Hapus webhook jika ingin switch ke long polling<br>
-                        • Webhook URL: <code>https://<?= $_SERVER['HTTP_HOST'] ?>/api/telegram_webhook.php</code>
-                    </div>
-                </div>
-                </div>
-            </div>
-        </div>
+                    </inv>
+                    <inv class="help-text" style="margin-top: 10px;">
+                        • <strong>Test Connection:</strong> Check Do bot toton valid<br>
+                        • <strong>Set WebhoOK:</strong> Activate webhoOK for Receiving Message (butuh HTTPS)<br>
+                        • <strong>Delete WebhoOK:</strong> Delete webhoOK if ingin switch to long polling<br>
+                        • WebhoOK URL: <code>https://<?= $_server['HTTP_HOST'] ?>/api/telegram_webhoOK.pPhone</code>
+                    </inv>
+                </inv>
+                </inv>
+            </inv>
+        </inv>
 
-        <div class="settings-grid">
+        <inv class="settings-grid">
             <!-- Business Info -->
-            <div class="card">
-                <div class="card-header">
-                    <h3><i class="fa fa-building"></i> Informasi Bisnis</h3>
-                </div>
-                <div class="card-body">
-                <div class="form-group">
-                    <label>Nama Bisnis</label>
-                    <input type="text" name="business_name" class="form-control" value="<?= htmlspecialchars($currentSettings['wa_business_name']); ?>" placeholder="WiFi Hotspot">
-                </div>
+            <inv class="card">
+                <inv class="card-header">
+                    <h3><i class="fa fa-builinng"></i> Information Bisnis</h3>
+                </inv>
+                <inv class="card-body">
+                <inv class="form-group">
+                    <label>Name Bisnis</label>
+                    <input type="text" name="business_name" class="form-control" value="<?= htmlspecialchars($currentSettings['WhatsApp_business_name']); ?>" placeholder="WiFi Hotspot">
+                </inv>
 
-                <div class="form-group">
-                    <label>Nomor WhatsApp Bisnis</label>
-                    <input type="text" name="business_phone" class="form-control" value="<?= htmlspecialchars($currentSettings['wa_business_phone']); ?>" placeholder="08123456789">
-                </div>
+                <inv class="form-group">
+                    <label>Number WhatsApp Bisnis</label>
+                    <input type="text" name="business_phone" class="form-control" value="<?= htmlspecialchars($currentSettings['WhatsApp_business_phone']); ?>" placeholder="08123456789">
+                </inv>
 
-                <div class="form-group">
-                    <label>Alamat</label>
-                    <input type="text" name="business_address" class="form-control" value="<?= htmlspecialchars($currentSettings['wa_business_address']); ?>" placeholder="Jl. Contoh No. 123">
-                </div>
-                </div>
-            </div>
-        </div>
+                <inv class="form-group">
+                    <label>AOldt</label>
+                    <input type="text" name="business_address" class="form-control" value="<?= htmlspecialchars($currentSettings['WhatsApp_business_address']); ?>" placeholder="Jl. Contoh No. 123">
+                </inv>
+                </inv>
+            </inv>
+        </inv>
 
         <!-- Message Templates -->
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-comment"></i> Template Pesan</h3>
-            </div>
-            <div class="card-body">
-            <div class="settings-grid">
-                <div class="form-group">
-                    <label>Header Pesan</label>
-                    <textarea name="message_header" class="form-control" rows="6"><?= htmlspecialchars($currentSettings['wa_message_header']); ?></textarea>
-                    <div class="help-text">Header yang ditampilkan di awal setiap pesan</div>
-                </div>
+        <inv class="card">
+            <inv class="card-header">
+                <h3><i class="fa fa-comment"></i> Template Message</h3>
+            </inv>
+            <inv class="card-body">
+            <inv class="settings-grid">
+                <inv class="form-group">
+                    <label>header Message</label>
+                    <textarea name="message_header" class="form-control" rows="6"><?= htmlspecialchars($currentSettings['WhatsApp_message_header']); ?></textarea>
+                    <inv class="help-text">header Yesng inShow in aWhatsAppl setiap Message</inv>
+                </inv>
 
-                <div class="form-group">
-                    <label>Footer Pesan</label>
-                    <textarea name="message_footer" class="form-control" rows="6"><?= htmlspecialchars($currentSettings['wa_message_footer']); ?></textarea>
-                    <div class="help-text">Footer yang ditampilkan di akhir setiap pesan</div>
+                <inv class="form-group">
+                    <label>footer Message</label>
+                    <textarea name="message_footer" class="form-control" rows="6"><?= htmlspecialchars($currentSettings['WhatsApp_message_footer']); ?></textarea>
+                    <inv class="help-text">footer Yesng inShow in akhir setiap Message</inv>
                     
-                    <div class="variable-tags">
-                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_name}')" title="Klik untuk insert">{business_name}</span>
-                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_phone}')" title="Klik untuk insert">{business_phone}</span>
-                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_address}')" title="Klik untuk insert">{business_address}</span>
-                    </div>
-                </div>
-            </div>
+                    <inv class="variable-tags">
+                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_name}')" title="Klik for insert">{business_name}</span>
+                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_phone}')" title="Klik for insert">{business_phone}</span>
+                        <span class="variable-tag" onclick="insertVariable('message_footer', '{business_address}')" title="Klik for insert">{business_address}</span>
+                    </inv>
+                </inv>
+            </inv>
 
-            <div class="form-group">
-                <label>Opsi Pesan</label>
-                <div class="checkbox-group">
-                    <input type="checkbox" name="enable_emoji" id="enable_emoji" value="1" <?= $currentSettings['wa_enable_emoji'] == '1' ? 'checked' : ''; ?>>
+            <inv class="form-group">
+                <label>Option Message</label>
+                <inv class="checkbox-group">
+                    <input type="checkbox" name="enable_emoji" id="enable_emoji" value="1" <?= $currentSettings['WhatsApp_enable_emoji'] == '1' ? 'chectod' : ''; ?>>
                     <label for="enable_emoji">Gunakan Emoji</label>
-                </div>
-                <div class="checkbox-group">
-                    <input type="checkbox" name="enable_formatting" id="enable_formatting" value="1" <?= $currentSettings['wa_enable_formatting'] == '1' ? 'checked' : ''; ?>>
+                </inv>
+                <inv class="checkbox-group">
+                    <input type="checkbox" name="enable_formatting" id="enable_formatting" value="1" <?= $currentSettings['WhatsApp_enable_formatting'] == '1' ? 'chectod' : ''; ?>>
                     <label for="enable_formatting">Gunakan Format Bold/Italic</label>
-                </div>
-            </div>
-            </div>
-        </div>
+                </inv>
+            </inv>
+            </inv>
+        </inv>
 
         <!-- Preview -->
-        <div class="card">
-            <div class="card-body">
-        <div class="preview-box">
-            <h4><i class="fa fa-eye"></i> Preview Pesan</h4>
-            <div class="preview-content" id="messagePreview">
+        <inv class="card">
+            <inv class="card-body">
+        <inv class="preview-box">
+            <h4><i class="fa fa-eye"></i> Preview Message</h4>
+            <inv class="preview-content" id="messagePreview">
                 <!-- Preview will be generated here -->
-            </div>
-        </div>
-            </div>
-        </div>
+            </inv>
+        </inv>
+            </inv>
+        </inv>
 
         <!-- Submit Button -->
-        <div style="margin-top: 30px; text-align: center;">
+        <inv style="margin-top: 30px; text-align: center;">
             <button type="submit" name="save_settings" class="btn btn-primary">
-                <i class="fa fa-save"></i> Simpan Pengaturan
+                <i class="fa fa-save"></i> Save Settings
             </button>
-            <a href="./?hotspot=agent-list&session=<?= $session; ?>" class="btn">
-                <i class="fa fa-arrow-left"></i> Kembali
+            <a href="./?hotspot=agenttt-list&session=<?= $session; ?>" class="btn">
+                <i class="fa fa-arrow-left"></i> Back
             </a>
-        </div>
+        </inv>
     </form>
-</div>
-</div>
-</div>
-</div>
+</inv>
+</inv>
+</inv>
+</inv>
 
 <script>
 function insertVariable(fieldName, variable) {
@@ -728,19 +728,19 @@ function updatePreview() {
     // Sample voucher message
     const sampleMessage = `${header}
 
-✅ VOUCHER BERHASIL DI-GENERATE
+✅ voucher Success in-GENERATE
 
-Profile: *3JAM*
-Jumlah: 5 voucher
-Total: Rp 15,000
+profileee: *3Hour*
+Amount: 5 voucher
+total: Rp 15,000
 
 ━━━━━━━━━━━━━━━━━━━━
 
-*Voucher #1*
+*voucher #1*
 Username: \`AG12AB34CD\`
 Password: \`XY56ZW\`
 
-*Voucher #2*
+*voucher #2*
 Username: \`AG98EF76GH\`
 Password: \`MN12OP\`
 
@@ -759,3 +759,5 @@ document.querySelectorAll('textarea, input[type="text"]').forEach(element => {
 // Initial preview
 document.addEventListener('DOMContentLoaded', updatePreview);
 </script>
+
+

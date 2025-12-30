@@ -6,20 +6,20 @@
 ### Changelog
 
 #### Update 06-30 2021 V3.20
-1. Perbaikan typo script profile ```on-login```.
-	- Silakan update user profile dari Mikhmon, dengan cara membuka tiap user profile, kemudian klik Save.
+1. Fixed typo in profile ```on-login``` script.
+	- Please update user profile from Mikhmon by opening each user profile, then click Save.
 
 #### Update 24-01 2021
-1. Added docker-compose.yml for test-lab. added mikrotik routeros image.
+1. Added docker-compose.yml for test-lab. Added MikroTik RouterOS image.
 	- git clone project
 	- open project folder in terminal
 	- run terminal command --> docker-compose up -d
 	- go to localhost:8081. write ip address 192.168.88.1. write password 12345. apply configuration.
-	- go to localhost:8080. user:mikhmon password:1234. add router. ip address 172.27.0.7, user:admin, password: 12345. write 'test' other inputs.last click save button
+	- go to localhost:8080. user:mikhmon password:1234. add router. ip address 172.27.0.7, user:admin, password: 12345. write 'test' other inputs. lastly click save button
 	- for stop --> docker-compose down
 	
 #### Update 09-08 2020 V3.19
-1. Penambahan jumlah sisa voucher di "option comment" laman user list.
+1. Added remaining voucher count in "option comment" on user list page.
 
 #### Update 04-07 2020
 1. Added Dockerfile for test
@@ -29,81 +29,81 @@
 	- go to localhost:8080
 
 #### Update 08-16 2019 V3.18
-1. Penambahan harga jual. (Harga yang tampil di voucher)
+1. Added selling price. (Price displayed on voucher)
 
-	*update user profile isi harga jual(selling price) dan update juga template vouchernya, silakan download di [website](https://laksa19.github.io/?mikhmon/v3/voucher)
+	*Update user profile, fill in selling price and also update the voucher template, please download at [website](https://laksa19.github.io/?mikhmon/v3/voucher)
 	
-2. Untuk pengguna Termux, uninstall Mikhmon kemudian install lagi. 
+2. For Termux users, uninstall Mikhmon then install again.
 
 #### Update 08-06 2019 V3.17
-1. Perbaikan live report.
-2. Perbaikan generate users.
-3. Penambahan idle tileout (auto logout).
-4. Penambahan ping IP Mikrotik di session settings.
+1. Fixed live report.
+2. Fixed generate users.
+3. Added idle timeout (auto logout).
+4. Added MikroTik IP ping in session settings.
 
 #### Update 07-14 2019 V3.16
-1. Penambahan address pool di add user profile dan edit user profile
-2. Notif new update di admin settings
+1. Added address pool in add user profile and edit user profile
+2. New update notification in admin settings
 
 #### Update 07-02 2019 V3.15
-1. Update RouterOS API for support v6.45.x
+1. Updated RouterOS API to support v6.45.x
 
 #### Update 05-09 2019 V3.14
-1. Perbaikan time zone untuk print / quick print.
-2. Penambahan input comment setelah comment user berubah menjadi tanggal expired.
+1. Fixed time zone for print / quick print.
+2. Added comment input after user comment changes to expiry date.
 
 	![314](https://raw.githubusercontent.com/laksa19/laksa19.github.io/master/img/3.14.gif)
 
 #### Update 04-06 2019 V3.13 r7
-1. Perbaikan add user profile (gagal membuat monitor profile di scheduler).
-2. Perbaikan edit profile (remove monitor profile untuk expired mode none).
-3. Penambahan indikator monitor profile di laman list user profile dan edit user profile (Green = Monitor Profile aktif, Orange = Monitor Profile tidak aktif).
+1. Fixed add user profile (failed to create monitor profile in scheduler).
+2. Fixed edit profile (remove monitor profile for expired mode none).
+3. Added monitor profile indicator on user profile list page and edit user profile (Green = Monitor Profile active, Orange = Monitor Profile inactive).
 
-	``` Monitor Profile adalah scheduler yang mengecek expired user ```
+	``` Monitor Profile is a scheduler that checks user expiry ```
 
 	![indicator](https://raw.githubusercontent.com/laksa19/laksa19.github.io/master/img/profile-indicator.png)
 
 #### Update 04-02 2019 V3.13 r6
-1. Perbaikan penghitungan tanggal dan jam monitor user profile. 
-2. Perubahan global function ke local function. 
+1. Fixed date and time calculation for monitor user profile.
+2. Changed global function to local function.
 
-	Silakan diupdate kembali user profilenya. (buka user profile dari Mikhmon, simpan kembali masing-masing user profile).
+	Please update user profiles again (open user profile from Mikhmon, save each user profile again).
 
-	Setelah update user profile hapus semua environment (system -> scripts -> environment).
+	After updating user profile, delete all environments (system -> scripts -> environment).
 
 	![delenvironment](https://raw.githubusercontent.com/laksa19/laksa19.github.io/master/img/delenvironment.gif)
 
-	Link Video [Update Profile v3.13 r6](https://drive.google.com/file/d/1ezFG0yxr3LOTgymH_ivUulF8MVevO2-V/view?usp=sharing)
+	Video Link [Update Profile v3.13 r6](https://drive.google.com/file/d/1ezFG0yxr3LOTgymH_ivUulF8MVevO2-V/view?usp=sharing)
 
 #### Update 03-31 2019 V3.13 r5
-1. Perbaikan user profile. (user expired dipergantian bulan). Silakan diupdate kembali user profilenya.
+1. Fixed user profile (user expired at month change). Please update user profiles again.
 	[https://github.com/laksa19/mikhmonv3/issues/5](https://github.com/laksa19/mikhmonv3/issues/5)
 
 #### Update 03-30 2019 V3.13 r4
-1. Perbaikan edit user.
-2. Penambahan nama profile di filter comment (user list).
-3. Penambahan hapus expired user (klik expired pada kolom comment user list).
-4. Perbaikan print laporan penjualan.
+1. Fixed edit user.
+2. Added profile name in comment filter (user list).
+3. Added delete expired user (click expired in comment column user list).
+4. Fixed print sales report.
 
 #### Update 03-27 2019 V3.13 r3
-1. Perbaikan edit profile.
-2. Perbaikan userlist (dobel comment di pilihan/filter user berdasarkan comment).
-3. Penambahan changelog di laman About.
+1. Fixed edit profile.
+2. Fixed userlist (duplicate comment in filter/user filter based on comment).
+3. Added changelog on About page.
 
 #### Update 03-22 2019 V3.13 r2
-1. Perbaikan user profile, untuk data penjualan dobel (user 2 digit angka). Silakan diupdate kembali user profilenya.
+1. Fixed user profile, for duplicate sales data (2-digit user). Please update user profiles again.
 
 #### Update 03-21 2019 V3.13 r1
-1. Perbaikan user profile, untuk data penjualan tidak muncul di Mikhmon. Silakan diupdate kembali user profilenya.
+1. Fixed user profile, for sales data not showing in Mikhmon. Please update user profiles again.
 
 #### Update 03-20 2019 V3.13
-1. Perbaikan QR Code. Tidak lagi menggunakan Google chart API.
-2. Perubahan variable QR Code menjadi <?= $qrcode ?> tanpa tag ```<img>```. 
+1. Fixed QR Code. No longer using Google chart API.
+2. Changed QR Code variable to <?= $qrcode ?> without ```<img>``` tag.
 	  
-   ! Perlu penyesuaian untuk template hotspot, ubah 
-  ```<img src="<?= $qrcode ?>" >``` menjadi ```<?= $qrcode ?>``` tanpa tag ```<img>```. Bagi yang menggunakan template default bisa reset template default untuk menyesuaikan QR Code.
+   ! Adjustment needed for hotspot template, change 
+  ```<img src="<?= $qrcode ?>" >``` to ```<?= $qrcode ?>``` without ```<img>``` tag. For those using default template, can reset default template to adjust QR Code.
 	  
-   Untuk template voucher yang lain bisa menyesuaikan ukuran QR Code dapat menambahkan style sebagai berikut.
+   For other voucher templates, to adjust QR Code size, you can add the following style.
    
 ```html
 <style>
@@ -116,95 +116,99 @@
 
 ![newqr](https://raw.githubusercontent.com/laksa19/laksa19.github.io/master/img/newqr.gif)
    
-3. Penghapusan Grace period. 
-4. Pehapusan info start dan end user.
-5. Perubahan mode expired. 
+3. Removed Grace period.
+4. Removed user start and end info.
+5. Changed expired mode.
 	
-	Mode baru ini tidak lagi menggunakan scheduler per user. Sebagai gantinya informasi tanggal expired akan dipindahkan ke comment user setelah login.# MikhMon Agent System
+	This NEW mode no longer uses per-user scheduler. Instead, expiry date information will be moved to user comment after login.
 
-🚀 **Sistem Penjualan Voucher WiFi Otomatis untuk MikroTik Hotspot**
+---
 
-Sistem lengkap untuk mengelola penjualan voucher WiFi dengan multiple agent, payment gateway, dan direct profile links untuk hotspot login page.
+# MikhMon Agent System
+
+🚀 **Automatic WiFi Voucher Sales System for MikroTik Hotspot**
+
+Complete system for managing WiFi voucher sales with multiple agents, payment gateway, and direct profile links for hotspot login page.
 
 ---
 
 #### Update 03-12 2019 V3.12 r1
-1. Perbaikan user profile. Meminimalisir user terhapus sesaat setelah login. !Silakan update user profile dari Mikhmon.
+1. Fixed user profile. Minimized user deletion immediately after login. !Please update user profile from Mikhmon.
 
 #### Update 03-08 2019 V3.12
-1. Perbaikan remove session.
-2. Penambahan print untuk report
-3. Penambahan filter berdasarkan comment dan range tanggal. (Mikhmon Online).
+1. Fixed remove session.
+2. Added print for report
+3. Added filter by comment and date range. (Mikhmon Online).
 
 #### Update 02-14 2019 V3.11
-1. Perbaikan dashboard blank.
-2. Penggantian Print Bluetooth dengan Quick Printer
-3. Penambahan Quick Print. Panduan, https://youtu.be/KGAsHU0qOBA
+1. Fixed blank dashboard.
+2. Replaced Bluetooth Print with Quick Printer
+3. Added Quick Print. Guide: https://youtu.be/KGAsHU0qOBA
 
 #### Update 02-06 2019 V3.10
-1. Perbaikan delete logo.
-2. Penambahan pilihan bahasa.
-3. Dukungan untuk print voucher dari Android. Telah diuji untuk Zjiang Printer Thermal Bluetooth - ZJ-5802.
-Panduan, https://laksa19.github.io/printBT.html
+1. Fixed delete logo.
+2. Added language selection.
+3. Support for voucher printing from Android. Tested on Zjiang Thermal Bluetooth Printer - ZJ-5802.
+Guide: https://laksa19.github.io/printBT.html
 
 #### Update 02-01 2019 V3.9 r3
-1. Perbaaikan cek empty session laman admin
-2. Perbaikan resume report, untuk menampilkan resume bulan sebelumnya.
+1. Fixed empty session check on admin page
+2. Fixed resume report, to display previous month's summary.
 
 #### Update 01-29 2019 V3.9 r2
-1. Perbaaikan load time laman dashboard.
-2. Perbaikan laman uploaad logo.
+1. Fixed dashboard page load time.
+2. Fixed logo upload page.
 
 #### Update 01-29 2019 V3.9 r1
-1. Perbaikan template voucher editor.
-2. Penambahan short tabel.
-3. Perbaikan reset hotspot user.
+1. Fixed voucher template editor.
+2. Added table sorting.
+3. Fixed hotspot user reset.
 
 #### Update 01-27-2019 V3.9
-1. Perbaikan CSS, penambahan tema Blue dan Green.
-2. Cek Koneksi sebelum masuk dashboard dan berganti session.
-3. Penambahan Indikator session Mikhmon yang aktif.
-4. Penambahan fitur Resume Report.
+1. Fixed CSS, added Blue and Green themes.
+2. Connection check before entering dashboard and changing session.
+3. Added active Mikhmon session indicator.
+4. Added Resume Report feature.
 
 #### Update 01-22-2019 V3.8
-1. Perbaikan Theme.
-2. Traffic dashboard dengan Highchart.
-3. Penambahan fitur Traffic Monitor.
+1. Fixed Theme.
+2. Traffic dashboard with Highchart.
+3. Added Traffic Monitor feature.
 
 #### Update 01-17-2019 V3.7
-1. Penambahan Light Theme.
-2. Pennambahan menu penngganttian tema di navbar.
+1. Added Light Theme.
+2. Added theme change menu in navbar.
 
 #### Update 12-21-2018 V3.6 r1
-1. Penambahan Live Report
+1. Added Live Report
 
 #### Update 12-1-2018 V3.6
-1. Penambahan progrss bar.
+1. Added progress bar.
 2. Enable price use decimal (.).
 3. Filter report by prefix.
 4. Export user to script.
 5. Export user to csv.
-6. Penggantian kolom print menjadi tombol dan penambahan pilihan comment di user list.
-7. Perubahan cara print voucher dari user list.
-6. Beautify template editor dan penambahan tombol view voucher.
+6. Changed print column to button and added comment selection in user list.
+7. Changed voucher print method from user list.
+6. Beautified template editor and added view voucher button.
 
 #### Update 11-9-2018 V3.5
-1. Penambahan chart traffic. Sesuaikan Max Rx dan Tx di Settings.
-2. Penambahan pilihan filter di Report dan User Log. 
+1. Added traffic chart. Adjust Max Rx and Tx in Settings.
+2. Added filter selection in Report and User Log.
 
 #### Update 10-30-2018 V3.4
-1. Penambahan cek spasi di nama user profile.
-2. Penambahan user profile dan comment di Report. Yang perlu dilakukan adalah update user profile dari Mikhmon, buka user profile yang ingin diupdate kemudian klik Save. 
-3. Penambahan filter berdasarkan server hotspot di Hotspot Active.
+1. Added space check in user profile name.
+2. Added user profile and comment in Report. What needs to be done is update user profile from Mikhmon, open the user profile you want to update then click Save.
+3. Added filter by hotspot server in Hotspot Active.
 
 #### Update 10-24-2018 V3.3
-1. Perubahan struktur menu.
-2. Penambahan Hotspot Cookie dan System Scheduler.
-3. Perubahan Generate User. Menghilangkan huruf l,L,q,Q,o,O serta angka 1 dan 0.
-4. Perbaikan remove user.
+1. Changed menu structure.
+2. Added Hotspot Cookie and System Scheduler.
+3. Changed Generate User. Removed letters l,L,q,Q,o,O and numbers 1 and 0.
+4. Fixed remove user.
 
 #### Update 09-10-2018 V3.2
-1. Penambahan kolom Time Left di Hotspot Active.
-2. Penambahan Parent Queue di Add dan Edit User Profile (Bagaimana cara penggunaannya? silakan pelajari Simple Queue Mikrotik).
-3. Penyesuaian format Data Limit user menjadi Byte Binary ([base 2](https://www.gbmb.org/gigabytes)).
-4. Reformat Uptime.
+1. Added Time Left column in Hotspot Active.
+2. Added Parent Queue in Add and Edit User Profile (How to use? please learn about MikroTik Simple Queue).
+3. Adjusted Data Limit format to Byte Binary ([base 2](https://www.gbmb.org/gigabytes)).
+4. Reformatted Uptime.

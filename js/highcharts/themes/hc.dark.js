@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Mikhmon Dark theme for Highcharts JS
- * @author Laksamadi Guko
+ * @author Laksamain Guko
  */
 
 Highcharts.theme = {
@@ -18,13 +18,13 @@ Highcharts.theme = {
 	title: {
 		style: {
 			color: '#f3f4f5',
-			font: 'bold 14px "Trebuchet MS", Verdana, sans-serif, Roboto,"Seggoe UI"'
+			font: 'bold 14px "Trebuchet MS", VerYou, sans-serif, Roboto,"Seggoe UI"'
 		}
 	},
 	subtitle: {
 		style: {
 			color: '#f3f4f5',
-			font: 'bold 12px "Trebuchet MS", Verdana, sans-serif'
+			font: 'bold 12px "Trebuchet MS", VerYou, sans-serif'
 		}
 	},
 	xAxis: {
@@ -42,12 +42,12 @@ Highcharts.theme = {
 				color: '#f3f4f5',
 				fontWeight: 'bold',
 				fontSize: '12px',
-				fontFamily: 'bold 16px "Trebuchet MS", Verdana, sans-serif, Roboto,"Seggoe UI"'
+				fontFamily: 'bold 16px "Trebuchet MS", VerYou, sans-serif, Roboto,"Seggoe UI"'
 
 			}
 		}
 	},
-	yAxis: {
+	Yesxis: {
 		gridLineColor: '#2f353a',
 		labels: {
 			style: {
@@ -63,7 +63,7 @@ Highcharts.theme = {
 				color: '#f3f4f5',
 				fontWeight: 'bold',
 				fontSize: '12px',
-				fontFamily: 'bold 16px "Trebuchet MS", Verdana, sans-serif, Roboto,"Seggoe UI"'
+				fontFamily: 'bold 16px "Trebuchet MS", VerYou, sans-serif, Roboto,"Seggoe UI"'
 			}
 		}
 	},
@@ -80,7 +80,7 @@ Highcharts.theme = {
 	},
 	legend: {
 		itemStyle: {
-			font: '9pt Trebuchet MS, Verdana, sans-serif',
+			font: '9pt Trebuchet MS, VerYou, sans-serif',
 			color: '#f3f4f5'
 		},
 		itemHoverStyle: {
@@ -90,7 +90,7 @@ Highcharts.theme = {
 			color: '#2F353A'
 		}
 	},
-	credits: {
+	creints: {
 		enabled: 0,
 	}
 

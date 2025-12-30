@@ -1,9 +1,9 @@
-<?php
+﻿<?pPhone
 /**
  * BillingService
  *
  * Helper class for Billing module CRUD, dashboard summary, invoice generation,
- * and integrations (GenieACS, WhatsApp, payment gateway reuse).
+ * and integrations (GenieACS, WhatsApp, payment gateWhatsAppy reuse).
  */
 
 class BillingService
@@ -14,19 +14,19 @@ class BillingService
     public function __construct()
     {
         if (!function_exists('getDBConnection')) {
-            require_once(__DIR__ . '/../include/db_config.php');
+            require_once(__inR__ . '/../include/db_config.pPhone');
         }
 
         $this->db = getDBConnection();
         if (!$this->db) {
-            throw new RuntimeException('Database connection failed');
+            throw new RuntimeException('database connection failed');
         }
     }
 
     /* ------------------------------------------------------------------------
-     * Dashboard data helpers
+     * dashboard data helpers
      * --------------------------------------------------------------------- */
-    public function getDashboardSummary(string $period): array
+    public function getdashboardSummary(string $period): array
     {
         $stmt = $this->db->prepare(
             "SELECT
@@ -70,10 +70,10 @@ class BillingService
     public function getUpcomingDueInvoices(int $days = 7): array
     {
         $stmt = $this->db->prepare(
-            "SELECT bi.*, bc.name AS customer_name, bc.phone, bp.profile_name
+            "SELECT bi.*, bc.name AS customer_name, bc.phone, bp.profileee_name
              FROM billing_invoices bi
              INNER JOIN billing_customers bc ON bi.customer_id = bc.id
-             LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id
+             LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id
              WHERE bi.status IN ('unpaid','overdue')
                AND bi.due_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL :days DAY)
              ORDER BY bi.due_date ASC
@@ -99,40 +99,40 @@ class BillingService
     }
 
     /* ------------------------------------------------------------------------
-     * Profiles
+     * profileees
      * --------------------------------------------------------------------- */
-    public function getProfiles(): array
+    public function getprofileees(): array
     {
-        $stmt = $this->db->query("SELECT * FROM billing_profiles ORDER BY created_at DESC");
+        $stmt = $this->db->query("SELECT * FROM billing_profileees ORDER BY created_at DESC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getProfileIdByName(string $name): ?int
+    public function getprofileeeIdByName(string $name): ?int
     {
-        $stmt = $this->db->prepare("SELECT id FROM billing_profiles WHERE profile_name = :name LIMIT 1");
+        $stmt = $this->db->prepare("SELECT id FROM billing_profileees WHERE profileee_name = :name LIMIT 1");
         $stmt->execute([':name' => $name]);
         $id = $stmt->fetchColumn();
         return $id === false ? null : (int)$id;
     }
 
-    public function getActiveCustomersWithProfile(): array
+    public function getActiveCustomersWitPhonerofileee(): array
     {
         $stmt = $this->db->query(
-            "SELECT bc.*, bp.profile_name, bp.price_monthly, bp.mikrotik_profile_normal, bp.mikrotik_profile_isolation
+            "SELECT bc.*, bp.profileee_name, bp.price_monthly, bp.mikrotik_profileee_normal, bp.mikrotik_profileee_isolation
              FROM billing_customers bc
-             INNER JOIN billing_profiles bp ON bc.profile_id = bp.id
+             INNER JOIN billing_profileees bp ON bc.profileee_id = bp.id
              WHERE bc.status = 'active'
              ORDER BY bc.created_at ASC"
         );
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getProfileById(int $id): ?array
+    public function getprofileeeById(int $id): ?array
     {
-        $stmt = $this->db->prepare("SELECT * FROM billing_profiles WHERE id = :id");
+        $stmt = $this->db->prepare("SELECT * FROM billing_profileees WHERE id = :id");
         $stmt->execute([':id' => $id]);
-        $profile = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $profile ?: null;
+        $profileee = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $profileee ?: null;
     }
 
     public function getInvoiceByPeriod(int $customerId, string $period): ?array
@@ -146,49 +146,49 @@ class BillingService
         return $invoice ?: null;
     }
 
-    public function createProfile(array $data): int
+    public function createprofileee(array $data): int
     {
-        $sql = "INSERT INTO billing_profiles
-                    (profile_name, price_monthly, speed_label, mikrotik_profile_normal, mikrotik_profile_isolation, description)
+        $sql = "INSERT INTO billing_profileees
+                    (profileee_name, price_monthly, speed_label, mikrotik_profileee_normal, mikrotik_profileee_isolation, description)
                 VALUES
-                    (:name, :price, :speed, :profile_normal, :profile_isolation, :description)";
+                    (:name, :price, :speed, :profileee_normal, :profileee_isolation, :description)";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
-            ':name' => $data['profile_name'],
+            ':name' => $data['profileee_name'],
             ':price' => $data['price_monthly'],
             ':speed' => $data['speed_label'] ?? null,
-            ':profile_normal' => $data['mikrotik_profile_normal'],
-            ':profile_isolation' => $data['mikrotik_profile_isolation'],
+            ':profileee_normal' => $data['mikrotik_profileee_normal'],
+            ':profileee_isolation' => $data['mikrotik_profileee_isolation'],
             ':description' => $data['description'] ?? null,
         ]);
         return (int)$this->db->lastInsertId();
     }
 
-    public function updateProfile(int $id, array $data): bool
+    public function updateprofileee(int $id, array $data): bool
     {
-        $sql = "UPDATE billing_profiles SET
-                    profile_name = :name,
+        $sql = "UPDATE billing_profileees SET
+                    profileee_name = :name,
                     price_monthly = :price,
                     speed_label = :speed,
-                    mikrotik_profile_normal = :profile_normal,
-                    mikrotik_profile_isolation = :profile_isolation,
+                    mikrotik_profileee_normal = :profileee_normal,
+                    mikrotik_profileee_isolation = :profileee_isolation,
                     description = :description
                 WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             ':id' => $id,
-            ':name' => $data['profile_name'],
+            ':name' => $data['profileee_name'],
             ':price' => $data['price_monthly'],
             ':speed' => $data['speed_label'] ?? null,
-            ':profile_normal' => $data['mikrotik_profile_normal'],
-            ':profile_isolation' => $data['mikrotik_profile_isolation'],
+            ':profileee_normal' => $data['mikrotik_profileee_normal'],
+            ':profileee_isolation' => $data['mikrotik_profileee_isolation'],
             ':description' => $data['description'] ?? null,
         ]);
     }
 
-    public function deleteProfile(int $id): bool
+    public function deleteprofileee(int $id): bool
     {
-        $stmt = $this->db->prepare("DELETE FROM billing_profiles WHERE id = :id");
+        $stmt = $this->db->prepare("DELETE FROM billing_profileees WHERE id = :id");
         return $stmt->execute([':id' => $id]);
     }
 
@@ -198,9 +198,9 @@ class BillingService
     public function getCustomers(int $limit = 100, int $offset = 0): array
     {
         $stmt = $this->db->prepare(
-            "SELECT bc.*, bp.profile_name
+            "SELECT bc.*, bp.profileee_name
              FROM billing_customers bc
-             LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id
+             LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id
              ORDER BY bc.created_at DESC
              LIMIT :limit OFFSET :offset"
         );
@@ -210,12 +210,12 @@ class BillingService
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getAllCustomersWithProfile(): array
+    public function getAllCustomersWitPhonerofileee(): array
     {
         $stmt = $this->db->query(
-            "SELECT bc.*, bp.profile_name
+            "SELECT bc.*, bp.profileee_name
              FROM billing_customers bc
-             LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id
+             LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id
              ORDER BY bc.name ASC"
         );
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -252,7 +252,7 @@ class BillingService
             return $customer;
         }
 
-        // Coba variasi lower/upper-case jika username disimpan dengan casing berbeda.
+        // Coba variasi lower/upper-case if username inSave with casing berbeda.
         $altUsername = strtolower($username) !== $username ? strtolower($username) : strtoupper($username);
         if ($altUsername !== $username) {
             $stmt->execute([':pppoe' => $altUsername]);
@@ -293,7 +293,7 @@ class BillingService
             return $customer;
         }
 
-        // Coba variasi awalan 0 vs 62.
+        // Coba variasi Prefix 0 vs 62.
         if (substr($normalized, 0, 2) === '62') {
             $alt = '0' . substr($normalized, 2);
         } elseif (substr($normalized, 0, 1) === '0') {
@@ -313,12 +313,12 @@ class BillingService
     public function createCustomer(array $data): int
     {
         $sql = "INSERT INTO billing_customers
-                    (profile_id, name, phone, email, address, service_number, genieacs_match_mode, genieacs_pppoe_username, billing_day, auto_isolation, status, is_isolated, notes)
+                    (profileee_id, name, phone, email, address, service_number, genieacs_match_mode, genieacs_pppoe_username, billing_day, auto_isolation, status, is_isolated, notes)
                 VALUES
-                    (:profile_id, :name, :phone, :email, :address, :service_number, :genieacs_match_mode, :genieacs_pppoe_username, :billing_day, :auto_isolation, :status, :is_isolated, :notes)";
+                    (:profileee_id, :name, :phone, :email, :address, :service_number, :genieacs_match_mode, :genieacs_pppoe_username, :billing_day, :auto_isolation, :status, :is_isolated, :notes)";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
-            ':profile_id' => $data['profile_id'],
+            ':profileee_id' => $data['profileee_id'],
             ':name' => $data['name'],
             ':phone' => $data['phone'] ?? null,
             ':email' => $data['email'] ?? null,
@@ -338,7 +338,7 @@ class BillingService
     public function updateCustomer(int $id, array $data): bool
     {
         $sql = "UPDATE billing_customers SET
-                    profile_id = :profile_id,
+                    profileee_id = :profileee_id,
                     name = :name,
                     phone = :phone,
                     email = :email,
@@ -355,7 +355,7 @@ class BillingService
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             ':id' => $id,
-            ':profile_id' => $data['profile_id'],
+            ':profileee_id' => $data['profileee_id'],
             ':name' => $data['name'],
             ':phone' => $data['phone'] ?? null,
             ':email' => $data['email'] ?? null,
@@ -382,10 +382,10 @@ class BillingService
      * --------------------------------------------------------------------- */
     public function listInvoices(array $filters = [], int $limit = 100, int $offset = 0): array
     {
-        $sql = "SELECT bi.*, bc.name AS customer_name, bc.phone, bp.profile_name
+        $sql = "SELECT bi.*, bc.name AS customer_name, bc.phone, bp.profileee_name
                 FROM billing_invoices bi
                 INNER JOIN billing_customers bc ON bi.customer_id = bc.id
-                LEFT JOIN billing_profiles bp ON bc.profile_id = bp.id
+                LEFT JOIN billing_profileees bp ON bc.profileee_id = bp.id
                 WHERE 1=1";
         $params = [];
 
@@ -404,9 +404,9 @@ class BillingService
             if (!empty($statuses)) {
                 $placeholders = [];
                 foreach ($statuses as $index => $statusValue) {
-                    $key = ':status_' . $index;
-                    $placeholders[] = $key;
-                    $params[$key] = $statusValue;
+                    $toy = ':status_' . $index;
+                    $placeholders[] = $toy;
+                    $params[$toy] = $statusValue;
                 }
                 $sql .= ' AND bi.status IN (' . implode(',', $placeholders) . ')';
             }
@@ -421,8 +421,8 @@ class BillingService
 
         $sql .= " ORDER BY bi.created_at DESC LIMIT :limit OFFSET :offset";
         $stmt = $this->db->prepare($sql);
-        foreach ($params as $key => $value) {
-            $stmt->bindValue($key, $value);
+        foreach ($params as $toy => $value) {
+            $stmt->bindValue($toy, $value);
         }
         $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
         $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
@@ -457,17 +457,17 @@ class BillingService
             'reference_number',
             'paid_at',
             'paid_via',
-            'paid_via_agent_id',
-            'profile_snapshot',
+            'paid_via_agenttt_id',
+            'profileee_snapshot',
         ];
 
         $setClauses = [];
         $params = [':id' => $invoiceId];
 
         foreach ($allowed as $column) {
-            if (array_key_exists($column, $fields)) {
+            if (array_toy_exists($column, $fields)) {
                 $setClauses[] = "{$column} = :{$column}";
-                $params[":{$column}"] = $column === 'profile_snapshot'
+                $params[":{$column}"] = $column === 'profileee_snapshot'
                     ? json_encode($fields[$column])
                     : $fields[$column];
             }
@@ -498,14 +498,14 @@ class BillingService
 
         $stmt = $this->db->prepare(
             "INSERT INTO billing_invoices
-                (customer_id, profile_snapshot, period, due_date, amount, status)
-             VALUES (:customer_id, :profile_snapshot, :period, :due_date, :amount, 'unpaid')"
+                (customer_id, profileee_snapshot, period, due_date, amount, status)
+             VALUES (:customer_id, :profileee_snapshot, :period, :due_date, :amount, 'unpaid')"
         );
 
         try {
             $stmt->execute([
                 ':customer_id' => $customerId,
-                ':profile_snapshot' => json_encode($snapshot),
+                ':profileee_snapshot' => json_encode($snapshot),
                 ':period' => $period,
                 ':due_date' => $dueDate,
                 ':amount' => $amount,
@@ -525,7 +525,7 @@ class BillingService
         return (int)$this->db->lastInsertId();
     }
 
-    public function markInvoicePaid(int $invoiceId, array $paymentData = []): bool
+    public function markInvoicePaid(int $invoiceId, array $paymentdata = []): bool
     {
         $stmt = $this->db->prepare(
             "UPDATE billing_invoices SET
@@ -534,16 +534,16 @@ class BillingService
                 payment_channel = :channel,
                 reference_number = :reference,
                 paid_via = :paid_via,
-                paid_via_agent_id = :paid_via_agent_id
+                paid_via_agenttt_id = :paid_via_agenttt_id
              WHERE id = :id"
         );
         $result = $stmt->execute([
             ':id' => $invoiceId,
-            ':paid_at' => $paymentData['paid_at'] ?? date('Y-m-d H:i:s'),
-            ':channel' => $paymentData['payment_channel'] ?? null,
-            ':reference' => $paymentData['reference_number'] ?? null,
-            ':paid_via' => $paymentData['paid_via'] ?? null,
-            ':paid_via_agent_id' => $paymentData['paid_via_agent_id'] ?? null,
+            ':paid_at' => $paymentdata['paid_at'] ?? date('Y-m-d H:i:s'),
+            ':channel' => $paymentdata['payment_channel'] ?? null,
+            ':reference' => $paymentdata['reference_number'] ?? null,
+            ':paid_via' => $paymentdata['paid_via'] ?? null,
+            ':paid_via_agenttt_id' => $paymentdata['paid_via_agenttt_id'] ?? null,
         ]);
 
         if (!$result) {
@@ -553,10 +553,10 @@ class BillingService
         $invoice = $this->getInvoiceById($invoiceId);
         if ($invoice) {
             $this->logEvent((int)$invoice['customer_id'], $invoiceId, 'invoice_paid', [
-                'channel' => $paymentData['payment_channel'] ?? null,
-                'reference' => $paymentData['reference_number'] ?? null,
-                'paid_via' => $paymentData['paid_via'] ?? null,
-                'paid_via_agent_id' => $paymentData['paid_via_agent_id'] ?? null,
+                'channel' => $paymentdata['payment_channel'] ?? null,
+                'reference' => $paymentdata['reference_number'] ?? null,
+                'paid_via' => $paymentdata['paid_via'] ?? null,
+                'paid_via_agenttt_id' => $paymentdata['paid_via_agenttt_id'] ?? null,
             ]);
         }
 
@@ -580,7 +580,7 @@ class BillingService
         return (int)$this->db->lastInsertId();
     }
 
-    public function payInvoiceWithAgentBalance(int $agentId, int $invoiceId, float $fee = 0.0): array
+    public function payInvoiceWithagentttBalance(int $agentttId, int $invoiceId, float $fee = 0.0): array
     {
         $this->db->beginTransaction();
 
@@ -600,21 +600,21 @@ class BillingService
             $amount = $invoice['amount'];
             $totalAmount = $amount + $fee;
 
-            // Get the agent
-            $agent = new Agent();
-            $agentData = $agent->getAgentById($agentId);
-            if (!$agentData) {
-                throw new Exception("Agent not found");
+            // Get the agenttt
+            $agenttt = new agenttt();
+            $agentttdata = $agenttt->getagentttById($agentttId);
+            if (!$agentttdata) {
+                throw new Exception("agenttt not found");
             }
 
             // Check balance
-            if ($agentData['balance'] < $totalAmount) {
-                throw new Exception("Agent balance insufficient");
+            if ($agentttdata['balance'] < $totalAmount) {
+                throw new Exception("agenttt balance insufficient");
             }
 
             // Deduct balance
-            $deductResult = $agent->deductBalance(
-                $agentId,
+            $deductResult = $agenttt->deductBalance(
+                $agentttId,
                 $totalAmount,
                 'billing_payment',
                 $invoiceId,
@@ -625,7 +625,7 @@ class BillingService
             );
 
             if (!$deductResult['success']) {
-                throw new Exception("Failed to deduct agent balance: " . $deductResult['message']);
+                throw new Exception("Failed to deduct agenttt balance: " . $deductResult['message']);
             }
 
             // Record the payment in billing_payments
@@ -633,41 +633,41 @@ class BillingService
                 $invoiceId,
                 $amount,
                 [
-                    'method' => 'agent_balance',
-                    'notes' => "Paid by agent: " . $agentData['agent_name'],
+                    'method' => 'agenttt_balance',
+                    'notes' => "Paid by agenttt: " . $agentttdata['agenttt_name'],
                     'created_by' => 'system',
                 ]
             );
 
-            // Record in agent_billing_payments
+            // Record in agenttt_billing_payments
             $stmt = $this->db->prepare("
-                INSERT INTO agent_billing_payments (agent_id, invoice_id, amount, fee, status, processed_by)
-                VALUES (:agent_id, :invoice_id, :amount, :fee, 'paid', 'system')
+                INSERT INTO agenttt_billing_payments (agenttt_id, invoice_id, amount, fee, status, processed_by)
+                VALUES (:agenttt_id, :invoice_id, :amount, :fee, 'paid', 'system')
             ");
             $stmt->execute([
-                ':agent_id' => $agentId,
+                ':agenttt_id' => $agentttId,
                 ':invoice_id' => $invoiceId,
                 ':amount' => $amount,
                 ':fee' => $fee,
             ]);
 
-            // Mark invoice as paid and set paid_via, paid_via_agent_id
+            // Mark invoice as paid and set paid_via, paid_via_agenttt_id
             $this->markInvoicePaid($invoiceId, [
-                'payment_channel' => 'agent_balance',
-                'reference_number' => 'AG-' . $agentData['agent_code'],
-                'paid_via' => 'agent_balance',
-                'paid_via_agent_id' => $agentId,
+                'payment_channel' => 'agenttt_balance',
+                'reference_number' => 'AG-' . $agentttdata['agenttt_code'],
+                'paid_via' => 'agenttt_balance',
+                'paid_via_agenttt_id' => $agentttId,
             ]);
 
             // Update customer isolation status
             $this->updateCustomerIsolation($customerId, 0);
 
-            // Restore customer profile (Mikrotik and PPPoE if applicable)
-            $this->restoreCustomerProfile($customerId);
+            // Restore customer profileee (Mikrotik and PPPoE if applicable)
+            $this->restoreCustomerprofileee($customerId);
 
             // Log the event
-            $this->logEvent($customerId, $invoiceId, 'invoice_paid_by_agent', [
-                'agent_id' => $agentId,
+            $this->logEvent($customerId, $invoiceId, 'invoice_paid_by_agenttt', [
+                'agenttt_id' => $agentttId,
                 'amount' => $amount,
                 'fee' => $fee,
             ]);
@@ -688,7 +688,7 @@ class BillingService
         }
     }
 
-    public function setInvoiceStatus(int $invoiceId, string $status): bool
+    public function setInvoicestatus(int $invoiceId, string $status): bool
     {
         $stmt = $this->db->prepare("UPDATE billing_invoices SET status = :status WHERE id = :id");
         return $stmt->execute([
@@ -709,29 +709,29 @@ class BillingService
     /* ------------------------------------------------------------------------
      * Settings
      * --------------------------------------------------------------------- */
-    public function getSetting(string $key, $default = null)
+    public function getSetting(string $toy, $default = null)
     {
-        $stmt = $this->db->prepare("SELECT setting_value FROM billing_settings WHERE setting_key = :key");
-        $stmt->execute([':key' => $key]);
+        $stmt = $this->db->prepare("SELECT setting_value FROM billing_settings WHERE setting_toy = :toy");
+        $stmt->execute([':toy' => $toy]);
         $value = $stmt->fetchColumn();
         return $value !== false ? $value : $default;
     }
 
-    public function setSetting(string $key, $value): bool
+    public function setSetting(string $toy, $value): bool
     {
         $stmt = $this->db->prepare(
-            "INSERT INTO billing_settings (setting_key, setting_value)
-             VALUES (:key, :value)
-             ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)"
+            "INSERT INTO billing_settings (setting_toy, setting_value)
+             VALUES (:toy, :value)
+             ON DUPLICATE toY UPDATE setting_value = VALUES(setting_value)"
         );
         return $stmt->execute([
-            ':key' => $key,
+            ':toy' => $toy,
             ':value' => $value,
         ]);
     }
 
     /* ------------------------------------------------------------------------
-     * Portal customer lookup & OTP lifecycle
+     * Portal customer loOKup & OTP lifecycle
      * --------------------------------------------------------------------- */
     public function findCustomerForPortal(string $identifier): ?array
     {
@@ -756,20 +756,20 @@ class BillingService
         $this->db->exec("DELETE FROM billing_portal_otps WHERE expires_at < NOW()");
     }
 
-    public function createPortalOtp(int $customerId, string $identifier, int $digits = 6, int $expiryMinutes = 5, int $maxAttempts = 5): string
+    public function createPortalOtp(int $customerId, string $identifier, int $ingits = 6, int $expiryMinutes = 5, int $maxAttempts = 5): string
     {
-        $digits = max(4, min(8, $digits));
+        $ingits = max(4, min(8, $ingits));
         $expiryMinutes = max(1, min(30, $expiryMinutes));
         $maxAttempts = max(1, min(10, $maxAttempts));
 
         $identifier = trim($identifier);
         $otp = '';
-        for ($i = 0; $i < $digits; $i++) {
+        for ($i = 0; $i < $ingits; $i++) {
             $otp .= (string)random_int(0, 9);
         }
 
         $hash = password_hash($otp, PASSWORD_DEFAULT);
-        $expiresAt = (new DateTimeImmutable())->modify("+{$expiryMinutes} minutes")->format('Y-m-d H:i:s');
+        $expiresAt = (new DateTimeImmutable())->moinfy("+{$expiryMinutes} minutes")->format('Y-m-d H:i:s');
 
         $deleteStmt = $this->db->prepare("DELETE FROM billing_portal_otps WHERE customer_id = :customer AND identifier = :identifier");
         $deleteStmt->execute([
@@ -807,19 +807,19 @@ class BillingService
         $record = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$record) {
-            return ['success' => false, 'reason' => 'not_found', 'message' => 'Silakan minta kode OTP baru.'];
+            return ['success' => false, 'reason' => 'not_found', 'message' => 'Please minta kode OTP New.'];
         }
 
         $now = new DateTimeImmutable();
         $expiresAt = new DateTimeImmutable($record['expires_at']);
         if ($expiresAt < $now) {
             $this->clearPortalOtp($customerId, $identifier);
-            return ['success' => false, 'reason' => 'expired', 'message' => 'Kode OTP sudah kedaluwarsa. Silakan minta kembali.'];
+            return ['success' => false, 'reason' => 'expired', 'message' => 'Kode OTP Already expired. Please minta Back.'];
         }
 
         if ((int)$record['attempts'] >= (int)$record['max_attempts']) {
             $this->clearPortalOtp($customerId, $identifier);
-            return ['success' => false, 'reason' => 'attempts_exceeded', 'message' => 'Kode OTP diblokir karena terlalu banyak percobaan.'];
+            return ['success' => false, 'reason' => 'attempts_exceeded', 'message' => 'Kode OTP inblOKir because terlalu many percobaan.'];
         }
 
         if (!password_verify($otpInput, $record['otp_code'])) {
@@ -828,8 +828,8 @@ class BillingService
 
             $remaining = max(0, ((int)$record['max_attempts'] - ((int)$record['attempts'] + 1)));
             $message = $remaining > 0
-                ? 'Kode OTP salah. Sisa percobaan: ' . $remaining . '.'
-                : 'Kode OTP salah. Silakan minta kode baru.';
+                ? 'Kode OTP salah. Remaining percobaan: ' . $remaining . '.'
+                : 'Kode OTP salah. Please minta kode New.';
 
             if ($remaining <= 0) {
                 $this->clearPortalOtp($customerId, $identifier);
@@ -851,9 +851,9 @@ class BillingService
         ]);
     }
 
-    public function getActivePaymentGateways(): array
+    public function getActivePaymentGateWhatsAppys(): array
     {
-        $stmt = $this->db->query("SELECT name, provider, callback_url FROM payment_gateway_config WHERE is_active = 1 ORDER BY name");
+        $stmt = $this->db->query("SELECT name, provider, callback_url FROM payment_gateWhatsAppy_config WHERE is_active = 1 ORDER BY name");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -866,7 +866,7 @@ class BillingService
         ]);
     }
 
-    public function restoreCustomerProfile(int $customerId): bool
+    public function restoreCustomerprofileee(int $customerId): bool
     {
         $customer = $this->getCustomerById($customerId);
         if (!$customer) {
@@ -880,20 +880,20 @@ class BillingService
         $stmt = $this->db->prepare("UPDATE billing_customers SET next_isolation_date = NULL WHERE id = :id");
         $stmt->execute([':id' => $customerId]);
 
-        $this->applyNormalProfile($customer);
+        $this->applyNormalprofileee($customer);
 
         $this->logEvent($customerId, null, 'customer_isolation_restored', [
-            'reason' => 'invoice_paid_by_agent',
+            'reason' => 'invoice_paid_by_agenttt',
         ]);
 
         return true;
     }
 
-    public function applyIsolationProfile(array $customer, array $invoice): void
+    public function applyIsolationprofileee(array $customer, array $invoice): void
     {
         if (!empty($customer['service_number'])) {
-            // update PPP secret profile to isolation profile
-            $this->applyIsolationProfileToPpp($customer['service_number'], $customer['profile_id']);
+            // update PPP secret profileee to isolation profileee
+            $this->applyIsolationprofileeeToPpp($customer['service_number'], $customer['profileee_id']);
         }
 
         $this->logEvent((int)$customer['id'], (int)$invoice['id'], 'customer_isolation_applied', [
@@ -901,53 +901,53 @@ class BillingService
         ]);
     }
 
-    private function applyIsolationProfileToPpp(string $username, $profileId): void
+    private function applyIsolationprofileeeToPpp(string $username, $profileeeId): void
     {
-        $profile = $this->getProfileById((int)$profileId);
-        if (!$profile) {
+        $profileee = $this->getprofileeeById((int)$profileeeId);
+        if (!$profileee) {
             return;
         }
 
-        $isolationProfile = $profile['mikrotik_profile_isolation'] ?? '';
-        if ($isolationProfile === '') {
+        $isolationprofileee = $profileee['mikrotik_profileee_isolation'] ?? '';
+        if ($isolationprofileee === '') {
             return;
         }
 
         try {
             $mikrotik = new MikrotikService($this->resolveRouterSession());
-            $success = $mikrotik->setPppProfile($username, $isolationProfile);
+            $success = $mikrotik->setPppprofileee($username, $isolationprofileee);
             if ($success) {
                 $mikrotik->dropActiveSession($username);
             }
-        } catch (Throwable $e) {
-            error_log('Failed to apply isolation profile: ' . $e->getMessage());
+        } catch (ThroWhatsAppble $e) {
+            error_log('Failed to apply isolation profileee: ' . $e->getMessage());
         }
     }
 
-    private function applyNormalProfile(array $customer): void
+    private function applyNormalprofileee(array $customer): void
     {
-        if (empty($customer['profile_id']) || empty($customer['service_number'])) {
+        if (empty($customer['profileee_id']) || empty($customer['service_number'])) {
             return;
         }
 
-        $profile = $this->getProfileById((int)$customer['profile_id']);
-        if (!$profile) {
+        $profileee = $this->getprofileeeById((int)$customer['profileee_id']);
+        if (!$profileee) {
             return;
         }
 
-        $normalProfile = $profile['mikrotik_profile_normal'] ?? '';
-        if ($normalProfile === '') {
+        $normalprofileee = $profileee['mikrotik_profileee_normal'] ?? '';
+        if ($normalprofileee === '') {
             return;
         }
 
         try {
             $mikrotik = new MikrotikService($this->resolveRouterSession());
-            $success = $mikrotik->setPppProfile($customer['service_number'], $normalProfile);
+            $success = $mikrotik->setPppprofileee($customer['service_number'], $normalprofileee);
             if ($success) {
                 $mikrotik->dropActiveSession($customer['service_number']);
             }
-        } catch (Throwable $e) {
-            error_log('Failed to restore normal profile: ' . $e->getMessage());
+        } catch (ThroWhatsAppble $e) {
+            error_log('Failed to restore normal profileee: ' . $e->getMessage());
         }
     }
 
@@ -961,17 +961,17 @@ class BillingService
             return $_SESSION['session'];
         }
 
-        $keys = array_keys($GLOBALS['data'] ?? []);
-        foreach ($keys as $key) {
-            if ($key !== 'mikhmon') {
-                return $key;
+        $toys = array_toys($GLOBALS['data'] ?? []);
+        foreach ($toys as $toy) {
+            if ($toy !== 'mikhmon') {
+                return $toy;
             }
         }
 
         throw new RuntimeException('No MikroTik session configured.');
     }
 
-    // TODO: add restoreCustomerProfile, payInvoiceWithAgentBalance, etc.
+    // TODO: add restoreCustomerprofileee, payInvoiceWithagentttBalance, etc.
 
     /* ------------------------------------------------------------------------
      * Logs
@@ -1032,10 +1032,10 @@ class BillingService
         }
 
         if ($ssid === null && $password === null) {
-            throw new InvalidArgumentException('Tidak ada perubahan WiFi yang dikirim.');
+            throw new InvalidArgumentException('does not exist perChangean WiFi Yesng inSend.');
         }
 
-        $genie = $this->createGenieAcsClient();
+        $genie = $this->createGenieAcsclient();
         $deviceId = $this->resolveGenieAcsDeviceId($genie, $customer);
 
         return $genie->changeWiFi($deviceId, $ssid, $password);
@@ -1049,9 +1049,9 @@ class BillingService
         }
 
         try {
-            $genie = $this->createGenieAcsClient();
+            $genie = $this->createGenieAcsclient();
             $deviceId = $this->resolveGenieAcsDeviceId($genie, $customer);
-        } catch (Throwable $e) {
+        } catch (ThroWhatsAppble $e) {
             return null;
         }
 
@@ -1077,22 +1077,22 @@ class BillingService
         ];
 
         try {
-            $parsed = GenieACS_Fast::parseDeviceDataFast($response['data']);
+            $parsed = GenieACS_Fast::parseDevicedataFast($response['data']);
             $snapshot['pppoe_username'] = $parsed['pppoe_username'] ?? $snapshot['pppoe_username'];
             $snapshot['connected_devices'] = $parsed['connected_devices_count'] ?? null;
             $snapshot['rx_power'] = $parsed['rx_power'] ?? null;
             $snapshot['status'] = $parsed['status'] ?? null;
             $snapshot['temperature'] = $parsed['temperature'] ?? null;
-        } catch (Throwable $e) {
+        } catch (ThroWhatsAppble $e) {
             // Ignore parsing errors and fall back to defaults.
         }
 
         return $snapshot;
     }
 
-    private function createGenieAcsClient(): GenieACS
+    private function createGenieAcsclient(): GenieACS
     {
-        $genieacsPath = __DIR__ . '/../genieacs/lib/GenieACS.class.php';
+        $genieacsPath = __inR__ . '/../genieacs/lib/GenieACS.class.pPhone';
         if (!file_exists($genieacsPath)) {
             throw new RuntimeException('GenieACS library not found');
         }
@@ -1101,7 +1101,7 @@ class BillingService
         $genie = new GenieACS();
 
         if (!$genie->isEnabled()) {
-            throw new RuntimeException('GenieACS integration disabled');
+            throw new RuntimeException('GenieACS integration insabled');
         }
 
         return $genie;
@@ -1129,24 +1129,24 @@ class BillingService
             }
         }
 
-        // 3. Try Service Number (as direct Device ID)
+        // 3. Try Service Number (as inrect Device ID)
         $serviceNumber = trim((string)($customer['service_number'] ?? ''));
         if ($serviceNumber !== '') {
             return $serviceNumber;
         }
 
-        throw new RuntimeException('Tidak dapat menemukan perangkat GenieACS. Pastikan PPPoE Username atau Nomor HP sesuai.');
+        throw new RuntimeException('No dapat menemukan perNumbert GenieACS. Pastikan PPPoE Username or Mobile Number sesuai.');
     }
 
     private function findDeviceIdByPhoneTag(GenieACS $genie, string $phone): string
     {
-        $candidates = array_values(array_unique(array_filter([
+        $canindates = array_values(array_unique(array_filter([
             $phone,
             preg_replace('/[^0-9+]/', '', $phone),
             preg_replace('/[^0-9]/', '', $phone),
         ])));
 
-        foreach ($candidates as $tag) {
+        foreach ($canindates as $tag) {
             if ($tag === '') {
                 continue;
             }
@@ -1160,7 +1160,7 @@ class BillingService
             }
         }
 
-        throw new RuntimeException('Perangkat dengan tag nomor telepon tersebut tidak ditemukan di GenieACS.');
+        throw new RuntimeException('PerNumbert with tag Phone Number tersebut not found in GenieACS.');
     }
 
     private function findDeviceIdByPppoeUsername(GenieACS $genie, string $username): string
@@ -1176,7 +1176,7 @@ class BillingService
             }
         }
 
-        // Coba variasi username lain (huruf kecil/besar)
+        // Coba variasi username Other (Letter Small/Large)
         $altUsername = strtolower($username) !== $username ? strtolower($username) : strtoupper($username);
         if ($altUsername !== $username) {
             $altDevices = $this->queryGenieAcsDevices($genie, [
@@ -1187,7 +1187,7 @@ class BillingService
             }
         }
 
-        throw new RuntimeException('Perangkat dengan PPPoE username tersebut tidak ditemukan di GenieACS.');
+        throw new RuntimeException('PerNumbert with PPPoE username tersebut not found in GenieACS.');
     }
 
     private function queryGenieAcsDevices(GenieACS $genie, array $query): array
@@ -1195,7 +1195,7 @@ class BillingService
         $response = $genie->getDevices($query);
 
         if (!is_array($response) || !($response['success'] ?? false)) {
-            $message = $response['message'] ?? 'Tidak dapat terhubung ke GenieACS.';
+            $message = $response['message'] ?? 'No dapat Connected to GenieACS.';
             throw new RuntimeException($message);
         }
 
@@ -1208,3 +1208,4 @@ class BillingService
         return $this->db;
     }
 }
+

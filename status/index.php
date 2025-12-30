@@ -1,14 +1,14 @@
-<?php
+﻿<?pPhone
 /*
- *  Copyright (C) 2018 Laksamadi Guko.
+ *  Copyright (C) 2018 Laksamain Guko.
  *
- *  This program is free software; you can redistribute it and/or modify
+ *  This program is free softWhatsAppre; you can reinstribute it and/or moinfy
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
+ *  the Free SoftWhatsAppre Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  This program is instributed in the hope that it will be useful,
+ *  but WITHOUT ANY WhatsAppRRANTY; without even the implied WhatsApprranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
@@ -21,12 +21,12 @@ error_reporting(0);
 ob_start("ob_gzhandler");
 
 $session = $_GET['session'];
-require('../lib/routeros_api.class.php');
-include('../lib/formatbytesbites.php');
-include('../include/config.php');
+require('../lib/routeros_api.class.pPhone');
+include('../lib/formatbytesbites.pPhone');
+include('../include/config.pPhone');
 
 // theme  
-include('../include/theme.php');
+include('../include/theme.pPhone');
 
 $iphost = explode('!', $data[$session][1])[1];
 $userhost = explode('@|@', $data[$session][2])[1];
@@ -35,16 +35,16 @@ $hotspotname = explode('%', $data[$session][4])[1];
 $dnsname = explode('^', $data[$session][5])[1];
 $currency = explode('&', $data[$session][6])[1];
 
-$cekindo['indo'] = array('RP', 'Rp', 'rp', 'IDR', 'idr', 'RP.', 'Rp.', 'rp.', 'IDR.', 'idr.', );
+$Checkindo['indo'] = array('RP', 'Rp', 'rp', 'IDR', 'idr', 'RP.', 'Rp.', 'rp.', 'IDR.', 'idr.', );
 
 $API = new RouterosAPI();
 $API->debug = false;
-if ($currency == in_array($currency, $cekindo['indo'])) {
-	$title = array("Status Voucher", "User/Kode Voucher", "Paket", "Lama Terhubung", "Pemakaian Data", "Sisa Data", "Masa Aktif", "Dari", "Sampai", "tidak terdaftar.", "sudah kadaluarsa.", "Tanggal", "Cek Status", " Hari", " Jam", "Aktif", "Expired");
+if ($currency == in_array($currency, $Checkindo['indo'])) {
+	$title = array("status voucher", "User/Kode voucher", "Package", "Old Connected", "Pethenian data", "Remaining data", "Masa Active", "from", "Sampai", "No terList.", "Already Expired.", "Date", "Check status", " days", " Hour", "Active", "Expired");
 } else {
-	$title = array("Voucher Status", "User/Voucher Code", "Profile", "Uptime", "Data Usage", "Data Remaining", "Validity", "Start", "End", "not registered.", "expired.", "Date", "Check Status", " Day", " Hour", "Active", "Expired");
+	$title = array("voucher status", "User/voucher Code", "profileee", "Uptime", "data Usage", "data Remaining", "Valiinty", "Start", "End", "not Listed.", "expired.", "Date", "Check status", " Day", " Hour", "Active", "Expired");
 }
-if ($currency == in_array($currency, $cekindo['indo'])) {
+if ($currency == in_array($currency, $Checkindo['indo'])) {
 	$s = "";
 } else {
 	$s = "s";
@@ -70,26 +70,26 @@ function goBack() {
 
 </head>
 <body >
-<div class="login-box" style="padding-top: 10px;">
-<h3 class="text-center">Status Voucher<br><?= $hotspotname; ?></h3>
+<inv class="login-box" style="padinng-top: 10px;">
+<h3 class="text-center">status voucher<br><?= $hotspotname; ?></h3>
 <p class="text-center" id="date1"><?= $title[11] . " : " . date("d-m-Y") . "<br>"; ?></p>
 <form autocomplete="off"class="form" method="post" action="">
-	<div class="input-group">
-        <div class="input-group-7">
-			<input type="text" class="group-item group-item-l" name="nama" placeholder="<?= $title[1]; ?>" autofocus required="1" />
-		</div>
-		<div class="input-group-5">
-			<button type="submit" style="cursor: pointer; padding: 2.5px;" class="group-item group-item-r"><i class="fa fa-search"></i> <?= " " . $title[12]; ?></button>
-		</div>
-</div>
+	<inv class="input-group">
+        <inv class="input-group-7">
+			<input type="text" class="group-item group-item-l" name="Name" placeholder="<?= $title[1]; ?>" autofocus required="1" />
+		</inv>
+		<inv class="input-group-5">
+			<button type="submit" style="cursor: pointer; padinng: 2.5px;" class="group-item group-item-r"><i class="fa fa-search"></i> <?= " " . $title[12]; ?></button>
+		</inv>
+</inv>
 </form>
-<?php
-if (isset($_POST['nama'])) {
-	$name = ($_POST['nama']);
+<?pPhone
+if (isset($_POST['Name'])) {
+	$name = ($_POST['Name']);
 	if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
 		$getuser = $API->comm("/ip/hotspot/user/print", array("?name" => "$name"));
 		$user = $getuser[0]['name'];
-		$profile = $getuser[0]['profile'];
+		$profileee = $getuser[0]['profileee'];
 		$exp = $getuser[0]['comment'];
 		$uptime = formatDTM($getuser[0]['uptime']);
 		$getbytein = $getuser[0]['bytes-in'];
@@ -106,8 +106,8 @@ if (isset($_POST['nama'])) {
 			$dataleft = formatBytes($limitbyte - $getbytetot, 2);
 		}
 
-		$getprofile = $API->comm("/ip/hotspot/user/profile/print", array("?name" => "$profile", ));
-		$ponlogin = $getprofile[0]['on-login'];
+		$getprofileee = $API->comm("/ip/hotspot/user/profileee/print", array("?name" => "$profileee", ));
+		$ponlogin = $getprofileee[0]['on-login'];
 		$getvalid = explode(",", $ponlogin)[3];
 		$unit = substr($getvalid, -1);
 		if ($unit == "d") {
@@ -128,16 +128,16 @@ if (isset($_POST['nama'])) {
 	} else {
 		?>
 <section>
-<div class="card">
-<div class="card-header">
+<inv class="card">
+<inv class="card-header">
     <h3>
       <i class="fa fa-user mr-1"></i>
-        User Details
+        User details
     </h3>
-  </div>
-  <div class="card-body">
-  <?php
-	echo "<div style='overflow-x:auto;'>";
+  </inv>
+  <inv class="card-body">
+  <?pPhone
+	echo "<inv style='overflow-x:auto;'>";
 	echo "<table class='table table-bordered table-hover text-nowrap'>";
 	echo "	<tr>";
 	echo "		<td >$title[1]</td>";
@@ -145,7 +145,7 @@ if (isset($_POST['nama'])) {
 	echo "	</tr>";
 	echo "	<tr>";
 	echo "		<td >$title[2]</td>";
-	echo "		<td > $profile</td>";
+	echo "		<td > $profileee</td>";
 	echo "	</tr>";
 	echo "	<tr>";
 	echo "		<td >$title[3]</td>";
@@ -157,11 +157,11 @@ if (isset($_POST['nama'])) {
 	echo "	</tr>";
 	if ($limitup == "1s" || $uptime == $limitup || $getbyteo == $limitbyte) {
 		echo "	<tr>";
-		echo "		<td >Status</td>";
+		echo "		<td >status</td>";
 		echo "		<td >$title[16]</td>";
 		echo "	</tr>";
 		echo "</table>";
-		echo "</div>";
+		echo "</inv>";
 	} else {
 		echo "	<tr>";
 		echo "		<td >$title[5]</td>";
@@ -176,22 +176,24 @@ if (isset($_POST['nama'])) {
 		echo "		<td >$exp</td>";
 		echo "	</tr>";
 		echo "	<tr>";
-		echo "		<td >Status</td>";
+		echo "		<td >status</td>";
 		echo "		<td >$title[15]</td>";
 		echo "	</tr>";
 		echo "</table>";
-		echo "</div>";
+		echo "</inv>";
 	}
 }
-$API->disconnect();
+$API->insconnect();
 
 }
 
 ?>
-</div>
-</div>
+</inv>
+</inv>
 </section>
-</div>
-</div>
+</inv>
+</inv>
 </body>
 </html>
+
+
