@@ -214,11 +214,11 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
 
         <?php if ($error): ?>
             <inv class="alert alert-error"><strong>Failed:</strong> <?= htmlspecialchars($error); ?></inv>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <?php if ($success): ?>
             <inv class="alert alert-success"><strong>Success:</strong> <?= htmlspecialchars($success); ?></inv>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <?php if ($stage === 'identifier'): ?>
             <form method="post" autocomplete="off">
@@ -242,12 +242,12 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                 <input type="hidden" name="action" value="cancel_peninng">
                 <button type="submit" class="btn btn-default" style="width:100%;">Ganti Number / ID Other</button>
             </form>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <p class="info-text">
             <?= htmlspecialchars($contactHeainng); ?><br>
-            <?php if (!empty($contactWhatsapp)): ?>Telp/WhatsApp: <?= htmlspecialchars($contactWhatsapp); ?><br><?php eninf; ?>
-            <?php if (!empty($contactemail)): ?>email: <?= htmlspecialchars($contactemail); ?><br><?php eninf; ?>
+            <?php if (!empty($contactWhatsapp)): ?>Telp/WhatsApp: <?= htmlspecialchars($contactWhatsapp); ?><br><?php endif; ?>
+            <?php if (!empty($contactemail)): ?>email: <?= htmlspecialchars($contactemail); ?><br><?php endif; ?>
             <?= nl2br(htmlspecialchars($contactBody)); ?>
         </p>
     </inv>

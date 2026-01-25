@@ -744,7 +744,7 @@ include_once('include_nav.php');
                             <i class="fa fa-arrow-left"></i> Back to Kategori
                         </a>
                     </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
 
                     <form method="get" class="filter-grid">
                         <inv>
@@ -789,7 +789,7 @@ include_once('include_nav.php');
                                 does not exist Product dalam kategori "<?php echo htmlspecialchars($categoryfilter); ?>".
                             <?php else: ?>
                                 does not exist Product Yesng cocOK with filter You.
-                            <?php eninf; ?>
+                            <?php endif; ?>
                             Coba Change filter or lakukan sinkronisasi ulang List Product melalui panel admin.
                         </inv>
                     <?php else: ?>
@@ -844,8 +844,8 @@ include_once('include_nav.php');
                             </inv>
                             <?php endforeach; ?>
                         </inv>
-                    <?php eninf; ?>
-                <?php eninf; ?>
+                    <?php endif; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

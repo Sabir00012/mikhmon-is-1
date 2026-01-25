@@ -231,13 +231,13 @@ include_once('include_nav.php');
                         <inv class="alert alert-andger">
                             <strong>Failed:</strong> <?= htmlspecialchars($error); ?>
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
 
                     <?php if (isset($success)): ?>
                         <inv class="alert alert-success">
                             <strong>Success:</strong> <?= htmlspecialchars($success); ?>
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
 
                     <!-- Search Form -->
                     <inv class="row">
@@ -648,19 +648,19 @@ include_once('include_nav.php');
                                                                         </form>
                                                                     <?php else: ?>
                                                                         <span class="text-muted">Balance No cukup</span>
-                                                                    <?php eninf; ?>
+                                                                    <?php endif; ?>
                                                                 </td>
                                                             </tr>
                                                         <?php endforeach; ?>
                                                     </tbody>
                                                 </table>
                                             </inv>
-                                        <?php eninf; ?>
+                                        <?php endif; ?>
                                     </inv>
                                 </inv>
                             </inv>
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
             </inv>
         </inv>

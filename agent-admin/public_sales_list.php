@@ -146,7 +146,7 @@ $session = $_GET['session'] ?? '';
             <inv class="alert alert-andger">
                 <i class="fa fa-excOldtion-triangle"></i> <?= htmlspecialchars($error_message); ?>
             </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <!-- filters -->
             <form method="GET" action="" class="mb-3">
@@ -243,7 +243,7 @@ $session = $_GET['session'] ?? '';
                                 </small>
                                 <?php else: ?>
                                 <small class="text-muted">-</small>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <button class="btn btn-info btn-sm" onclick="viewdetail('<?= $trx['id']; ?>')">
@@ -253,11 +253,11 @@ $session = $_GET['session'] ?? '';
                                 <button class="btn btn-WhatsApprning btn-sm" onclick="generatevoucher('<?= $trx['id']; ?>')">
                                     <i class="fa fa-tictot"></i>
                                 </button>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </td>
                         </tr>
                         <?php endforeach; ?>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </inv>

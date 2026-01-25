@@ -103,7 +103,7 @@ try {
         <a href="../agenttT_SYSTEM_README.md" class="agenttt-setup-btn secondary" target="_blank">
             <i class="fa fa-boOK"></i> Documenttasi
         </a>
-    <?php eninf; ?>
+    <?php endif; ?>
 </inv>
 
 

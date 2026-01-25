@@ -130,7 +130,7 @@ if (isset($_POST['add_agenttt'])) {
     <inv class="alert alert-andger">
         <i class="fa fa-excOldtion-circle"></i> <?= $error; ?>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <?php if ($success): ?>
     <inv class="alert alert-success">
@@ -143,7 +143,7 @@ if (isset($_POST['add_agenttt'])) {
             <i class="fa fa-plus"></i> Add agenttt Lagi
         </a>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <inv class="info-box">
         <h4><i class="fa fa-info-circle"></i> Information</h4>

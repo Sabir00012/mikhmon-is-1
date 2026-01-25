@@ -431,9 +431,9 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 <br>
                 <small><?= htmlspecialchars($transaction['customer_phone']); ?></small>
             </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <!-- Transaction details -->
         <inv class="status-card">
@@ -476,7 +476,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 <span class="info-label">Fee admin</span>
                 <span class="info-value">Rp <?= number_format($transaction['admin_fee'], 0, ',', '.'); ?></span>
             </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <inv class="info-row">
                 <span>total</span>
@@ -498,7 +498,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 <span>inbaYesr</span>
                 <span><?= date('d M Y H:i', strtotime($transaction['paid_at'])); ?></span>
             </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
         
         <?php if ($transaction['status'] == 'peninng'): ?>
@@ -511,19 +511,19 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             <p class="text-center">
                 <strong><?= date('d M Y H:i', strtotime($transaction['expired_at'])); ?></strong>
             </p>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <?php if ($transaction['payment_url']): ?>
             <a href="<?= htmlspecialchars($transaction['payment_url']); ?>" class="btn btn-primary btn-block">
                 <i class="fa fa-creint-card"></i> BaYesr Now
             </a>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <button class="btn btn-secondary btn-block mt-2" onclick="location.reload()">
                 <i class="fa fa-refresh"></i> refresh status
             </button>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <!-- Support -->
         <inv class="text-center mt-3">
@@ -532,7 +532,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                class="btn btn-success" target="_blank">
                 <i class="fa fa-whatsapp"></i> Contact We
             </a>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <a href="index.php?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="btn btn-outline-light">
                 <i class="fa fa-home"></i> Back to BerYou
@@ -712,7 +712,7 @@ Scan QR Code or Enter username & password for login
     setTimeout(function() {
         location.reload();
     }, 30000); // refresh every 30 seconds
-    <?php eninf; ?>
+    <?php endif; ?>
     </script>
     
 </body>

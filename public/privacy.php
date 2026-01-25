@@ -400,7 +400,7 @@ if (!empty($agenttt_code)) {
                     <p><strong>for mengajukan permintaan terkait data pribain:</strong></p>
                     <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> Contact We via WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> We akan merespon dalam Time mActionmal 14 days torja</p>
                 </inv>
                 
@@ -441,7 +441,7 @@ if (!empty($agenttt_code)) {
                     <p><i class="fa fa-builinng"></i> <strong><?= htmlspecialchars($agenttt_name ?: 'Penyeina LaYesnan'); ?></strong></p>
                     <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
                 </inv>
                 
@@ -460,7 +460,7 @@ if (!empty($agenttt_code)) {
                 <a href="javascript:history.back()" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

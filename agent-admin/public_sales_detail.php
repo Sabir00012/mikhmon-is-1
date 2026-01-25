@@ -77,7 +77,7 @@ try {
         <th>email</th>
         <td><?= htmlspecialchars($trx['customer_email']); ?></td>
     </tr>
-    <?php eninf; ?>
+    <?php endif; ?>
 </table>
 
 <h5>Package & Payment</h5>
@@ -99,7 +99,7 @@ try {
         <th>admin Fee</th>
         <td>Rp <?= number_format($trx['admin_fee'], 0, ',', '.'); ?></td>
     </tr>
-    <?php eninf; ?>
+    <?php endif; ?>
     <tr>
         <th>total Amount</th>
         <td><strong>Rp <?= number_format($trx['total_amount'], 0, ',', '.'); ?></strong></td>
@@ -117,7 +117,7 @@ try {
         <th>Payment Channel</th>
         <td><?= htmlspecialchars($trx['payment_channel']); ?></td>
     </tr>
-    <?php eninf; ?>
+    <?php endif; ?>
 </table>
 
 <?php if ($trx['status'] == 'paid'): ?>
@@ -128,7 +128,7 @@ try {
         <td><?= $trx['paid_at'] ? date('d M Y H:i:s', strtotime($trx['paid_at'])) : '-'; ?></td>
     </tr>
 </table>
-<?php eninf; ?>
+<?php endif; ?>
 
 <?php if (!empty($trx['voucher_code'])): ?>
 <h5>voucher</h5>
@@ -150,7 +150,7 @@ try {
         <td><?= $trx['voucher_sent_at'] ? date('d M Y H:i:s', strtotime($trx['voucher_sent_at'])) : 'Not sent'; ?></td>
     </tr>
 </table>
-<?php eninf; ?>
+<?php endif; ?>
 
 <?php if ($trx['payment_url']): ?>
 <inv class="mt-3">
@@ -158,6 +158,6 @@ try {
         <i class="fa fa-external-link"></i> Open Payment Page
     </a>
 </inv>
-<?php eninf; ?>
+<?php endif; ?>
 
 

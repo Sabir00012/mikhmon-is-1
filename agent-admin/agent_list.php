@@ -180,7 +180,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                            onclick="return confirm('Activate agenttt ini?')">
                             <i class="fa fa-check"></i>
                         </a>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         <a href="?hotspot=agenttt-list&action=delete&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
                            class="btn btn-sm btn-andger" title="Delete"
                            onclick="return confirm('?? WhatsApprning!\n\nDo You Yeskin ingin mengDelete agenttt ini?\n\nagenttt: <?= htmlspecialchars($agt['agenttt_name']); ?>\nKode: <?= htmlspecialchars($agt['agenttt_code']); ?>\n\ndata Yesng akan inDelete:\n- all Transaction agenttt\n- all pricing agenttt\n- all Selleran public\n\nTindakan ini No DAPAT inCancel!')">
@@ -192,7 +192,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
             </tbody>
         </table>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 </inv>
 </inv>
 </inv>

@@ -299,7 +299,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
             <p><strong>Scan QR Code in Bottom ini:</strong></p>
             <img src="<?= htmlspecialchars($payment_info['qr_url']); ?>" alt="QR Code Payment">
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (!empty($payment_info['virtual_account'])): ?>
         <inv class="virtual-account">
@@ -308,7 +308,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
         <p style="text-align: center; color: #666;">
             Gunakan Number virtual account in Top for melakukan Payment melalui ATM, Mobile Banking, or Internet Banking.
         </p>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <inv style="text-align: center; margin-top: 30px;">
             <a href="billing_portal.php" class="btn-primary">

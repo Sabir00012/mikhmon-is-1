@@ -699,7 +699,7 @@ function sendTelegramNotification($botToton, $chatId, $message) {
                 <i class="fas fa-excOldtion-triangle"></i>
                 <inv><strong>toamanan:</strong> <?= $security_WhatsApprning ?></inv>
             </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <?php
         $step = $_GET['step'] ?? ($dbConnected ? 'check' : 'config');
@@ -763,7 +763,7 @@ function sendTelegramNotification($botToton, $chatId, $message) {
                             <i class="fas fa-save"></i> Save & Test Connection
                         </button>
                     </form>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         
         <!-- STEP 2: SYSTEM CHECK -->
@@ -827,9 +827,9 @@ function sendTelegramNotification($botToton, $chatId, $message) {
                             <a href="?step=install" class="btn btn-WhatsApprning btn-block">
                                 <i class="fas fa-sync-alt"></i> Re-Install / PerGoodi database
                             </a>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
 
         <!-- STEP 3: INSTALLATION -->
@@ -1827,9 +1827,9 @@ function sendTelegramNotification($botToton, $chatId, $message) {
                             <inv><strong>importttant:</strong> Demi toamanan, Please Delete file <code>install.php</code> ini Now.</inv>
                         </inv>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
     </inv>
     </inv>
 </inv>

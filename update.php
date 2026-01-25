@@ -665,7 +665,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                         <i class="fa fa-home"></i> Back
                     </a>
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
     </inv>
 </body>

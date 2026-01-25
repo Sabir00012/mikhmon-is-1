@@ -455,11 +455,11 @@ input.form-control:focus {
 
     <?php if ($error): ?>
     <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= $error; ?></inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <?php if ($success): ?>
     <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= $success; ?></inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <form method="POST">
         <inv class="settings-grid">
@@ -491,7 +491,7 @@ input.form-control:focus {
                         <?php endforeach; ?>
                     </ul>
                 </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
                 </inv>
             </inv>
 

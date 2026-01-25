@@ -380,7 +380,7 @@ $profileee_color = $colors[$profileee['id'] % count($colors)];
                     <i class="fa fa-excOldtion-triangle"></i> <?= $_SESSION['error']; ?>
                 </inv>
                 <?php unset($_SESSION['error']); ?>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <form method="POST" action="process_order.php">
                 <input type="hidden" name="agenttt_code" value="<?= htmlspecialchars($agenttt_code); ?>">

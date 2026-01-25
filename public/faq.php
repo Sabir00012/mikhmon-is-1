@@ -684,7 +684,7 @@ if (!empty($agenttt_code)) {
                     <p style="margin-top: 15px; font-size: 0.9rem;">Hour operasional: 08:00 - 20:00 WIB</p>
                     <?php else: ?>
                     <p>Contact customer service for Help more Continue</p>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
             </inv>
             
@@ -697,7 +697,7 @@ if (!empty($agenttt_code)) {
                 <a href="javascript:history.back()" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

@@ -369,10 +369,10 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                     <inv class="card-body">
                         <?php if ($quictorror): ?>
                             <inv class="alert alert-andger"><strong>Failed:</strong> <?= htmlspecialchars($quictorror); ?></inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         <?php if ($quickSuccess): ?>
                             <inv class="alert alert-success"><strong>Information:</strong> <?= htmlspecialchars($quickSuccess); ?></inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
 
                         <form method="post" class="mb-4">
                             <inv class="row">
@@ -440,7 +440,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                 <th>Jatuh Tempo</th>
                                                 <th>status</th>
                                             </tr>
-                                        <?php eninf; ?>
+                                        <?php endif; ?>
                                     </thead>
                                     <tbody>
                                         <?php if (empty($quickSearchInvoices)): ?>
@@ -471,7 +471,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                     <td><span class="badge-status <?= htmlspecialchars(strtolower($invoice['status'] ?? 'unpaid')); ?>"><?= htmlspecialchars(ucfirst($invoice['status'] ?? 'unpaid')); ?></span></td>
                                                 </tr>
                                             <?php endforeach; ?>
-                                        <?php eninf; ?>
+                                        <?php endif; ?>
                                     </tbody>
                                 </table>
                             </inv>
@@ -482,8 +482,8 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                         <i class="fa fa-check-circle"></i> TYoui TerSelect Lunas
                                     </button>
                                 </inv>
-                            <?php eninf; ?>
-                        <?php eninf; ?>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </inv>
                 </inv>
 
@@ -537,7 +537,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                         <td><?= date('d M Y H:i', strtotime($invoice['updated_at'] ?? $invoice['created_at'])); ?></td>
                                     </tr>
                                 <?php endforeach; ?>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </inv>

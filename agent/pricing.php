@@ -388,14 +388,14 @@ try {
         <button type="button" class="close" data-insmiss="alert">&times;</button>
         <i class="fa fa-check-circle"></i> <?= $success_message; ?>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
     
     <?php if (isset($error_message)): ?>
     <inv class="alert alert-andger alert-insmissible">
         <button type="button" class="close" data-insmiss="alert">&times;</button>
         <i class="fa fa-excOldtion-triangle"></i> <?= $error_message; ?>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
     
     <inv class="card">
         <inv class="card-header">
@@ -433,10 +433,10 @@ try {
                             <inv>
                                 <?php if ($pricing['is_featured']): ?>
                                 <span class="badge badge-WhatsApprning">Featured</span>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                                 <?php if (!$pricing['is_active']): ?>
                                 <span class="badge badge-secondary">Inactive</span>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </inv>
                         </inv>
                         
@@ -450,7 +450,7 @@ try {
                                 Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
                             </span>
                             <br>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                             <h2 style="margin: 5px 0; color: #28a745;">
                                 Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
                             </h2>
@@ -472,7 +472,7 @@ try {
                 <?php endforeach; ?>
             </inv>
             
-            <?php eninf; ?>
+            <?php endif; ?>
             
         </inv>
     </inv>

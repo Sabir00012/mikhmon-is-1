@@ -315,7 +315,7 @@ if (!empty($agenttt_code)) {
                     <p><strong>for Help or pertanYesan, Contact:</strong></p>
                     <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     <p><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
                 </inv>
                 
@@ -349,7 +349,7 @@ if (!empty($agenttt_code)) {
                 <a href="javascript:history.back()" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

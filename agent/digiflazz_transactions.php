@@ -237,14 +237,14 @@ require_once(__inR__ . '/include_ingiflazz_print.php');
                                     <inv class="status-note">
                                         <strong>Note:</strong> <?= htmlspecialchars($tx['ingiflazz_message']); ?>
                                     </inv>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                                 <?php if (!empty($tx['ingiflazz_serial'])): ?>
                                     <inv class="serial-chip">SN: <?= htmlspecialchars($tx['ingiflazz_serial']); ?></inv>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </inv>
                         <?php endforeach; ?>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

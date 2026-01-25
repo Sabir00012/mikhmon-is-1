@@ -339,7 +339,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                 <strong>Hasil PenSearchan:</strong> Displaying Customer with <?= htmlspecialchars(ucfirst(str_replace('_', ' ', $searchType))); ?> mengandung "<?= htmlspecialchars($searchValue); ?>" 
                                 <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="float-right">Show all</a>
                             </inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         <form method="GET" action="" class="row">
                             <input type="hidden" name="hotspot" value="billing-customers">
                             <input type="hidden" name="session" value="<?= htmlspecialchars($session); ?>">
@@ -369,7 +369,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                         <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="btn btn-secondary btn-block mt-2">
                                             <i class="fa fa-times"></i> reset
                                         </a>
-                                    <?php eninf; ?>
+                                    <?php endif; ?>
                                 </inv>
                             </inv>
                         </form>
@@ -446,7 +446,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                         </tbody>
                     </table>
                 </inv>

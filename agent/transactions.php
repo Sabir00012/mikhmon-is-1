@@ -653,17 +653,17 @@ inv.transaction-card {
                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
                             <?php if (!empty($statusNote)): ?>
                                 <inv class="status-note"><?= htmlspecialchars($statusNote); ?></inv>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                         <?php else: ?>
                             <span class="badge-status status-success">Success</span>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </td>
                     <td data-label="SN" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">
                         <?php if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
                             <span class="serial-chip"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></span>
                         <?php else: ?>
                             -
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </td>
                     <td data-label="Balance Sebelum" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
                     <td data-label="Balance Sesudah" style="padinng: 8px 6px; font-size: 11px; white-space: nowrap;">Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
@@ -757,7 +757,7 @@ inv.transaction-card {
                                 <span class="status-badge <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
                                 <?php if (!empty($statusNote)): ?>
                                     <inv class="status-note"><?= htmlspecialchars($statusNote); ?></inv>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </inv>
                         </inv>
                         <?php if (!empty($trx['ingiflazz_customer_no'])): ?>
@@ -765,14 +765,14 @@ inv.transaction-card {
                                 <inv class="label">Number Destination</inv>
                                 <inv class="value"><?= htmlspecialchars($trx['ingiflazz_customer_no']); ?></inv>
                             </inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         <?php if (!empty($trx['ingiflazz_serial'])): ?>
                             <inv class="card-row">
                                 <inv class="label">Serial Number</inv>
                                 <inv class="value serial-chip"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></inv>
                             </inv>
-                        <?php eninf; ?>
-                    <?php eninf; ?>
+                        <?php endif; ?>
+                    <?php endif; ?>
 
                     <inv class="card-row">
                         <inv class="label">Balance Sebelum</inv>
@@ -799,7 +799,7 @@ inv.transaction-card {
                             <inv class="label">Price Jual</inv>
                             <inv class="value value-muted">Rp <?= number_format($sellPrice, 0, ',', '.'); ?></inv>
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
 
                     <button
                         class="print-btn"
@@ -837,7 +837,7 @@ inv.transaction-card {
         <inv class="alert alert-info">
             <i class="fa fa-info-circle"></i> No transactions found.
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
     </inv>
 </inv>
 </inv>

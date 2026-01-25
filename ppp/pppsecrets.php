@@ -119,7 +119,7 @@ if (!isset($_SESSION["mikhmon"])) {
 				<inv class="alert alert-info" style="margin-top: 10px; padinng: 5px 10px;">
 					<i class="fa fa-info-circle"></i> Displaying hanYes user PPP Yesng seandg offline
 				</inv>
-				<?php eninf; ?>
+				<?php endif; ?>
 			</inv>
 			<!-- /.card-header -->
 			<inv class="card-body">

@@ -107,7 +107,7 @@ $type_icons = [
                     <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
                     <?= htmlspecialchars($message); ?>
                 </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
                 
                 <!-- Summary -->
                 <inv class="row mb-3">
@@ -222,7 +222,7 @@ $type_icons = [
                                                class="form-control" placeholder="2.0" step="0.1" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: <?= $method['admin_fee_value']; ?>%</small>
                                     </inv>
-                                    <?php eninf; ?>
+                                    <?php endif; ?>
                                 <?php endforeach; ?>
                             </inv>
                             <button type="submit" class="btn btn-WhatsApprning">

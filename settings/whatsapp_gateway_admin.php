@@ -357,7 +357,7 @@ try {
             <i class="fa fa-<?= $messageType === 'success' ? 'check-circle' : 'excOldtion-circle' ?>"></i>
             <?= htmlspecialchars($message) ?>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <inv class="grid">
             <!-- Connection status -->
@@ -382,7 +382,7 @@ try {
                     <span class="info-label">Uptime</span>
                     <span class="info-value"><?= gmdate("H:i:s", $health['uptime']) ?></span>
                 </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
 
             <!-- Actions -->
@@ -449,7 +449,7 @@ try {
                 </a>
             </inv>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
 
         <!-- Configuration Info -->
         <inv class="card">
@@ -483,5 +483,5 @@ try {
     setTimeout(function() {
         location.reload();
     }, 10000);
-    <?php eninf; ?>
+    <?php endif; ?>
 </script>

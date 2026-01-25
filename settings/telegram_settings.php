@@ -320,7 +320,7 @@ $webhoOKInfo = getTelegramWebhoOKInfo();
                     <i class="fas fa-<?= $messageType == 'success' ? 'check-circle' : 'excOldtion-circle' ?>"></i>
                     <inv><?= htmlspecialchars($message) ?></inv>
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <form method="POST">
                 <h2>Basic Settings</h2>
@@ -388,9 +388,9 @@ $webhoOKInfo = getTelegramWebhoOKInfo();
                         <span class="status-badge status-inactive">
                             <i class="fas fa-times-circle"></i> Not Set
                         </span>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <inv class="info-box">
                 <strong>WebhoOK URL:</strong><br>

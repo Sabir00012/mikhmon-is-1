@@ -210,14 +210,14 @@ $statusOptions = [
                                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
                                             <?php if (!empty($tx['ingiflazz_message'])): ?>
                                                 <inv class="status-note"><?= htmlspecialchars($tx['ingiflazz_message']); ?></inv>
-                                            <?php eninf; ?>
+                                            <?php endif; ?>
                                         </td>
                                         <td>
                                             <?php if (!empty($tx['ingiflazz_serial'])): ?>
                                                 <span class="serial-chip"><?= htmlspecialchars($tx['ingiflazz_serial']); ?></span>
                                             <?php else: ?>
                                                 -
-                                            <?php eninf; ?>
+                                            <?php endif; ?>
                                         </td>
                                         <td><span class="badge badge-ingiflazz"><?= htmlspecialchars($tx['voucher_username']); ?></span></td>
                                     </tr>
@@ -225,7 +225,7 @@ $statusOptions = [
                             </tbody>
                         </table>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

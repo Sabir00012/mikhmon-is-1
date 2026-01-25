@@ -263,11 +263,11 @@ if (isset($_POST['test_whatsapp'])) {
         
         <?php if (isset($success_message)): ?>
         <inv class="alert alert-success"><?= $success_message; ?></inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (isset($test_result)): ?>
         <inv class="alert alert-info"><?= $test_result; ?></inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <!-- WebhoOK URL Info -->
         <inv class="card">

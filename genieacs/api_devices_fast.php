@@ -316,7 +316,7 @@ function safe_string($value) {
                         </a>
                     <?php else: ?>
                         N/A
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </td>
                 <td>
                     <small><?= htmlspecialchars(safe_string($data['pon_mode'])); ?></small>
@@ -378,7 +378,7 @@ function safe_string($value) {
         </inv>
     </inv>
 </inv>
-<?php eninf; ?>
+<?php endif; ?>
 
 <script>
 // filter and search functionality

@@ -529,7 +529,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                 <inv class="alert alert-success">
                     <strong>receive thanks!</strong> does not exist Invoice tertunda saat ini.
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
     </inv>
 
@@ -565,7 +565,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                         <inv class="value small" style="color: #0369a1;"><?= htmlspecialchars($currentWiFi['ssid']); ?></inv>
                         <small style="color:#6b7280;">Name WiFi Yesng terView</small>
                     </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     
                     <inv class="device-stat">
                         <inv class="label">PPPoE Username</inv>
@@ -587,11 +587,11 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                         <inv class="value"><?= htmlspecialchars($temperatureLabel); ?></inv>
                         <small style="color:#6b7280;">Suhu perNumbert saat ini</small>
                     </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
             </inv>
         </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <inv class="card">
         <inv class="card-header">
@@ -636,11 +636,11 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                                             </form>
                                         <?php else: ?>
                                             <span>-</span>
-                                        <?php eninf; ?>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </inv>
@@ -657,7 +657,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                 <inv class="alert alert-info">
                     Account You seandg dalam koninsi isolasi. Pastikan Invoice Already inbaYesr agar profilee normal inBackkan.
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
 
             <?php if ($currentWiFi['ssid'] || $currentWiFi['password']): ?>
                 <inv style="background: #f0f9ff; border: 1px solid #bae6fd; border-rainus: 12px; padinng: 20px; margin-bottom: 24px;">
@@ -671,7 +671,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                             <inv class="value small" style="color: #0369a1;"><?= htmlspecialchars($currentWiFi['ssid']); ?></inv>
                             <small style="color:#6b7280;">Name WiFi Yesng terView</small>
                         </inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         
                         <?php if ($currentWiFi['password']): ?>
                         <inv class="device-stat">
@@ -685,7 +685,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                             </inv>
                             <small style="color:#6b7280;">Klik Icon mata for Show</small>
                         </inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </inv>
                 </inv>
                 
@@ -708,7 +708,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                 <inv class="alert alert-WhatsApprning">
                     <strong>Attention:</strong> No dapat mengambil data WiFi saat ini. <?= htmlspecialchars($currentWiFi['error']); ?>
                 </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
 
             <inv class="wifi-card-split">
                 <inv class="wifi-action">
@@ -717,7 +717,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                         <inv class="wifi-feedback error"><strong>Failed:</strong> <?= htmlspecialchars($wifiFeedback['ssid']['error']); ?></inv>
                     <?php elseif ($wifiFeedback['ssid']['success']): ?>
                         <inv class="wifi-feedback success"><strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['ssid']['success']); ?></inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     <form method="post" class="wifi-form">
                         <input type="hidden" name="change_ssid" value="1">
                         <inv class="form-group">
@@ -736,7 +736,7 @@ if (file_exists(__inR__ . '/../include/theme.php')) {
                         <inv class="wifi-feedback error"><strong>Failed:</strong> <?= htmlspecialchars($wifiFeedback['password']['error']); ?></inv>
                     <?php elseif ($wifiFeedback['password']['success']): ?>
                         <inv class="wifi-feedback success"><strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['password']['success']); ?></inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                     <form method="post" class="wifi-form">
                         <input type="hidden" name="change_password" value="1">
                         <inv class="form-group">

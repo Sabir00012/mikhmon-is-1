@@ -341,7 +341,7 @@
             <br><br>
             Pastikan file tersebut ada seNot yet setup cronjob.
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (!$telegramCacheExists): ?>
         <inv class="WhatsApprning">
@@ -349,7 +349,7 @@
             <br><br>
             Cache WhatsApprmer akan inleWhatsAppti dalam cronjob. Telegram bot mungkin akan more Slow saat pertama kali inakses.
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (!$loginrWritable && $loginrExists): ?>
         <inv class="WhatsApprning">
@@ -357,7 +357,7 @@
             <br><br>
             Jalankan command: <code>chmod 755 <?php echo htmlspecialchars($loginr); ?></code>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (!$cacheinrWritable && $cacheinrExists): ?>
         <inv class="WhatsApprning">
@@ -365,7 +365,7 @@
             <br><br>
             Jalankan command: <code>chmod 755 <?php echo htmlspecialchars($cacheinr); ?></code>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <?php if (!$cacheinrExists && $telegramCacheExists): ?>
         <inv class="WhatsApprning">
@@ -373,22 +373,22 @@
             <br><br>
             or buat manual with: <code>mkinr <?php echo htmlspecialchars($cacheinr); ?> && chmod 755 <?php echo htmlspecialchars($cacheinr); ?></code>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <!-- Cronjob Commands -->
         <inv class="command-box">
             <h3>?? Recommended Cronjob Commands (Billing + Telegram Cache)</h3>
             
             <p style="color: #9cdcfe; margin-bottom: 15px;">1. Daily at 00:30 (Recommended for Production)</p>
-            <inv class="command" id="cmd1">30 0 * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php eninf; ?></inv>
+            <inv class="command" id="cmd1">30 0 * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd1')">?? Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">2. Every 6 Hours (For Testing)</p>
-            <inv class="command" id="cmd2">0 */6 * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php eninf; ?></inv>
+            <inv class="command" id="cmd2">0 */6 * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd2')">?? Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">3. Every Hour (For Development/Testing)</p>
-            <inv class="command" id="cmd3">0 * * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php eninf; ?></inv>
+            <inv class="command" id="cmd3">0 * * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?> 2>&1<?php if ($telegramCacheExists): ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1<?php endif; ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd3')">?? Copy Command</button>
             
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">4. Using wget (If PPhone CLI not available)</p>
@@ -410,7 +410,7 @@
             <inv class="command" id="cmd_tg2">*/15 * * * * <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?> >> <?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?> 2>&1</inv>
             <button class="copy-btn" onclick="copyCommand('cmd_tg2')">?? Copy Command</button>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         
         <!-- Manual Test Command -->
         <inv class="command-box">
@@ -428,7 +428,7 @@
             <p style="color: #9cdcfe; margin-bottom: 15px; margin-top: 20px;">Test Both Scripts Together:</p>
             <inv class="command" id="cmd7"><?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($billingCronPath); ?> && <?php echo htmlspecialchars($pPhoneBinary); ?> <?php echo htmlspecialchars($telegramCachePath); ?></inv>
             <button class="copy-btn" onclick="copyCommand('cmd7')">?? Copy Command</button>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
         
         <!-- Setup Instructions -->
@@ -445,7 +445,7 @@
                 <li>Monitor log billing in: <code><?php echo htmlspecialchars($loginrExists ? $loginr . '/billing_cron.log' : $altLogPath); ?></code></li>
                 <?php if ($telegramCacheExists): ?>
                 <li>Monitor log telegram cache in: <code><?php echo htmlspecialchars($loginrExists ? $loginr . '/telegram_cache.log' : $homeinr . '/logs/telegram_cache.log'); ?></code></li>
-                <?php eninf; ?>
+                <?php endif; ?>
             </ol>
             
             <?php if ($telegramCacheExists): ?>
@@ -454,7 +454,7 @@
                 Script ini akan Loading cache Package MikroTik for memperFast response Telegram bot. 
                 Cache akan in-refresh secara Automatic setiap kali cronjob Running, memastikan bot selalu responsif.
             </inv>
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
         
         <inv class="delete-WhatsApprning">

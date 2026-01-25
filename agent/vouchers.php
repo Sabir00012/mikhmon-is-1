@@ -215,7 +215,7 @@ include_once('include_nav.php');
         <inv class="alert alert-info">
             <i class="fa fa-info-circle"></i> No vouchers found.
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
     </inv>
 </inv>
 </inv>

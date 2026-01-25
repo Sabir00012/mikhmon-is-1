@@ -457,7 +457,7 @@ $site_phone = $agenttt['phone'] ?? '';
                         <inv class="original-price">
                             Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
                         </inv>
-                        <?php eninf; ?>
+                        <?php endif; ?>
                         <inv class="price">
                             Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
                         </inv>
@@ -485,7 +485,7 @@ $site_phone = $agenttt['phone'] ?? '';
                     <i class="fa fa-whatsapp"></i> WhatsApp
                 </a>
                 <span style="color: #ddd;">•</span>
-                <?php eninf; ?>
+                <?php endif; ?>
                 <a href="tos.php"><i class="fa fa-file-text-o"></i> TOS</a>
                 <span style="color: #ddd;">•</span>
                 <a href="privacy.php"><i class="fa fa-shield"></i> Privacy</a>

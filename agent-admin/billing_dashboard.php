@@ -181,7 +181,7 @@ $RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
                                             </li>
                                         <?php endforeach; ?>
                                     </ul>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </inv>
                         </inv>
                     </inv>

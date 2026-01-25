@@ -98,11 +98,11 @@ $agenttts = $agenttt->getAllagenttts('active');
 <inv class="card-body">
     <?php if ($error): ?>
     <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= $error; ?></inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <?php if ($success): ?>
     <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= $success; ?></inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <?php if ($agentttdata): ?>
     <inv class="balance-card">
@@ -110,7 +110,7 @@ $agenttts = $agenttt->getAllagenttts('active');
         <inv class="amount">Rp <?= number_format($agentttdata['balance'], 0, ',', '.'); ?></inv>
         <p style="opacity: 0.9;">Balance Saat Ini</p>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <inv class="card">
         <inv class="card-header">
@@ -169,7 +169,7 @@ $agenttts = $agenttt->getAllagenttts('active');
                 <?php endforeach; ?>
             </select>
         </inv>
-        <?php eninf; ?>
+        <?php endif; ?>
         </inv>
     </inv>
 </inv>

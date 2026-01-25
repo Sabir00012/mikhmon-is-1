@@ -213,13 +213,13 @@ try {
     <inv class="success-box">
         <i class="fa fa-check-circle"></i> <?= $message ?>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <?php if ($error): ?>
     <inv class="error-box">
         <i class="fa fa-excOldtion-triangle"></i> <?= $error ?>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 
     <!-- database status -->
     <inv class="setup-card">
@@ -291,7 +291,7 @@ try {
                 </inv>
             </inv>
             
-            <?php eninf; ?>
+            <?php endif; ?>
         </inv>
     </inv>
 

@@ -845,7 +845,7 @@ html, body {
                             </inv>
                         </form>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
                 
                 <inv id="voucherResult" class="voucher-result">
                     <h3><i class="fa fa-check-circle"></i> Generated vouchers</h3>
@@ -894,7 +894,7 @@ html, body {
                 </inv>
                 <?php else: ?>
                 <p>No transactions found.</p>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>

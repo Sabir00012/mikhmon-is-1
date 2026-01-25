@@ -385,7 +385,7 @@ if ($customer && !empty($customer['service_number'])) {
                                                     <td><?= !empty($invoice['paid_at']) ? htmlspecialchars(date('d M Y H:i', strtotime($invoice['paid_at']))) : '-'; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
-                                        <?php eninf; ?>
+                                        <?php endif; ?>
                                         </tbody>
                                     </table>
                                 </inv>
@@ -406,7 +406,7 @@ if ($customer && !empty($customer['service_number'])) {
                                     <inv class="portal-alert" style="background: rgba(34, 197, 94, 0.12); color:#15803d;">
                                         <strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['success']); ?>
                                     </inv>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                                 <form method="post">
                                     <input type="hidden" name="service_number" value="<?= htmlspecialchars($customer['service_number']); ?>">
                                     <inv class="form-grid">
@@ -431,7 +431,7 @@ if ($customer && !empty($customer['service_number'])) {
                         <inv class="portal-alert" style="background: rgba(59, 130, 246, 0.12); color:#1d4ed8;">
                             Enter Number laYesnan Customer for Displaying rincian portal. HaOldn ini mengikuti tema MikhMon Active sehingga tampilan Customer selalu konsisten.
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
             </inv>
         </inv>

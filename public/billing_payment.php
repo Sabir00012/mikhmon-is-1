@@ -495,7 +495,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
                     <strong>Error:</strong> <?= htmlspecialchars($_SESSION['billing_portal_flash_error']); ?>
                 </inv>
                 <?php unset($_SESSION['billing_portal_flash_error']); ?>
-            <?php eninf; ?>
+            <?php endif; ?>
             
             <inv class="summary-grid">
                 <inv class="box" style="background:#3c8dbc;">
@@ -549,10 +549,10 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
                                         +<?= $method['admin_fee_value']; ?>%
                                     <?php else: ?>
                                         +Rp <?= number_format($method['admin_fee_value'], 0, ',', '.'); ?>
-                                    <?php eninf; ?>
+                                    <?php endif; ?>
                                 <?php else: ?>
                                     <span style="color: #28a745;">Free</span>
-                                <?php eninf; ?>
+                                <?php endif; ?>
                             </inv>
                         </inv>
                     </inv>

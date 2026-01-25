@@ -154,17 +154,17 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
                             <?php if (!empty($trx['ingiflazz_message'])): ?>
                                 <inv class="status-note"><?= htmlspecialchars($trx['ingiflazz_message']); ?></inv>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                         <?php else: ?>
                             -
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </td>
                     <td>
                         <?php if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
                             <span class="badge-status" style="background:#e0f2fe;color:#0f172a;font-family:'Courier New',monospace;letter-spacing:0.4px;"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></span>
                         <?php else: ?>
                             -
-                        <?php eninf; ?>
+                        <?php endif; ?>
                     </td>
                     <td>Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
                     <td>Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
@@ -176,7 +176,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
         </inv>
         </inv>
     </inv>
-    <?php eninf; ?>
+    <?php endif; ?>
 </inv>
 </inv>
 </inv>

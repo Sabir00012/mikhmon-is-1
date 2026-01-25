@@ -167,7 +167,7 @@ try {
                                 </inv>
                             </inv>
                         </inv>
-                    <?php eninf; ?>
+                    <?php endif; ?>
                 </inv>
                 
                 <!-- Quick Actions -->
@@ -288,7 +288,7 @@ try {
                                     </inv>
                                 </inv>
                             </inv>
-                            <?php eninf; ?>
+                            <?php endif; ?>
                             
                         </inv>
                     </inv>
@@ -311,7 +311,7 @@ try {
                                                 <span class="badge badge-success">Connected</span>
                                             <?php else: ?>
                                                 <span class="badge badge-andger">Error</span>
-                                            <?php eninf; ?>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                     <tr>
@@ -321,7 +321,7 @@ try {
                                                 <span class="badge badge-success">Installed</span>
                                             <?php else: ?>
                                                 <span class="badge badge-WhatsApprning">Not Installed</span>
-                                            <?php eninf; ?>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                     <tr>
@@ -378,7 +378,7 @@ try {
                         </inv>
                     </inv>
                 </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
                 
             </inv>
         </inv>

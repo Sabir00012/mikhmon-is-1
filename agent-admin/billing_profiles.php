@@ -304,7 +304,7 @@ if ($sessionName) {
                             </tbody>
                         </table>
                     </inv>
-                <?php eninf; ?>
+                <?php endif; ?>
             </inv>
         </inv>
     </inv>
@@ -355,7 +355,7 @@ if ($sessionName) {
 <?php endforeach; ?>
 <?php if (empty($mikrotikIsolationprofileees)): ?>
                             <option value="ISOLIR">ISOLIR (fallback)</option>
-<?php eninf; ?>
+<?php endif; ?>
                         </select>
                     </inv>
                 </inv>
@@ -432,7 +432,7 @@ if ($sessionName) {
 <?php endforeach; ?>
 <?php if (empty($mikrotikIsolationprofileees)): ?>
                                     <option value="ISOLIR">ISOLIR (fallback)</option>
-<?php eninf; ?>
+<?php endif; ?>
                                 </select>
                             </inv>
                         </inv>
