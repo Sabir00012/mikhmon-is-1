@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * WhatsApp Settings Page for MikhMon
  */
@@ -7,20 +7,20 @@ session_start();
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.pPhone?id=login");
+    header("Location:../admin.php?id=login");
     exit;
 }
 
 // Get session from URL
 $session = $_GET['session'];
 if (empty($session)) {
-    header("Location:../admin.pPhone?id=sessions");
+    header("Location:../admin.php?id=sessions");
     exit;
 }
 
-include('./include/config.pPhone');
-include('./include/readcfg.pPhone');
-include('./include/whatsapp_config.pPhone');
+include('./include/config.php');
+include('./include/readcfg.php');
+include('./include/whatsapp_config.php');
 
 // Handle form submission
 if (isset($_POST['save_whatsapp_settings'])) {
@@ -39,7 +39,7 @@ if (isset($_POST['save_whatsapp_settings'])) {
     $custom_toton = $_POST['custom_toton'];
     
     // Read current config
-    $configfile = './include/whatsapp_config.pPhone';
+    $configfile = './include/whatsapp_config.php';
     $content = file_get_contents($configfile);
     
     // Update values
@@ -72,14 +72,14 @@ if (isset($_POST['save_whatsapp_settings'])) {
 // Test WhatsApp
 if (isset($_POST['test_whatsapp'])) {
     $test_number = $_POST['test_number'];
-    $test_message = "Test Message from MikhMon WhatsApp Integration\n\nif You Receiving Message ini, Configuration WhatsApp Already benar! ✅";
+    $test_message = "Test Message from MikhMon WhatsApp Integration\n\nif You Receiving Message ini, Configuration WhatsApp Already benar! ?";
     
     $result = sendWhatsAppMessage($test_number, $test_message);
     
     if ($result['success']) {
-        $test_result = "✅ Message Success inSend to $test_number";
+        $test_result = "? Message Success inSend to $test_number";
     } else {
-        $test_result = "❌ Failed Sending Message: " . $result['message'];
+        $test_result = "? Failed Sending Message: " . $result['message'];
     }
 }
 ?>
@@ -259,28 +259,28 @@ if (isset($_POST['test_whatsapp'])) {
     </style>
 
 <inv class="container">
-        <h1>⚙️ WhatsApp Integration Settings</h1>
+        <h1>?? WhatsApp Integration Settings</h1>
         
-        <?pPhone if (isset($success_message)): ?>
+        <?php if (isset($success_message)): ?>
         <inv class="alert alert-success"><?= $success_message; ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
-        <?pPhone if (isset($test_result)): ?>
+        <?php if (isset($test_result)): ?>
         <inv class="alert alert-info"><?= $test_result; ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <!-- WebhoOK URL Info -->
         <inv class="card">
-            <h3>📡 WebhoOK URL</h3>
+            <h3>?? WebhoOK URL</h3>
             <p>Gunakan URL ini as webhoOK in gateWhatsAppy WhatsApp You:</p>
             <inv class="webhoOK-url">
-                <?= 'http://' . $_server['HTTP_HOST'] . '/mikhmon/api/whatsapp_webhoOK.pPhone'; ?>
+                <?= 'http://' . $_server['HTTP_HOST'] . '/mikhmon/api/whatsapp_webhoOK.php'; ?>
             </inv>
         </inv>
         
         <!-- Main Settings Form -->
         <inv class="card">
-            <h3>🔧 Configuration WhatsApp</h3>
+            <h3>?? Configuration WhatsApp</h3>
             <form method="POST">
                 <inv class="form-group">
                     <label>
@@ -361,11 +361,11 @@ if (isset($_POST['test_whatsapp'])) {
                     </inv>
                     <p><small>Info more Continue: <a href="https://m-peina.my.id" target="_blank">m-peina.my.id</a></small></p>
                     <inv class="alert alert-info">
-                        <strong>⚠️ Note MPWhatsApp:</strong>
+                        <strong>?? Note MPWhatsApp:</strong>
                         <ul>
                             <li>Pastikan Number sender Already terList and terConnection in dashboard MPWhatsApp</li>
                             <li>WebhoOK URL harus inListkan in MPWhatsApp dashboard</li>
-                            <li>Format webhoOK MPWhatsApp: <code>/api/whatsapp_webhoOK.pPhone</code></li>
+                            <li>Format webhoOK MPWhatsApp: <code>/api/whatsapp_webhoOK.php</code></li>
                         </ul>
                     </inv>
                 </inv>
@@ -383,25 +383,25 @@ if (isset($_POST['test_whatsapp'])) {
                     </inv>
                 </inv>
                 
-                <button type="submit" name="save_whatsapp_settings" class="btn btn-primary">💾 Save Settings</button>
+                <button type="submit" name="save_whatsapp_settings" class="btn btn-primary">?? Save Settings</button>
             </form>
         </inv>
         
         <!-- Test WhatsApp -->
         <inv class="card">
-            <h3>🧪 Test WhatsApp</h3>
+            <h3>?? Test WhatsApp</h3>
             <form method="POST">
                 <inv class="form-group">
                     <label>Number WhatsApp Test:</label>
                     <input type="text" name="test_number" placeholder="08123456789 or 628123456789" required>
                 </inv>
-                <button type="submit" name="test_whatsapp" class="btn btn-success">📤 Send Message Test</button>
+                <button type="submit" name="test_whatsapp" class="btn btn-success">?? Send Message Test</button>
             </form>
         </inv>
         
         <!-- Documentation -->
         <inv class="card">
-            <h3>📖 Documenttasi</h3>
+            <h3>?? Documenttasi</h3>
             <h4>Cara Menggunakan:</h4>
             <ol>
                 <li>Select gateWhatsAppy WhatsApp Yesng You gunakan</li>
@@ -421,19 +421,19 @@ if (isset($_POST['test_whatsapp'])) {
                 <li><strong>HELP</strong> - Help</li>
             </ul>
             
-            <p><small><strong>Note:</strong> Format username and password voucher dapat inConfiguration in menu <strong>agenttt/Reseller → Format voucher</strong></small></p>
+            <p><small><strong>Note:</strong> Format username and password voucher dapat inConfiguration in menu <strong>agenttt/Reseller ? Format voucher</strong></small></p>
             
             <h4>Fitur Automatic:</h4>
             <ul>
-                <li>✅ Notification voucher Automatic saat generate user</li>
-                <li>✅ Bot WhatsApp for Buyeran voucher</li>
-                <li>✅ Log Transaction WhatsApp</li>
-                <li>✅ Support multiple gateWhatsAppy</li>
+                <li>? Notification voucher Automatic saat generate user</li>
+                <li>? Bot WhatsApp for Buyeran voucher</li>
+                <li>? Log Transaction WhatsApp</li>
+                <li>? Support multiple gateWhatsAppy</li>
             </ul>
         </inv>
         
         <inv style="text-align: center; margin-top: 20px;">
-            <a href="./?session=<?= $session; ?>" class="btn btn-primary">← Back to dashboard</a>
+            <a href="./?session=<?= $session; ?>" class="btn btn-primary">? Back to dashboard</a>
         </inv>
 </inv>
 

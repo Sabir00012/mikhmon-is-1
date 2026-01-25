@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 // array color
@@ -36,19 +36,19 @@ if (!isset($_SESSION["mikhmon"])) {
     $ganti = array('1' => "mikhmon<|<$suseradm", "mikhmon>|>$spassadm");
 
     for ($i = 1; $i < 3; $i++) {
-      $file = file("./include/config.pPhone");
-      $content = file_get_contents("./include/config.pPhone");
+      $file = file("./include/config.php");
+      $content = file_get_contents("./include/config.php");
       $newcontent = str_replace((string)$Search[$i], (string)$ganti[$i], "$content");
-      file_put_contents("./include/config.pPhone", "$newcontent");
+      file_put_contents("./include/config.php", "$newcontent");
     }
 
   
-  $gen = '<?pPhone $qrbt="' . $qrbt . '";?>';
-          $toy = './include/quickbt.pPhone';
+  $gen = '<?php $qrbt="' . $qrbt . '";?>';
+          $toy = './include/quickbt.php';
           $handle = fopen($toy, 'w') or ine('Cannot open file:  ' . $toy);
           $data = $gen;
           fwrite($handle, $data);
-    echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+    echo "<script>window.location='./admin.php?id=sessions'</script>";
   }
 
 }
@@ -78,8 +78,8 @@ if (!isset($_SESSION["mikhmon"])) {
               </inv>
             <inv class="card-body">
             <inv class="row">
-              <?pPhone
-              foreach (file('./include/config.pPhone') as $line) {
+              <?php
+              foreach (file('./include/config.php') as $line) {
                 $value = explode("'", $line)[1];
                 if ($value == "" || $value == "mikhmon") {
                 } else { ?>
@@ -98,9 +98,9 @@ if (!isset($_SESSION["mikhmon"])) {
                                       <?= $_hotspot_name ?> : <?= explode('%', $data[$value][4])[1]; ?><br>
                                       <?= $_session_name ?> : <?= $value; ?><br>
                                       <span class="connect pointer"  id="<?= $value; ?>"><i class="fa fa-external-link"></i> <?= $_open ?></span>&nbsp;
-                                      <a href="./admin.pPhone?id=settings&session=<?= $value; ?>"><i class="fa fa-eint"></i> <?= $_eint ?></a>&nbsp;
+                                      <a href="./admin.php?id=settings&session=<?= $value; ?>"><i class="fa fa-eint"></i> <?= $_eint ?></a>&nbsp;
                                       <a href="javascript:void(0)" onclick="if(confirm('Are you sure to delete data <?= $value;
-                                      echo " (" . explode('%', $data[$value][4])[1] . ")"; ?>?')){loadpage('./admin.pPhone?id=remove-session&session=<?= $value; ?>')}else{}"><i class="fa fa-remove"></i> <?= $_delete ?></a>
+                                      echo " (" . explode('%', $data[$value][4])[1] . ")"; ?>?')){loadpage('./admin.php?id=remove-session&session=<?= $value; ?>')}else{}"><i class="fa fa-remove"></i> <?= $_delete ?></a>
                                     </span>
 
                                   </inv>
@@ -108,7 +108,7 @@ if (!isset($_SESSION["mikhmon"])) {
                               
                             </inv>
                           </inv>
-              <?pPhone
+              <?php
             }
           }
           ?>

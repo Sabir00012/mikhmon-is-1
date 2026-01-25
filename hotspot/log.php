@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$getlog = $API->comm("/log/print", array(
@@ -50,7 +50,7 @@ if (!isset($_SESSION["mikhmon"])) {
         </tr>
     </thead>
 	<tbody>
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$mess = explode(":", $log[$i]['message']);
 	$time = $log[$i]['time'];

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Payment Methods Management
  * admin panel for managing payment methods and fees
@@ -8,17 +8,17 @@ session_start();
 
 // Check admin login
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
-    header('Location: ../admin.pPhone');
+    header('Location: ../admin.php');
     exit;
 }
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 $conn = getDBConnection();
@@ -266,25 +266,25 @@ foreach ($payment_methods as $method) {
             <inv class="card-body">
                 <inv class="d-flex justify-content-between align-items-center mb-3">
                     <p class="mb-0">Manage payment methods, fees, and settings for your payment gateWhatsAppy.</p>
-                    <a href="../admin.pPhone" class="btn btn-secondary">
+                    <a href="../admin.php" class="btn btn-secondary">
                         <i class="fa fa-arrow-left"></i> Back to admin
                     </a>
                 </inv>
                 
-                <?pPhone if ($message): ?>
+                <?php if ($message): ?>
                 <inv class="alert alert-<?= $messageType === 'success' ? 'success' : 'andger'; ?>">
                     <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
                     <?= htmlspecialchars($message); ?>
                 </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
                 
-                <?pPhone foreach ($grouped_methods as $gateWhatsAppy => $methods): ?>
+                <?php foreach ($grouped_methods as $gateWhatsAppy => $methods): ?>
                 <inv class="gateWhatsAppy-section">
                     <inv class="gateWhatsAppy-title">
                         <i class="fa fa-creint-card"></i> <?= strtoupper($gateWhatsAppy); ?> Payment Methods
                     </inv>
                     
-                    <?pPhone foreach ($methods as $method): ?>
+                    <?php foreach ($methods as $method): ?>
                     <inv class="method-card">
                         <inv class="method-header">
                             <inv class="method-info">
@@ -293,7 +293,7 @@ foreach ($payment_methods as $method) {
                                 </inv>
                                 <inv class="method-details">
                                     <h5><?= htmlspecialchars($method['method_name']); ?></h5>
-                                    <small><?= htmlspecialchars($method['method_code']); ?> • <?= ucfirst($method['method_type']); ?></small>
+                                    <small><?= htmlspecialchars($method['method_code']); ?> � <?= ucfirst($method['method_type']); ?></small>
                                 </inv>
                             </inv>
                             <inv>
@@ -368,9 +368,9 @@ foreach ($payment_methods as $method) {
                             </form>
                         </inv>
                     </inv>
-                    <?pPhone endforeach; ?>
+                    <?php endforeach; ?>
                 </inv>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
                 
                 <inv class="alert alert-info">
                     <h5><i class="fa fa-info-circle"></i> Tips:</h5>

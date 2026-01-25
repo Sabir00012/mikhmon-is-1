@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Portal (admin Preview & Customer Portal builder)
  */
 
-include_once('./include/db_config.pPhone');
-require_once('./lib/BillingService.class.pPhone');
+include_once('./include/db_config.php');
+require_once('./lib/BillingService.class.php');
 
 if (!ini_get('date.timezone')) {
     date_default_timezone_set('Asia/Jakarta');
@@ -12,8 +12,8 @@ if (!ini_get('date.timezone')) {
 
 $theme = 'default';
 $themecolor = '#2563eb';
-if (file_exists('./include/theme.pPhone')) {
-    include('./include/theme.pPhone');
+if (file_exists('./include/theme.php')) {
+    include('./include/theme.php');
 }
 
 if (empty($themecolor)) {
@@ -125,9 +125,9 @@ if ($customer && !empty($customer['service_number'])) {
         $scriptinr = '';
     }
     if ($host !== '') {
-        $publicPortalUrl = rtrim($scheme . '://' . $host . $scriptinr, '/') . '/public/billing_portal.pPhone?service=' . urlencode($customer['service_number']);
+        $publicPortalUrl = rtrim($scheme . '://' . $host . $scriptinr, '/') . '/public/billing_portal.php?service=' . urlencode($customer['service_number']);
     } else {
-        $publicPortalUrl = './public/billing_portal.pPhone?service=' . urlencode($customer['service_number']);
+        $publicPortalUrl = './public/billing_portal.php?service=' . urlencode($customer['service_number']);
     }
 }
 ?>
@@ -294,11 +294,11 @@ if ($customer && !empty($customer['service_number'])) {
                         </inv>
                     </form>
 
-                    <?pPhone if (!empty($portalError)): ?>
+                    <?php if (!empty($portalError)): ?>
                         <inv class="portal-alert" style="background: rgba(251, 191, 36, 0.15); color:#92400e;">
                             <strong>Attention:</strong> <?= htmlspecialchars($portalError); ?>
                         </inv>
-                    <?pPhone elseif ($customer): ?>
+                    <?php elseif ($customer): ?>
                         <inv class="summary-grid">
                             <inv class="box" style="background: linear-grainent(135deg, <?= htmlspecialchars($accentPrimary); ?>, <?= htmlspecialchars($accentPrimaryLight); ?>);">
                                 <h2><?= htmlspecialchars($profileee['profileee_name'] ?? 'profilee not found'); ?></h2>
@@ -370,13 +370,13 @@ if ($customer && !empty($customer['service_number'])) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                        <?pPhone if (empty($invoices)): ?>
+                                        <?php if (empty($invoices)): ?>
                                             <tr>
                                                 <td colspan="5" style="text-align:center; padinng: 24px; color:#6b7280;">Not available yet invoice Yesng tercatat.</td>
                                             </tr>
-                                        <?pPhone else: ?>
-                                            <?pPhone foreach ($invoices as $invoice): ?>
-                                                <?pPhone $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
+                                        <?php else: ?>
+                                            <?php foreach ($invoices as $invoice): ?>
+                                                <?php $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
                                                 <tr>
                                                     <td><?= htmlspecialchars($invoice['period']); ?></td>
                                                     <td>Rp <?= number_format((float)$invoice['amount'], 0, ',', '.'); ?></td>
@@ -384,8 +384,8 @@ if ($customer && !empty($customer['service_number'])) {
                                                     <td><span class="badge-status <?= htmlspecialchars($status); ?>"><?= ucfirst($status); ?></span></td>
                                                     <td><?= !empty($invoice['paid_at']) ? htmlspecialchars(date('d M Y H:i', strtotime($invoice['paid_at']))) : '-'; ?></td>
                                                 </tr>
-                                            <?pPhone endforeach; ?>
-                                        <?pPhone eninf; ?>
+                                            <?php endforeach; ?>
+                                        <?php eninf; ?>
                                         </tbody>
                                     </table>
                                 </inv>
@@ -398,15 +398,15 @@ if ($customer && !empty($customer['service_number'])) {
                                 <p style="margin:6px 0 0; color:#6b7280;">PerChangean inSend to perNumbert leWhatsAppt GenieACS. Pastikan Customer Connected setelah perNumbert Receiving update.</p>
                             </inv>
                             <inv class="card-body">
-                                <?pPhone if ($wifiFeedback['error']): ?>
+                                <?php if ($wifiFeedback['error']): ?>
                                     <inv class="portal-alert" style="background: rgba(239, 68, 68, 0.16); color:#b91c1c;">
                                         <strong>Failed:</strong> <?= htmlspecialchars($wifiFeedback['error']); ?>
                                     </inv>
-                                <?pPhone elseif ($wifiFeedback['success']): ?>
+                                <?php elseif ($wifiFeedback['success']): ?>
                                     <inv class="portal-alert" style="background: rgba(34, 197, 94, 0.12); color:#15803d;">
                                         <strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['success']); ?>
                                     </inv>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                                 <form method="post">
                                     <input type="hidden" name="service_number" value="<?= htmlspecialchars($customer['service_number']); ?>">
                                     <inv class="form-grid">
@@ -427,11 +427,11 @@ if ($customer && !empty($customer['service_number'])) {
                                 </form>
                             </inv>
                         </inv>
-                    <?pPhone else: ?>
+                    <?php else: ?>
                         <inv class="portal-alert" style="background: rgba(59, 130, 246, 0.12); color:#1d4ed8;">
                             Enter Number laYesnan Customer for Displaying rincian portal. HaOldn ini mengikuti tema MikhMon Active sehingga tampilan Customer selalu konsisten.
                         </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                 </inv>
             </inv>
         </inv>

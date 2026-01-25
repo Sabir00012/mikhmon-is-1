@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS Main Page
  * Integrated with MikhMon - No session_start() needed
@@ -10,7 +10,7 @@ $action = $_GET['action'] ?? 'list';
 
 // Route to infferent pages
 if ($action == 'settings') {
-    include('./genieacs/settings.pPhone');
+    include('./genieacs/settings.php');
     return;
 }
 
@@ -71,7 +71,7 @@ function loadDevices() {
     document.getElementById('device-container').innerHTML = '';
     
     // Fetch devices via AJAX (using FAST version)
-    var url = './genieacs/api_devices_fast.pPhone?session=<?= $session; ?>&_=' + new Date().getTime();
+    var url = './genieacs/api_devices_fast.php?session=<?= $session; ?>&_=' + new Date().getTime();
     console.log('Fetching from:', url);
     
     fetch(url)
@@ -109,7 +109,7 @@ function refreshDevice(deviceId) {
     formdata.append('device_id', deviceId);
     
     // Call API
-    fetch('./genieacs/refresh_device.pPhone', {
+    fetch('./genieacs/refresh_device.php', {
         method: 'POST',
         body: formdata
     })
@@ -173,7 +173,7 @@ function showDevicedetail(deviceId) {
     document.body.insertAdjacentHTML('beforeend', modalHTML);
     
     // Fetch device details
-    fetch('./genieacs/device_detail.pPhone?device_id=' + encodeURIComponent(deviceId))
+    fetch('./genieacs/device_detail.php?device_id=' + encodeURIComponent(deviceId))
         .then(function(response) {
             return response.text();
         })
@@ -273,7 +273,7 @@ function saveSSID(deviceId) {
     formdata.append('ssid', newSSID);
     
     // Call API
-    fetch('./genieacs/save_wifi.pPhone', {
+    fetch('./genieacs/save_wifi.php', {
         method: 'POST',
         body: formdata
     })
@@ -330,7 +330,7 @@ function savePassword(deviceId) {
     formdata.append('password', newPassword);
     
     // Call API
-    fetch('./genieacs/save_wifi.pPhone', {
+    fetch('./genieacs/save_wifi.php', {
         method: 'POST',
         body: formdata
     })

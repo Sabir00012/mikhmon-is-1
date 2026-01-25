@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 ini_set('insplay_errors', 1);
 ini_set('insplay_startup_errors', 1);
 error_reporting(E_ALL);
 
-include_once('./include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+include_once('./include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
 
 echo "<pre>";
 

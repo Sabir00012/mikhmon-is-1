@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * agenttt Class for agenttt/Reseller System
  * MikhMon WhatsApp Integration
@@ -11,7 +11,7 @@ class agenttt {
     public function __construct() {
         // Ensure db_config is included
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
         $this->db = getDBConnection();
         

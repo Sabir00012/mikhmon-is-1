@@ -1,4 +1,4 @@
-﻿<style>
+<style>
 	.qrcode{
 		height:100px;
 		width:100px;
@@ -24,7 +24,7 @@
       <td>
         <table style="width:100%;">
 <!-- Username = Password    -->
-<?pPhone if ($usermode == "vc") { ?>
+<?php if ($usermode == "vc") { ?>
         <tr>
           <td font-size: 12px;>Kode voucher</td>
         </tr>
@@ -33,7 +33,7 @@
         </tr>
 <!-- /  -->
 <!-- Username & Password  -->
-<?pPhone 
+<?php 
 } elseif ($usermode == "up") { ?>
         <tr>
           <td style="width: 50%">Username</td>
@@ -43,18 +43,18 @@
           <td style="border: 1px solid black; font-weight:bold;"><?= $username; ?></td>
           <td style="border: 1px solid black; font-weight:bold;"><?= $password; ?></td>
         </tr>
-<?pPhone 
+<?php 
 } ?>
 <!-- /  -->
     </tr>
       </td>
 <!-- QR Code    -->
-<?pPhone if ($qr == "yes") { ?>
+<?php if ($qr == "yes") { ?>
       <td colspan="2">
 	<?= $qrcode ?>
       </td>
       </tr>
-<?pPhone 
+<?php 
 } ?>
 <!-- /  -->
     <tr>

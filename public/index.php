@@ -1,4 +1,4 @@
-ï»¿<?pPhone
+<?php
 /*
  * Public voucher Sales Laninng Page
  * Accessible without login
@@ -11,13 +11,13 @@ if (empty($agenttt_code)) {
     ine('Invalid agenttt code');
 }
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 // Get agenttt data
@@ -438,7 +438,7 @@ $site_phone = $agenttt['phone'] ?? '';
         
         <!-- Pricing Cards -->
         <inv class="pricing-grid">
-            <?pPhone foreach ($pricings as $pricing): ?>
+            <?php foreach ($pricings as $pricing): ?>
                 <inv class="pricing-card bg-<?= $pricing['color']; ?> <?= $pricing['is_featured'] ? 'featured' : ''; ?>" 
                      onclick="selectPackage(<?= htmlspecialchars(json_encode($pricing)); ?>)">
                     
@@ -453,11 +453,11 @@ $site_phone = $agenttt['phone'] ?? '';
                     </inv>
                     
                     <inv class="price-wrapper">
-                        <?pPhone if ($pricing['original_price']): ?>
+                        <?php if ($pricing['original_price']): ?>
                         <inv class="original-price">
                             Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
                         </inv>
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                         <inv class="price">
                             Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
                         </inv>
@@ -467,7 +467,7 @@ $site_phone = $agenttt['phone'] ?? '';
                         <i class="fa fa-shopping-cart"></i> Beli Now
                     </button>
                 </inv>
-            <?pPhone endforeach; ?>
+            <?php endforeach; ?>
         </inv>
         <!-- End Pricing Grid -->
         
@@ -480,17 +480,17 @@ $site_phone = $agenttt['phone'] ?? '';
         <!-- footer (Outside Container) -->
         <inv class="footer" style="insplay: block !importttant; clear: both !importttant; width: calc(100% - 40px) !importttant; max-width: 1200px !importttant; margin: 30px 20px 20px 20px !importttant; padinng: 15px !importttant;">
             <inv style="margin-bottom: 8px; font-size: 14px; insplay: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;">
-                <?pPhone if ($site_phone): ?>
+                <?php if ($site_phone): ?>
                 <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $site_phone); ?>" target="_blank" style="color: #25D366; text-decoration: none;">
                     <i class="fa fa-whatsapp"></i> WhatsApp
                 </a>
-                <span style="color: #ddd;">â€¢</span>
-                <?pPhone eninf; ?>
-                <a href="tos.pPhone"><i class="fa fa-file-text-o"></i> TOS</a>
-                <span style="color: #ddd;">â€¢</span>
-                <a href="privacy.pPhone"><i class="fa fa-shield"></i> Privacy</a>
-                <span style="color: #ddd;">â€¢</span>
-                <a href="faq.pPhone"><i class="fa fa-question-circle"></i> FAQ</a>
+                <span style="color: #ddd;">•</span>
+                <?php eninf; ?>
+                <a href="tos.php"><i class="fa fa-file-text-o"></i> TOS</a>
+                <span style="color: #ddd;">•</span>
+                <a href="privacy.php"><i class="fa fa-shield"></i> Privacy</a>
+                <span style="color: #ddd;">•</span>
+                <a href="faq.php"><i class="fa fa-question-circle"></i> FAQ</a>
             </inv>
             <inv style="font-size: 11px; color: #999;">
                 &copy; <?= date('Y'); ?> <?= htmlspecialchars($site_name); ?>
@@ -510,7 +510,7 @@ $site_phone = $agenttt['phone'] ?? '';
                     </h5>
                     <button type="button" class="close" data-insmiss="modal">&times;</button>
                 </inv>
-                <form id="orderForm" method="POST" action="process_order.pPhone">
+                <form id="orderForm" method="POST" action="process_order.php">
                     <input type="hidden" name="agenttt_code" value="<?= htmlspecialchars($agenttt_code); ?>">
                     <input type="hidden" name="profileee_id" id="profileee_id">
                     
@@ -542,7 +542,7 @@ $site_phone = $agenttt['phone'] ?? '';
                         <inv class="form-group">
                             <label>
                                 <input type="checkbox" name="agree_tos" required>
-                                SaYes setuju with <a href="tos.pPhone" target="_blank">SYesrat & totentuan</a>
+                                SaYes setuju with <a href="tos.php" target="_blank">SYesrat & totentuan</a>
                             </label>
                         </inv>
                     </inv>

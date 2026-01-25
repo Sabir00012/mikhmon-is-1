@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,23 +19,23 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 // load session MikroTik
   $session = $_GET['session'];
   $load = $_GET['load'];
 
 // lang
-include('../include/lang.pPhone');
-include('../lang/'.$langid.'.pPhone');
+include('../include/lang.php');
+include('../lang/'.$langid.'.php');
 
 // load config
-  include('../include/config.pPhone');
-  include('../include/readcfg.pPhone');
+  include('../include/config.php');
+  include('../include/readcfg.php');
 
 // routeros api
-  include_once('../lib/routeros_api.class.pPhone');
-  include_once('../lib/formatbytesbites.pPhone');
+  include_once('../lib/routeros_api.class.php');
+  include_once('../lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
 
@@ -67,7 +67,7 @@ include('../lang/'.$langid.'.pPhone');
             <inv class="box-group-icon"><i class="fa fa-calendar"></i></inv>
               <inv class="box-group-area">
               <span ><?= $_system_date_time ?><br>
-                    <?pPhone 
+                    <?php 
                     echo ucfirst($clock['date']) . " " . $clock['time'] . "<br>
                     ".$_uptime." : " . formatDTM($resource['uptime']);
                     ?>
@@ -82,7 +82,7 @@ include('../lang/'.$langid.'.pPhone');
           <inv class="box-group-icon"><i class="fa fa-info-circle"></i></inv>
               <inv class="box-group-area">
                 <span >
-                    <?pPhone
+                    <?php
                     echo $_board_name." : " . $resource['board-name'] . "<br/>
                     ".$_model." : " . $routerboard['model'] . "<br/>
                     Router OS : " . $resource['version'];
@@ -98,7 +98,7 @@ include('../lang/'.$langid.'.pPhone');
           <inv class="box-group-icon"><i class="fa fa-server"></i></inv>
               <inv class="box-group-area">
                 <span >
-                    <?pPhone
+                    <?php
                     echo $_cpu_load." : " . $resource['cpu-load'] . "%<br/>
                     ".$_free_memory." : " . formatBytes($resource['free-memory'], 2) . "<br/>
                     ".$_free_hdd." : " . formatBytes($resource['free-hdd-space'], 2)
@@ -110,7 +110,7 @@ include('../lang/'.$langid.'.pPhone');
           </inv> 
       </inv>
 
-<?pPhone 
+<?php 
 } else if ($load == "hotspot") {
 
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -193,7 +193,7 @@ include('../lang/'.$langid.'.pPhone');
           </inv>
           </inv>
 
-<?pPhone 
+<?php 
 } else if ($load == "logs") {
 
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -239,7 +239,7 @@ include('../lang/'.$langid.'.pPhone');
                           </thead>
                           <tbody>
                       
-  <?pPhone
+  <?php
 
 
   for ($i = 0; $i < 20; $i++) {
@@ -275,7 +275,7 @@ include('../lang/'.$langid.'.pPhone');
                 </inv>
                 </inv>
 
-<?pPhone 
+<?php 
 }
 
 }

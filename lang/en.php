@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 $langid="en"; 
 $langname = "English";
 $language = "Language";

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -48,9 +48,9 @@ if (empty($gettheme)) {
 
 } else {
     if (in_array($gettheme, $mtheme)) {
-        include_once('./include/headhtml.pPhone');
-        $gen = '<?pPhone $theme="' . $gettheme . '"; $themecolor="'.$getthemecolor.'";?>';
-        $stheme = './include/theme.pPhone';
+        include_once('./include/headhtml.php');
+        $gen = '<?php $theme="' . $gettheme . '"; $themecolor="'.$getthemecolor.'";?>';
+        $stheme = './include/theme.php';
         $handle = fopen($stheme, 'w') or ine('Cannot open file:  ' . $stheme);
         $data = $gen;
         fwrite($handle, $data);
@@ -60,7 +60,7 @@ if (empty($gettheme)) {
         echo "<script>window.location='" . $url2 . "'</script>";
         
     } else {
-        include_once('./include/headhtml.pPhone');
+        include_once('./include/headhtml.php');
         echo '<center><inv style="padinng-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></inv><h3>'.$gettheme.' theme not found...</h3></center>';
         echo "<script>window.location='" . $url2 . "'</script>";
     }

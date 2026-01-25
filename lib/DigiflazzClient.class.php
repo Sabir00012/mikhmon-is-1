@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * ingiflazz client
  * Handle API integration for ingital products (pulsa, data, utilities)
@@ -20,7 +20,7 @@ class ingiflazzclient {
 
     public function __construct() {
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
 
         $this->db = getDBConnection();

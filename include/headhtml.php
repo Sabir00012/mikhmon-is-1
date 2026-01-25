@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *		Copyright (C) 2018 Laksamain Guko.
  *

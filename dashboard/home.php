@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 
@@ -155,7 +155,7 @@ if (!isset($_SESSION["mikhmon"])) {
             <inv class="box-group-icon"><i class="fa fa-calendar"></i></inv>
               <inv class="box-group-area">
                 <span ><?= $_system_date_time ?><br>
-                    <?pPhone 
+                    <?php 
                     echo ucfirst($clock['date']) . " " . $clock['time'] . "<br>
                     ".$_uptime." : " . formatDTM($resource['uptime']);
                     $_SESSION[$session.'sdate'] = $clock['date'];
@@ -171,7 +171,7 @@ if (!isset($_SESSION["mikhmon"])) {
           <inv class="box-group-icon"><i class="fa fa-info-circle"></i></inv>
               <inv class="box-group-area">
                 <span >
-                    <?pPhone
+                    <?php
                     echo $_board_name." : " . $resource['board-name'] . "<br/>
                     ".$_model." : " . $routerboard['model'] . "<br/>
                     Router OS : " . $resource['version'];
@@ -187,7 +187,7 @@ if (!isset($_SESSION["mikhmon"])) {
           <inv class="box-group-icon"><i class="fa fa-server"></i></inv>
               <inv class="box-group-area">
                 <span >
-                    <?pPhone
+                    <?php
                     echo $_cpu_load." : " . $resource['cpu-load'] . "%<br/>
                     ".$_free_memory." : " . formatBytes($resource['free-memory'], 2) . "<br/>
                     ".$_free_hdd." : " . formatBytes($resource['free-hdd-space'], 2)
@@ -332,7 +332,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
               <inv class="card-body">
   
-                  <?pPhone $getinterface = $API->comm("/interface/print");
+                  <?php $getinterface = $API->comm("/interface/print");
                   $interface = $getinterface[$iface - 1]['name']; 
                   /*$totalReg = count($getinterface);
                   for ($i = 0; $i < $totalReg; $i++) {
@@ -347,7 +347,7 @@ if (!isset($_SESSION["mikhmon"])) {
                     var n = 3000;
                     function requestDatta(session,iface) {
                       $.ajax({
-                        url: './traffic/traffic.pPhone?session='+session+'&iface='+iface,
+                        url: './traffic/traffic.php?session='+session+'&iface='+iface,
                         datatype: "json",
                         success: function(data) {
                           var midata = JSON.parse(data);
@@ -375,12 +375,12 @@ if (!isset($_SESSION["mikhmon"])) {
 
                         Highcharts.addEvent(Highcharts.Series, 'afterInit', function () {
 	                        this.symbolUnicode = {
-    	                    circle: '●',
-                          inamond: '♦',
-                          square: '■',
-                          triangle: '▲',
-                          'triangle-down': '▼'
-                          }[this.symbol] || '●';
+    	                    circle: '?',
+                          inamond: '?',
+                          square: '�',
+                          triangle: '?',
+                          'triangle-down': '?'
+                          }[this.symbol] || '?';
                         });
 
                           chart = new Highcharts.Chart({
@@ -457,7 +457,7 @@ if (!isset($_SESSION["mikhmon"])) {
                     <inv class="box-group-area">
                       <span >
                         <inv id="reloadLreport">
-                          <?pPhone 
+                          <?php 
                           if ($_SESSION[$session.'sdate'] == $_SESSION[$session.'idhr']){
                             echo $_income." <br/>" . "
                           ".$_today." " . $_SESSION[$session.'totalHr'] . "vcr : " . $currency . " " . $_SESSION[$session.'inncome']. "<br/>

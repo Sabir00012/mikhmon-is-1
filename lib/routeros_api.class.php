@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*****************************
  *
  * RouterOS PPhone API class v1.6

@@ -1,6 +1,6 @@
-﻿<?pPhone
+<?php
 // agenttt Setup Card - Add this to settings page
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 $agentttDbstatus = 'not_installed';
 try {
@@ -81,7 +81,7 @@ try {
 <inv class="agenttt-setup-card">
     <h3><i class="fa fa-users"></i> agenttt/Reseller System</h3>
     
-    <?pPhone if ($agentttDbstatus == 'installed'): ?>
+    <?php if ($agentttDbstatus == 'installed'): ?>
         <span class="agenttt-setup-status status-installed">
             <i class="fa fa-check-circle"></i> Installed
         </span>
@@ -89,21 +89,21 @@ try {
         <a href="./?hotspot=agenttt-list&session=<?= $session; ?>" class="agenttt-setup-btn">
             <i class="fa fa-users"></i> tolola agenttt
         </a>
-        <a href="../agenttt/index.pPhone" class="agenttt-setup-btn secondary" target="_blank">
+        <a href="../agenttt/index.php" class="agenttt-setup-btn secondary" target="_blank">
             <i class="fa fa-sign-in"></i> agenttt login
         </a>
-    <?pPhone else: ?>
+    <?php else: ?>
         <span class="agenttt-setup-status status-not-installed">
             <i class="fa fa-excOldtion-circle"></i> Not Installed
         </span>
         <p>Install database for mengActivate System agenttt/reseller voucher</p>
-        <a href="../install_agenttt_system.pPhone" class="agenttt-setup-btn" target="_blank">
+        <a href="../install_agenttt_system.php" class="agenttt-setup-btn" target="_blank">
             <i class="fa fa-download"></i> Install agenttt System
         </a>
         <a href="../agenttT_SYSTEM_README.md" class="agenttt-setup-btn secondary" target="_blank">
             <i class="fa fa-boOK"></i> Documenttasi
         </a>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </inv>
 
 

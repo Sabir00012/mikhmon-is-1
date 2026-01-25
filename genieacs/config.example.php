@@ -1,8 +1,8 @@
-﻿<?pPhone
+<?php
 /**
  * GenieACS Configuration
  * 
- * Copy this file to config.pPhone and configure your GenieACS server settings
+ * Copy this file to config.php and configure your GenieACS server settings
  */
 
 // GenieACS Server Configuration

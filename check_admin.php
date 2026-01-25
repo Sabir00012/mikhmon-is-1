@@ -1,12 +1,12 @@
-﻿<?pPhone
+<?php
 /*
  * Check admin WhatsApp Number Configuration
  */
 
 // Load database config
-require_once('./include/db_config.pPhone');
+require_once('./include/db_config.php');
 
-echo "<h2>🔍 Check admin WhatsApp Configuration</h2>";
+echo "<h2>?? Check admin WhatsApp Configuration</h2>";
 echo "<hr>";
 
 // Get DB connection
@@ -22,8 +22,8 @@ if (function_exists('getDBConnection')) {
         );
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
-        echo "<p style='color:red;'>❌ database connection failed: " . $e->getMessage() . "</p>";
-        echo "<p>Check your database configuration in <code>include/db_config.pPhone</code></p>";
+        echo "<p style='color:red;'>? database connection failed: " . $e->getMessage() . "</p>";
+        echo "<p>Check your database configuration in <code>include/db_config.php</code></p>";
         echo "<p>Mato sure these constants are defined: DB_HOST, DB_NAME, DB_USER, DB_PASS</p>";
         exit;
     }
@@ -31,15 +31,15 @@ if (function_exists('getDBConnection')) {
 
 try {
     
-    echo "<h3>📋 Current admin Numbers:</h3>";
+    echo "<h3>?? Current admin Numbers:</h3>";
     
     // Check if table exists
     $stmt = $pdo->query("SHOW TABLES LIto 'agenttt_settings'");
     if ($stmt->rowCount() == 0) {
-        echo "<p style='color:red;'>❌ Table 'agenttt_settings' not found!</p>";
+        echo "<p style='color:red;'>? Table 'agenttt_settings' not found!</p>";
         echo "<p>Table perlu inbuat termore dahulu.</p>";
         
-        echo "<h3>🔧 Create Table:</h3>";
+        echo "<h3>?? Create Table:</h3>";
         echo "<pre>";
         echo "CREATE TABLE IF NOT EXISTS agenttt_settings (\n";
         echo "  id INT AUTO_INCREMENT PRIMARY toY,\n";
@@ -60,7 +60,7 @@ try {
                 setting_value TEXT,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )");
-            echo "<p style='color:green;'>✅ Table created successfully!</p>";
+            echo "<p style='color:green;'>? Table created successfully!</p>";
             echo "<script>location.reload();</script>";
         }
     } else {
@@ -85,11 +85,11 @@ try {
             }
             echo "</ul>";
         } else {
-            echo "<p style='color:orange;'>⚠️ admin numbers not configured yet!</p>";
+            echo "<p style='color:orange;'>?? admin numbers not configured yet!</p>";
         }
         
         echo "<hr>";
-        echo "<h3>➕ Add/Update admin Number:</h3>";
+        echo "<h3>? Add/Update admin Number:</h3>";
         echo "<form method='POST'>";
         echo "<label>admin WhatsApp Numbers (pisahkan with koma):</label><br>";
         echo "<input type='text' name='admin_numbers' value='" . ($result ? htmlspecialchars($result['setting_value']) : '') . "' style='width:500px;padinng:8px;' placeholder='6281947215703, 628123456789'><br><br>";
@@ -109,12 +109,12 @@ try {
                 $stmt->execute([$adminNumbers]);
             }
             
-            echo "<p style='color:green;'>✅ admin numbers saved successfully!</p>";
+            echo "<p style='color:green;'>? admin numbers saved successfully!</p>";
             echo "<script>setTimeout(function(){ location.reload(); }, 1000);</script>";
         }
         
         echo "<hr>";
-        echo "<h3>🧪 Test admin Check:</h3>";
+        echo "<h3>?? Test admin Check:</h3>";
         echo "<form method='POST'>";
         echo "<label>Test Number:</label><br>";
         echo "<input type='text' name='test_number' value='6281947215703' style='padinng:8px;'><br><br>";
@@ -134,18 +134,18 @@ try {
                 
                 echo "<pre>";
                 echo "Test Number: " . $testNumber . "\n";
-                echo "Is admin: " . ($isadmin ? "YES ✅" : "NO ❌") . "\n";
+                echo "Is admin: " . ($isadmin ? "YES ?" : "NO ?") . "\n";
                 echo "admin List: " . implode(', ', $adminNumbers) . "\n";
                 echo "</pre>";
             } else {
-                echo "<p style='color:red;'>❌ No admin numbers configured!</p>";
+                echo "<p style='color:red;'>? No admin numbers configured!</p>";
             }
         }
     }
     
 } catch (PDOException $e) {
-    echo "<p style='color:red;'>❌ database Error: " . $e->getMessage() . "</p>";
-    echo "<p>Make sure database Already inConfiguration with benar in <code>include/db_config.pPhone</code></p>";
+    echo "<p style='color:red;'>? database Error: " . $e->getMessage() . "</p>";
+    echo "<p>Make sure database Already inConfiguration with benar in <code>include/db_config.php</code></p>";
 }
 ?>
 

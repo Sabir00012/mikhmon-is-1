@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -22,17 +22,17 @@ error_reporting(0);
 ob_start("ob_gzhandler");
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 // load session MikroTik
   $session = $_GET['session'];
 
 // load config
-  include('../include/config.pPhone');
-  include('../include/readcfg.pPhone');
+  include('../include/config.php');
+  include('../include/readcfg.php');
 
-  include('../lib/formatbytesbites.pPhone');
+  include('../lib/formatbytesbites.php');
 
   $id = $_GET['id'];
   $qr = $_GET['qr'];
@@ -143,16 +143,16 @@ table.voucher {
 	</head>
 	<body>
 
-<?pPhone
+<?php
 
 
 if ($userp != "") {
-  include('./template-thermal.pPhone');
+  include('./template-thermal.php');
 } else {
   if ($small == "yes") {
-    include('./template-small.pPhone');
+    include('./template-small.php');
   } else {
-    include('./template.pPhone');
+    include('./template.php');
   }
 }
 ?>

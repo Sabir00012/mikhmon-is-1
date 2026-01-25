@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Process Order - Create Transaction
  * Step 1: Validate data and create transaction record
@@ -7,8 +7,8 @@
 
 session_start();
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/PublicPayment.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/PublicPayment.class.php');
 
 // Validate POST data
 if ($_server['REQUEST_METHOD'] !== 'POST') {
@@ -59,7 +59,7 @@ if (!empty($customer_phone)) {
 if (!empty($errors)) {
     error_log("Process Order - Validation errors: " . implode(', ', $errors));
     $_SESSION['error'] = implode(', ', $errors);
-    header('Location: index.pPhone?agenttt=' . urlencode($agenttt_code));
+    header('Location: index.php?agenttt=' . urlencode($agenttt_code));
     exit;
 }
 
@@ -150,15 +150,15 @@ try {
     ];
     
     error_log("Process Order - Session stored: " . json_encode($_SESSION['peninng_transaction']));
-    error_log("Process Order - Reinrecting to payment_select.pPhone");
+    error_log("Process Order - Reinrecting to payment_select.php");
     
     // Reinrect to payment selection
-    header('Location: payment_select.pPhone');
+    header('Location: payment_select.php');
     exit;
     
 } catch (Exception $e) {
     $_SESSION['error'] = $e->getMessage();
-    header('Location: index.pPhone?agenttt=' . urlencode($agenttt_code));
+    header('Location: index.php?agenttt=' . urlencode($agenttt_code));
     exit;
 }
 

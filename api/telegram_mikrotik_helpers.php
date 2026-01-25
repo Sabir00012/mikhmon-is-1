@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * Telegram MikroTik Helper Functions
  * Adapted from WhatsApp webhoOK for Telegram bot
@@ -11,12 +11,12 @@ function checkTelegramMikroTikstatus($chatId) {
     // Load MikroTik session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -31,7 +31,7 @@ function checkTelegramMikroTikstatus($chatId) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -42,13 +42,13 @@ function checkTelegramMikroTikstatus($chatId) {
     $passwdhost = explode('#|#', $data[3])[1] ?? '';
     
     // Connect to MikroTik
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -65,7 +65,7 @@ function checkTelegramMikroTikstatus($chatId) {
     
     $API->insconnect();
     
-    $message = "📊 *status MIKROTIK*\n\n";
+    $message = "?? *status MIKROTIK*\n\n";
     $message .= "Identity: *$identityName*\n";
     $message .= "IP: *$iphost*\n";
     $message .= "Version: *$version*\n";
@@ -81,12 +81,12 @@ function checkTelegramMikroTikResource($chatId) {
     // Load MikroTik session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -101,7 +101,7 @@ function checkTelegramMikroTikResource($chatId) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -112,13 +112,13 @@ function checkTelegramMikroTikResource($chatId) {
     $passwdhost = explode('#|#', $data[3])[1] ?? '';
     
     // Connect to MikroTik
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -141,7 +141,7 @@ function checkTelegramMikroTikResource($chatId) {
     $inskPercent = $insktotal > 0 ? round(($inskUsed / $insktotal) * 100, 1) : 0;
     
     // Format bytes
-    require_once(__inR__ . '/../lib/formatbytesbites.pPhone');
+    require_once(__inR__ . '/../lib/formatbytesbites.php');
     $ramtotalFormatted = formatBytes($ramtotal);
     $ramUsedFormatted = formatBytes($ramUsed);
     $ramFreeFormatted = formatBytes($ramFree);
@@ -149,15 +149,15 @@ function checkTelegramMikroTikResource($chatId) {
     $inskUsedFormatted = formatBytes($inskUsed);
     $inskFreeFormatted = formatBytes($inskFree);
     
-    $message = "💻 *RESOURCE MIKROTIK*\n\n";
-    $message .= "⚙️ *CPU*\n";
+    $message = "?? *RESOURCE MIKROTIK*\n\n";
+    $message .= "?? *CPU*\n";
     $message .= "Load: *$cpu*\n";
     $message .= "Cores: *$cpuCount*\n\n";
-    $message .= "💾 *RAM*\n";
+    $message .= "?? *RAM*\n";
     $message .= "Used: *$ramUsedFormatted* ($ramPercent%)\n";
     $message .= "Free: *$ramFreeFormatted*\n";
     $message .= "total: *$ramtotalFormatted*\n\n";
-    $message .= "💿 *inSK*\n";
+    $message .= "?? *inSK*\n";
     $message .= "Used: *$inskUsedFormatted* ($inskPercent%)\n";
     $message .= "Free: *$inskFreeFormatted*\n";
     $message .= "total: *$insktotalFormatted*";
@@ -172,12 +172,12 @@ function checkTelegramPPPoEActive($chatId) {
     // Load MikroTik session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -192,7 +192,7 @@ function checkTelegramPPPoEActive($chatId) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -203,13 +203,13 @@ function checkTelegramPPPoEActive($chatId) {
     $passwdhost = explode('#|#', $data[3])[1] ?? '';
     
     // Connect to MikroTik
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -217,7 +217,7 @@ function checkTelegramPPPoEActive($chatId) {
     $active = $API->comm("/ppp/active/print");
     $API->insconnect();
     
-    $message = "📡 *PPPoE Active*\n\n";
+    $message = "?? *PPPoE Active*\n\n";
     $message .= "total: *" . count($active) . " Connection*\n\n";
     
     if (empty($active)) {
@@ -249,12 +249,12 @@ function checkTelegramMikroTikPing($chatId) {
     // Load MikroTik session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -269,7 +269,7 @@ function checkTelegramMikroTikPing($chatId) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -280,7 +280,7 @@ function checkTelegramMikroTikPing($chatId) {
     $passwdhost = explode('#|#', $data[3])[1] ?? '';
     
     // Connect to MikroTik
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
@@ -290,7 +290,7 @@ function checkTelegramMikroTikPing($chatId) {
     $endTime = microtime(true);
     
     if (!$connected) {
-        sendTelegramMessage($chatId, "❌ *PING Failed*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *PING Failed*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -298,8 +298,8 @@ function checkTelegramMikroTikPing($chatId) {
     
     $API->insconnect();
     
-    $message = "🔌 *PING MIKROTIK*\n\n";
-    $message .= "✅ *Connection Success*\n";
+    $message = "?? *PING MIKROTIK*\n\n";
+    $message .= "? *Connection Success*\n";
     $message .= "IP: *$iphost*\n";
     $message .= "Latency: *{$latency}ms*";
     
@@ -313,12 +313,12 @@ function checkTelegramPPPoEOffline($chatId) {
     // Load MikroTik session config
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -333,7 +333,7 @@ function checkTelegramPPPoEOffline($chatId) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -344,13 +344,13 @@ function checkTelegramPPPoEOffline($chatId) {
     $passwdhost = explode('#|#', $data[3])[1] ?? '';
     
     // Connect to MikroTik
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -390,11 +390,11 @@ function checkTelegramPPPoEOffline($chatId) {
     
     $API->insconnect();
     
-    $message = "📴 *PPPoE OFFLINE*\n\n";
+    $message = "?? *PPPoE OFFLINE*\n\n";
     $message .= "total: *" . count($offlineUsers) . " user offline*\n\n";
     
     if (empty($offlineUsers)) {
-        $message .= "✅ all user PPPoE seandg online.";
+        $message .= "? all user PPPoE seandg online.";
     } else {
         $count = 0;
         foreach ($offlineUsers as $user) {
@@ -417,12 +417,12 @@ function checkTelegramPPPoEOffline($chatId) {
 function addTelegramPPPoESecret($chatId, $username, $password, $profileee) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -436,7 +436,7 @@ function addTelegramPPPoESecret($chatId, $username, $password, $profileee) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -445,27 +445,27 @@ function addTelegramPPPoESecret($chatId, $username, $password, $profileee) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     $checkUser = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (!empty($checkUser)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME already exists*\n\nUsername *$username* Already terList.");
+        sendTelegramMessage($chatId, "? *USERNAME already exists*\n\nUsername *$username* Already terList.");
         return;
     }
     
     $checkprofileee = $API->comm("/ppp/profileee/print", array("?name" => $profileee));
     if (empty($checkprofileee)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *profileee not found*\n\nprofileee *$profileee* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *profileee not found*\n\nprofileee *$profileee* does not exist in MikroTik.");
         return;
     }
     
@@ -478,7 +478,7 @@ function addTelegramPPPoESecret($chatId, $username, $password, $profileee) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *PPPoE SECRET Success inAdd*\n\nUsername: *$username*\nprofileee: *$profileee*");
+    sendTelegramMessage($chatId, "? *PPPoE SECRET Success inAdd*\n\nUsername: *$username*\nprofileee: *$profileee*");
 }
 
 /**
@@ -487,12 +487,12 @@ function addTelegramPPPoESecret($chatId, $username, $password, $profileee) {
 function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -506,7 +506,7 @@ function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -515,20 +515,20 @@ function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -537,7 +537,7 @@ function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
     $checkprofileee = $API->comm("/ppp/profileee/print", array("?name" => $newprofileee));
     if (empty($checkprofileee)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *profileee not found*\n\nprofileee *$newprofileee* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *profileee not found*\n\nprofileee *$newprofileee* does not exist in MikroTik.");
         return;
     }
     
@@ -559,9 +559,9 @@ function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
     
     $API->insconnect();
     
-    $message = "✅ *profileee Success inUPDATE*\n\nUsername: *$username*\nprofileee New: *$newprofileee*";
+    $message = "? *profileee Success inUPDATE*\n\nUsername: *$username*\nprofileee New: *$newprofileee*";
     if ($activeSessionCount > 0) {
-        $message .= "\n\n✔️ Session Active ($activeSessionCount) Already inDelete.\nclient akan reconnect Automatic with profileee New.";
+        $message .= "\n\n?? Session Active ($activeSessionCount) Already inDelete.\nclient akan reconnect Automatic with profileee New.";
     }
     
     sendTelegramMessage($chatId, $message);
@@ -573,12 +573,12 @@ function eintTelegramPPPoESecret($chatId, $username, $newprofileee) {
 function deleteTelegramPPPoESecret($chatId, $username) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -592,7 +592,7 @@ function deleteTelegramPPPoESecret($chatId, $username) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -601,20 +601,20 @@ function deleteTelegramPPPoESecret($chatId, $username) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -624,7 +624,7 @@ function deleteTelegramPPPoESecret($chatId, $username) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *PPPoE SECRET successfully deleted*\n\nUsername: *$username*");
+    sendTelegramMessage($chatId, "? *PPPoE SECRET successfully deleted*\n\nUsername: *$username*");
 }
 
 /**
@@ -633,12 +633,12 @@ function deleteTelegramPPPoESecret($chatId, $username) {
 function enableTelegramPPPoESecret($chatId, $username) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -652,7 +652,7 @@ function enableTelegramPPPoESecret($chatId, $username) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -661,20 +661,20 @@ function enableTelegramPPPoESecret($chatId, $username) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -683,7 +683,7 @@ function enableTelegramPPPoESecret($chatId, $username) {
     
     if (!$isinsabled) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "ℹ️ *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
+        sendTelegramMessage($chatId, "?? *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
         return;
     }
     
@@ -694,7 +694,7 @@ function enableTelegramPPPoESecret($chatId, $username) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *PPPoE SECRET Success ENABLE*\n\nUsername: *$username*");
+    sendTelegramMessage($chatId, "? *PPPoE SECRET Success ENABLE*\n\nUsername: *$username*");
 }
 
 /**
@@ -703,12 +703,12 @@ function enableTelegramPPPoESecret($chatId, $username) {
 function insableTelegramPPPoESecret($chatId, $username) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -722,7 +722,7 @@ function insableTelegramPPPoESecret($chatId, $username) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -731,20 +731,20 @@ function insableTelegramPPPoESecret($chatId, $username) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
     $users = $API->comm("/ppp/secret/print", array("?name" => $username));
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -753,7 +753,7 @@ function insableTelegramPPPoESecret($chatId, $username) {
     
     if ($isinsabled) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "ℹ️ *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
+        sendTelegramMessage($chatId, "?? *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
         return;
     }
     
@@ -764,7 +764,7 @@ function insableTelegramPPPoESecret($chatId, $username) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *PPPoE SECRET Success inSABLE*\n\nUsername: *$username*");
+    sendTelegramMessage($chatId, "? *PPPoE SECRET Success inSABLE*\n\nUsername: *$username*");
 }
 
 /**
@@ -840,12 +840,12 @@ function generateRandomString($type, $length) {
 function enableTelegramHotspotUser($chatId, $username) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -859,7 +859,7 @@ function enableTelegramHotspotUser($chatId, $username) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -868,13 +868,13 @@ function enableTelegramHotspotUser($chatId, $username) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -882,7 +882,7 @@ function enableTelegramHotspotUser($chatId, $username) {
     
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -891,7 +891,7 @@ function enableTelegramHotspotUser($chatId, $username) {
     
     if (!$isinsabled) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "ℹ️ *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
+        sendTelegramMessage($chatId, "?? *Already ENABLE*\n\nUsername *$username* Already dalam toadaan enable.");
         return;
     }
     
@@ -902,7 +902,7 @@ function enableTelegramHotspotUser($chatId, $username) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *HOTSPOT USER Success ENABLE*\n\nUsername: *$username*");
+    sendTelegramMessage($chatId, "? *HOTSPOT USER Success ENABLE*\n\nUsername: *$username*");
 }
 
 /**
@@ -911,12 +911,12 @@ function enableTelegramHotspotUser($chatId, $username) {
 function insableTelegramHotspotUser($chatId, $username) {
     global $data;
     if (!isset($data) || empty($data)) {
-        require_once(__inR__ . '/../include/config.pPhone');
+        require_once(__inR__ . '/../include/config.php');
     }
     $sessionConfig = isset($data) ? $data : array();
     
     if (empty($sessionConfig)) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nConfiguration session No ter-load.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nConfiguration session No ter-load.");
         return;
     }
     
@@ -930,7 +930,7 @@ function insableTelegramHotspotUser($chatId, $username) {
     }
     
     if (!$session) {
-        sendTelegramMessage($chatId, "❌ *System ERROR*\n\nSession MikroTik not found.");
+        sendTelegramMessage($chatId, "? *System ERROR*\n\nSession MikroTik not found.");
         return;
     }
     
@@ -939,13 +939,13 @@ function insableTelegramHotspotUser($chatId, $username) {
     $userhost = explode('@|@', $sessiondata[2])[1] ?? '';
     $passwdhost = explode('#|#', $sessiondata[3])[1] ?? '';
     
-    require_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+    require_once(__inR__ . '/../lib/routeros_api.class.php');
     
     $API = new RouterosAPI();
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendTelegramMessage($chatId, "❌ *Failed Connected*\n\nNo dapat Connected to MikroTik.");
+        sendTelegramMessage($chatId, "? *Failed Connected*\n\nNo dapat Connected to MikroTik.");
         return;
     }
     
@@ -953,7 +953,7 @@ function insableTelegramHotspotUser($chatId, $username) {
     
     if (empty($users)) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "❌ *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
+        sendTelegramMessage($chatId, "? *USERNAME not found*\n\nUsername *$username* does not exist in MikroTik.");
         return;
     }
     
@@ -962,7 +962,7 @@ function insableTelegramHotspotUser($chatId, $username) {
     
     if ($isinsabled) {
         $API->insconnect();
-        sendTelegramMessage($chatId, "ℹ️ *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
+        sendTelegramMessage($chatId, "?? *Already inSABLE*\n\nUsername *$username* Already dalam toadaan insable.");
         return;
     }
     
@@ -973,7 +973,7 @@ function insableTelegramHotspotUser($chatId, $username) {
     
     $API->insconnect();
     
-    sendTelegramMessage($chatId, "✅ *HOTSPOT USER Success inSABLE*\n\nUsername: *$username*");
+    sendTelegramMessage($chatId, "? *HOTSPOT USER Success inSABLE*\n\nUsername: *$username*");
 }
 ?>
 

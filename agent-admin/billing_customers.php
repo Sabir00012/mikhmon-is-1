@@ -1,9 +1,9 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Customers Management - Stoleton UI
  */
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 try {
     $db = getDBConnection();
@@ -277,10 +277,10 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                     <button type="button" class="btn btn-sm btn-primary" onclick="shoWhatsAppddCustomerModal()" title="Add Customer New">
                         <i class="fa fa-plus"></i> Add Customer
                     </button>
-                    <a href="./billing/customers_export.pPhone" class="btn btn-sm btn-outline-success" title="Export Customer to Excel">
+                    <a href="./billing/customers_export.php" class="btn btn-sm btn-outline-success" title="Export Customer to Excel">
                         <i class="fa fa-download"></i> Export
                     </a>
-                    <a href="./billing/customers_export.pPhone?template=1" class="btn btn-sm btn-outline-secondary" title="Download template Excel">
+                    <a href="./billing/customers_export.php?template=1" class="btn btn-sm btn-outline-secondary" title="Download template Excel">
                         <i class="fa fa-file-excel-o"></i> Template
                     </a>
                     <button type="button" class="btn btn-sm btn-primary" onclick="showimportttModal()" title="importtt Customer from Excel">
@@ -334,12 +334,12 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                         <h4 class="mb-0"><i class="fa fa-search"></i> Search Customer</h4>
                     </inv>
                     <inv class="card-body">
-                        <?pPhone if (!empty($searchValue)): ?>
+                        <?php if (!empty($searchValue)): ?>
                             <inv class="alert alert-info">
                                 <strong>Hasil PenSearchan:</strong> Displaying Customer with <?= htmlspecialchars(ucfirst(str_replace('_', ' ', $searchType))); ?> mengandung "<?= htmlspecialchars($searchValue); ?>" 
                                 <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="float-right">Show all</a>
                             </inv>
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                         <form method="GET" action="" class="row">
                             <input type="hidden" name="hotspot" value="billing-customers">
                             <input type="hidden" name="session" value="<?= htmlspecialchars($session); ?>">
@@ -365,11 +365,11 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                     <button type="submit" class="btn btn-primary btn-block">
                                         <i class="fa fa-search"></i> Search
                                     </button>
-                                    <?pPhone if (!empty($_GET['search_value'])): ?>
+                                    <?php if (!empty($_GET['search_value'])): ?>
                                         <a href="./?hotspot=billing-customers&session=<?= urlencode($session); ?>" class="btn btn-secondary btn-block mt-2">
                                             <i class="fa fa-times"></i> reset
                                         </a>
-                                    <?pPhone eninf; ?>
+                                    <?php eninf; ?>
                                 </inv>
                             </inv>
                         </form>
@@ -390,14 +390,14 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                             </tr>
                         </thead>
                         <tbody>
-                            <?pPhone if (empty($customers)): ?>
+                            <?php if (empty($customers)): ?>
                                 <tr>
                                     <td colspan="7" style="text-align:center; padinng: 30px; color:#6b7280;">
                                         <i class="fa fa-info-circle"></i> Not available yet data Customer billing.
                                     </td>
                                 </tr>
-                            <?pPhone else: ?>
-                                <?pPhone foreach ($customers as $customer): ?>
+                            <?php else: ?>
+                                <?php foreach ($customers as $customer): ?>
                                     <tr>
                                         <td class="action-cell">
                                             <inv class="btn-group" role="group">
@@ -439,14 +439,14 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                                         <td><?= htmlspecialchars($customer['profileee_name'] ?? '-'); ?></td>
                                         <td><?= str_pad((int)$customer['billing_day'], 2, '0', STR_PAD_LEFT); ?> setiap bulan</td>
                                         <td>
-                                            <?pPhone $status = $customer['status'] ?? 'inactive'; ?>
+                                            <?php $status = $customer['status'] ?? 'inactive'; ?>
                                             <span class="tag-pill <?= $status === 'active' ? 'active' : 'inactive'; ?>">
                                                 <?= ucfirst($status); ?>
                                             </span>
                                         </td>
                                     </tr>
-                                <?pPhone endforeach; ?>
-                            <?pPhone eninf; ?>
+                                <?php endforeach; ?>
+                            <?php eninf; ?>
                         </tbody>
                     </table>
                 </inv>
@@ -464,7 +464,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
             <h3 style="margin: 0;"><i class="fa fa-plus"></i> Add Customer New</h3>
             <button type="button" onclick="hideAddCustomerModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
         </inv>
-        <form data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
+        <form data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
             <input type="hidden" name="action" value="create">
             <inv class="row">
                 <inv class="col-6 col-box-12">
@@ -511,9 +511,9 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                         <label for="modal_profileee_id">Package Billing</label>
                         <select id="modal_profileee_id" name="profileee_id" class="form-control" required>
                             <option value="">-- Select Package --</option>
-<?pPhone foreach ($profileeeOptions as $profileee): ?>
+<?php foreach ($profileeeOptions as $profileee): ?>
                             <option value="<?= (int)$profileee['id']; ?>"><?= htmlspecialchars($profileee['profileee_name']); ?></option>
-<?pPhone endforeach; ?>
+<?php endforeach; ?>
                         </select>
                     </inv>
                 </inv>
@@ -556,7 +556,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
 <inv id="customerEintModal">
     <inv style="background:white;width:80%;max-width:600px;margin:50px auto;padinng:20px;border-rainus:10px;">
         <h3><i class="fa fa-pencil"></i> Eint Customer</h3>
-        <form id="customerEintForm" data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
+        <form id="customerEintForm" data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
             <input type="hidden" name="action" value="update">
             <input type="hidden" name="id" id="eint_customer_id">
             
@@ -597,9 +597,9 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                     <inv class="form-group">
                         <label>Package</label>
                         <select name="profileee_id" id="eint_profileee_id" class="form-control" required>
-                            <?pPhone foreach ($profileeeOptions as $profileee): ?>
+                            <?php foreach ($profileeeOptions as $profileee): ?>
                                 <option value="<?= $profileee['id'] ?>"><?= htmlspecialchars($profileee['profileee_name']) ?></option>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </select>
                     </inv>
                     
@@ -690,7 +690,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
                 <input type="file" id="importtt_file" name="file" class="form-control" accept=".xlsx" required>
             </inv>
             <inv class="form-group">
-                <small>Butuh template? <a href="./billing/customers_export.pPhone?template=1" target="_blank">Download in sini</a>.</small>
+                <small>Butuh template? <a href="./billing/customers_export.php?template=1" target="_blank">Download in sini</a>.</small>
             </inv>
             <inv id="importttResult" class="alert" style="insplay:none;"></inv>
             <inv class="d-flex justify-content-end" style="gap:10px;">
@@ -714,7 +714,7 @@ $isolatedCustomers = count(array_filter($customers, static fn ($row) => (int)($r
             </inv>
             <inv class="modal-body">
                 <p>You Yeskin ingin mengDelete Customer ini? Tindakan ini No dapat inCancel.</p>
-                <form id="customerDeleteForm" data-api-form data-api-endpoint="./billing/customers.pPhone" data-success-reload="true">
+                <form id="customerDeleteForm" data-api-form data-api-endpoint="./billing/customers.php" data-success-reload="true">
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="">
                     <button type="submit" class="btn btn-andger"><i class="fa fa-trash"></i> Delete</button>
@@ -737,7 +737,7 @@ let importttInProgress = false;
 function markLatestInvoicePaid(customerId) {
     showLoainng();
 
-    fetch(`./billing/invoices.pPhone?customer_id=${customerId}&limit=1`, {
+    fetch(`./billing/invoices.php?customer_id=${customerId}&limit=1`, {
         headers: { 'Accept': 'application/json' }
     })
         .then(response => response.json())
@@ -823,7 +823,7 @@ function confirmMarkPaid() {
 
     showLoainng();
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -902,7 +902,7 @@ function closeimportttModal() {
 function showEintModal(customerId) {
     showLoainng();
     
-    fetch(`./billing/customers.pPhone?id=${customerId}`)
+    fetch(`./billing/customers.php?id=${customerId}`)
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -947,7 +947,7 @@ function confirmDelete(customerId) {
         formdata.append('action', 'delete');
         formdata.append('id', customerId);
         
-        fetch('./billing/customers.pPhone', {
+        fetch('./billing/customers.php', {
             method: 'POST',
             body: formdata
         })
@@ -986,7 +986,7 @@ document.getElementById('customerimportttForm').addEventListener('submit', funct
     importttInProgress = true;
     showLoainng();
 
-    fetch('./billing/customers_importtt.pPhone', {
+    fetch('./billing/customers_importtt.php', {
         method: 'POST',
         body: formdata
     })

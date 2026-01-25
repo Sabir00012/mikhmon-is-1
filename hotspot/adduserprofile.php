@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   $getallqueue = $API->comm("/queue/simple/print", array(
@@ -151,7 +151,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <td>
     <select class="form-control " name="ppool">
       <option>none</option>
-        <?pPhone $totalReg = count($getpool);
+        <?php $totalReg = count($getpool);
         for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getpool[$i]['name'] . "</option>";
@@ -203,7 +203,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <td>
     <select class="form-control " name="parent">
       <option>none</option>
-        <?pPhone $totalReg = count($getallqueue);
+        <?php $totalReg = count($getallqueue);
         for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getallqueue[$i]['name'] . "</option>";
@@ -243,7 +243,7 @@ if (!isset($_SESSION["mikhmon"])) {
 function remSpace() {
   var upName = document.getElementsByName("name")[0];
   var newUpName = upName.value.replace(/\s/g, "-");
-  //alert("<?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+  //alert("<?php if ($currency == in_array($currency, $Checkindo['indo'])) {
             echo "Name profileee No bby berisi spasi";
           } else {
             echo "profileee name can't containing white space!";

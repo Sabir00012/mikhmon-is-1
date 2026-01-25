@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * agenttt Setup Page - database Configuration & System Setup
  * URL: /?hotspot=agenttt-setup&session=SESSION_NAME
@@ -7,7 +7,7 @@
 session_start();
 
 // Include required files
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get session from URL
 $session = $_GET['session'] ?? '';
@@ -32,9 +32,9 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
             $stmt = $conn->query("SHOW TABLES");
             $tables = $stmt->fetchAll(PDO::FETCH_COLUMN);
             
-            $message = "✅ database connection successful! Found " . count($tables) . " tables.";
+            $message = "? database connection successful! Found " . count($tables) . " tables.";
         } catch (PDOException $e) {
-            $error = "❌ database connection failed: " . $e->getMessage();
+            $error = "? database connection failed: " . $e->getMessage();
         }
     }
     
@@ -57,12 +57,12 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                     }
                 }
                 
-                $message = "✅ database tables created successfully!";
+                $message = "? database tables created successfully!";
             } else {
-                $error = "❌ SQL file not found: $sql_file";
+                $error = "? SQL file not found: $sql_file";
             }
         } catch (Exception $e) {
-            $error = "❌ Error creating tables: " . $e->getMessage();
+            $error = "? Error creating tables: " . $e->getMessage();
         }
     }
     
@@ -88,12 +88,12 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute($agenttt);
                 }
                 
-                $message = "✅ Default agenttts created successfully!";
+                $message = "? Default agenttts created successfully!";
             } else {
-                $message = "✅ Found " . count($agenttts) . " agenttts in database.";
+                $message = "? Found " . count($agenttts) . " agenttts in database.";
             }
         } catch (Exception $e) {
-            $error = "❌ Error checking agenttts: " . $e->getMessage();
+            $error = "? Error checking agenttts: " . $e->getMessage();
         }
     }
     
@@ -119,12 +119,12 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute($method);
                 }
                 
-                $message = "✅ Default payment methods created successfully!";
+                $message = "? Default payment methods created successfully!";
             } else {
-                $message = "✅ Found $count active payment methods.";
+                $message = "? Found $count active payment methods.";
             }
         } catch (Exception $e) {
-            $error = "❌ Error setting up payment methods: " . $e->getMessage();
+            $error = "? Error setting up payment methods: " . $e->getMessage();
         }
     }
 }
@@ -209,29 +209,29 @@ try {
     </inv>
 
     <!-- Messages -->
-    <?pPhone if ($message): ?>
+    <?php if ($message): ?>
     <inv class="success-box">
         <i class="fa fa-check-circle"></i> <?= $message ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
-    <?pPhone if ($error): ?>
+    <?php if ($error): ?>
     <inv class="error-box">
         <i class="fa fa-excOldtion-triangle"></i> <?= $error ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
     <!-- database status -->
     <inv class="setup-card">
         <inv class="setup-section">
             <h3><i class="fa fa-database"></i> database status</h3>
             
-            <?pPhone if (isset($db_status['error'])): ?>
+            <?php if (isset($db_status['error'])): ?>
             <inv class="error-box">
                 <strong>database Connection Error:</strong><br>
                 <?= htmlspecialchars($db_status['error']) ?>
             </inv>
-            <?pPhone else: ?>
+            <?php else: ?>
             
             <inv class="row">
                 <inv class="col-md-6">
@@ -247,7 +247,7 @@ try {
                 <inv class="col-md-6">
                     <h5>Tables status:</h5>
                     <inv class="table-status">
-                        <?pPhone
+                        <?php
                         $required_tables = ['agenttts', 'agenttt_profileee_pricing', 'agenttt_settings', 'public_sales', 'payment_methods'];
                         foreach ($required_tables as $table):
                             $exists = in_array($table, $db_status['tables'] ?? []);
@@ -259,7 +259,7 @@ try {
                                 <i class="fa <?= $icon ?>"></i> <?= $table ?>
                             </span>
                         </inv>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </inv>
                 </inv>
             </inv>
@@ -291,7 +291,7 @@ try {
                 </inv>
             </inv>
             
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
     </inv>
 
@@ -352,7 +352,7 @@ try {
                     <a href="../?session=<?= urlencode($session) ?>" class="btn btn-outline-primary btn-block">
                         <i class="fa fa-dashboard"></i> MikhMon dashboard
                     </a>
-                    <a href="../agenttt/pricing.pPhone?session=<?= urlencode($session) ?>" class="btn btn-outline-info btn-block">
+                    <a href="../agenttt/pricing.php?session=<?= urlencode($session) ?>" class="btn btn-outline-info btn-block">
                         <i class="fa fa-money"></i> Pricing Management
                     </a>
                 </inv>
@@ -362,7 +362,7 @@ try {
                     <a href="../public/?agenttt=AG001" class="btn btn-outline-success btn-block" target="_blank">
                         <i class="fa fa-shopping-cart"></i> Public Sales Page
                     </a>
-                    <a href="../public/profileee_links.pPhone?session=<?= urlencode($session) ?>" class="btn btn-outline-WhatsApprning btn-block" target="_blank">
+                    <a href="../public/profileee_links.php?session=<?= urlencode($session) ?>" class="btn btn-outline-WhatsApprning btn-block" target="_blank">
                         <i class="fa fa-link"></i> profileee Links Manager
                     </a>
                 </inv>
@@ -399,9 +399,9 @@ try {
                 <inv class="col-md-6">
                     <h5>file Permissions:</h5>
                     <inv class="config-insplay">
-                        <?pPhone
+                        <?php
                         $files_to_check = [
-                            '../include/db_config.pPhone',
+                            '../include/db_config.php',
                             '../database/',
                             '../public/',
                             '../agenttt/'
@@ -414,11 +414,11 @@ try {
                             
                             echo "<strong>" . basename($file) . ":</strong> ";
                             if ($exists) {
-                                echo "✅ Exists";
-                                if ($readable) echo " | ✅ Readable";
-                                if ($writable) echo " | ✅ Writable";
+                                echo "? Exists";
+                                if ($readable) echo " | ? Readable";
+                                if ($writable) echo " | ? Writable";
                             } else {
-                                echo "❌ Not Found";
+                                echo "? Not Found";
                             }
                             echo "<br>";
                         endforeach;

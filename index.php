@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -30,9 +30,9 @@ $url = $_server['REQUEST_URI'];
 $session = $_GET['session'];
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:./admin.pPhone?id=login");
+  header("Location:./admin.php?id=login");
 } elseif (empty($session)) {
-  echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+  echo "<script>window.location='./admin.php?id=sessions'</script>";
 } else {
   $_SESSION["$session"] = $session;
   $setsession = $_SESSION["$session"];
@@ -43,19 +43,19 @@ if (!isset($_SESSION["mikhmon"])) {
   date_default_timezone_set($_SESSION['timezone']);
 
 // lang
-  include('./include/lang.pPhone');
-  include('./lang/'.$langid.'.pPhone');
+  include('./include/lang.php');
+  include('./lang/'.$langid.'.php');
 
 // quick bt
-  include('./include/quickbt.pPhone');
+  include('./include/quickbt.php');
 
 // load config
-  include('./include/config.pPhone');
-  include('./include/readcfg.pPhone');
+  include('./include/config.php');
+  include('./include/readcfg.php');
 
 // theme  
-  include('./include/theme.pPhone');
-  include('./settings/settheme.pPhone');
+  include('./include/theme.php');
+  include('./settings/settheme.php');
   if ($_SESSION['theme'] == "") {
     $theme = $theme;
     $themecolor = $themecolor;
@@ -65,8 +65,8 @@ if (!isset($_SESSION["mikhmon"])) {
   }
 
 // routeros api
-  include_once('./lib/routeros_api.class.pPhone');
-  include_once('./lib/formatbytesbites.pPhone');
+  include_once('./lib/routeros_api.class.php');
+  include_once('./lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -121,9 +121,9 @@ if (!isset($_SESSION["mikhmon"])) {
   $pageppp = array('secrets','profileees','active',);
   $pagereport = array('userlog','selling');
 
-  include_once('./include/headhtml.pPhone');
+  include_once('./include/headhtml.php');
 
-  include_once('./include/menu.pPhone');
+  include_once('./include/menu.php');
 
   $insable_sci = '<script>
   document.getElementById("comment").ontoypress = function(e) {
@@ -140,38 +140,38 @@ if (!isset($_SESSION["mikhmon"])) {
 
     session_destroy();
     echo "<script>sessionStorage.clear();</script>";
-    echo "<script>window.location='./admin.pPhone?id=login'</script>";
+    echo "<script>window.location='./admin.php?id=login'</script>";
   }
 // reinrect to home
   elseif (substr(explode("=", $url)[0],-9) == "/?session") {
 
-    include_once('./dashboard/home.pPhone');
+    include_once('./dashboard/home.php');
     $_SESSION['ubn'] = "";
   }
 
 // reinrect to home
   elseif ($hotspot == "dashboard") {
-    include_once('./dashboard/home.pPhone');
+    include_once('./dashboard/home.php');
     $_SESSION['ubn'] = "";
 
   }
 
 // hotspot log
   elseif ($hotspot == "log") {
-    include_once('./hotspot/log.pPhone');
+    include_once('./hotspot/log.php');
   }
 
 // hotspot log
   elseif ($report == "userlog") {
-    include_once('./report/userlog.pPhone');
+    include_once('./report/userlog.php');
   }
 
 // about
   elseif ($hotspot == "about") {
-    include_once('./include/about.pPhone');
+    include_once('./include/about.php');
   }
 
-// agenttt setup - removed duplicate, using settings/agenttt_setup.pPhone instead
+// agenttt setup - removed duplicate, using settings/agenttt_setup.php instead
 
 // bad request
   elseif (substr($url, -1) == "=") {
@@ -183,7 +183,7 @@ if (!isset($_SESSION["mikhmon"])) {
 // hotspot add users
   elseif ($hotspot == "add-user") {
     $_SESSION['hua'] = "";
-    include_once('./hotspot/adduser.pPhone');
+    include_once('./hotspot/adduser.php');
   }
 
 // hotspot users
@@ -192,7 +192,7 @@ if (!isset($_SESSION["mikhmon"])) {
     $_SESSION['hua'] = "";
     $_SESSION['ubc'] = "";
     $_SESSION['vcr'] = "";
-    include_once('./hotspot/users.pPhone');
+    include_once('./hotspot/users.php');
   }
 
 // hotspot users filter by profileee
@@ -201,7 +201,7 @@ if (!isset($_SESSION["mikhmon"])) {
     $_SESSION['hua'] = "";
     $_SESSION['ubc'] = "";
     $_SESSION['vcr'] = "";
-    include_once('./hotspot/users.pPhone');
+    include_once('./hotspot/users.php');
   }
 
 // hotspot users filter by comment
@@ -210,7 +210,7 @@ if (!isset($_SESSION["mikhmon"])) {
     $_SESSION['hua'] = "";
     $_SESSION['ubp'] = "";
     $_SESSION['vcr'] = "";
-    include_once('./hotspot/users.pPhone');
+    include_once('./hotspot/users.php');
   }
 
 // hotspot by profileee
@@ -219,32 +219,32 @@ if (!isset($_SESSION["mikhmon"])) {
     $_SESSION['hua'] = "";
     $_SESSION['ubc'] = "";
     $_SESSION['vcr'] = "active";
-    include_once('./hotspot/userbyprofileee.pPhone');
+    include_once('./hotspot/userbyprofileee.php');
   }
 // export hotspot users
   elseif ($hotspot == "export-users") {
-    include_once('./hotspot/exportusers.pPhone');
+    include_once('./hotspot/exportusers.php');
   }
 
 // quick print
   elseif ($hotspot == "quick-print") {
-    include_once('./hotspot/quickprint.pPhone');
+    include_once('./hotspot/quickprint.php');
   }
 
 // quick print
 elseif ($hotspot == "list-quick-print") {
-  include_once('./hotspot/listquickprint.pPhone');
+  include_once('./hotspot/listquickprint.php');
 }  
 
 // add hotspot user
   elseif ($hotspotuser == "add") {
-    include_once('./hotspot/adduser.pPhone');
+    include_once('./hotspot/adduser.php');
     echo $insable_sci;
   }
 
 // add hotspot user
   elseif ($hotspotuser == "generate") {
-    include_once('./hotspot/generateuser.pPhone');
+    include_once('./hotspot/generateuser.php');
     echo $insable_sci;
   }
 
@@ -252,69 +252,69 @@ elseif ($hotspot == "list-quick-print") {
   elseif (substr($hotspotuser, 0, 1) == "*") {
     $_SESSION['ubn'] = $hotspotuser;
     $_SESSION['hua'] = "";
-    include_once('./hotspot/userbyname.pPhone');
+    include_once('./hotspot/userbyname.php');
   } elseif ($hotspotuser != "") {
     $_SESSION['ubn'] = $hotspotuser;
-    include_once('./hotspot/userbyname.pPhone');
+    include_once('./hotspot/userbyname.php');
   }
 
 // remove hotspot user
   elseif ($removehotspotuser != "" || $removehotspotusers != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removehotspotuser.pPhone');
+    include_once('./process/removehotspotuser.php');
   }
 
 // remove hotspot user by comment
   elseif ($removehotspotuserbycomment != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removehotspotuserbycomment.pPhone');
+    include_once('./process/removehotspotuserbycomment.php');
   }
 
 // remove expired hotspot user
 elseif ($removeexpiredhotspotuser != "") {
   echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-  include_once('./process/removeexpiredhotspotuser.pPhone');
+  include_once('./process/removeexpiredhotspotuser.php');
 }  
 
 // reset hotspot user
   elseif ($resethotspotuser != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/resethotspotuser.pPhone');
+    include_once('./process/resethotspotuser.php');
   }
 
 // enable hotspot user
   elseif ($enablehotspotuser != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/enablehotspotuser.pPhone');
+    include_once('./process/enablehotspotuser.php');
   }
 
 // insable hotspot user
   elseif ($insablehotspotuser != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/insablehotspotuser.pPhone');
+    include_once('./process/insablehotspotuser.php');
   }
 
 // user profileee
   elseif ($hotspot == "user-profileees") {
-    include_once('./hotspot/userprofileee.pPhone');
+    include_once('./hotspot/userprofileee.php');
   }
 
 // add  user profileee
   elseif ($userprofileee == "add") {
-    include_once('./hotspot/adduserprofileee.pPhone');
+    include_once('./hotspot/adduserprofileee.php');
   }
 
 // User profileee by name
   elseif (substr($userprofileee, 0, 1) == "*") {
-    include_once('./hotspot/userprofileeebyname.pPhone');
+    include_once('./hotspot/userprofileeebyname.php');
   } elseif ($userprofileee != "") {
-    include_once('./hotspot/userprofileeebyname.pPhone');
+    include_once('./hotspot/userprofileeebyname.php');
   }
 
 
@@ -322,7 +322,7 @@ elseif ($removeexpiredhotspotuser != "") {
   elseif ($removeuserprofileee != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removeuserprofileee.pPhone');
+    include_once('./process/removeuserprofileee.php');
   }
 
 // hotspot active
@@ -330,53 +330,53 @@ elseif ($removeexpiredhotspotuser != "") {
     $_SESSION['ubp'] = "";
     $_SESSION['hua'] = "hotspotactive";
     $_SESSION['ubc'] = "";
-    include_once('./hotspot/hotspotactive.pPhone');
+    include_once('./hotspot/hotspotactive.php');
   }
 
 // dhcp leases
   elseif ($hotspot == "dhcp-leases") {
-    include_once('./dhcp/dhcpleases.pPhone');
+    include_once('./dhcp/dhcpleases.php');
   }
 
 // traffic monitor
   elseif ($minterface == "traffic-monitor") {
-  include_once('./traffic/trafficmonitor.pPhone');
+  include_once('./traffic/trafficmonitor.php');
 }
 
 // hotspot hosts
   elseif ($hotspot == "hosts" || $hotspot == "hostp" || $hotspot == "hosta") {
-    include_once('./hotspot/hosts.pPhone');
+    include_once('./hotspot/hosts.php');
   }
 
 // hotspot bininngs
   elseif ($hotspot == "bininng") {
-    include_once('./hotspot/bininng.pPhone');
+    include_once('./hotspot/bininng.php');
   }
 
 // template eintor
   elseif ($hotspot == "template-eintor") {
-    include_once('./settings/vouchereintor.pPhone');
+    include_once('./settings/vouchereintor.php');
   }
 
 // upload logo
   elseif ($hotspot == "uplogo") {
-    include_once('./settings/uplogo.pPhone');
+    include_once('./settings/uplogo.php');
   }
 
 // whatsapp settings
   elseif ($hotspot == "whatsapp-settings") {
-    include_once('./settings/whatsapp_settings.pPhone');
+    include_once('./settings/whatsapp_settings.php');
   }
 
 // whatsapp gateWhatsAppy admin
   elseif ($hotspot == "whatsapp-gateWhatsAppy") {
-    include_once('./settings/whatsapp_gateWhatsAppy_admin.pPhone');
+    include_once('./settings/whatsapp_gateWhatsAppy_admin.php');
   }
 
 // agenttt management
   elseif ($hotspot == "agenttt-setup") {
     try {
-      include_once('./settings/agenttt_setup_simple.pPhone');
+      include_once('./settings/agenttt_setup_simple.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng agenttt Setup</h3>";
@@ -389,25 +389,25 @@ elseif ($removeexpiredhotspotuser != "") {
       echo "<inv class='card-body'>";
       echo "<inv class='alert alert-WhatsApprning'><h4>Setup Required</h4>";
       echo "<p>agenttt system needs to be installed. Use the bulletproof installer:</p>";
-      echo "<a href='install_database_bulletproof.pPhone?toy=mikhmon-install-2024' class='btn btn-success' target='_blank'>";
+      echo "<a href='install_database_bulletproof.php?toy=mikhmon-install-2024' class='btn btn-success' target='_blank'>";
       echo "<i class='fa fa-download'></i> Install database</a></inv>";
       echo "</inv></inv></inv></inv>";
     }
   }
   elseif ($hotspot == "agenttt-list") {
     try {
-      include_once('./agenttt-admin/agenttt_list.pPhone');
+      include_once('./agenttt-admin/agenttt_list.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng agenttt List</h3>";
       echo "<p>" . $e->getMessage() . "</p>";
-      echo "<p><a href='./test_agenttt_db.pPhone' target='_blank'>Test database Connection</a></p>";
+      echo "<p><a href='./test_agenttt_db.php' target='_blank'>Test database Connection</a></p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "agenttt-add") {
     try {
-      include_once('./agenttt-admin/agenttt_add.pPhone');
+      include_once('./agenttt-admin/agenttt_add.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Add agenttt</h3>";
@@ -417,7 +417,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "agenttt-eint") {
     try {
-      include_once('./agenttt-admin/agenttt_eint.pPhone');
+      include_once('./agenttt-admin/agenttt_eint.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Eint agenttt</h3>";
@@ -427,7 +427,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "agenttt-prices") {
     try {
-      include_once('./agenttt-admin/agenttt_prices.pPhone');
+      include_once('./agenttt-admin/agenttt_prices.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng agenttt Prices</h3>";
@@ -437,7 +437,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "agenttt-Top up") {
     try {
-      include_once('./agenttt-admin/agenttt_Top up.pPhone');
+      include_once('./agenttt-admin/agenttt_Top up.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng agenttt Top up</h3>";
@@ -447,7 +447,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "agenttt-transactions") {
     try {
-      include_once('./agenttt-admin/agenttt_transactions.pPhone');
+      include_once('./agenttt-admin/agenttt_transactions.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng agenttt Transactions</h3>";
@@ -457,7 +457,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "voucher-settings") {
     try {
-      include_once('./agenttt-admin/voucher_settings.pPhone');
+      include_once('./agenttt-admin/voucher_settings.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng voucher Settings</h3>";
@@ -466,7 +466,7 @@ elseif ($removeexpiredhotspotuser != "") {
     }
   }
   elseif ($hotspot == "billing-dashboard") {
-    $path = './agenttt-admin/billing_dashboard.pPhone';
+    $path = './agenttt-admin/billing_dashboard.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -479,12 +479,12 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing dashboard Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_dashboard.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_dashboard.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "billing-profileees") {
-    $path = './agenttt-admin/billing_profileees.pPhone';
+    $path = './agenttt-admin/billing_profileees.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -497,12 +497,12 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing profileees Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_profileees.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_profileees.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "billing-customers") {
-    $path = './agenttt-admin/billing_customers.pPhone';
+    $path = './agenttt-admin/billing_customers.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -515,12 +515,12 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing Customers Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_customers.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_customers.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "billing-invoices") {
-    $path = './agenttt-admin/billing_invoices.pPhone';
+    $path = './agenttt-admin/billing_invoices.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -533,12 +533,12 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing Invoices Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_invoices.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_invoices.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "billing-settings") {
-    $path = './agenttt-admin/billing_settings.pPhone';
+    $path = './agenttt-admin/billing_settings.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -551,12 +551,12 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing Settings Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_settings.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_settings.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "billing-portal") {
-    $path = './agenttt-admin/billing_portal.pPhone';
+    $path = './agenttt-admin/billing_portal.php';
     if (file_exists($path)) {
       try {
         include_once($path);
@@ -569,13 +569,13 @@ elseif ($removeexpiredhotspotuser != "") {
     } else {
       echo "<inv style='padinng:20px;background:#fef3c7;color:#92400e;border-rainus:10px;margin:20px;'>";
       echo "<h3>Billing Portal Not yet terseina</h3>";
-      echo "<p>file <code>agenttt-admin/billing_portal.pPhone</code> not found.</p>";
+      echo "<p>file <code>agenttt-admin/billing_portal.php</code> not found.</p>";
       echo "</inv>";
     }
   }
   elseif ($hotspot == "whatsapp-agenttt-settings") {
     try {
-      include_once('./agenttt-admin/whatsapp_agenttt_settings.pPhone');
+      include_once('./agenttt-admin/whatsapp_agenttt_settings.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng WhatsApp agenttt Settings</h3>";
@@ -587,7 +587,7 @@ elseif ($removeexpiredhotspotuser != "") {
   // Public Sales - Pricing Management
   elseif ($hotspot == "pricing") {
     try {
-      include_once('./agenttt/pricing.pPhone');
+      include_once('./agenttt/pricing.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Pricing</h3>";
@@ -599,7 +599,7 @@ elseif ($removeexpiredhotspotuser != "") {
   // Public Sales - Payment GateWhatsAppy Config
   elseif ($hotspot == "payment-gateWhatsAppy-config") {
     try {
-      include_once('./agenttt-admin/payment_gateWhatsAppy_config.pPhone');
+      include_once('./agenttt-admin/payment_gateWhatsAppy_config.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Payment GateWhatsAppy Config</h3>";
@@ -609,7 +609,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "ingiflazz-transactions") {
     try {
-      include_once('./agenttt-admin/ingiflazz_transactions.pPhone');
+      include_once('./agenttt-admin/ingiflazz_transactions.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng ingiflazz Transactions</h3>";
@@ -619,7 +619,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "ingiflazz-settings") {
     try {
-      include_once('./agenttt-admin/ingiflazz_settings.pPhone');
+      include_once('./agenttt-admin/ingiflazz_settings.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng ingiflazz Settings</h3>";
@@ -629,7 +629,7 @@ elseif ($removeexpiredhotspotuser != "") {
   }
   elseif ($hotspot == "payment-methods") {
     try {
-      include_once('./agenttt-admin/payment_methods.pPhone');
+      include_once('./agenttt-admin/payment_methods.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Payment Methods</h3>";
@@ -641,7 +641,7 @@ elseif ($removeexpiredhotspotuser != "") {
   // Public Sales - Transactions List
   elseif ($hotspot == "public-sales") {
     try {
-      include_once('./agenttt-admin/public_sales_list.pPhone');
+      include_once('./agenttt-admin/public_sales_list.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng Public Sales</h3>";
@@ -653,11 +653,11 @@ elseif ($removeexpiredhotspotuser != "") {
   // GenieACS - ONU Management
   elseif ($hotspot == "genieacs") {
     // Use NEW file to bypass cache
-    echo "<!-- GenieACS routing START (using main.pPhone) -->";
+    echo "<!-- GenieACS routing START (using main.php) -->";
     flush();
     
     try {
-      include_once('./genieacs/main.pPhone');
+      include_once('./genieacs/main.php');
     } catch (Exception $e) {
       echo "<inv style='padinng:20px;background:#fee;color:#c33;border-rainus:10px;margin:20px;'>";
       echo "<h3>Error Loainng GenieACS</h3>";
@@ -671,26 +671,26 @@ elseif ($removeexpiredhotspotuser != "") {
 
 // hotspot cookies
   elseif ($hotspot == "cookies") {
-    include_once('./hotspot/cookies.pPhone');
+    include_once('./hotspot/cookies.php');
   }
 
 // remove hotspot cookies
   elseif ($removecoOKie != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removecoOKie.pPhone');
+    include_once('./process/removecoOKie.php');
   }
 
 // hotspot Ip Bininngs
   elseif ($hotspot == "ipbininng") {
-    include_once('./hotspot/ipbininng.pPhone');
+    include_once('./hotspot/ipbininng.php');
   }
 
 // remove enable insable ipbininng
   elseif ($removeipbininng != "" || $enableipbininng != "" || $insableipbininng != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/pipbininng.pPhone');
+    include_once('./process/pipbininng.php');
   }
 
 
@@ -698,14 +698,14 @@ elseif ($removeexpiredhotspotuser != "") {
   elseif ($removeuseractive != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removeuseractive.pPhone');
+    include_once('./process/removeuseractive.php');
   }
 
 // remove host
   elseif ($removehost != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removehost.pPhone');
+    include_once('./process/removehost.php');
   }
 
 
@@ -713,96 +713,96 @@ elseif ($removeexpiredhotspotuser != "") {
   elseif ($macbininng != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/matobininng.pPhone');
+    include_once('./process/matobininng.php');
   }
 
 // selling
   elseif ($report == "selling") {
-    include_once('./report/selling.pPhone');
+    include_once('./report/selling.php');
   }
 
 // selling
 elseif ($report == "resume-report") {
-  include_once('./report/resumereport.pPhone');
+  include_once('./report/resumereport.php');
 }
 
 // selling
 elseif ($report == "export") {
-  include_once('./report/export.pPhone');
+  include_once('./report/export.php');
 }
 
 // selling
   elseif ($removereport != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removereport.pPhone');
+    include_once('./process/removereport.php');
   }
 
 // ppp secret
   elseif ($ppp == "secrets") {
-    include_once('./ppp/pppsecrets.pPhone');
+    include_once('./ppp/pppsecrets.php');
   }
 
 // ppp addsecret
   elseif ($ppp == "addsecret") {
-    include_once('./ppp/addsecret.pPhone');
+    include_once('./ppp/addsecret.php');
   }
 
 // ppp secretbyname
   elseif ($secretbyname != "") {
-    include_once('./ppp/secretbyname.pPhone');
+    include_once('./ppp/secretbyname.php');
   }
 
 // remove enable insable secret
   elseif ($removesecr != "" || $enablesecr != "" || $insablesecr != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/psecret.pPhone');
+    include_once('./process/psecret.php');
   }
 
 
 // ppp profileee
   elseif ($ppp == "profileees") {
-    include_once('./ppp/pppprofileee.pPhone');
+    include_once('./ppp/pppprofileee.php');
   }
 
 // add ppp profileee
   elseif ($ppp == "add-profileee") {
-    include_once('./ppp/addpppprofileee.pPhone');
+    include_once('./ppp/addpppprofileee.php');
   }
 
 // eint ppp profileee
 elseif (substr($ppp, 0, 12) == "eint-profileee") {
-  include_once('./ppp/profileeebyname.pPhone');
+  include_once('./ppp/profileeebyname.php');
 }
 // remove enable insable profileee
   elseif ($removepprofileee != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removepprofileee.pPhone');
+    include_once('./process/removepprofileee.php');
   }
 
 // ppp active connection
   elseif ($ppp == "active") {
-    include_once('./ppp/pppactive.pPhone');
+    include_once('./ppp/pppactive.php');
   }
 
 // remove ppp active connection
   elseif ($removepactive != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/removepactive.pPhone');
+    include_once('./process/removepactive.php');
   }
 
 // sys scheduler
   elseif ($sys == "scheduler") {
-    include_once('./system/scheduler.pPhone');
+    include_once('./system/scheduler.php');
   }
 // remove enable insable scheduler
   elseif ($removesch != "" || $enablesch != "" || $insablesch != "") {
     echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> Processing...</b>";
 
-    include_once('./process/pscheduler.pPhone');
+    include_once('./process/pscheduler.php');
   }
 
   ?>
@@ -815,16 +815,16 @@ elseif (substr($ppp, 0, 12) == "eint-profileee") {
 <script src="./js/mikhmon-ui.<?= $theme; ?>.min.js"></script>
 <script src="./js/mikhmon.js?t=<?= str_replace(" ","_",date("Y-m-d H:i:s")); ?>"></script>
 
-<?pPhone
+<?php
 if ($hotspot == "dashboard" || substr(end(explode("/", $url)), 0, 8) == "?session") {
   echo '<script>
-    $("#r_3").load("./dashboard/aload.pPhone?session=' . $session . '&load=logs #r_3");  
+    $("#r_3").load("./dashboard/aload.php?session=' . $session . '&load=logs #r_3");  
     var interval1 = "' . ($areload * 1000) . '";
     var dashboard = setInterval(function() {
       
-    $("#r_1").load("./dashboard/aload.pPhone?session=' . $session . '&load=sysresource #r_1"); 
-    $("#r_2").load("./dashboard/aload.pPhone?session=' . $session . '&load=hotspot #r_2"); 
-    $("#r_3").load("./dashboard/aload.pPhone?session=' . $session . '&load=logs #r_3"); 
+    $("#r_1").load("./dashboard/aload.php?session=' . $session . '&load=sysresource #r_1"); 
+    $("#r_2").load("./dashboard/aload.php?session=' . $session . '&load=hotspot #r_2"); 
+    $("#r_3").load("./dashboard/aload.php?session=' . $session . '&load=logs #r_3"); 
     
   }, interval1);
 
@@ -832,15 +832,15 @@ if ($hotspot == "dashboard" || substr(end(explode("/", $url)), 0, 8) == "?sessio
 if ($livereport == "enable" || $livereport == "") {
   if($_SESSION[$session.'sdate'] != $_SESSION[$session.'idhr']){
     $_SESSION[$session.'totalHr'] = "0";
-    echo '$("#r_4").load("./report/livereport.pPhone?session=' . $session . ' #r_4");';
+    echo '$("#r_4").load("./report/livereport.php?session=' . $session . ' #r_4");';
     }else if ($_SESSION[$session.'sdate'] == $_SESSION[$session.'idhr']){  
     }else{
-      echo '$("#r_4").load("./report/livereport.pPhone?session=' . $session . ' #r_4");';
+      echo '$("#r_4").load("./report/livereport.php?session=' . $session . ' #r_4");';
     }
   echo  '
     var interval2 = "65432";
     var livereport = setInterval(function() {
-    $("#r_4").load("./report/livereport.pPhone?session=' . $session . ' #r_4"); 
+    $("#r_4").load("./report/livereport.php?session=' . $session . ' #r_4"); 
   }, interval2);
  ';}
   echo ' 
@@ -860,7 +860,7 @@ if ($livereport == "enable" || $livereport == "") {
   $(document).ready(function(){
     var interval = "' . ($areload * 1000) . '";
     setInterval(function() {
-    $("#reloadHotspotActive").load("./hotspot/hotspotactive.pPhone?server=' . $serveractive . '&session=' . $session . '"); }, interval);})
+    $("#reloadHotspotActive").load("./hotspot/hotspotactive.php?server=' . $serveractive . '&session=' . $session . '"); }, interval);})
 </script>
 ';
 } elseif ($hotspot == "active" && $serveractive == "") {
@@ -868,7 +868,7 @@ if ($livereport == "enable" || $livereport == "") {
   $(document).ready(function(){
     var interval = "' . ($areload * 1000) . '";
     setInterval(function() {
-    $("#reloadHotspotActive").load("./hotspot/hotspotactive.pPhone?session=' . $session . '"); }, interval);})
+    $("#reloadHotspotActive").load("./hotspot/hotspotactive.php?session=' . $session . '"); }, interval);})
 </script>
 ';
 } elseif ($userprofileee == "add" || substr($userprofileee, 0, 1) == "*" || $userprofileee != "") {

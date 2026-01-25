@@ -1,18 +1,18 @@
-﻿<?pPhone
+<?php
 /**
  * Telegram Helper Functions for ingiflazz Integration
  */
 
 // Include ingiflazz and agenttt classes if not already included
-require_once __inR__ . '/../lib/ingiflazzclient.class.pPhone';
-require_once __inR__ . '/../lib/agenttt.class.pPhone';
+require_once __inR__ . '/../lib/ingiflazzclient.class.php';
+require_once __inR__ . '/../lib/agenttt.class.php';
 
 /**
  * Check ingiflazz Balance (admin Only)
  */
 function checkTelegramingiflazzBalance($chatId) {
     if (!isTelegramadmin($chatId)) {
-        sendTelegramMessage($chatId, "❌ *Access denied*\n\nCommand ini hanYes for admin.");
+        sendTelegramMessage($chatId, "? *Access denied*\n\nCommand ini hanYes for admin.");
         return;
     }
 
@@ -20,26 +20,26 @@ function checkTelegramingiflazzBalance($chatId) {
         $ingiflazz = new ingiflazzclient();
         
         if (!$ingiflazz->isEnabled()) {
-            sendTelegramMessage($chatId, "❌ *inGIFLAZZ OFF*\n\nIntegrasi ingiflazz Not yet Active.");
+            sendTelegramMessage($chatId, "? *inGIFLAZZ OFF*\n\nIntegrasi ingiflazz Not yet Active.");
             return;
         }
 
         $balancedata = $ingiflazz->checkBalance();
 
         if (!$balancedata['success']) {
-            sendTelegramMessage($chatId, "❌ *Failed*\n\nFailed Check Balance ingiflazz.");
+            sendTelegramMessage($chatId, "? *Failed*\n\nFailed Check Balance ingiflazz.");
             return;
         }
 
         $balance = number_format($balancedata['balance'], 0, ',', '.');
-        $msg = "💰 *Balance inGIFLAZZ*\n\n";
+        $msg = "?? *Balance inGIFLAZZ*\n\n";
         $msg .= "Rp $balance\n\n";
-        $msg .= "📅 " . date('d/m/Y H:i');
+        $msg .= "?? " . date('d/m/Y H:i');
 
         sendTelegramMessage($chatId, $msg);
 
     } catch (Exception $e) {
-        sendTelegramMessage($chatId, "❌ *ERROR*\n\n" . $e->getMessage());
+        sendTelegramMessage($chatId, "? *ERROR*\n\n" . $e->getMessage());
     }
 }
 
@@ -51,21 +51,21 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
     
     // Validate SKU and Number
     if (empty($sku) || empty($customerNo)) {
-        sendTelegramMessage($chatId, "❌ *Invalid format*\n\nGunakan: `PULSA <SKU> <Number>`");
+        sendTelegramMessage($chatId, "? *Invalid format*\n\nGunakan: `PULSA <SKU> <Number>`");
         return;
     }
 
     // Initialize ingiflazz
     $ingiflazz = new ingiflazzclient();
     if (!$ingiflazz->isEnabled()) {
-        sendTelegramMessage($chatId, "❌ *inGIFLAZZ OFF*\n\nLaYesnan seandg No Active.");
+        sendTelegramMessage($chatId, "? *inGIFLAZZ OFF*\n\nLaYesnan seandg No Active.");
         return;
     }
 
     // Get Product Info
     $product = getingiflazzProductBySKU($sku);
     if (!$product) {
-        sendTelegramMessage($chatId, "❌ *Product not found*\n\nSKU `$sku` not valid.");
+        sendTelegramMessage($chatId, "? *Product not found*\n\nSKU `$sku` not valid.");
         return;
     }
 
@@ -79,13 +79,13 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
         $agenttt = getagentttByTelegramChatId($chatId);
         
         if (!$agenttt) {
-             sendTelegramMessage($chatId, "❌ *Access denied*\n\nAccount Telegram You Not yet Connected to Account agentt.\nContact admin.");
+             sendTelegramMessage($chatId, "? *Access denied*\n\nAccount Telegram You Not yet Connected to Account agentt.\nContact admin.");
              return;
         }
         
         $agentttId = $agenttt['id'];
         if ($agenttt['status'] !== 'active') {
-             sendTelegramMessage($chatId, "❌ *Account inGANTUNG*\n\nAccount agentt You No Active.");
+             sendTelegramMessage($chatId, "? *Account inGANTUNG*\n\nAccount agentt You No Active.");
              return;
         }
     }
@@ -116,7 +116,7 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
         
         // Check Balance
         if ($agenttt['balance'] < $sellPrice) {
-             sendTelegramMessage($chatId, "❌ *Balance No CUKUP*\n\nButuh: Rp " . number_format($sellPrice, 0, ',', '.') . "\nBalance: Rp " . number_format($agenttt['balance'], 0, ',', '.'));
+             sendTelegramMessage($chatId, "? *Balance No CUKUP*\n\nButuh: Rp " . number_format($sellPrice, 0, ',', '.') . "\nBalance: Rp " . number_format($agenttt['balance'], 0, ',', '.'));
              return;
         }
     }
@@ -126,7 +126,7 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
     $refId = $ingiflazz->generateRefId($refIdPrefix);
 
     // Send Processing Message
-    sendTelegramMessage($chatId, "⏳ *Processing HANTARAN*\n\nProduct: " . $product['product_name'] . "\nNumber: $customerNo", 'Markdown');
+    sendTelegramMessage($chatId, "? *Processing HANTARAN*\n\nProduct: " . $product['product_name'] . "\nNumber: $customerNo", 'Markdown');
 
     // Call API
     $payload = [
@@ -148,7 +148,7 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
         // Check Failure
         $failstatuses = ['failed', 'fail', 'Failed', 'error', 'refund'];
         if (in_array($status, $failstatuses)) {
-             sendTelegramMessage($chatId, "❌ *Transaction Failed*\n\n$msg");
+             sendTelegramMessage($chatId, "? *Transaction Failed*\n\n$msg");
              return;
         }
 
@@ -192,8 +192,8 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
         }
 
         // Send Success/Peninng Message
-        $reply = "✅ *Transaction Success*\n\n";
-        if ($status == 'peninng') $reply = "⏳ *Transaction inProcess*\n\n";
+        $reply = "? *Transaction Success*\n\n";
+        if ($status == 'peninng') $reply = "? *Transaction inProcess*\n\n";
         
         $reply .= "Product: " . $product['product_name'] . "\n";
         $reply .= "Number: $customerNo\n";
@@ -207,7 +207,7 @@ function purchaseTelegramingiflazz($chatId, $sku, $customerNo) {
         sendTelegramMessage($chatId, $reply);
 
     } catch (Exception $e) {
-        sendTelegramMessage($chatId, "❌ *ERROR System*\n\n" . $e->getMessage());
+        sendTelegramMessage($chatId, "? *ERROR System*\n\n" . $e->getMessage());
     }
 }
 

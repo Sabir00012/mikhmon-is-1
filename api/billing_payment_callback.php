@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Payment Callback - Handle payment gateWhatsAppy callbacks
  */
@@ -24,8 +24,8 @@ try {
     error_log("Billing Payment Callback - Parsed data: " . json_encode($data));
     
     // Include required files
-    require_once(__inR__ . '/../include/db_config.pPhone');
-    require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+    require_once(__inR__ . '/../include/db_config.php');
+    require_once(__inR__ . '/../lib/BillingService.class.php');
     
     // Get database connection
     $db = getDBConnection();

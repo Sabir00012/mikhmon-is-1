@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -21,12 +21,12 @@ error_reporting(0);
 ob_start("ob_gzhandler");
 
 $session = $_GET['session'];
-require('../lib/routeros_api.class.pPhone');
-include('../lib/formatbytesbites.pPhone');
-include('../include/config.pPhone');
+require('../lib/routeros_api.class.php');
+include('../lib/formatbytesbites.php');
+include('../include/config.php');
 
 // theme  
-include('../include/theme.pPhone');
+include('../include/theme.php');
 
 $iphost = explode('!', $data[$session][1])[1];
 $userhost = explode('@|@', $data[$session][2])[1];
@@ -83,7 +83,7 @@ function goBack() {
 		</inv>
 </inv>
 </form>
-<?pPhone
+<?php
 if (isset($_POST['Name'])) {
 	$name = ($_POST['Name']);
 	if ($API->connect($iphost, $userhost, decrypt($passwdhost))) {
@@ -136,7 +136,7 @@ if (isset($_POST['Name'])) {
     </h3>
   </inv>
   <inv class="card-body">
-  <?pPhone
+  <?php
 	echo "<inv style='overflow-x:auto;'>";
 	echo "<table class='table table-bordered table-hover text-nowrap'>";
 	echo "	<tr>";

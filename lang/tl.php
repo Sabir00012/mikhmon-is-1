@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 $langid="tl"; 
 $langname = "Tagalog";
 $language = "Language";

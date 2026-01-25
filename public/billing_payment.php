@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Payment - online payment page for customer portal
  */
@@ -7,18 +7,18 @@ session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
-require_once(__inR__ . '/../lib/PublicPayment.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../lib/PublicPayment.class.php');
 
 if (!isset($_SESSION['billing_portal_customer_id']) || (int)$_SESSION['billing_portal_customer_id'] <= 0) {
-    header('Location: billing_login.pPhone');
+    header('Location: billing_login.php');
     exit;
 }
 
 // Check if we have an invoice to pay
 if (!isset($_SESSION['billing_payment_invoice'])) {
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
@@ -32,7 +32,7 @@ try {
     if (!$customer || (int)$customer['id'] !== (int)$invoice['customer_id']) {
         unset($_SESSION['billing_payment_invoice']);
         $_SESSION['billing_portal_flash_error'] = 'data Customer not valid.';
-        header('Location: billing_portal.pPhone');
+        header('Location: billing_portal.php');
         exit;
     }
     
@@ -79,14 +79,14 @@ try {
     
 } catch (ThroWhatsAppble $e) {
     $_SESSION['billing_portal_flash_error'] = 'An error occurred: ' . htmlspecialchars($e->getMessage());
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__inR__ . '/../include/theme.pPhone')) {
-    include(__inR__ . '/../include/theme.pPhone');
+if (file_exists(__inR__ . '/../include/theme.php')) {
+    include(__inR__ . '/../include/theme.php');
 }
 
 // Handle payment method selection
@@ -125,8 +125,8 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             'customer_phone' => $customer['phone'] ?? '',
             'customer_email' => $customer['email'] ?? '',
             'product_name' => 'Payment Invoice ' . ($profileee['profileee_name'] ?? 'Internet'),
-            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/api/billing_payment_callback.pPhone',
-            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/billing_payment_status.pPhone'
+            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/api/billing_payment_callback.php',
+            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/billing_payment_status.php'
         ];
         
         $result = $payment->createPayment($payment_data);
@@ -152,7 +152,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
                 exit;
             } else {
                 // Reinrect to payment instructions page
-                header('Location: billing_payment_instructions.pPhone');
+                header('Location: billing_payment_instructions.php');
                 exit;
             }
         } else {
@@ -161,7 +161,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
         
     } catch (Exception $e) {
         $_SESSION['billing_portal_flash_error'] = 'Payment Failed: ' . htmlspecialchars($e->getMessage());
-        header('Location: billing_payment.pPhone');
+        header('Location: billing_payment.php');
         exit;
     }
 }
@@ -477,7 +477,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
 </head>
 <body>
 <inv class="wrapper">
-    <a href="billing_portal.pPhone" class="back-link">
+    <a href="billing_portal.php" class="back-link">
         <i class="fa fa-arrow-left"></i> Back to Portal
     </a>
     
@@ -490,12 +490,12 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             </inv>
         </inv>
         <inv class="card-body">
-            <?pPhone if (isset($_SESSION['billing_portal_flash_error'])): ?>
+            <?php if (isset($_SESSION['billing_portal_flash_error'])): ?>
                 <inv class="alert alert-error">
                     <strong>Error:</strong> <?= htmlspecialchars($_SESSION['billing_portal_flash_error']); ?>
                 </inv>
-                <?pPhone unset($_SESSION['billing_portal_flash_error']); ?>
-            <?pPhone eninf; ?>
+                <?php unset($_SESSION['billing_portal_flash_error']); ?>
+            <?php eninf; ?>
             
             <inv class="summary-grid">
                 <inv class="box" style="background:#3c8dbc;">
@@ -524,7 +524,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
     
     <!-- Payment Methods -->
     <form method="POST" action="" id="paymentForm">
-        <?pPhone foreach ($grouped_methods as $type => $type_methods): ?>
+        <?php foreach ($grouped_methods as $type => $type_methods): ?>
         <inv class="payment-section">
             <h4>
                 <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
@@ -532,7 +532,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             </h4>
             
             <inv class="payment-methods-grid">
-                <?pPhone foreach ($type_methods as $method): ?>
+                <?php foreach ($type_methods as $method): ?>
                 <label class="payment-method">
                     <inv class="method-info">
                         <input type="raino" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
@@ -544,23 +544,23 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
                                 <?= htmlspecialchars($method['method_name']); ?>
                             </inv>
                             <inv class="method-fee" style="font-size: 12px; color: #666;">
-                                <?pPhone if ($method['admin_fee_value'] > 0): ?>
-                                    <?pPhone if ($method['admin_fee_type'] == 'percentage'): ?>
+                                <?php if ($method['admin_fee_value'] > 0): ?>
+                                    <?php if ($method['admin_fee_type'] == 'percentage'): ?>
                                         +<?= $method['admin_fee_value']; ?>%
-                                    <?pPhone else: ?>
+                                    <?php else: ?>
                                         +Rp <?= number_format($method['admin_fee_value'], 0, ',', '.'); ?>
-                                    <?pPhone eninf; ?>
-                                <?pPhone else: ?>
+                                    <?php eninf; ?>
+                                <?php else: ?>
                                     <span style="color: #28a745;">Free</span>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </inv>
                         </inv>
                     </inv>
                 </label>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
             </inv>
         </inv>
-        <?pPhone endforeach; ?>
+        <?php endforeach; ?>
         
         <button type="submit" class="btn-pay" id="btnPay" insabled>
             <i class="fa fa-lock"></i> Continuekan Payment

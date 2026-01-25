@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * voucher Generator Class
  * Generate username & password based on admin settings
@@ -10,7 +10,7 @@ class voucherGenerator {
     
     public function __construct() {
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
         $this->db = getDBConnection();
         $this->loadSettings();
@@ -246,8 +246,8 @@ class voucherGenerator {
             }
             
             // Get MikroTik connection from config
-            include_once(__inR__ . '/../include/config.pPhone');
-            include_once(__inR__ . '/../lib/routeros_api.class.pPhone');
+            include_once(__inR__ . '/../include/config.php');
+            include_once(__inR__ . '/../lib/routeros_api.class.php');
             
             // Find session for this agenttt
             $session = null;
@@ -381,7 +381,7 @@ class voucherGenerator {
         }
         
         // Get MikroTik config for hotspot name and DNS
-        include_once(__inR__ . '/../include/config.pPhone');
+        include_once(__inR__ . '/../include/config.php');
         
         $session = null;
         foreach ($data as $sess => $sessdata) {
@@ -419,8 +419,8 @@ class voucherGenerator {
         }
         
         // Format message - MATCH Defaultd format
-        $message = "🎫 *voucher You*\n\n";
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $message = "?? *voucher You*\n\n";
+        $message .= "????????????????????\n\n";
         $message .= "Hotspot: *" . $hotspotName . "*\n";
         $message .= "profileee: *" . $transaction['profileee_name'] . "*\n\n";
         $message .= "Username: " . $username . "\n";
@@ -429,7 +429,7 @@ class voucherGenerator {
         $message .= "Price: Rp " . number_format($transaction['total_amount'], 0, ',', '.') . "\n\n";
         $message .= "login URL:\n";
         $message .= $loginUrl . "/login?username=" . $username . "&password=" . $password . "\n\n";
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+        $message .= "????????????????????\n";
         $message .= "_receive thanks telah menggunakan laYesnan We_";
         
         // Log before seninng

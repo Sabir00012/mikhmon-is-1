@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * admin Panel - WhatsApp admin Numbers Management
  * Integrated with MikhMon sidebar
  */
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 $error = '';
 $success = '';

@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /**
  * Telegram Helper Functions for WiFi Management (GenieACS)
  */
 
 // Include GenieACS library if available (or use raw CURL as fallback as seen in WhatsApp webhoOK)
-require_once __inR__ . '/../include/db_config.pPhone';
+require_once __inR__ . '/../include/db_config.php';
 
 /**
  * Change WiFi SSID via Telegram
@@ -12,11 +12,11 @@ require_once __inR__ . '/../include/db_config.pPhone';
 function changeTelegramWiFiSSID($chatId, $ssid) {
     // Validate SSID
     if (strlen($ssid) < 3 || strlen($ssid) > 32) {
-        sendTelegramMessage($chatId, "❌ *SSID not valid*\n\nPanjang harus 3-32 Character.");
+        sendTelegramMessage($chatId, "? *SSID not valid*\n\nPanjang harus 3-32 Character.");
         return;
     }
     if (preg_match('/[<>&"\'`]/', $ssid)) {
-        sendTelegramMessage($chatId, "❌ *SSID not valid*\n\nCharacter spesial No inperbbykan.");
+        sendTelegramMessage($chatId, "? *SSID not valid*\n\nCharacter spesial No inperbbykan.");
         return;
     }
 
@@ -24,7 +24,7 @@ function changeTelegramWiFiSSID($chatId, $ssid) {
     $deviceId = getTelegramDeviceID($chatId);
     
     if (!$deviceId) {
-        sendTelegramMessage($chatId, "❌ *DEVICE not found*\n\nAccount Telegram You No Connected to Customer WiFi.\nContact admin.");
+        sendTelegramMessage($chatId, "? *DEVICE not found*\n\nAccount Telegram You No Connected to Customer WiFi.\nContact admin.");
         return;
     }
 
@@ -38,11 +38,11 @@ function changeTelegramWiFiSSID($chatId, $ssid) {
 function changeTelegramWiFiPassword($chatId, $password) {
     // Validate Password
     if (strlen($password) < 8 || strlen($password) > 32) {
-        sendTelegramMessage($chatId, "❌ *PASSWORD not valid*\n\nPanjang harus 8-32 Character.");
+        sendTelegramMessage($chatId, "? *PASSWORD not valid*\n\nPanjang harus 8-32 Character.");
         return;
     }
     if (preg_match('/[<>&"\'`]/', $password)) {
-        sendTelegramMessage($chatId, "❌ *PASSWORD not valid*\n\nCharacter spesial No inperbbykan.");
+        sendTelegramMessage($chatId, "? *PASSWORD not valid*\n\nCharacter spesial No inperbbykan.");
         return;
     }
 
@@ -50,7 +50,7 @@ function changeTelegramWiFiPassword($chatId, $password) {
     $deviceId = getTelegramDeviceID($chatId);
     
     if (!$deviceId) {
-        sendTelegramMessage($chatId, "❌ *DEVICE not found*\n\nAccount Telegram You No Connected to Customer WiFi.\nContact admin.");
+        sendTelegramMessage($chatId, "? *DEVICE not found*\n\nAccount Telegram You No Connected to Customer WiFi.\nContact admin.");
         return;
     }
 
@@ -119,7 +119,7 @@ function updateGenieACSParameter($chatId, $deviceId, $type, $value) {
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($tasks));
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
     
-    sendTelegramMessage($chatId, "⏳ *Processing PERMINTAAN*\n\nPlease WhatsAppit WhatsAppit...");
+    sendTelegramMessage($chatId, "? *Processing PERMINTAAN*\n\nPlease WhatsAppit WhatsAppit...");
     
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -128,11 +128,11 @@ function updateGenieACSParameter($chatId, $deviceId, $type, $value) {
 
     if ($error || ($httpCode < 200 || $httpCode > 202)) {
         error_log("GenieACS Error: $error | Code: $httpCode | Resp: $response");
-        sendTelegramMessage($chatId, "⚠️ *status No PASTI*\n\nserver merespon Slow or error.\nCode: $httpCode\nPlease Check manual dalam 1-2 Minute.");
+        sendTelegramMessage($chatId, "?? *status No PASTI*\n\nserver merespon Slow or error.\nCode: $httpCode\nPlease Check manual dalam 1-2 Minute.");
         return;
     }
 
-    sendTelegramMessage($chatId, "✅ *Success*\n\n$type telah inChange menjain: `$value`\nPerNumbert akan restart Automatic.");
+    sendTelegramMessage($chatId, "? *Success*\n\n$type telah inChange menjain: `$value`\nPerNumbert akan restart Automatic.");
 }
 
 /**
@@ -144,7 +144,7 @@ function findTelegramDevice($chatId, $query) {
     }
     
     //Reuse findDeviceByPhoneOrUsername logic from WhatsApp but return formatted msg for Telegram
-    // Since we don't have inrect access to that function unless we include whatsapp_webhoOK.pPhone (bad idea),
+    // Since we don't have inrect access to that function unless we include whatsapp_webhoOK.php (bad idea),
     // we basically replicate the search logic or refactor it.
     // For now, let's implement a basic DB search + MikroTik search if possible.
     
@@ -158,14 +158,14 @@ function findTelegramDevice($chatId, $query) {
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($results)) {
-            sendTelegramMessage($chatId, "❌ *not found*\n\ndoes not exist data Customer cocOK in database.");
+            sendTelegramMessage($chatId, "? *not found*\n\ndoes not exist data Customer cocOK in database.");
             return;
         }
         
-        $msg = "🔍 *HASIL PENSearchAN*\n\n";
+        $msg = "?? *HASIL PENSearchAN*\n\n";
         foreach ($results as $res) {
-            $msg .= "👤 *" . $res['username'] . "*\n";
-            $msg .= "📱 " . $res['phone'] . "\n";
+            $msg .= "?? *" . $res['username'] . "*\n";
+            $msg .= "?? " . $res['phone'] . "\n";
             $msg .= "-------------------\n";
         }
         $msg .= "\nGunakan Username for Ganti WiFi.";

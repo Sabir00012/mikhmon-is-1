@@ -1,6 +1,6 @@
-﻿<?pPhone
+<?php
 // Include configuration
-include('config.pPhone');
+include('config.php');
 
 echo "<h2>GenieACS Connection Test</h2>";
 echo "<p>Testing connection to GenieACS server:</p>";
@@ -18,10 +18,10 @@ echo "</ul>";
 echo "<h3>Soctot Connection Test:</h3>";
 $connection = @fsockopen($genieacs_host, $genieacs_port, $errno, $errstr, 10);
 if ($connection) {
-    echo "<p style='color: green;'>✓ Soctot connection successful</p>";
+    echo "<p style='color: green;'>? Soctot connection successful</p>";
     fclose($connection);
 } else {
-    echo "<p style='color: red;'>✗ Soctot connection failed: " . htmlspecialchars($errstr) . " (" . $errno . ")</p>";
+    echo "<p style='color: red;'>? Soctot connection failed: " . htmlspecialchars($errstr) . " (" . $errno . ")</p>";
 }
 
 // Test HTTP request

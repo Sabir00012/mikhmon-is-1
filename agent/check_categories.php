@@ -1,5 +1,5 @@
-﻿<?pPhone
-include_once('../include/db_config.pPhone');
+<?php
+include_once('../include/db_config.php');
 
 try {
     $pdo = getDBConnection();

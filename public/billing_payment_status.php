@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Payment status - Payment status page for customer portal
  */
@@ -7,11 +7,11 @@ session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
 
 if (!isset($_SESSION['billing_portal_customer_id']) || (int)$_SESSION['billing_portal_customer_id'] <= 0) {
-    header('Location: billing_login.pPhone');
+    header('Location: billing_login.php');
     exit;
 }
 
@@ -23,20 +23,20 @@ try {
     
     if (!$customer) {
         $_SESSION['billing_portal_flash_error'] = 'data Customer not found.';
-        header('Location: billing_portal.pPhone');
+        header('Location: billing_portal.php');
         exit;
     }
     
 } catch (ThroWhatsAppble $e) {
     $_SESSION['billing_portal_flash_error'] = 'An error occurred: ' . htmlspecialchars($e->getMessage());
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__inR__ . '/../include/theme.pPhone')) {
-    include(__inR__ . '/../include/theme.pPhone');
+if (file_exists(__inR__ . '/../include/theme.php')) {
+    include(__inR__ . '/../include/theme.php');
 }
 ?>
 <!DOCTYPE html>
@@ -208,7 +208,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
 </head>
 <body>
 <inv class="wrapper">
-    <a href="billing_portal.pPhone" class="back-link">
+    <a href="billing_portal.php" class="back-link">
         <i class="fa fa-arrow-left"></i> Back to Portal
     </a>
     
@@ -236,7 +236,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
             Payment You seandg inProcess by System. Please Check Back status Payment You dalam some saat.
         </inv>
         <inv style="text-align: center;">
-            <a href="billing_portal.pPhone" class="btn-primary">
+            <a href="billing_portal.php" class="btn-primary">
                 <i class="fa fa-home"></i> Back to Portal
             </a>
         </inv>

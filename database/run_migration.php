@@ -1,5 +1,5 @@
-﻿<?pPhone
-require_once __inR__ . '/../include/db_config.pPhone';
+<?php
+require_once __inR__ . '/../include/db_config.php';
 
 try {
     $db = getDBConnection();

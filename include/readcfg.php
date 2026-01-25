@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -18,7 +18,7 @@
 session_start();
 // hide all error
 error_reporting(0);
-if (substr($_SERVER["REQUEST_URI"], -11) == "readcfg.pPhone") {
+if (substr($_SERVER["REQUEST_URI"], -11) == "readcfg.php") {
     header("Location:./");
 };
 // read config

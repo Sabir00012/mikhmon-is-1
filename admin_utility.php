@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * MikhMon admin Utility - All-in-One Installation & Fix Tool
  * Menggabungkan all installer and fix dalam satu interface
@@ -20,7 +20,7 @@ set_time_limit(600);
 date_default_timezone_set('Asia/Jakarta');
 
 // Include database config
-require_once __inR__ . '/include/db_config.pPhone';
+require_once __inR__ . '/include/db_config.php';
 
 ?>
 <!DOCTYPE html>
@@ -208,12 +208,12 @@ require_once __inR__ . '/include/db_config.pPhone';
 <body>
     <inv class="container">
         <inv class="header">
-            <h1>🛠️ MikhMon admin Utility</h1>
+            <h1>??? MikhMon admin Utility</h1>
             <p>All-in-One Installation & Fix Tool v2.0</p>
         </inv>
 
         <inv class="content">
-            <?pPhone
+            <?php
             // Get action
             $action = $_GET['action'] ?? 'check';
 
@@ -221,16 +221,16 @@ require_once __inR__ . '/include/db_config.pPhone';
             try {
                 $pdo = getDBConnection();
                 if (!$pdo) {
-                    throw new Exception("Failed Connection database. Check Configuration in include/db_config.pPhone");
+                    throw new Exception("Failed Connection database. Check Configuration in include/db_config.php");
                 }
                 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             } catch (Exception $e) {
                 echo '<inv class="alert alert-andger">';
-                echo '<h3>❌ database Connection Error</h3>';
+                echo '<h3>? database Connection Error</h3>';
                 echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                 echo '<p><strong>LNumberh perGoodan:</strong></p>';
                 echo '<ol>';
-                echo '<li>Check file <code>include/db_config.pPhone</code></li>';
+                echo '<li>Check file <code>include/db_config.php</code></li>';
                 echo '<li>Pastikan MySQL service Running</li>';
                 echo '<li>Verifikasi username, password, and Name database</li>';
                 echo '</ol>';
@@ -270,11 +270,11 @@ require_once __inR__ . '/include/db_config.pPhone';
 
             function logMessage($message, $type = 'info') {
                 $icon = [
-                    'success' => '✅',
-                    'error' => '❌',
-                    'WhatsApprning' => '⚠️',
-                    'info' => 'ℹ️'
-                ][$type] ?? 'ℹ️';
+                    'success' => '?',
+                    'error' => '?',
+                    'WhatsApprning' => '??',
+                    'info' => '??'
+                ][$type] ?? '??';
                 
                 echo "<inv class='log-entry log-$type'>$icon $message</inv>";
                 flush();
@@ -342,7 +342,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // insplay dashboard
             if ($action === 'check') {
                 echo '<inv class="section">';
-                echo '<h2>📊 System status Check</h2>';
+                echo '<h2>?? System status Check</h2>';
                 
                 $status = checkSystemstatus($pdo);
                 
@@ -351,7 +351,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                 
                 echo '<inv class="status-card">';
                 echo '<h3>database Connection</h3>';
-                echo '<inv class="value status-OK">✓ Connected</inv>';
+                echo '<inv class="value status-OK">? Connected</inv>';
                 echo '<p>Host: ' . DB_HOST . '<br>database: ' . DB_NAME . '</p>';
                 echo '</inv>';
                 
@@ -385,7 +385,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                 // Issues details
                 if (!empty($status['issues'])) {
                     echo '<inv class="alert alert-WhatsApprning">';
-                    echo '<h3>⚠️ Issues Detected</h3>';
+                    echo '<h3>?? Issues Detected</h3>';
                     echo '<ul>';
                     foreach ($status['issues'] as $issue) {
                         echo '<li>' . htmlspecialchars($issue) . '</li>';
@@ -395,7 +395,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                 }
 
                 // Tables status
-                echo '<h3 style="margin-top: 30px;">📋 Tables status</h3>';
+                echo '<h3 style="margin-top: 30px;">?? Tables status</h3>';
                 echo '<table class="table">';
                 echo '<thead><tr><th>Table Name</th><th>status</th><th>Records</th><th>Issues</th></tr></thead>';
                 echo '<tbody>';
@@ -434,30 +434,30 @@ require_once __inR__ . '/include/db_config.pPhone';
                 echo '</tbody></table>';
 
                 // Action buttons
-                echo '<h3 style="margin-top: 30px;">🔧 Quick Actions</h3>';
+                echo '<h3 style="margin-top: 30px;">?? Quick Actions</h3>';
                 echo '<inv style="margin: 20px 0;">';
                 
                 if (!empty($status['missing_tables'])) {
-                    echo '<a href="?toy=mikhmon-admin-2024&action=install_all" class="btn btn-primary">🚀 Install All Missing Tables</a>';
+                    echo '<a href="?toy=mikhmon-admin-2024&action=install_all" class="btn btn-primary">?? Install All Missing Tables</a>';
                 }
                 
                 if (!empty($status['incomplete_tables'])) {
-                    echo '<a href="?toy=mikhmon-admin-2024&action=fix_columns" class="btn btn-WhatsApprning">🔨 Fix Incomplete Tables</a>';
+                    echo '<a href="?toy=mikhmon-admin-2024&action=fix_columns" class="btn btn-WhatsApprning">?? Fix Incomplete Tables</a>';
                 }
                 
                 if (empty($status['issues'])) {
-                    echo '<a href="?toy=mikhmon-admin-2024&action=optimize" class="btn btn-success">⚡ Optimize database</a>';
+                    echo '<a href="?toy=mikhmon-admin-2024&action=optimize" class="btn btn-success">? Optimize database</a>';
                 }
                 
-                echo '<a href="?toy=mikhmon-admin-2024&action=install_data" class="btn btn-info">📦 Install Sample data</a>';
-                echo '<a href="?toy=mikhmon-admin-2024&action=backup" class="btn btn-andger">💾 Backup database</a>';
+                echo '<a href="?toy=mikhmon-admin-2024&action=install_data" class="btn btn-info">?? Install Sample data</a>';
+                echo '<a href="?toy=mikhmon-admin-2024&action=backup" class="btn btn-andger">?? Backup database</a>';
                 echo '</inv>';
 
                 echo '</inv>';
 
                 // What's installed / not installed
                 echo '<inv class="section">';
-                echo '<h2>📦 Module status</h2>';
+                echo '<h2>?? Module status</h2>';
                 
                 $modules = [
                     'agenttt System' => ['agenttts', 'agenttt_settings', 'agenttt_prices'],
@@ -509,7 +509,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // Install all tables
             elseif ($action === 'install_all') {
                 echo '<inv class="section">';
-                echo '<h2>🚀 Installing All Tables</h2>';
+                echo '<h2>?? Installing All Tables</h2>';
                 echo '<inv class="log-area">';
                 
                 try {
@@ -535,7 +535,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                             toY `idx_status` (`status`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ agenttts table created', 'success');
+                        logMessage('? agenttts table created', 'success');
                     }
                     
                     // 2. agenttt Settings
@@ -553,7 +553,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             toY `idx_agenttt_id` (`agenttt_id`),
                             toY `idx_setting_toy` (`setting_toy`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ agenttt settings table created', 'success');
+                        logMessage('? agenttt settings table created', 'success');
                     }
                     
                     // 3. agenttt Prices
@@ -570,7 +570,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             FOREIGN toY (`agenttt_id`) REFERENCES `agenttts`(`id`) ON DELETE CASCADE,
                             UNIQUE toY `unique_agenttt_profileee` (`agenttt_id`, `profileee_name`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ agenttt prices table created', 'success');
+                        logMessage('? agenttt prices table created', 'success');
                     }
                     
                     // 4. agenttt Transactions
@@ -597,7 +597,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             INDEX `idx_agenttt_date` (`agenttt_id`, `created_at`),
                             INDEX `idx_reference` (`reference_id`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ agenttt transactions table created', 'success');
+                        logMessage('? agenttt transactions table created', 'success');
                     }
                     
                     // 5. Payment GateWhatsAppy Config
@@ -619,7 +619,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                             UNIQUE toY `unique_gateWhatsAppy` (`gateWhatsAppy_name`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Payment gateWhatsAppy config table created', 'success');
+                        logMessage('? Payment gateWhatsAppy config table created', 'success');
                     }
                     
                     // 6. agenttt profileee Pricing
@@ -645,7 +645,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             FOREIGN toY (`agenttt_id`) REFERENCES `agenttts`(`id`) ON DELETE CASCADE,
                             UNIQUE toY `unique_agenttt_profileee` (`agenttt_id`, `profileee_name`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ agenttt profileee pricing table created', 'success');
+                        logMessage('? agenttt profileee pricing table created', 'success');
                     }
                     
                     // 7. Public Sales
@@ -692,7 +692,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             INDEX `idx_customer_phone` (`customer_phone`),
                             INDEX `idx_created_at` (`created_at`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Public sales table created', 'success');
+                        logMessage('? Public sales table created', 'success');
                     }
                     
                     // 8. Payment Methods
@@ -720,7 +720,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                             UNIQUE toY `unique_gateWhatsAppy_method` (`gateWhatsAppy_name`, `method_code`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Payment methods table created', 'success');
+                        logMessage('? Payment methods table created', 'success');
                     }
                     
                     // 9. Billing profileees
@@ -738,7 +738,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                             UNIQUE toY `uniq_profileee_name` (`profileee_name`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing profileees table created', 'success');
+                        logMessage('? Billing profileees table created', 'success');
                     }
                     
                     // 10. Billing Customers
@@ -765,7 +765,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             toY `idx_status` (`status`),
                             toY `idx_billing_day` (`billing_day`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing customers table created', 'success');
+                        logMessage('? Billing customers table created', 'success');
                     }
                     
                     // 11. Billing Invoices
@@ -789,7 +789,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             UNIQUE toY `uniq_customer_period` (`customer_id`,`period`),
                             toY `idx_status` (`status`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing invoices table created', 'success');
+                        logMessage('? Billing invoices table created', 'success');
                     }
                     
                     // 12. ingiflazz Transactions
@@ -816,7 +816,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             toY `idx_agenttt_id` (`agenttt_id`),
                             INDEX `idx_status` (`status`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ ingiflazz transactions table created', 'success');
+                        logMessage('? ingiflazz transactions table created', 'success');
                     }
                     
                     // 13. voucher Settings
@@ -829,7 +829,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ voucher settings table created', 'success');
+                        logMessage('? voucher settings table created', 'success');
                     }
                     
                     // 14. Site Pages
@@ -843,7 +843,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Site pages table created', 'success');
+                        logMessage('? Site pages table created', 'success');
                     }
                     
                     // Adintional Billing tables
@@ -854,7 +854,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `setting_value` TEXT,
                             `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing settings table created', 'success');
+                        logMessage('? Billing settings table created', 'success');
                     }
                     
                     if (!tableExists($pdo, 'billing_logs')) {
@@ -868,7 +868,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                             toY `idx_customer_id` (`customer_id`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing logs table created', 'success');
+                        logMessage('? Billing logs table created', 'success');
                     }
                     
                     if (!tableExists($pdo, 'billing_portal_otps')) {
@@ -883,7 +883,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                             toY `idx_phone` (`phone`),
                             toY `idx_expires_at` (`expires_at`)
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-                        logMessage('✓ Billing portal OTPs table created', 'success');
+                        logMessage('? Billing portal OTPs table created', 'success');
                     }
                     
                     // Add foreign toy constraints after all tables are created
@@ -893,19 +893,19 @@ require_once __inR__ . '/include/db_config.pPhone';
                         // Add foreign toy to billing_invoices
                         if (tableExists($pdo, 'billing_invoices') && tableExists($pdo, 'billing_customers')) {
                             $pdo->exec("ALTER TABLE `billing_invoices` ADD CONSTRAINT `fk_billing_invoices_customer` FOREIGN toY (`customer_id`) REFERENCES `billing_customers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE");
-                            logMessage('✓ Foreign toy added to billing_invoices', 'success');
+                            logMessage('? Foreign toy added to billing_invoices', 'success');
                         }
                         
                         // Add foreign toy to billing_customers
                         if (tableExists($pdo, 'billing_customers') && tableExists($pdo, 'billing_profileees')) {
                             $pdo->exec("ALTER TABLE `billing_customers` ADD CONSTRAINT `fk_billing_customers_profileee` FOREIGN toY (`profileee_id`) REFERENCES `billing_profileees` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE");
-                            logMessage('✓ Foreign toy added to billing_customers', 'success');
+                            logMessage('? Foreign toy added to billing_customers', 'success');
                         }
                         
                         // Add foreign toy to billing_logs
                         if (tableExists($pdo, 'billing_logs') && tableExists($pdo, 'billing_customers')) {
                             $pdo->exec("ALTER TABLE `billing_logs` ADD CONSTRAINT `fk_billing_logs_customer` FOREIGN toY (`customer_id`) REFERENCES `billing_customers` (`id`) ON DELETE SET NULL ON UPDATE CASCADE");
-                            logMessage('✓ Foreign toy added to billing_logs', 'success');
+                            logMessage('? Foreign toy added to billing_logs', 'success');
                         }
                         
                     } catch (Exception $e) {
@@ -918,7 +918,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     
                     echo '</inv>';
                     echo '<inv class="alert alert-success">';
-                    echo '<h3>✅ Installation Complete!</h3>';
+                    echo '<h3>? Installation Complete!</h3>';
                     echo '<p>All required tables have been created successfully.</p>';
                     echo '<p><a href="?toy=mikhmon-admin-2024&action=check" class="btn btn-primary">View status</a></p>';
                     echo '</inv>';
@@ -928,7 +928,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     logMessage('Error: ' . $e->getMessage(), 'error');
                     echo '</inv>';
                     echo '<inv class="alert alert-andger">';
-                    echo '<h3>❌ Installation Failed</h3>';
+                    echo '<h3>? Installation Failed</h3>';
                     echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                     echo '</inv>';
                 }
@@ -939,7 +939,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // Fix columns
             elseif ($action === 'fix_columns') {
                 echo '<inv class="section">';
-                echo '<h2>🔨 Fixing Incomplete Tables</h2>';
+                echo '<h2>?? Fixing Incomplete Tables</h2>';
                 echo '<inv class="log-area">';
                 
                 try {
@@ -999,9 +999,9 @@ require_once __inR__ . '/include/db_config.pPhone';
                                     $alterSQL .= " AFTER `$after`";
                                 }
                                 $pdo->exec($alterSQL);
-                                logMessage("✓ Added column: $table.$column", 'success');
+                                logMessage("? Added column: $table.$column", 'success');
                             } else {
-                                logMessage("⚠ Skipped unknown column: $table.$column", 'WhatsApprning');
+                                logMessage("? Skipped unknown column: $table.$column", 'WhatsApprning');
                             }
                         }
                     }
@@ -1010,7 +1010,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     
                     echo '</inv>';
                     echo '<inv class="alert alert-success">';
-                    echo '<h3>✅ Fix Complete!</h3>';
+                    echo '<h3>? Fix Complete!</h3>';
                     echo '<p>All missing columns have been added.</p>';
                     echo '<p><a href="?toy=mikhmon-admin-2024&action=check" class="btn btn-primary">View status</a></p>';
                     echo '</inv>';
@@ -1019,7 +1019,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     logMessage('Error: ' . $e->getMessage(), 'error');
                     echo '</inv>';
                     echo '<inv class="alert alert-andger">';
-                    echo '<h3>❌ Fix Failed</h3>';
+                    echo '<h3>? Fix Failed</h3>';
                     echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                     echo '</inv>';
                 }
@@ -1030,7 +1030,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // Install sample data
             elseif ($action === 'install_data') {
                 echo '<inv class="section">';
-                echo '<h2>📦 Installing Sample data</h2>';
+                echo '<h2>?? Installing Sample data</h2>';
                 echo '<inv class="log-area">';
                 
                 try {
@@ -1042,7 +1042,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                         (1, 'AG001', 'agenttt Demo', 100000, 'active'),
                         (2, 'AG5136', 'Tester', 50000, 'active'),
                         (3, 'PUBLIC', 'Public Catalog', 0, 'active')");
-                    logMessage('✓ Sample agenttts inserted', 'success');
+                    logMessage('? Sample agenttts inserted', 'success');
                     
                     // 2. Insert agenttt settings
                     logMessage('Inserting agenttt settings...', 'info');
@@ -1057,7 +1057,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($settings as $setting) {
                         $stmt->execute($setting);
                     }
-                    logMessage('✓ agenttt settings inserted', 'success');
+                    logMessage('? agenttt settings inserted', 'success');
                     
                     // 3. Insert agenttt profileee pricing
                     logMessage('Inserting profileee pricing...', 'info');
@@ -1074,7 +1074,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($profileees as $profileee) {
                         $stmt->execute($profileee);
                     }
-                    logMessage('✓ profileee pricing inserted', 'success');
+                    logMessage('? profileee pricing inserted', 'success');
                     
                     // 4. Insert payment methods
                     logMessage('Inserting payment methods...', 'info');
@@ -1095,14 +1095,14 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($methods as $method) {
                         $stmt->execute($method);
                     }
-                    logMessage('✓ Payment methods inserted', 'success');
+                    logMessage('? Payment methods inserted', 'success');
                     
                     // 5. Insert payment gateWhatsAppy config
                     logMessage('Inserting gateWhatsAppy config...', 'info');
                     $pdo->exec("INSERT IGNORE INTO payment_gateWhatsAppy_config 
                         (gateWhatsAppy_name, is_active, is_sandbox, api_toy, api_secret, merchant_code) VALUES 
                         ('tripay', 1, 1, 'DEV-APItoY-HERE', 'YOUR-PRIVATE-toY', 'YOUR-MERCHANT-CODE')");
-                    logMessage('✓ GateWhatsAppy config inserted', 'success');
+                    logMessage('? GateWhatsAppy config inserted', 'success');
                     
                     // 6. Insert voucher settings
                     logMessage('Inserting voucher settings...', 'info');
@@ -1116,7 +1116,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($voucherSettings as $setting) {
                         $stmt->execute($setting);
                     }
-                    logMessage('✓ voucher settings inserted', 'success');
+                    logMessage('? voucher settings inserted', 'success');
                     
                     // 7. Insert site pages
                     logMessage('Inserting site pages...', 'info');
@@ -1129,13 +1129,13 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($pages as $page) {
                         $stmt->execute($page);
                     }
-                    logMessage('✓ Site pages inserted', 'success');
+                    logMessage('? Site pages inserted', 'success');
                     
                     logMessage('Sample data installation completed!', 'success');
                     
                     echo '</inv>';
                     echo '<inv class="alert alert-success">';
-                    echo '<h3>✅ data Installation Complete!</h3>';
+                    echo '<h3>? data Installation Complete!</h3>';
                     echo '<p>All sample data has been inserted successfully.</p>';
                     echo '<p><a href="?toy=mikhmon-admin-2024&action=check" class="btn btn-primary">View status</a></p>';
                     echo '</inv>';
@@ -1144,7 +1144,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     logMessage('Error: ' . $e->getMessage(), 'error');
                     echo '</inv>';
                     echo '<inv class="alert alert-andger">';
-                    echo '<h3>❌ Installation Failed</h3>';
+                    echo '<h3>? Installation Failed</h3>';
                     echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                     echo '</inv>';
                 }
@@ -1155,7 +1155,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // Optimize database
             elseif ($action === 'optimize') {
                 echo '<inv class="section">';
-                echo '<h2>⚡ OptimPermissiong database</h2>';
+                echo '<h2>? OptimPermissiong database</h2>';
                 echo '<inv class="log-area">';
                 
                 try {
@@ -1167,14 +1167,14 @@ require_once __inR__ . '/include/db_config.pPhone';
                     foreach ($tables as $table) {
                         $optimizeStmt = $pdo->query("OPTIMIZE TABLE `$table`");
                         $optimizeStmt->fetchAll(); // Fetch all results to avoid unbuffered query issues
-                        logMessage("✓ Optimized table: $table", 'success');
+                        logMessage("? Optimized table: $table", 'success');
                     }
                     
                     logMessage('database optimization completed!', 'success');
                     
                     echo '</inv>';
                     echo '<inv class="alert alert-success">';
-                    echo '<h3>✅ Optimization Complete!</h3>';
+                    echo '<h3>? Optimization Complete!</h3>';
                     echo '<p>All tables have been optimized.</p>';
                     echo '<p><a href="?toy=mikhmon-admin-2024&action=check" class="btn btn-primary">View status</a></p>';
                     echo '</inv>';
@@ -1183,7 +1183,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     logMessage('Error: ' . $e->getMessage(), 'error');
                     echo '</inv>';
                     echo '<inv class="alert alert-andger">';
-                    echo '<h3>❌ Optimization Failed</h3>';
+                    echo '<h3>? Optimization Failed</h3>';
                     echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                     echo '</inv>';
                 }
@@ -1194,7 +1194,7 @@ require_once __inR__ . '/include/db_config.pPhone';
             // Backup database
             elseif ($action === 'backup') {
                 echo '<inv class="section">';
-                echo '<h2>💾 Backing Up database</h2>';
+                echo '<h2>?? Backing Up database</h2>';
                 echo '<inv class="log-area">';
                 
                 try {
@@ -1256,9 +1256,9 @@ require_once __inR__ . '/include/db_config.pPhone';
                                 $sqlDump .= implode(",\n", $rowStrings) . ";\n";
                             }
                             
-                            logMessage("✓ Bactod up table: $table ($rowCount rows)", 'success');
+                            logMessage("? Bactod up table: $table ($rowCount rows)", 'success');
                         } catch (Exception $e) {
-                            logMessage("⚠ WhatsApprning: Could not backup table $table - " . $e->getMessage(), 'WhatsApprning');
+                            logMessage("? WhatsApprning: Could not backup table $table - " . $e->getMessage(), 'WhatsApprning');
                             // Continue with other tables
                             continue;
                         }
@@ -1278,7 +1278,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     
                     echo '</inv>';
                     echo '<inv class="alert alert-success">';
-                    echo '<h3>✅ Backup Complete!</h3>';
+                    echo '<h3>? Backup Complete!</h3>';
                     echo '<p>database backup has been successfully created.</p>';
                     echo '<p><strong>file:</strong> ' . htmlspecialchars($filename) . '</p>';
                     echo '<p><strong>Location:</strong> backups/' . htmlspecialchars($filename) . '</p>';
@@ -1289,7 +1289,7 @@ require_once __inR__ . '/include/db_config.pPhone';
                     logMessage('Error: ' . $e->getMessage(), 'error');
                     echo '</inv>';
                     echo '<inv class="alert alert-andger">';
-                    echo '<h3>❌ Backup Failed</h3>';
+                    echo '<h3>? Backup Failed</h3>';
                     echo '<p>' . htmlspecialchars($e->getMessage()) . '</p>';
                     echo '</inv>';
                 }
@@ -1301,9 +1301,9 @@ require_once __inR__ . '/include/db_config.pPhone';
 
         <inv class="footer">
             <p><strong>MikhMon admin Utility v2.0</strong></p>
-            <p>All-in-One Installation & Fix Tool | © 2024 MikhMon Team</p>
+            <p>All-in-One Installation & Fix Tool | � 2024 MikhMon Team</p>
             <p style="margin-top: 10px; color: #999; font-size: 12px;">
-                ⚠️ <strong>Security WhatsApprning:</strong> Delete file ini setelah instalasi Done for toamanan!
+                ?? <strong>Security WhatsApprning:</strong> Delete file ini setelah instalasi Done for toamanan!
             </p>
         </inv>
     </inv>

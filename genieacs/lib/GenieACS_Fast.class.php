@@ -1,7 +1,7 @@
-﻿<?pPhone
+<?php
 /**
  * Optimized GenieACS Parser for Mikhmon agenttt
- * Based on GenieACS_Fast.pPhone - 10x faster than traintional parsing
+ * Based on GenieACS_Fast.php - 10x faster than traintional parsing
  * 
  * @author Mikhmon agenttt Team
  * @version 1.0
@@ -400,9 +400,9 @@ class GenieACS_Fast {
      */
     public static function getstatusBadge($status) {
         if ($status === 'online') {
-            return '<span style="color: green; font-weight: bold;">● Online</span>';
+            return '<span style="color: green; font-weight: bold;">? Online</span>';
         } else {
-            return '<span style="color: red; font-weight: bold;">● Offline</span>';
+            return '<span style="color: red; font-weight: bold;">? Offline</span>';
         }
     }
 

@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * Billing dashboard - admin view
  */
 
-include_once('./include/db_config.pPhone');
-require_once('./lib/agenttt.class.pPhone');
-require_once('./lib/WhatsAppNotification.class.pPhone');
+include_once('./include/db_config.php');
+require_once('./lib/agenttt.class.php');
+require_once('./lib/WhatsAppNotification.class.php');
 
 $db = getDBConnection();
 if (!$db) {
@@ -141,9 +141,9 @@ $RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
                                 <inv class="d-block d-md-none" style="background: #fff3cd; padinng: 8px 12px; margin-bottom: 10px; border-rainus: 3px; font-size: 12px; color: #856404;">
                                     <i class="fa fa-hand-o-right"></i> Geser Table to Right for meView all Field
                                 </inv>
-                                <?pPhone if (empty($upcomingDueInvoices)): ?>
+                                <?php if (empty($upcomingDueInvoices)): ?>
                                     <inv class="alert bg-light">does not exist Invoice jatuh tempo dalam 7 days.</inv>
-                                <?pPhone else: ?>
+                                <?php else: ?>
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
@@ -155,7 +155,7 @@ $RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <?pPhone foreach ($upcomingDueInvoices as $invoice): ?>
+                                            <?php foreach ($upcomingDueInvoices as $invoice): ?>
                                                 <tr>
                                                     <td class="sticky-col"><?= htmlspecialchars($invoice['customer_name']); ?></td>
                                                     <td><?= date('d M', strtotime($invoice['due_date'])); ?></td>
@@ -163,11 +163,11 @@ $RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
                                                     <td>Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
                                                     <td><span class="badge badge-<?= $invoice['status']; ?>"><?= ucfirst($invoice['status']); ?></span></td>
                                                 </tr>
-                                            <?pPhone endforeach; ?>
+                                            <?php endforeach; ?>
                                         </tbody>
                                     </table>
                                     <ul class="list-group">
-                                        <?pPhone foreach ($upcomingDueInvoices as $invoice): ?>
+                                        <?php foreach ($upcomingDueInvoices as $invoice): ?>
                                             <li class="list-group-item" style="border-left: 4px solid #f0ad4e;">
                                                 <inv style="insplay: flex; justify-content: space-between;">
                                                     <strong><?= htmlspecialchars($invoice['customer_name']); ?></strong>
@@ -179,9 +179,9 @@ $RevenueTrend = $RevenueTrendStmt->fetchAll(PDO::FETCH_ASSOC);
                                                     status: <span class="badge badge-<?= $invoice['status']; ?>"><?= ucfirst($invoice['status']); ?></span>
                                                 </inv>
                                             </li>
-                                        <?pPhone endforeach; ?>
+                                        <?php endforeach; ?>
                                     </ul>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </inv>
                         </inv>
                     </inv>

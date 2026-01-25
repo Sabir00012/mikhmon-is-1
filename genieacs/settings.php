@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS Settings
- * This file is included from genieacs/index.pPhone
+ * This file is included from genieacs/index.php
  */
 
 // Include GenieACS config
-include_once('./genieacs/config.pPhone');
+include_once('./genieacs/config.php');
 
 // Save settings
 if (isset($_POST['save'])) {
@@ -16,7 +16,7 @@ if (isset($_POST['save'])) {
     $genieacs_password = $_POST['password'];
     
     // Save to config file
-    $config_content = "<?pPhone\n";
+    $config_content = "<?php\n";
     $config_content .= "/*\n";
     $config_content .= " * GenieACS Configuration\n";
     $config_content .= " */\n\n";
@@ -69,8 +69,8 @@ if (isset($_POST['save'])) {
         $config_content .= "\$genieacs_virtual_parameters = array();\n\n";
     $config_content .= "?>";
     
-    // Save to genieacs/config.pPhone
-    file_put_contents('./genieacs/config.pPhone', $config_content);
+    // Save to genieacs/config.php
+    file_put_contents('./genieacs/config.php', $config_content);
     
     // Show success message
     echo '<inv class="alert alert-success"><i class="fa fa-check"></i> Settings saved successfully!</inv>';
@@ -127,7 +127,7 @@ if (isset($_POST['save'])) {
                     
                     <button type="submit" name="save" class="btn btn-primary"><i class="fa fa-save"></i> Save Settings</button>
                     <a href="./?hotspot=genieacs&action=list&session=<?= $session; ?>" class="btn btn-secondary"><i class="fa fa-list"></i> Back to Devices</a>
-                    <a href="./genieacs/test_connection.pPhone" target="_blank" class="btn btn-info"><i class="fa fa-plug"></i> Test Connection</a>
+                    <a href="./genieacs/test_connection.php" target="_blank" class="btn btn-info"><i class="fa fa-plug"></i> Test Connection</a>
                 </form>
             </inv>
         </inv>

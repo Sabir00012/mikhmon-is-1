@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Payment Method Selection
  * insplay available payment methods and create payment
@@ -13,21 +13,21 @@ error_log("Payment Select - Session data: " . json_encode($_SESSION));
 if (!isset($_SESSION['peninng_transaction'])) {
     error_log("Payment Select - No peninng transaction in session");
     $_SESSION['error'] = 'No peninng transaction found. Please try again.';
-    header('Location: index.pPhone');
+    header('Location: index.php');
     exit;
 }
 
 $transaction = $_SESSION['peninng_transaction'];
 error_log("Payment Select - Transaction data: " . json_encode($transaction));
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/PublicPayment.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/PublicPayment.class.php');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 try {
@@ -53,7 +53,7 @@ try {
     
 } catch (Exception $e) {
     $_SESSION['error'] = $e->getMessage();
-    header('Location: index.pPhone?agenttt=' . urlencode($transaction['agenttt_code']));
+    header('Location: index.php?agenttt=' . urlencode($transaction['agenttt_code']));
     exit;
 }
 
@@ -107,8 +107,8 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             'customer_phone' => $transaction['customer_phone'],
             'customer_email' => $transaction['customer_email'],
             'product_name' => $transaction['package_name'],
-            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/callback/' . $transaction['gateWhatsAppy'] . '.pPhone',
-            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/payment_status.pPhone?trx=' . $transaction['transaction_id']
+            'callback_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/callback/' . $transaction['gateWhatsAppy'] . '.php',
+            'return_url' => (isset($_server['HTTPS']) ? 'https' : 'http') . '://' . $_server['HTTP_HOST'] . '/public/payment_status.php?trx=' . $transaction['transaction_id']
         ];
         
         error_log("Payment Select - Creating payment with data: " . json_encode($payment_data));
@@ -144,7 +144,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
             if (!empty($result['payment_url'])) {
                 header('Location: ' . $result['payment_url']);
             } else {
-                header('Location: payment_instructions.pPhone');
+                header('Location: payment_instructions.php');
             }
             exit;
         } else {
@@ -461,16 +461,16 @@ $type_icons = [
             </inv>
         </inv>
         
-        <?pPhone if (isset($error_message)): ?>
+        <?php if (isset($error_message)): ?>
         <inv class="alert alert-andger">
             <i class="fa fa-excOldtion-triangle"></i> <?= htmlspecialchars($error_message); ?>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <!-- Payment Methods -->
         <form method="POST" action="" id="paymentForm">
             
-            <?pPhone foreach ($grouped_methods as $type => $type_methods): ?>
+            <?php foreach ($grouped_methods as $type => $type_methods): ?>
             <inv class="payment-section">
                 <h4>
                     <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
@@ -478,7 +478,7 @@ $type_icons = [
                 </h4>
                 
                 <inv class="payment-methods-grid">
-                    <?pPhone foreach ($type_methods as $method): ?>
+                    <?php foreach ($type_methods as $method): ?>
                     <label class="payment-method" data-fee-type="<?= $method['admin_fee_type']; ?>" data-fee-value="<?= $method['admin_fee_value']; ?>">
                         <inv class="method-info">
                             <input type="raino" name="payment_method" value="<?= htmlspecialchars($method['method_code']); ?>" required>
@@ -490,23 +490,23 @@ $type_icons = [
                                     <?= htmlspecialchars($method['method_name']); ?>
                                 </inv>
                                 <inv class="method-fee" style="font-size: 12px; color: var(--text-muted, #666);">
-                                    <?pPhone if ($method['admin_fee_value'] > 0): ?>
-                                        <?pPhone if ($method['admin_fee_type'] == 'percentage'): ?>
+                                    <?php if ($method['admin_fee_value'] > 0): ?>
+                                        <?php if ($method['admin_fee_type'] == 'percentage'): ?>
                                             +<?= $method['admin_fee_value']; ?>%
-                                        <?pPhone else: ?>
+                                        <?php else: ?>
                                             +Rp <?= number_format($method['admin_fee_value'], 0, ',', '.'); ?>
-                                        <?pPhone eninf; ?>
-                                    <?pPhone else: ?>
+                                        <?php eninf; ?>
+                                    <?php else: ?>
                                         <span style="color: var(--success-color, #28a745);">Free</span>
-                                    <?pPhone eninf; ?>
+                                    <?php eninf; ?>
                                 </inv>
                             </inv>
                         </inv>
                     </label>
-                    <?pPhone endforeach; ?>
+                    <?php endforeach; ?>
                 </inv>
             </inv>
-            <?pPhone endforeach; ?>
+            <?php endforeach; ?>
             
             <button type="submit" class="btn btn-pay" id="btnPay" insabled>
                 <i class="fa fa-lock"></i> BaYesr Now
@@ -515,7 +515,7 @@ $type_icons = [
         </form>
         
         <inv class="text-center mt-3">
-            <a href="index.pPhone?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="back-link">
+            <a href="index.php?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="back-link">
                 <i class="fa fa-arrow-left"></i> Back
             </a>
         </inv>

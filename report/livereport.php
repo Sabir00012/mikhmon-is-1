@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 // load session MikroTik
   $session = $_GET['session'];
@@ -27,17 +27,17 @@ if (!isset($_SESSION["mikhmon"])) {
 date_default_timezone_set($_SESSION['timezone']);
 
 // lang
-include('../include/lang.pPhone');
-include('../lang/'.$langid.'.pPhone');
+include('../include/lang.php');
+include('../lang/'.$langid.'.php');
 
 
 // load config
-  include('../include/config.pPhone');
-  include('../include/readcfg.pPhone');
+  include('../include/config.php');
+  include('../include/readcfg.php');
 
 // routeros api
-  include_once('../lib/routeros_api.class.pPhone');
-  include_once('../lib/formatbytesbites.pPhone');
+  include_once('../lib/routeros_api.class.php');
+  include_once('../lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
   $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -108,7 +108,7 @@ include('../lang/'.$langid.'.pPhone');
                     <inv class="box-group-area">
                       <span >
                         <inv id="reloadLreport">
-                        <?pPhone 
+                        <?php 
                           if ($currency == in_array($currency, $Checkindo['indo'])) {
                             $inncome = number_format((float)$tHr, 0, ",", ".");
                             $mincome = number_format((float)$tBl, 0, ",", ".");

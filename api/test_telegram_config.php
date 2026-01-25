@@ -1,7 +1,7 @@
-﻿<?pPhone
+<?php
 /*
  * Test Telegram Configuration
- * Check if telegram_config.pPhone loads correctly
+ * Check if telegram_config.php loads correctly
  */
 
 echo "<!DOCTYPE html>
@@ -18,59 +18,59 @@ echo "<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h2>⚙️ Test Telegram Configuration</h2>
+    <h2>?? Test Telegram Configuration</h2>
 ";
 
 try {
-    require_once('../include/telegram_config.pPhone');
+    require_once('../include/telegram_config.php');
     
-    echo "<h3>✅ telegram_config.pPhone loaded successfully</h3>";
+    echo "<h3>? telegram_config.php loaded successfully</h3>";
     
     echo "<inv class='config-item'>";
     echo "<strong>TELEGRAM_BOT_TOtoN:</strong> ";
     if (defined('TELEGRAM_BOT_TOtoN')) {
         $toton = TELEGRAM_BOT_TOtoN;
         if (!empty($toton)) {
-            echo "<span class='success'>✅ Configured</span><br>";
+            echo "<span class='success'>? Configured</span><br>";
             echo "Value: " . substr($toton, 0, 10) . "..." . substr($toton, -10);
         } else {
-            echo "<span class='error'>❌ Empty</span>";
+            echo "<span class='error'>? Empty</span>";
         }
     } else {
-        echo "<span class='error'>❌ Not defined</span>";
+        echo "<span class='error'>? Not defined</span>";
     }
     echo "</inv>";
     
     echo "<inv class='config-item'>";
     echo "<strong>TELEGRAM_ENABLED:</strong> ";
     if (defined('TELEGRAM_ENABLED')) {
-        echo TELEGRAM_ENABLED ? "<span class='success'>✅ Enabled</span>" : "<span class='error'>❌ insabled</span>";
+        echo TELEGRAM_ENABLED ? "<span class='success'>? Enabled</span>" : "<span class='error'>? insabled</span>";
     } else {
-        echo "<span class='error'>❌ Not defined</span>";
+        echo "<span class='error'>? Not defined</span>";
     }
     echo "</inv>";
     
     echo "<inv class='config-item'>";
     echo "<strong>TELEGRAM_WEBHOOK_MODE:</strong> ";
     if (defined('TELEGRAM_WEBHOOK_MODE')) {
-        echo TELEGRAM_WEBHOOK_MODE ? "<span class='success'>✅ Webhook</span>" : "Long Polling";
+        echo TELEGRAM_WEBHOOK_MODE ? "<span class='success'>? Webhook</span>" : "Long Polling";
     } else {
-        echo "<span class='error'>❌ Not defined</span>";
+        echo "<span class='error'>? Not defined</span>";
     }
     echo "</inv>";
     
     echo "<inv class='config-item'>";
     echo "<strong>TELEGRAM_API_URL:</strong> ";
     if (defined('TELEGRAM_API_URL')) {
-        echo "<span class='success'>✅ " . htmlspecialchars(TELEGRAM_API_URL) . "</span>";
+        echo "<span class='success'>? " . htmlspecialchars(TELEGRAM_API_URL) . "</span>";
     } else {
-        echo "<span class='error'>❌ Not defined</span>";
+        echo "<span class='error'>? Not defined</span>";
     }
     echo "</inv>";
     
     // Test API connection
     if (defined('TELEGRAM_BOT_TOtoN') && !empty(TELEGRAM_BOT_TOtoN)) {
-        echo "<h3>🔌 Test API Connection</h3>";
+        echo "<h3>?? Test API Connection</h3>";
         
         $url = "https://api.telegram.org/bot" . TELEGRAM_BOT_TOtoN . "/getMe";
         $ch = curl_init($url);
@@ -86,32 +86,32 @@ try {
             if (isset($result['ok']) && $result['ok']) {
                 $bot = $result['result'];
                 echo "<inv class='config-item'>";
-                echo "<span class='success'>✅ API Connection Successful!</span><br>";
+                echo "<span class='success'>? API Connection Successful!</span><br>";
                 echo "<strong>Bot Username:</strong> @" . $bot['username'] . "<br>";
                 echo "<strong>Bot Name:</strong> " . $bot['first_name'] . "<br>";
                 echo "<strong>Bot ID:</strong> " . $bot['id'];
                 echo "</inv>";
             } else {
                 echo "<inv class='config-item'>";
-                echo "<span class='error'>❌ API Error: " . ($result['description'] ?? 'Unknown') . "</span>";
+                echo "<span class='error'>? API Error: " . ($result['description'] ?? 'Unknown') . "</span>";
                 echo "</inv>";
             }
         } else {
             echo "<inv class='config-item'>";
-            echo "<span class='error'>❌ HTTP Error: $httpCode</span>";
+            echo "<span class='error'>? HTTP Error: $httpCode</span>";
             echo "</inv>";
         }
     }
     
     // Check database settings
-    echo "<h3>💾 Database Settings</h3>";
-    require_once('../include/db_config.pPhone');
+    echo "<h3>?? Database Settings</h3>";
+    require_once('../include/db_config.php');
     $db = getDBConnection();
     $stmt = $db->query("SELECT * FROM telegram_settings");
     $settings = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     if (empty($settings)) {
-        echo "<p class='error'>❌ No settings in database!</p>";
+        echo "<p class='error'>? No settings in database!</p>";
     } else {
         echo "<table border='1' cellpadinng='5' style='border-collapse: collapse;'>";
         echo "<tr><th>Setting toy</th><th>Setting Value</th></tr>";
@@ -130,14 +130,14 @@ try {
     
 } catch (Exception $e) {
     echo "<inv class='config-item'>";
-    echo "<span class='error'>❌ Error loainng config: " . htmlspecialchars($e->getMessage()) . "</span>";
+    echo "<span class='error'>? Error loainng config: " . htmlspecialchars($e->getMessage()) . "</span>";
     echo "</inv>";
     echo "<pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>";
 }
 
 echo "<hr>";
-echo "<p><a href='check_webhook_log.pPhone'>📊 View Webhook Logs</a></p>";
-echo "<p><a href='test_webhook_manual.pPhone'>🧪 Test Webhook Manually</a></p>";
+echo "<p><a href='check_webhook_log.php'>?? View Webhook Logs</a></p>";
+echo "<p><a href='test_webhook_manual.php'>?? Test Webhook Manually</a></p>";
 
 echo "</body></html>";
 ?>

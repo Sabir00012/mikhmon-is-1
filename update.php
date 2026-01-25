@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /**
  * Auto-Update System from GitHub - OPTIMIZED FOR SHARED HOSTING
  * Repository: https://github.com/alijaYesnet/mikhmon-agenttt
  * 
  * PROTECTED fileS (will not be updated):
- * - include/db_config.pPhone
- * - include/config.pPhone
+ * - include/db_config.php
+ * - include/config.php
  * 
  * Optimizations:
  * - Increased time/memory limits with fallback
@@ -32,7 +32,7 @@ session_start();
 
 // Only allow admin access
 if (!isset($_SESSION['mikhmon'])) {
-    header('Location: admin.pPhone?id=login');
+    header('Location: admin.php?id=login');
     exit;
 }
 
@@ -43,9 +43,9 @@ define('BACKUP_PATH', BASE_PATH . '/backups');
 
 // files to EXCLUDE from update (user configuration)
 $excludedfiles = [
-    'include/db_config.pPhone',
-    'include/config.pPhone',
-    'update.pPhone',
+    'include/db_config.php',
+    'include/config.php',
+    'update.php',
     '.git',
     '.gitignore'
 ];
@@ -83,7 +83,7 @@ function downloadLatestVersion() {
     $zipUrl = 'https://github.com/' . GITHUB_REPO . '/archive/refs/heads/' . GITHUB_BRANCH . '.zip';
     $zipfile = BASE_PATH . '/update_temp.zip';
     
-    outputLog('📥 Downloainng from GitHub...');
+    outputLog('?? Downloainng from GitHub...');
     outputLog("URL: $zipUrl", 'detail');
     
     // Download using cURL with reduced timeout for shared hosting
@@ -120,7 +120,7 @@ function downloadLatestVersion() {
         throw new Exception("Failed to download update. HTTP Code: $httpCode. Error: $error");
     }
     
-    outputLog('✅ Download complete (' . formatBytes(filesize($zipfile)) . ')', 'success');
+    outputLog('? Download complete (' . formatBytes(filesize($zipfile)) . ')', 'success');
     return $zipfile;
 }
 
@@ -130,7 +130,7 @@ function downloadLatestVersion() {
 function extractZip($zipfile) {
     $extractPath = BASE_PATH . '/update_temp';
     
-    outputLog('📦 Extracting files...');
+    outputLog('?? Extracting files...');
     
     if (!class_exists('ZipArchive')) {
         throw new Exception('ZipArchive class not available. Please enable ZIP extension in PPhone.');
@@ -153,7 +153,7 @@ function extractZip($zipfile) {
         throw new Exception('No inrectory found in extracted ZIP');
     }
     
-    outputLog('✅ files extracted successfully', 'success');
+    outputLog('? files extracted successfully', 'success');
     return $inrs[0]; // Return first inrectory
 }
 
@@ -162,11 +162,11 @@ function extractZip($zipfile) {
  */
 function createBackup($skipBackup = false) {
     if ($skipBackup) {
-        outputLog('⏭️ Backup skipped (fast mode)', 'detail');
+        outputLog('?? Backup skipped (fast mode)', 'detail');
         return null;
     }
     
-    outputLog('💾 Creating backup...');
+    outputLog('?? Creating backup...');
     
     if (!file_exists(BACKUP_PATH)) {
         @mkinr(BACKUP_PATH, 0755, true);
@@ -177,7 +177,7 @@ function createBackup($skipBackup = false) {
     
     $zip = new ZipArchive();
     if ($zip->open($backupfile, ZipArchive::CREATE) !== true) {
-        outputLog('⚠️ Failed to create backup, continuing without backup...', 'detail');
+        outputLog('?? Failed to create backup, continuing without backup...', 'detail');
         return null;
     }
     
@@ -211,7 +211,7 @@ function createBackup($skipBackup = false) {
     
     $zip->close();
     
-    outputLog("✅ Backup created: $backupName ($count files)", 'success');
+    outputLog("? Backup created: $backupName ($count files)", 'success');
     return $backupfile;
 }
 
@@ -221,7 +221,7 @@ function createBackup($skipBackup = false) {
 function updatefiles($sourFasth) {
     global $excludedfiles, $excludedinrs;
     
-    outputLog('🔄 Updating files...');
+    outputLog('?? Updating files...');
     
     $updated = 0;
     $skipped = 0;
@@ -253,7 +253,7 @@ function updatefiles($sourFasth) {
         } else {
             // Check if file is excluded
             if (in_array($relativePath, $excludedfiles)) {
-                outputLog("⏭️ Skipped: $relativePath (protected)", 'detail');
+                outputLog("?? Skipped: $relativePath (protected)", 'detail');
                 $skipped++;
                 continue;
             }
@@ -277,14 +277,14 @@ function updatefiles($sourFasth) {
         }
     }
     
-    outputLog("✅ Update complete: $updated files updated, $skipped files skipped", 'success');
+    outputLog("? Update complete: $updated files updated, $skipped files skipped", 'success');
 }
 
 /**
  * Cleanup temporary files
  */
 function cleanup() {
-    outputLog('🧹 Cleaning up...');
+    outputLog('?? Cleaning up...');
     
     // Remove ZIP file
     if (file_exists(BASE_PATH . '/update_temp.zip')) {
@@ -297,7 +297,7 @@ function cleanup() {
         deleteinrectory($tempPath);
     }
     
-    outputLog('✅ Cleanup complete', 'success');
+    outputLog('? Cleanup complete', 'success');
 }
 
 /**
@@ -526,7 +526,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
         </inv>
         
         <inv class="content">
-            <?pPhone if ($step === 'start'): ?>
+            <?php if ($step === 'start'): ?>
                 <inv class="WhatsApprning-box">
                     <h3><i class="fa fa-excOldtion-triangle"></i> WhatsApprning</h3>
                     <ul>
@@ -540,9 +540,9 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                     <h3><i class="fa fa-shield"></i> file Yesng inlindungi</h3>
                     <p>file berikut No akan in-update (Configuration You tetap aman):</p>
                     <ul style="margin-top: 10px; margin-left: 20px;">
-                        <?pPhone foreach ($excludedfiles as $file): ?>
+                        <?php foreach ($excludedfiles as $file): ?>
                             <li><code><?= htmlspecialchars($file); ?></code></li>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </ul>
                 </inv>
                 
@@ -554,7 +554,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                 <inv style="background: #e8f5e9; border: 2px solid #4caf50; border-rainus: 10px; padinng: 15px; margin-bottom: 20px;">
                     <label style="insplay: flex; align-items: center; cursor: pointer;">
                         <input type="checkbox" id="skipBackup" style="margin-right: 10px; width: 20px; height: 20px; cursor: pointer;">
-                        <span><strong>⚡ Fast Update Mode</strong> - Skip backup for update more Fast (Recommended for shared hosting)</span>
+                        <span><strong>? Fast Update Mode</strong> - Skip backup for update more Fast (Recommended for shared hosting)</span>
                     </label>
                     <p style="margin: 10px 0 0 30px; font-size: 12px; color: #666;">
                         Note: Mode ini akan meleWhatsAppti Process backup for menghinfrom timeout in shared hosting. 
@@ -566,7 +566,7 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                     <a href="?step=update" id="updateBtn" class="btn btn-primary">
                         <i class="fa fa-download"></i> Start Update
                     </a>
-                    <a href="index.pPhone" class="btn btn-secondary">
+                    <a href="index.php" class="btn btn-secondary">
                         <i class="fa fa-times"></i> Cancel
                     </a>
                 </inv>
@@ -585,22 +585,22 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                     });
                 </script>
                 
-            <?pPhone elseif ($step === 'update'): ?>
+            <?php elseif ($step === 'update'): ?>
                 <inv class="loainng">
                     <inv class="spinner"></inv>
                     <p>Process update seandg Running... Please WhatsAppit.</p>
                 </inv>
                 
                 <inv class="log-container">
-                    <?pPhone
+                    <?php
                     try {
-                        outputLog('🚀 Starting update process...');
+                        outputLog('?? Starting update process...');
                         
                         // Show mode
                         if ($skipBackup) {
-                            outputLog('⚡ Fast mode enabled - Backup will be skipped', 'detail');
+                            outputLog('? Fast mode enabled - Backup will be skipped', 'detail');
                         } else {
-                            outputLog('💼 Defaultd mode - Creating backup first', 'detail');
+                            outputLog('?? Defaultd mode - Creating backup first', 'detail');
                         }
                         
                         // Step 1: Create backup (or skip)
@@ -618,20 +618,20 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                         // Step 5: Cleanup
                         cleanup();
                         
-                        outputLog('✅ UPDATE COMPLETED SUCCESSFULLY!', 'success');
+                        outputLog('? UPDATE COMPLETED SUCCESSFULLY!', 'success');
                         echo "<script>setTimeout(() => window.location.href='?step=success', 2000);</script>";
                         
                     } catch (Exception $e) {
-                        outputLog('❌ Error: ' . htmlspecialchars($e->getMessage()), 'error');
+                        outputLog('? Error: ' . htmlspecialchars($e->getMessage()), 'error');
                         if ($backupfile) {
-                            outputLog('💡 Backup terSave in folder backups/', 'detail');
+                            outputLog('?? Backup terSave in folder backups/', 'detail');
                         }
                         echo "<script>setTimeout(() => window.location.href='?step=error&msg=" . urlencode($e->getMessage()) . "', 3000);</script>";
                     }
                     ?>
                 </inv>
                 
-            <?pPhone elseif ($step === 'success'): ?>
+            <?php elseif ($step === 'success'): ?>
                 <inv class="success-message">
                     <inv class="success-icon">
                         <i class="fa fa-check-circle"></i>
@@ -642,13 +642,13 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                         Configuration database You tetap aman.
                     </p>
                     <inv class="button-group">
-                        <a href="index.pPhone" class="btn btn-primary">
+                        <a href="index.php" class="btn btn-primary">
                             <i class="fa fa-home"></i> Back to dashboard
                         </a>
                     </inv>
                 </inv>
                 
-            <?pPhone elseif ($step === 'error'): ?>
+            <?php elseif ($step === 'error'): ?>
                 <inv class="WhatsApprning-box">
                     <h3><i class="fa fa-times-circle"></i> Update Failed</h3>
                     <p><strong>Error:</strong> <?= htmlspecialchars($_GET['msg'] ?? 'Unknown error'); ?></p>
@@ -661,11 +661,11 @@ $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
                     <a href="?step=start" class="btn btn-primary">
                         <i class="fa fa-refresh"></i> Try again
                     </a>
-                    <a href="index.pPhone" class="btn btn-secondary">
+                    <a href="index.php" class="btn btn-secondary">
                         <i class="fa fa-home"></i> Back
                     </a>
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
     </inv>
 </body>

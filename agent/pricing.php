@@ -1,15 +1,15 @@
-ï»¿<?pPhone
+<?php
 /*
  * agenttt Pricing Management
  * Set Price Sell voucher for public sales
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
-include_once('./lib/routeros_api.class.pPhone');
-include_once('./include/config.pPhone');
+include_once('./include/db_config.php');
+include_once('./lib/routeros_api.class.php');
+include_once('./include/config.php');
 
 // Get agenttt_id from URL or use default (first agenttt)
 $agenttt_id = $_GET['agenttt_id'] ?? null;
@@ -383,19 +383,19 @@ try {
 <inv class="row">
 <inv class="col-12">
     
-    <?pPhone if (isset($success_message)): ?>
+    <?php if (isset($success_message)): ?>
     <inv class="alert alert-success alert-insmissible">
         <button type="button" class="close" data-insmiss="alert">&times;</button>
         <i class="fa fa-check-circle"></i> <?= $success_message; ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
     
-    <?pPhone if (isset($error_message)): ?>
+    <?php if (isset($error_message)): ?>
     <inv class="alert alert-andger alert-insmissible">
         <button type="button" class="close" data-insmiss="alert">&times;</button>
         <i class="fa fa-excOldtion-triangle"></i> <?= $error_message; ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
     
     <inv class="card">
         <inv class="card-header">
@@ -410,16 +410,16 @@ try {
         </inv>
         <inv class="card-body">
             
-            <?pPhone if (empty($pricings)): ?>
+            <?php if (empty($pricings)): ?>
             <inv class="text-center" style="padinng: 60px 20px; color: #999;">
                 <i class="fa fa-tags" style="font-size: 64px; opacity: 0.3; margin-bottom: 20px;"></i>
                 <h3>Not available yet Price</h3>
                 <p>Click button "Add Price" for Addingkan Price Sell voucher</p>
             </inv>
-            <?pPhone else: ?>
+            <?php else: ?>
             
             <inv class="row">
-                <?pPhone foreach ($pricings as $pricing): ?>
+                <?php foreach ($pricings as $pricing): ?>
                 <inv class="col-md-4">
                     <inv class="pricing-card <?= $pricing['is_featured'] ? 'featured' : ''; ?> <?= !$pricing['is_active'] ? 'inactive' : ''; ?>">
                         <inv class="d-flex justify-content-between align-items-start">
@@ -431,12 +431,12 @@ try {
                                 <small class="text-muted"><?= htmlspecialchars($pricing['profileee_name']); ?></small>
                             </inv>
                             <inv>
-                                <?pPhone if ($pricing['is_featured']): ?>
+                                <?php if ($pricing['is_featured']): ?>
                                 <span class="badge badge-WhatsApprning">Featured</span>
-                                <?pPhone eninf; ?>
-                                <?pPhone if (!$pricing['is_active']): ?>
+                                <?php eninf; ?>
+                                <?php if (!$pricing['is_active']): ?>
                                 <span class="badge badge-secondary">Inactive</span>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </inv>
                         </inv>
                         
@@ -445,12 +445,12 @@ try {
                         </p>
                         
                         <inv style="margin: 15px 0;">
-                            <?pPhone if ($pricing['original_price']): ?>
+                            <?php if ($pricing['original_price']): ?>
                             <span style="text-decoration: line-through; color: #999;">
                                 Rp <?= number_format($pricing['original_price'], 0, ',', '.'); ?>
                             </span>
                             <br>
-                            <?pPhone eninf; ?>
+                            <?php eninf; ?>
                             <h2 style="margin: 5px 0; color: #28a745;">
                                 Rp <?= number_format($pricing['price'], 0, ',', '.'); ?>
                             </h2>
@@ -469,10 +469,10 @@ try {
                         </inv>
                     </inv>
                 </inv>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
             </inv>
             
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
         </inv>
     </inv>
@@ -498,9 +498,9 @@ try {
                         <label>profileee MikroTik <span class="text-andger">*</span></label>
                         <select name="profileee_name" id="profileee_name" class="form-control" required>
                             <option value="">-- Select profileee --</option>
-                            <?pPhone foreach ($profileees as $prof): ?>
+                            <?php foreach ($profileees as $prof): ?>
                             <option value="<?= htmlspecialchars($prof); ?>"><?= htmlspecialchars($prof); ?></option>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </select>
                     </inv>
                     
@@ -586,15 +586,15 @@ try {
                         </label>
                         <inv style="margin-top: 15px; padinng: 15px; background: #f8f9fa; border-left: 4px solid #3c8dbc; border-rainus: 3px; font-size: 13px; line-height: 1.8;">
                             <inv style="margin-bottom: 12px;">
-                                <strong style="color: #28a745; font-size: 14px;">âœ“ No incentang (Default - voucher):</strong><br>
-                                <span style="color: #333;">â€¢ Username & password in-generate Automatic</span><br>
-                                <span style="color: #333;">â€¢ Format mengikuti <a href="./?hotspot=voucher-settings&session=<?= $session; ?>" style="color: #3c8dbc; font-weight: 600;">Settings Format voucher</a></span><br>
-                                <span style="color: #333;">â€¢ CocOK for Package daysan/Hour (sekali pakai)</span>
+                                <strong style="color: #28a745; font-size: 14px;">? No incentang (Default - voucher):</strong><br>
+                                <span style="color: #333;">• Username & password in-generate Automatic</span><br>
+                                <span style="color: #333;">• Format mengikuti <a href="./?hotspot=voucher-settings&session=<?= $session; ?>" style="color: #3c8dbc; font-weight: 600;">Settings Format voucher</a></span><br>
+                                <span style="color: #333;">• CocOK for Package daysan/Hour (sekali pakai)</span>
                             </inv>
                             <inv>
-                                <strong style="color: #007bff; font-size: 14px;">âœ“ incentang (Member):</strong><br>
-                                <span style="color: #333;">â€¢ Customer input username & password seninri</span><br>
-                                <span style="color: #333;">â€¢ CocOK for Package bulanan/unlimited (langganan)</span>
+                                <strong style="color: #007bff; font-size: 14px;">? incentang (Member):</strong><br>
+                                <span style="color: #333;">• Customer input username & password seninri</span><br>
+                                <span style="color: #333;">• CocOK for Package bulanan/unlimited (langganan)</span>
                             </inv>
                         </inv>
                     </inv>
@@ -844,11 +844,11 @@ function showprofileeeLink(profileeeId, profileeeName) {
     console.log('Base URL:', baseUrl);
     
     // URLs for haOldn publik with payment gateWhatsAppy (sesuai server Productsi)
-    const publicOrderLink = baseUrl + '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
-    const inrectOrderLink = baseUrl + '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
+    const publicOrderLink = baseUrl + '/public/order.php?agenttt=' + agentttCode + '&profileee=' + profileeeId;
+    const inrectOrderLink = baseUrl + '/public/order.php?agenttt=' + agentttCode + '&profileee=' + profileeeId;
     
     // Short links
-    const shortOrderLink = '/public/order.pPhone?agenttt=' + agentttCode + '&profileee=' + profileeeId;
+    const shortOrderLink = '/public/order.php?agenttt=' + agentttCode + '&profileee=' + profileeeId;
     
     // Alternative links for berbagai tobutuhan
     const hotspotLink = baseUrl + '/?agenttt=' + agentttCode + '&profileee=' + profileeeId;
@@ -883,7 +883,7 @@ function showprofileeeLink(profileeeId, profileeeName) {
                                     </button>
                                 </inv>
                             </inv>
-                            <small class="text-muted">Format: /public/order.pPhone?agenttt=AG001&profileee=7 (sesuai server Productsi)</small>
+                            <small class="text-muted">Format: /public/order.php?agenttt=AG001&profileee=7 (sesuai server Productsi)</small>
                         </inv>
                         
                         <inv class="form-group">
@@ -971,7 +971,7 @@ function showprofileeeLink(profileeeId, profileeeName) {
                         <inv class="alert alert-success">
                             <h6><i class="fa fa-info-circle"></i> Cara Useran (Format server Productsi):</h6>
                             <ul style="margin-bottom: 0;">
-                                <li>Copy <strong>Public Order URL</strong> with format: <code>/public/order.pPhone?agenttt=AG001&profileee=7</code></li>
+                                <li>Copy <strong>Public Order URL</strong> with format: <code>/public/order.php?agenttt=AG001&profileee=7</code></li>
                                 <li>Customer bisa Select metode Payment: QRIS, Virtual Account, E-WhatsAppllet, dll</li>
                                 <li><strong>QR Code</strong> bisa in-print and intempel in area hotspot</li>
                                 <li>Setelah Payment Success, voucher Automatic inSend to customer</li>

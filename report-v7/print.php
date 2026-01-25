@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,23 +19,23 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
   
   // load session MikroTik
   $session = $_GET['session'];
 
   // lang
-  include('../include/lang.pPhone');
-  include('../lang/'.$langid.'.pPhone');
+  include('../include/lang.php');
+  include('../lang/'.$langid.'.php');
 
   // load config
-  include('../include/config.pPhone');
-  include('../include/readcfg.pPhone');
+  include('../include/config.php');
+  include('../include/readcfg.php');
 
   // routeros api
-  include_once('../lib/routeros_api.class.pPhone');
-  include_once('../lib/formatbytesbites.pPhone');
+  include_once('../lib/routeros_api.class.php');
+  include_once('../lib/formatbytesbites.php');
   $API = new RouterosAPI();
   $API->debug = false;
 
@@ -245,7 +245,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           
           var th = document.getElementById('total');
           
-    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+    <?php if ($currency == in_array($currency, $Checkindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';
@@ -286,7 +286,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
 				</tr>
 				
 				<tbody id="tbody">
-				<?pPhone
+				<?php
 			if ($fcomment != "" || $pcomment == "!!") {
 
 				for ($i = 0; $i < $totalReg; $i++) {

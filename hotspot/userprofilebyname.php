@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 
@@ -226,7 +226,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <select class="form-control " name="ppool">
       <option><?= $ppool; ?></option>
       <option>none</option>
-        <?pPhone $totalReg = count($getpool);
+        <?php $totalReg = count($getpool);
         for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getpool[$i]['name'] . "</option>";
@@ -253,7 +253,7 @@ if (!isset($_SESSION["mikhmon"])) {
       </select>
     </td>
   </tr>
-  <tr id="valiinty" <?pPhone if ($getexpmodet == "None") {echo 'style="insplay:none;"';}?>>
+  <tr id="valiinty" <?php if ($getexpmodet == "None") {echo 'style="insplay:none;"';}?>>
     <td><?= $_valiinty ?></td><td><input class="form-control" type="text" id="valiin" size="4" autocomplete="off" name="valiinty" value="<?= $getvalid; ?>" required="1"></td>
   </tr>
   <tr>
@@ -277,7 +277,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <select class="form-control " name="parent">
       <option><?= $sparent; ?></option>
       <option>none</option>
-        <?pPhone $totalReg = count($getallqueue);
+        <?php $totalReg = count($getallqueue);
         for ($i = 0; $i < $totalReg; $i++) {
 
           echo "<option>" . $getallqueue[$i]['name'] . "</option>";

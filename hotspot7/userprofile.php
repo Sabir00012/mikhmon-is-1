@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -55,7 +55,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <thead>
   <tr> 
 		<th style="min-width:50px;" class="text-center" >
-		<?pPhone
+		<?php
 	if ($countprofileee < 2) {
 		echo "$countprofileee item  ";
 	} elseif ($countprofileee > 1) {
@@ -73,7 +73,7 @@ if (!isset($_SESSION["mikhmon"])) {
     </tr>
   </thead>
   <tbody>
-<?pPhone
+<?php
 
 for ($i = 0; $i < $totalReg; $i++) {
 
@@ -94,7 +94,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 	echo "<tr>";
 	?>
   <td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete profileee (<?= $pname; ?>)?')){loadpage('./?remove-user-profileee=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  <?pPhone
+  <?php
 	echo "<a title='Open User by profileee " . $pname . "'  href='./?hotspot=users&profileee=" . $pname . "&session=" . $session . "'><i class='fa fa-users'></i></a></td>";
 	echo "<td><a title='Open User profileee " . $pname . "' href='./?user-profileee=" . $pid . "&session=" . $session . "'><i class='fa fa-eint'></i> <i class='fa fa-ci fa-circle ".$moncolor."'></i> $pname</a></td>";
 //$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";

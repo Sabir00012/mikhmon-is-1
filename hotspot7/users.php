@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -21,7 +21,7 @@ error_reporting(0);
 ini_set('max_execution_time', 300);
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   if ($prof == "all") {
@@ -80,7 +80,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card-header">
     <h3><i class="fa fa-users"></i> <?= $_users ?>
       <span style="font-size: 14px">
-        <?pPhone
+        <?php
         if ($counttuser == 0) {
           echo "<script>window.location='./?hotspot=users&profileee=all&session=" . $session . "</script>";
         } ?>
@@ -103,7 +103,7 @@ if (!isset($_SESSION["mikhmon"])) {
       <select style="padinng:5px;" class="group-item group-item-m" onchange="location = this.value; loader()" title="filter by profileee">
         <option><?= $_profileee ?> </option>
         <option value="./?hotspot=users&profileee=all&session=<?= $session; ?>"><?= $_show_all ?></option>
-      <?pPhone
+      <?php
       for ($i = 0; $i < $totalReg2; $i++) {
         $profileee = $getprofileee[$i];
         echo "<option value='./?hotspot=users&profileee=" . $profileee['name'] . "&session=" . $session . "'>" . $profileee['name'] . "</option>";
@@ -113,7 +113,7 @@ if (!isset($_SESSION["mikhmon"])) {
   </inv>
   <inv class="input-group-4 col-box-4">
     <select style="padinng:5px;" class="group-item group-item-r" id="comment" name="comment" onchange="location = './?hotspot=users&comment='+ this.value +'&session=<?= $session;?>';">
-    <?pPhone
+    <?php
     if ($comm != "") {
     } else {
       echo "<option value=''>".$_comment."</option>";
@@ -144,22 +144,22 @@ if (!isset($_SESSION["mikhmon"])) {
   </inv>
  
   <inv class="col-6">
-    <?pPhone if ($comm != "") { ?>
+    <?php if ($comm != "") { ?>
   <button class="btn bg-red" onclick="if(confirm('Are you sure to delete username by comment (<?= $comm; ?>)?')){loadpage('./?remove-hotspot-user-by-comment=<?= $comm; ?>&session=<?= $session; ?>');loader();}else{}" title="Remove user by comment <?= $comm; ?>">  <i class="fa fa-trash"></i> <?= $_by_comment ?></button>
-    <?pPhone ; }else if ($exp == "1"){ ?>
+    <?php ; }else if ($exp == "1"){ ?>
   <button class="btn bg-red" onclick="if(confirm('Are you sure to delete users?')){loadpage('./?remove-hotspot-user-expired=1&session=<?= $session; ?>');loader();}else{}" title="Remove user expired">  <i class="fa fa-trash"></i> Expired Users</button>
-      <?pPhone } ?>
+      <?php } ?>
   <script>
     function printV(a,b){
     var comm = document.getElementById('comment').value;
-    var url = "./voucher/print.pPhone?id="+comm+"&"+a+"="+b+"&session=<?= $session; ?>";
+    var url = "./voucher/print.php?id="+comm+"&"+a+"="+b+"&session=<?= $session; ?>";
     if (comm === "" ){
-      <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) { ?>
+      <?php if ($currency == in_array($currency, $Checkindo['indo'])) { ?>
       alert('Please Select salah satu Comment termore dulu!');
-      <?pPhone
+      <?php
     } else { ?>
       alert('Please choose one of the Comments first!');
-      <?pPhone
+      <?php
     } ?>
     }else{
       var win = window.open(url, '_blank');
@@ -188,7 +188,7 @@ if (!isset($_SESSION["mikhmon"])) {
     </tr>
   </thead>
   <tbody id="tbody">
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
   $userdetails = $getuser[$i];
   $uid = $userdetails['.id'];
@@ -219,7 +219,7 @@ for ($i = 0; $i < $totalReg; $i++) {
   echo "<tr>";
   ?>
   <td style='text-align:center;'>  <i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete username (<?= $uname; ?>)?')){loadpage('./?remove-hotspot-user=<?= $uid; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $uname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  <?pPhone
+  <?php
   if ($uinsabled == "true") {
     $uriprocess = "'./?enable-hotspot-user=" . $uid . "&session=" . $session."'";
     echo '<span class="text-WhatsApprning pointer" title="Enable User ' . $uname . '"  onclick="loadpage('.$uriprocess.')"><i class="fa fa-lock "></i></span></td>';
@@ -233,8 +233,8 @@ for ($i = 0; $i < $totalReg; $i++) {
   } else {
     $usermode = "up";
   }
-  $popup = "javascript:window.open('./voucher/print.pPhone?user=" . $usermode . "-" . $uname . "&qr=no&session=" . $session . "','_blank','width=320,height=550').print();";
-  $popupQR = "javascript:window.open('./voucher/print.pPhone?user=" . $usermode . "-" . $uname . "&qr=yes&session=" . $session . "','_blank','width=320,height=550').print();";
+  $popup = "javascript:window.open('./voucher/print.php?user=" . $usermode . "-" . $uname . "&qr=no&session=" . $session . "','_blank','width=320,height=550').print();";
+  $popupQR = "javascript:window.open('./voucher/print.php?user=" . $usermode . "-" . $uname . "&qr=yes&session=" . $session . "','_blank','width=320,height=550').print();";
   echo "<td><a title='Open User " . $uname . "' href=./?hotspot-user=" . $uid . "&session=" . $session . "><i class='fa fa-eint'></i> " . $uname . " </a>";
   echo '</td><td class"text-center"><a title="Print ' . $uname . '" href="' . $popup . '"><i class="fa fa-print"></i></a> &nbsp <a title="Print ' . $uname . '" href="' . $popupQR . '"><i class="fa fa-qrcode"></i> </a></td>';
   echo "<td>" . $uprofileee . "</td>";

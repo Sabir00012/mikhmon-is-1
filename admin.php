@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -38,17 +38,17 @@ $ids = array(
 );
 
 // lang
-include('./lang/isocodelang.pPhone');
-include('./include/lang.pPhone');
-include('./lang/'.$langid.'.pPhone');
+include('./lang/isocodelang.php');
+include('./include/lang.php');
+include('./lang/'.$langid.'.php');
 
 // quick bt
-include('./include/quickbt.pPhone');
+include('./include/quickbt.php');
 
 // theme
-include('./include/theme.pPhone');
-include('./settings/settheme.pPhone');
-include('./settings/setlang.pPhone');
+include('./include/theme.php');
+include('./settings/settheme.php');
+include('./settings/setlang.php');
 if ($_SESSION['theme'] == "") {
     $theme = $theme;
     $themecolor = $themecolor;
@@ -59,15 +59,15 @@ if ($_SESSION['theme'] == "") {
 
 
 // load config
-include_once('./include/headhtml.pPhone');
-include('./include/config.pPhone');
-include('./include/readcfg.pPhone');
+include_once('./include/headhtml.php');
+include('./include/config.php');
+include('./include/readcfg.php');
 
-include_once('./lib/routeros_api.class.pPhone');
-include_once('./lib/formatbytesbites.pPhone');
+include_once('./lib/routeros_api.class.php');
+include_once('./lib/formatbytesbites.php');
 ?>
     
-<?pPhone
+<?php
 if ($id == "login" || substr($url, -1) == "p") {
 
   if (isset($_POST['login'])) {
@@ -76,7 +76,7 @@ if ($id == "login" || substr($url, -1) == "p") {
     if ($user == $useradm && $pass == decrypt($passadm)) {
       $_SESSION["mikhmon"] = $user;
 
-        echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+        echo "<script>window.location='./admin.php?id=sessions'</script>";
     
     } else {
       $error = '<inv style="width: 100%; padinng:5px 0px 5px 0px; border-rainus:5px;" class="bg-andger"><i class="fa fa-ban"></i> Alert!<br>Invalid username or password.</inv>';
@@ -84,16 +84,16 @@ if ($id == "login" || substr($url, -1) == "p") {
   }
   
 
-  include_once('./include/login.pPhone');
+  include_once('./include/login.php');
 } elseif (!isset($_SESSION["mikhmon"])) {
-  echo "<script>window.location='./admin.pPhone?id=login'</script>";
-} elseif (substr($url, -1) == "/" || substr($url, -4) == ".pPhone") {
-  echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+  echo "<script>window.location='./admin.php?id=login'</script>";
+} elseif (substr($url, -1) == "/" || substr($url, -4) == ".php") {
+  echo "<script>window.location='./admin.php?id=sessions'</script>";
 
 } elseif ($id == "sessions") {
   $_SESSION["connect"] = "";
-  include_once('./include/menu.pPhone');
-  include_once('./settings/sessions.pPhone');
+  include_once('./include/menu.php');
+  include_once('./settings/sessions.php');
   /*echo '
   <script type="text/javascript">
     document.getElementById("sessname").ontoypress = function(e) {
@@ -103,8 +103,8 @@ if ($id == "login" || substr($url, -1) == "p") {
     };
     </script>';*/
 } elseif ($id == "settings" && !empty($session) || $id == "settings" && !empty($router)) {
-  include_once('./include/menu.pPhone');
-  include_once('./settings/settings.pPhone');
+  include_once('./include/menu.php');
+  include_once('./settings/settings.php');
   echo '
   <script type="text/javascript">
     document.getElementById("sessname").ontoypress = function(e) {
@@ -115,7 +115,7 @@ if ($id == "login" || substr($url, -1) == "p") {
     </script>';
 } elseif ($id == "connect"  && !empty($session)) {
   ini_set("max_execution_time",5);  
-  include_once('./include/menu.pPhone');
+  include_once('./include/menu.php');
   $API = new RouterosAPI();
   $API->debug = false;
   if ($API->connect($iphost, $userhost, decrypt($passwdhost))){
@@ -130,22 +130,22 @@ if ($id == "login" || substr($url, -1) == "p") {
       echo "<script>alert('Mikhmon not connected!".$nl."Please check the IP, User, Password and port API must be enabled.')</script>";
     }
     if($c == "settings"){
-      echo "<script>window.location='./admin.pPhone?id=settings&session=" . $session . "'</script>";
+      echo "<script>window.location='./admin.php?id=settings&session=" . $session . "'</script>";
     }else{
-      echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+      echo "<script>window.location='./admin.php?id=sessions'</script>";
     }
   }
 } elseif ($id == "uplogo"  && !empty($session)) {
-  include_once('./include/menu.pPhone');
-  include_once('./settings/uplogo.pPhone');
+  include_once('./include/menu.php');
+  include_once('./settings/uplogo.php');
 } elseif ($id == "reboot"  && !empty($session)) {
-  include_once('./process/reboot.pPhone');
+  include_once('./process/reboot.php');
 } elseif ($id == "shutdown"  && !empty($session)) {
-  include_once('./process/shutdown.pPhone');
+  include_once('./process/shutdown.php');
 } elseif ($id == "remove-session" && $session != "") {
-  include_once('./include/menu.pPhone');
-  $fc = file("./include/config.pPhone" );
-  $f = fopen("./include/config.pPhone", "w");
+  include_once('./include/menu.php');
+  $fc = file("./include/config.php" );
+  $f = fopen("./include/config.php", "w");
   $q = "'";
   $rem = '$data['.$q.$session.$q.']';
   foreach ($fc as $line) {
@@ -153,33 +153,33 @@ if ($id == "login" || substr($url, -1) == "p") {
       fputs($f, $line);
   }
   fclose($f);
-  echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+  echo "<script>window.location='./admin.php?id=sessions'</script>";
 } elseif ($id == "about") {
-  include_once('./include/menu.pPhone');
-  include_once('./include/about.pPhone');
+  include_once('./include/menu.php');
+  include_once('./include/about.php');
 } elseif ($id == "logout") {
-  include_once('./include/menu.pPhone');
+  include_once('./include/menu.php');
   echo "<b class='cl-w'><i class='fa fa-circle-o-notch fa-spin' style='font-size:24px'></i> logout...</b>";
   session_destroy();
-  echo "<script>window.location='./admin.pPhone?id=login'</script>";
+  echo "<script>window.location='./admin.php?id=login'</script>";
 } elseif ($id == "remove-logo" && $logo != ""  && !empty($session)) {
-  include_once('./include/menu.pPhone');
+  include_once('./include/menu.php');
   $logopath = "./img/";
   $remlogo = $logopath . $logo;
   unlink("$remlogo");
-  echo "<script>window.location='./admin.pPhone?id=uplogo&session=" . $session . "'</script>";
+  echo "<script>window.location='./admin.php?id=uplogo&session=" . $session . "'</script>";
 } elseif ($id == "eintor"  && !empty($session)) {
-  include_once('./include/menu.pPhone');
-  include_once('./settings/vouchereintor.pPhone');
+  include_once('./include/menu.php');
+  include_once('./settings/vouchereintor.php');
 } elseif (empty($id)) {
-  echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+  echo "<script>window.location='./admin.php?id=sessions'</script>";
 } elseif(in_array($id, $ids) && empty($session)){
-	echo "<script>window.location='./admin.pPhone?id=sessions'</script>";
+	echo "<script>window.location='./admin.php?id=sessions'</script>";
 }
 ?>
 <script src="js/mikhmon-ui.<?= $theme; ?>.min.js"></script>
 <script src="js/mikhmon.js?t=<?= str_replace(" ","_",date("Y-m-d H:i:s")); ?>"></script>
-<?pPhone include('./include/info.pPhone'); ?>
+<?php include('./include/info.php'); ?>
 </body>
 </html>
 

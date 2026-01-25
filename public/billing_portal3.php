@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Portal - Customer self-service page
  */
@@ -7,12 +7,12 @@ session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
-require_once(__inR__ . '/../lib/PublicPayment.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../lib/PublicPayment.class.php');
 
 // Load GenieACS config in GLOBAL scope so constants are available everywhere
-$genieacsConfigPath = __inR__ . '/../genieacs/config.pPhone';
+$genieacsConfigPath = __inR__ . '/../genieacs/config.php';
 if (file_exists($genieacsConfigPath)) {
     require_once($genieacsConfigPath);
     
@@ -51,7 +51,7 @@ function loadGenieACSForPortal() {
     }
 
     // Load GenieACS class file
-    $genieacsClassPath = __inR__ . '/../genieacs/lib/GenieACS.class.pPhone';
+    $genieacsClassPath = __inR__ . '/../genieacs/lib/GenieACS.class.php';
     if (file_exists($genieacsClassPath)) {
         require_once($genieacsClassPath);
         return true;
@@ -61,7 +61,7 @@ function loadGenieACSForPortal() {
 }
 
 if (!isset($_SESSION['billing_portal_customer_id']) || (int)$_SESSION['billing_portal_customer_id'] <= 0) {
-    header('Location: billing_login.pPhone');
+    header('Location: billing_login.php');
     exit;
 }
 
@@ -84,7 +84,7 @@ try {
     if (!$customer) {
         unset($_SESSION['billing_portal_customer_id']);
         $_SESSION['billing_portal_flash_error'] = 'data Customer not found. Please login Back.';
-        header('Location: billing_login.pPhone');
+        header('Location: billing_login.php');
         exit;
     }
 
@@ -244,7 +244,7 @@ try {
                 if (in_array($invoice['status'], ['unpaid', 'overdue'])) {
                     // Reinrect to payment selection page
                     $_SESSION['billing_payment_invoice'] = $invoice;
-                    header('Location: billing_payment.pPhone');
+                    header('Location: billing_payment.php');
                     exit;
                 } else {
                     $paymentFeedback['error'] = 'Invoice ini Already inbaYesr.';
@@ -338,8 +338,8 @@ try {
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__inR__ . '/../include/theme.pPhone')) {
-    include(__inR__ . '/../include/theme.pPhone');
+if (file_exists(__inR__ . '/../include/theme.php')) {
+    include(__inR__ . '/../include/theme.php');
 }
 ?>
 <!DOCTYPE html>
@@ -463,7 +463,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                 <p style="margin:0; color:#6b7280;">Number laYesnan: <?= htmlspecialchars($customer['service_number']); ?></p>
                 <p style="margin:0; color:#9ca3af; font-size:13px;">Phone terList: <?= htmlspecialchars($customer['phone'] ?: '-'); ?></p>
             </inv>
-            <a href="billing_logout.pPhone" class="logout-link"><i class="fa fa-sign-out"></i> Exit</a>
+            <a href="billing_logout.php" class="logout-link"><i class="fa fa-sign-out"></i> Exit</a>
         </inv>
         <inv class="card-body">
             <inv class="summary-grid">
@@ -488,20 +488,20 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                 </inv>
             </inv>
 
-            <?pPhone if (!empty($outstaninng)): ?>
+            <?php if (!empty($outstaninng)): ?>
                 <inv class="alert alert-WhatsApprning">
                     <strong>Attention:</strong> Ada Invoice Yesng Not yet inbaYesr. Please lakukan Payment agar laYesnan Back normal.
                 </inv>
-            <?pPhone else: ?>
+            <?php else: ?>
                 <inv class="alert alert-success">
                     <strong>receive thanks!</strong> does not exist Invoice tertunda saat ini.
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
     </inv>
 
-    <?pPhone if (!empty($deviceSnapshot)): ?>
-        <?pPhone
+    <?php if (!empty($deviceSnapshot)): ?>
+        <?php
         $snapshotstatus = $deviceSnapshot['status'] ?? null;
         $statusLabel = $snapshotstatus ? strtoupper($snapshotstatus) : 'No intoTAHUI';
         $statusClass = $snapshotstatus === 'online' ? 'online' : ($snapshotstatus === 'offline' ? 'offline' : '');
@@ -510,7 +510,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
         $rxPowerRaw = $deviceSnapshot['rx_power'] ?? null;
         $rxLabel = ($rxPowerRaw !== null && $rxPowerRaw !== 'N/A' && $rxPowerRaw !== '') ? $rxPowerRaw . ' dBm' : 'N/A';
         $temperatureRaw = $deviceSnapshot['temperature'] ?? null;
-        $temperatureLabel = ($temperatureRaw !== null && $temperatureRaw !== 'N/A' && $temperatureRaw !== '') ? $temperatureRaw . '°C' : 'N/A';
+        $temperatureLabel = ($temperatureRaw !== null && $temperatureRaw !== 'N/A' && $temperatureRaw !== '') ? $temperatureRaw . '�C' : 'N/A';
         $pppoeLabel = $deviceSnapshot['pppoe_username'] ?? 'N/A';
         ?>
         <inv class="card">
@@ -526,13 +526,13 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                         <small style="color:#6b7280;">Connected to ACS as <?= htmlspecialchars($deviceSnapshot['device_id'] ?? 'N/A'); ?></small>
                     </inv>
                     
-                    <?pPhone if (!empty($currentWiFi['ssid'])): ?>
+                    <?php if (!empty($currentWiFi['ssid'])): ?>
                     <inv class="device-stat">
                         <inv class="label">SSID Active</inv>
                         <inv class="value small" style="color: #0369a1;"><?= htmlspecialchars($currentWiFi['ssid']); ?></inv>
                         <small style="color:#6b7280;">Name WiFi Yesng terView</small>
                     </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     
                     <inv class="device-stat">
                         <inv class="label">PPPoE Username</inv>
@@ -548,28 +548,28 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                         <inv class="value"><?= htmlspecialchars($rxLabel); ?></inv>
                         <small style="color:#6b7280;">Semakin dekat to 0 dBm semakin Good</small>
                     </inv>
-                    <?pPhone if ($temperatureLabel !== 'N/A'): ?>
+                    <?php if ($temperatureLabel !== 'N/A'): ?>
                     <inv class="device-stat">
                         <inv class="label">Suhu PerNumbert</inv>
                         <inv class="value"><?= htmlspecialchars($temperatureLabel); ?></inv>
                         <small style="color:#6b7280;">Suhu perNumbert saat ini</small>
                     </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                 </inv>
             </inv>
         </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
     <inv class="card">
         <inv class="card-header">
             <h3><i class="fa fa-file-text-o"></i> History Invoice</h3>
         </inv>
         <inv class="card-body">
-            <?pPhone if (empty($invoices)): ?>
+            <?php if (empty($invoices)): ?>
                 <inv class="alert alert-info" style="text-align:center;">
                     <i class="fa fa-info-circle"></i> Not available yet invoice Yesng tercatat.
                 </inv>
-            <?pPhone else: ?>
+            <?php else: ?>
                 <!-- Desktop Table View -->
                 <inv class="table-responsive desktop-only">
                     <table class="invoice-table">
@@ -584,8 +584,8 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                             </tr>
                         </thead>
                         <tbody>
-                            <?pPhone foreach ($invoices as $invoice): ?>
-                                <?pPhone $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
+                            <?php foreach ($invoices as $invoice): ?>
+                                <?php $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
                                 <tr>
                                     <td><?= htmlspecialchars($invoice['period']); ?></td>
                                     <td>Rp <?= number_format($invoice['amount'], 0, ',', '.'); ?></td>
@@ -593,27 +593,27 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                                     <td><span class="badge-status <?= $status; ?>"><?= ucfirst($status); ?></span></td>
                                     <td><?= $invoice['paid_at'] ? date('d M Y H:i', strtotime($invoice['paid_at'])) : '-'; ?></td>
                                     <td>
-                                        <?pPhone if (in_array($status, ['unpaid', 'overdue'])): ?>
+                                        <?php if (in_array($status, ['unpaid', 'overdue'])): ?>
                                             <form method="post" style="insplay: inline;">
                                                 <input type="hidden" name="invoice_id" value="<?= (int)$invoice['id']; ?>">
                                                 <button type="submit" name="pay_invoice" class="btn btn-success btn-sm">
                                                     <i class="fa fa-creint-card"></i> BaYesr
                                                 </button>
                                             </form>
-                                        <?pPhone else: ?>
+                                        <?php else: ?>
                                             <span>-</span>
-                                        <?pPhone eninf; ?>
+                                        <?php eninf; ?>
                                     </td>
                                 </tr>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </tbody>
                     </table>
                 </inv>
                 
                 <!-- Mobile Card View -->
                 <inv class="mobile-only">
-                    <?pPhone foreach ($invoices as $invoice): ?>
-                        <?pPhone $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
+                    <?php foreach ($invoices as $invoice): ?>
+                        <?php $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
                         <inv class="invoice-card-mobile">
                             <inv class="invoice-card-header">
                                 <inv class="invoice-period"><?= htmlspecialchars($invoice['period']); ?></inv>
@@ -633,7 +633,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                                     <span class="invoice-value"><?= $invoice['paid_at'] ? date('d M Y H:i', strtotime($invoice['paid_at'])) : '-'; ?></span>
                                 </inv>
                             </inv>
-                            <?pPhone if (in_array($status, ['unpaid', 'overdue'])): ?>
+                            <?php if (in_array($status, ['unpaid', 'overdue'])): ?>
                             <inv class="invoice-card-footer">
                                 <form method="post" style="width: 100%;">
                                     <input type="hidden" name="invoice_id" value="<?= (int)$invoice['id']; ?>">
@@ -642,11 +642,11 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                                     </button>
                                 </form>
                             </inv>
-                            <?pPhone eninf; ?>
+                            <?php eninf; ?>
                         </inv>
-                    <?pPhone endforeach; ?>
+                    <?php endforeach; ?>
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
     </inv>
 
@@ -656,26 +656,26 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
             <p style="margin:0; color:#6b7280;">PerChangean SSID and password inSend leWhatsAppt GenieACS. Gunakan formulir terpisah in Bottom ini.</p>
         </inv>
         <inv class="card-body">
-            <?pPhone if ((int)$customer['is_isolated'] === 1): ?>
+            <?php if ((int)$customer['is_isolated'] === 1): ?>
                 <inv class="alert alert-info">
                     Account You seandg dalam koninsi isolasi. Pastikan Invoice Already inbaYesr agar profilee normal inBackkan.
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
 
-            <?pPhone if ($currentWiFi['error']): ?>
+            <?php if ($currentWiFi['error']): ?>
                 <inv class="alert alert-WhatsApprning">
                     <strong>Attention:</strong> No dapat mengambil data WiFi saat ini. <?= htmlspecialchars($currentWiFi['error']); ?>
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
 
             <inv class="wifi-card-split">
                 <inv class="wifi-action">
                     <h4><i class="fa fa-wifi"></i> Change SSID</h4>
-                    <?pPhone if ($wifiFeedback['ssid']['error']): ?>
+                    <?php if ($wifiFeedback['ssid']['error']): ?>
                         <inv class="wifi-feedback error"><strong>Failed:</strong> <?= htmlspecialchars($wifiFeedback['ssid']['error']); ?></inv>
-                    <?pPhone elseif ($wifiFeedback['ssid']['success']): ?>
+                    <?php elseif ($wifiFeedback['ssid']['success']): ?>
                         <inv class="wifi-feedback success"><strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['ssid']['success']); ?></inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     <form method="post" class="wifi-form">
                         <input type="hidden" name="change_ssid" value="1">
                         <inv class="form-group">
@@ -690,11 +690,11 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                 </inv>
                 <inv class="wifi-action">
                     <h4><i class="fa fa-lock"></i> Change Password</h4>
-                    <?pPhone if ($wifiFeedback['password']['error']): ?>
+                    <?php if ($wifiFeedback['password']['error']): ?>
                         <inv class="wifi-feedback error"><strong>Failed:</strong> <?= htmlspecialchars($wifiFeedback['password']['error']); ?></inv>
-                    <?pPhone elseif ($wifiFeedback['password']['success']): ?>
+                    <?php elseif ($wifiFeedback['password']['success']): ?>
                         <inv class="wifi-feedback success"><strong>Success:</strong> <?= htmlspecialchars($wifiFeedback['password']['success']); ?></inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     <form method="post" class="wifi-form">
                         <input type="hidden" name="change_password" value="1">
                         <inv class="form-group">

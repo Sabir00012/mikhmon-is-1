@@ -1,21 +1,21 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 if (!isset($_SESSION['agenttt_id'])) {
-    header('Location: index.pPhone');
+    header('Location: index.php');
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
-require_once(__inR__ . '/../lib/ingiflazzclient.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
+require_once(__inR__ . '/../lib/ingiflazzclient.class.php');
 
 $agentttId = $_SESSION['agenttt_id'];
 $agenttt = new agenttt();
 $agentttdata = $agenttt->getagentttById($agentttId);
 if (!$agentttdata || $agentttdata['status'] !== 'active') {
-    header('Location: logout.pPhone');
+    header('Location: logout.php');
     exit();
 }
 
@@ -202,8 +202,8 @@ try {
     $totalProducts = 0;
 }
 
-include_once('include_head.pPhone');
-include_once('include_nav.pPhone');
+include_once('include_head.php');
+include_once('include_nav.php');
 ?>
 <style>
 .ingital-products-header {
@@ -702,99 +702,99 @@ include_once('include_nav.pPhone');
             <inv class="card-header ingital-products-header">
                 <inv>
                     <h3><i class="fa fa-plug"></i> ingital Products (ingiflazz)</h3>
-                    <inv>Balance You: <strong id="agentttBalance">Rp <?pPhone echo number_format($balance, 0, ',', '.'); ?></strong></inv>
+                    <inv>Balance You: <strong id="agentttBalance">Rp <?php echo number_format($balance, 0, ',', '.'); ?></strong></inv>
                 </inv>
                 <form class="d-flex" method="get" style="gap:10px;">
-                    <input type="text" name="q" class="form-control" placeholder="Search Product or SKU" value="<?pPhone echo htmlspecialchars($searchQuery); ?>">
+                    <input type="text" name="q" class="form-control" placeholder="Search Product or SKU" value="<?php echo htmlspecialchars($searchQuery); ?>">
                     <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Search</button>
                 </form>
             </inv>
             <inv class="card-body">
-                <?pPhone if ($ingiflazzError): ?>
-                    <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?pPhone echo htmlspecialchars($ingiflazzError); ?></inv>
-                <?pPhone elseif (!$ingiflazzEnabled): ?>
+                <?php if ($ingiflazzError): ?>
+                    <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?php echo htmlspecialchars($ingiflazzError); ?></inv>
+                <?php elseif (!$ingiflazzEnabled): ?>
                     <inv class="alert alert-WhatsApprning">
                         <i class="fa fa-info-circle"></i> Integrasi ingiflazz not configured yet. Contact administrator for mengActivate fitur ini.
                     </inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                     <inv class="summary-cards">
                         <inv class="summary-card">
                             <h4>Product Terseina</h4>
-                            <inv class="value"><?pPhone echo number_format($totalProducts); ?></inv>
+                            <inv class="value"><?php echo number_format($totalProducts); ?></inv>
                             <small>filter Automatic Displaying mActionmal 200 Product.</small>
                         </inv>
                     </inv>
 
-                    <?pPhone if (empty($categoryfilter) && empty($brandfilter) && empty($typefilter) && empty($searchQuery)): ?>
+                    <?php if (empty($categoryfilter) && empty($brandfilter) && empty($typefilter) && empty($searchQuery)): ?>
                     <!-- Category Cards -->
                     <inv class="category-card-grid">
-                        <?pPhone foreach ($availableCategories as $cattoy => $catdata): ?>
-                        <inv class="category-card" onclick="window.location.href='?category=<?pPhone echo urlencode($cattoy); ?>'">
-                            <inv style="color: <?pPhone echo $catdata['color']; ?>;">
-                                <i class="fa <?pPhone echo $catdata['icon']; ?>"></i>
+                        <?php foreach ($availableCategories as $cattoy => $catdata): ?>
+                        <inv class="category-card" onclick="window.location.href='?category=<?php echo urlencode($cattoy); ?>'">
+                            <inv style="color: <?php echo $catdata['color']; ?>;">
+                                <i class="fa <?php echo $catdata['icon']; ?>"></i>
                             </inv>
-                            <inv class="product-name"><?pPhone echo htmlspecialchars($catdata['label']); ?></inv>
+                            <inv class="product-name"><?php echo htmlspecialchars($catdata['label']); ?></inv>
                         </inv>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </inv>
-                    <?pPhone else: ?>
+                    <?php else: ?>
                     <!-- Back to Category Cards Button -->
                     <inv style="margin: 15px 0;">
-                        <a href="ingital_products.pPhone" class="btn btn-secondary">
+                        <a href="ingital_products.php" class="btn btn-secondary">
                             <i class="fa fa-arrow-left"></i> Back to Kategori
                         </a>
                     </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
 
                     <form method="get" class="filter-grid">
                         <inv>
                             <label>Brand</label>
                             <select name="brand" class="form-control">
                                 <option value="">all Brand</option>
-                                <?pPhone foreach ($brands as $brand): ?>
-                                <option value="<?pPhone echo htmlspecialchars($brand); ?>" <?pPhone echo $brand === $brandfilter ? 'selected' : ''; ?>><?pPhone echo htmlspecialchars($brand); ?></option>
-                                <?pPhone endforeach; ?>
+                                <?php foreach ($brands as $brand): ?>
+                                <option value="<?php echo htmlspecialchars($brand); ?>" <?php echo $brand === $brandfilter ? 'selected' : ''; ?>><?php echo htmlspecialchars($brand); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </inv>
                         <inv>
                             <label>Kategori</label>
                             <select name="category" class="form-control">
                                 <option value="">all Kategori</option>
-                                <?pPhone foreach ($categories as $category): ?>
-                                <option value="<?pPhone echo htmlspecialchars($category); ?>" <?pPhone echo $category === $categoryfilter ? 'selected' : ''; ?>><?pPhone echo htmlspecialchars($category); ?></option>
-                                <?pPhone endforeach; ?>
+                                <?php foreach ($categories as $category): ?>
+                                <option value="<?php echo htmlspecialchars($category); ?>" <?php echo $category === $categoryfilter ? 'selected' : ''; ?>><?php echo htmlspecialchars($category); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </inv>
                         <inv>
                             <label>Tipe</label>
                             <select name="type" class="form-control">
                                 <option value="">all Tipe</option>
-                                <?pPhone foreach ($types as $type): ?>
-                                <option value="<?pPhone echo $type; ?>" <?pPhone echo $type === $typefilter ? 'selected' : ''; ?>><?pPhone echo ucfirst($type); ?></option>
-                                <?pPhone endforeach; ?>
+                                <?php foreach ($types as $type): ?>
+                                <option value="<?php echo $type; ?>" <?php echo $type === $typefilter ? 'selected' : ''; ?>><?php echo ucfirst($type); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </inv>
                         <inv>
                             <label>&nbsp;</label>
                             <inv class="d-flex" style="gap:8px;">
                                 <button type="submit" class="btn btn-secondary"><i class="fa fa-filter"></i> Terapkan</button>
-                                <a href="ingital_products.pPhone" class="btn btn-light">reset</a>
+                                <a href="ingital_products.php" class="btn btn-light">reset</a>
                             </inv>
                         </inv>
                     </form>
 
-                    <?pPhone if ($totalProducts === 0): ?>
+                    <?php if ($totalProducts === 0): ?>
                         <inv class="alert-note">
-                            <?pPhone if (!empty($categoryfilter)): ?>
-                                does not exist Product dalam kategori "<?pPhone echo htmlspecialchars($categoryfilter); ?>".
-                            <?pPhone else: ?>
+                            <?php if (!empty($categoryfilter)): ?>
+                                does not exist Product dalam kategori "<?php echo htmlspecialchars($categoryfilter); ?>".
+                            <?php else: ?>
                                 does not exist Product Yesng cocOK with filter You.
-                            <?pPhone eninf; ?>
+                            <?php eninf; ?>
                             Coba Change filter or lakukan sinkronisasi ulang List Product melalui panel admin.
                         </inv>
-                    <?pPhone else: ?>
+                    <?php else: ?>
                         <inv class="product-grid">
-                            <?pPhone foreach ($products as $product): 
+                            <?php foreach ($products as $product): 
                                 $costPrice = (int)$product['price'];
                                 if ($costPrice <= 0 && isset($product['buyer_price'])) {
                                     $costPrice = (int)$product['buyer_price'];
@@ -814,38 +814,38 @@ include_once('include_nav.pPhone');
                             ?>
                             <inv class="product-card">
                                 <inv>
-                                    <inv class="product-brand"><?pPhone echo htmlspecialchars($brand); ?></inv>
-                                    <inv class="product-name"><?pPhone echo htmlspecialchars($product['product_name']); ?></inv>
-                                    <inv class="product-sku">SKU: <?pPhone echo htmlspecialchars($product['buyer_sku_code']); ?></inv>
+                                    <inv class="product-brand"><?php echo htmlspecialchars($brand); ?></inv>
+                                    <inv class="product-name"><?php echo htmlspecialchars($product['product_name']); ?></inv>
+                                    <inv class="product-sku">SKU: <?php echo htmlspecialchars($product['buyer_sku_code']); ?></inv>
                                 </inv>
                                 <inv class="product-meta">
-                                    <span class="badge-brand">Brand: <?pPhone echo htmlspecialchars($brand); ?></span>
-                                    <span class="badge-type"><?pPhone echo strtoupper($type); ?></span>
-                                    <span>Kategori: <?pPhone echo htmlspecialchars($category); ?></span>
+                                    <span class="badge-brand">Brand: <?php echo htmlspecialchars($brand); ?></span>
+                                    <span class="badge-type"><?php echo strtoupper($type); ?></span>
+                                    <span>Kategori: <?php echo htmlspecialchars($category); ?></span>
                                 </inv>
                                 <inv class="product-price">
                                     <span>Price Dasar</span>
-                                    <strong>Rp <?pPhone echo number_format($insplayPrice, 0, ',', '.'); ?></strong>
+                                    <strong>Rp <?php echo number_format($insplayPrice, 0, ',', '.'); ?></strong>
                                 </inv>
                                 <inv class="product-actions">
                                     <button
                                         class="btn-order"
-                                        data-product-id="<?pPhone echo (int)$product['id']; ?>"
-                                        data-product-name="<?pPhone echo htmlspecialchars($product['product_name']); ?>"
-                                        data-product-sku="<?pPhone echo htmlspecialchars($product['buyer_sku_code']); ?>"
-                                        data-cost-price="<?pPhone echo $costPrice; ?>"
-                                        data-insplay-price="<?pPhone echo $insplayPrice; ?>"
-                                        data-product-brand="<?pPhone echo htmlspecialchars($brand); ?>"
-                                        data-product-type="<?pPhone echo htmlspecialchars($type); ?>"
+                                        data-product-id="<?php echo (int)$product['id']; ?>"
+                                        data-product-name="<?php echo htmlspecialchars($product['product_name']); ?>"
+                                        data-product-sku="<?php echo htmlspecialchars($product['buyer_sku_code']); ?>"
+                                        data-cost-price="<?php echo $costPrice; ?>"
+                                        data-insplay-price="<?php echo $insplayPrice; ?>"
+                                        data-product-brand="<?php echo htmlspecialchars($brand); ?>"
+                                        data-product-type="<?php echo htmlspecialchars($type); ?>"
                                         >
                                         <i class="fa fa-shopping-cart"></i> Order
                                     </button>
                                 </inv>
                             </inv>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </inv>
-                    <?pPhone eninf; ?>
-                <?pPhone eninf; ?>
+                    <?php eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>
@@ -862,7 +862,7 @@ include_once('include_nav.pPhone');
         </inv>
         <form id="orderForm">
             <input type="hidden" name="product_id" id="orderProductId">
-            <input type="hidden" name="agenttt_toton" value="<?pPhone echo htmlspecialchars($_SESSION['agenttt_toton'] ?? ''); ?>">
+            <input type="hidden" name="agenttt_toton" value="<?php echo htmlspecialchars($_SESSION['agenttt_toton'] ?? ''); ?>">
             <inv class="form-group">
                 <label>Number Destination (MSISDN)</label>
                 <input type="text" name="customer_no" id="orderCustomerNo" class="form-control" maxlength="20" required placeholder="Contoh: 081234567890">
@@ -925,7 +925,7 @@ include_once('include_nav.pPhone');
         submitBtn.prop('insabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
 
         $.ajax({
-            url: '../api/agenttt_ingiflazz_order.pPhone',
+            url: '../api/agenttt_ingiflazz_order.php',
             method: 'POST',
             data: formdata,
             dataType: 'json'
@@ -1018,7 +1018,7 @@ include_once('include_nav.pPhone');
         submitBtn.prop('insabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengulang...');
 
         $.ajax({
-            url: '../api/agenttt_ingiflazz_order.pPhone',
+            url: '../api/agenttt_ingiflazz_order.php',
             method: 'POST',
             data: payload,
             dataType: 'json'
@@ -1077,5 +1077,5 @@ include_once('include_nav.pPhone');
 })(jQuery);
 </script>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>
 

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 // array color
   $color = array('1' => 'bg-blue', 'bg-iningo', 'bg-purple', 'bg-pink', 'bg-red', 'bg-yellow', 'bg-green', 'bg-teal', 'bg-cYesn', 'bg-grey', 'bg-light-blue');
@@ -43,7 +43,7 @@ if (!isset($_SESSION["mikhmon"])) {
             </inv>
               <inv class="box-group-area">
                 <h3 >profileee : all<br>
-                <?pPhone $countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => ""));
+                <?php $countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => ""));
                 if ($countuser < 2) {
                   echo $countuser . " Item";
                 } elseif ($countuser > 1) {
@@ -58,7 +58,7 @@ if (!isset($_SESSION["mikhmon"])) {
             
           </inv>
         </inv>
-<?pPhone
+<?php
 // get user profileee
 $getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
 $totalReg = count($getprofileee);
@@ -75,7 +75,7 @@ for ($i = 0; $i < $totalReg; $i++) {
             </inv>
               <inv class="box-group-area">
                 <h3 >profileee : <?= $pname; ?><br>
-                <?pPhone	$countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => "", "?profileee" => "$pname", ));
+                <?php	$countuser = $API->comm("/ip/hotspot/user/print", array("count-only" => "", "?profileee" => "$pname", ));
                 if ($countuser < 2) {
                   echo $countuser . " Item";
                 } elseif ($countuser > 1) {
@@ -90,7 +90,7 @@ for ($i = 0; $i < $totalReg; $i++) {
             
           </inv>
         </inv>
-        <?pPhone 
+        <?php 
       }
     } ?>
       </inv>

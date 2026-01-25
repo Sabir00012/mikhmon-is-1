@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$getlease = $API->comm("/ip/dhcp-server/lease/print");
@@ -36,7 +36,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card">
 <inv class="card-header">
 	<h3><i class=" fa fa-sitemap"></i> DHCP Leases 
-<?pPhone
+<?php
 if ($countlease < 2) {
 	echo "$countlease item";
 } elseif ($countlease > 1) {
@@ -66,7 +66,7 @@ echo "</th>";
   </tr>
   </thead>
   <tbody> 
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$lease = $getlease[$i];
 	$id = $lease['.id'];

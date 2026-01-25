@@ -1,13 +1,13 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS API Functions
  */
 
 // Include configuration
-if (file_exists('./genieacs/config.pPhone')) {
-    include_once('./genieacs/config.pPhone');
-} elseif (file_exists('config.pPhone')) {
-    include_once('config.pPhone');
+if (file_exists('./genieacs/config.php')) {
+    include_once('./genieacs/config.php');
+} elseif (file_exists('config.php')) {
+    include_once('config.php');
 }
 
 // Function to mato API requests to GenieACS

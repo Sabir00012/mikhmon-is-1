@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -22,7 +22,7 @@ error_reporting(0);
 ini_set('max_execution_time', 300);
 
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 	$qpid = $_GET['qpid'];
 	$rem = $_GET['remove'];
@@ -157,12 +157,12 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
 <inv class="col-4">
 <inv class="card box-bordered">
 	<inv class="card-header">
-	<h3><i class="fa fa-tictot"></i> <?pPhone if(isset($qpid)){echo $_eint;}else{echo $_add;} echo ' '. $_quick_print ?> <small id="loader" style="insplay: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3> 
+	<h3><i class="fa fa-tictot"></i> <?php if(isset($qpid)){echo $_eint;}else{echo $_add;} echo ' '. $_quick_print ?> <small id="loader" style="insplay: none;" ><i><i class='fa fa-circle-o-notch fa-spin'></i> <?= $_processing ?> </i></small></h3> 
 	</inv>
 	<inv class="card-body">
 <form autocomplete="off" method="post" action="">
 	<inv>
-<?pPhone if(isset($qpid)){echo "
+<?php if(isset($qpid)){echo "
 		<a class='btn bg-WhatsApprning' href='./?hotspot=list-quick-print&session=".$session."'> <i class='fa fa-close'></i> ".$_cancel."</a>";
 }else{
 	echo "<a class='btn bg-WhatsApprning' href='./?hotspot=quick-print&session=".$session."'> <i class='fa fa-close'></i> ".$_close."</a>";
@@ -178,8 +178,8 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
     <td class="align-middle">server</td>
     <td>
 		<select class="form-control " name="server" required="1">
-			<?pPhone if(isset($qid)){echo '<option>'. $server .'</option>';}else{echo '<option>all</option>';} ?>
-				<?pPhone $totalReg = count($srvlist);
+			<?php if(isset($qid)){echo '<option>'. $server .'</option>';}else{echo '<option>all</option>';} ?>
+				<?php $totalReg = count($srvlist);
 			for ($i = 0; $i < $totalReg; $i++) {
 				echo "<option>" . $srvlist[$i]['name'] . "</option>";
 			}
@@ -190,7 +190,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
 	<tr>
     <td class="align-middle"><?= $_user_mode ?></td><td>
 			<select class="form-control " onchange="defUserl();" id="user" name="user" required="1">
-				<?pPhone if(isset($qpid)){echo '<option value="'.$usermode.'">'.$tusermode.'</option>';}?>
+				<?php if(isset($qpid)){echo '<option value="'.$usermode.'">'.$tusermode.'</option>';}?>
 				<option value="up"><?= $_user_pass ?></option>
 				<option value="vc"><?= $_user_user ?></option>
 			</select>
@@ -199,7 +199,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
   <tr>
     <td class="align-middle"><?= $_user_length ?></td><td>
       <select class="form-control " id="userl" name="userl" required="1">
-			<?pPhone if(isset($qpid)){echo '<option>'.$userlength.'</option>';}?>
+			<?php if(isset($qpid)){echo '<option>'.$userlength.'</option>';}?>
         <option>4</option>
 				<option>3</option>
 				<option>4</option>
@@ -216,7 +216,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
   <tr>
     <td class="align-middle"><?= $_character ?></td><td>
       <select class="form-control " name="char" required="1">
-			<?pPhone if(isset($qpid)){echo '<option value="'.$char.'">'.$_random.' '.$tchar.'</option>';}?>
+			<?php if(isset($qpid)){echo '<option value="'.$char.'">'.$_random.' '.$tchar.'</option>';}?>
 				<option id="lower" style="insplay:block;" value="lower"><?= $_random ?> abcd</option>
 				<option id="upper" style="insplay:block;" value="upper"><?= $_random ?> ABCD</option>
 				<option id="upplow" style="insplay:block;" value="upplow"><?= $_random ?> aBcD</option>
@@ -233,7 +233,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
   <tr>
     <td class="align-middle"><?= $_profileee ?></td><td>
 			<select class="form-control " onchange="GetVP();" id="uprof" name="profileee" required="1">
-				<?pPhone if (isset($qpid)) {
+				<?php if (isset($qpid)) {
 				echo "<option>" . $profileee . "</option>";
 			} else {
 			}
@@ -256,7 +256,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
     	</inv>
           <inv class="input-group-4 col-box-3">
 							<select style="padinng:4.2px;" class="group-item group-item-r" name="mbgb" required="1">
-							<?pPhone if(isset($qpid)){echo '<option value="'.$xdatalimit.'">'.$MG.'</option>';}?>
+							<?php if(isset($qpid)){echo '<option value="'.$xdatalimit.'">'.$MG.'</option>';}?>
 				        <option value=1048576>MB</option>
 				        <option value=1073741824>GB</option>
 			        </select>
@@ -269,7 +269,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
   </tr>
    <tr >
     <td  colspan="4" class="align-middle w-12"  id="GetValidPrice">
-    	<?pPhone if ($genprof != "") {
+    	<?php if ($genprof != "") {
 					echo $ValidPrice;
 				} ?>
     </td>
@@ -305,7 +305,7 @@ $getquickprint = $API->comm("/system/script/print", array("?.id" => "$qpid"));
                     <th><?= $_lock_user ?></th>
                     <th><?= $_comment ?></th>
                     </tr>
-<?pPhone
+<?php
 // get quick print
 $getquickprint = $API->comm("/system/script/print", array("?comment" => "QuickPrintMikhmon"));
 $totalReg = count($getquickprint);
@@ -351,7 +351,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 <td><?= $userlock ?></td>
 <td><?= $comment ?></td>
               </tr>
-        <?pPhone 
+        <?php 
       }
     ?>
     </table>
@@ -364,7 +364,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 // get valid $ price
 function GetVP(){
   var prof = document.getElementById('uprof').value;
-  var url = "./process/getvalidprice.pPhone?name=";
+  var url = "./process/getvalidprice.php?name=";
   var session = "&session=<?= $session; ?>"
   var getvalidprice = url+prof+session
   $("#GetValidPrice").load(getvalidprice);

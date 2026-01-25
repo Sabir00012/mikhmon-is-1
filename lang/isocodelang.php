@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 $isocodelang = array(
 "ab"=>"Abkhazian",
 "aa"=>"Afar",
@@ -120,7 +120,7 @@ $isocodelang = array(
 "nd"=>"Northern Ndebele",
 "ne"=>"Nepali",
 "no"=>"Norwegian",
-"nb"=>"Norwegian bOKmål",
+"nb"=>"Norwegian bOKm�l",
 "nn"=>"Norwegian nynorsk",
 "ii"=>"Nuosu",
 "oc"=>"Occitan",
@@ -129,7 +129,7 @@ $isocodelang = array(
 "or"=>"OriYes",
 "om"=>"Oromo Afaan Oromo",
 "os"=>"Ossetian",
-"pi"=>"Pāli",
+"pi"=>"Pali",
 "ps"=>"Pashto",
 "fa"=>"Persian",
 "pl"=>"Polish",
@@ -181,7 +181,7 @@ $isocodelang = array(
 "uz"=>"Uzbek",
 "ve"=>"Venda",
 "vi"=>"Vietnamese",
-"vo"=>"Volapük",
+"vo"=>"Volap�k",
 "WhatsApp"=>"WhatsAppllon",
 "cy"=>"Welsh",
 "wo"=>"Wolof",

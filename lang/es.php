@@ -1,19 +1,19 @@
-Ôªø<?pPhone
+<?php
 $langid="es"; 
 $langname = "Spanish";
 $language = "Language";
 // Translator Fernando Sepulveda
 $_about = "Acerca";
-$_action = "Acci√≥n";
+$_action = "AcciÛn";
 $_add = "Anainr Usuarios";
-$_add_router = "A√±ainr Router";
-$_add_user = "A√±ainr Usuario";
-$_add_user_profileee = "A√±ainr Perfil";
+$_add_router = "AÒainr Router";
+$_add_user = "AÒainr Usuario";
+$_add_user_profileee = "AÒainr Perfil";
 $_admin = "admin";
-$_admin_settings = "Configuraci√≥n de administrador";
+$_admin_settings = "ConfiguraciÛn de administrador";
 $_all = "Todo";
-$_auto_reload = "Carga autom√°tica";
-$_bluetooth_ac = "Imprimir c√≥ingo de acceso BT";
+$_auto_reload = "Carga autom·tica";
+$_bluetooth_ac = "Imprimir cÛingo de acceso BT";
 $_board_name = "Tablero ";
 $_by_comment = "Por comentario";
 $_cancel = "Cancelar";
@@ -27,7 +27,7 @@ $_currency = "Moneda";
 $_dashboard = "Tablero";
 $_data_limit = "Limite de Datos";
 $_date ="Fecha";
-$_days = "D√≠as";
+$_days = "DÌas";
 $_delete_data = "Borrar datos";
 $_delete = "Eliminar";
 $_dhcp_leases = "Arrendamientos DHCP";
@@ -41,10 +41,10 @@ $_extend_expired_date = "Extender fecha de vencimiento";
 $_format_file_name = "Formatear nombre de archivo";
 $_free_hdd = "Libre HDD";
 $_free_memory = "Memorya Libre";
-$_generate_code = "Generar C√≥ingo";
+$_generate_code = "Generar CÛingo";
 $_generate = "Generar voucher";
 $_generate_user = "Generar Usuario";
-$_grace_period = "Per√≠odo de Gracia";
+$_grace_period = "PerÌodo de Gracia";
 $_help = "Ayuda";
 $_hosts = "Hosts";
 $_hotspot_active = "Usuarios en Linea";
@@ -65,7 +65,7 @@ $_loainng_interface = "Cargando Interface";
 $_loainng_theme = "Cargando theme";
 $_lock_user = "Bloquear Usuario";
 $_log = "Log";
-$_logout = "Cerrar sesi√≥n";
+$_logout = "Cerrar sesiÛn";
 $_messages = "Mensajes";
 $_min = "min";
 $_minutes = "minutos";
@@ -75,7 +75,7 @@ $_no = "No";
 $_open = "Abrir";
 $_package = "Paquete";
 $_password = "Password";
-$_please_login = "Por Favor Inicia Sesi√≥n";
+$_please_login = "Por Favor Inicia SesiÛn";
 $_ppp_active = "PPP Activos";
 $_ppp_profileees = "Perfiles PPP";
 $_ppp_secrets = "PPP Secrets";
@@ -84,14 +84,14 @@ $_price = "Precio";
 $_print_default = "Por Defecto";
 $_print = "Imprimir";
 $_print_qr = "QR";
-$_print_small = "Peque√±a";
+$_print_small = "PequeÒa";
 $_processing = "Procesando...";
 $_profileee = "Perfil";
 $_qty = "Cantidad";
-$_quick_print = "Impresi√≥n r√°pida";
+$_quick_print = "ImpresiÛn r·pida";
 $_random = "Aleatorio";
 $_readme = "Leeme";
-$_reboot = "¬øEst√°s seguro de reiniciar?";
+$_reboot = "øEst·s seguro de reiniciar?";
 $_reduce_expired_date = "Reducir fecha de vencimiento";
 $_remove = "Eliminar";
 $_report = "Reporte";
@@ -107,9 +107,9 @@ $_select_interface = "Seleccionar Interface";
 $_selling_price = "Precio de venta";
 $_selling_report = "Informe de ventas";
 $_send_to_WhatsApp = "Enviar a WhatsApp";
-$_session_name = "Nombre de la Sesi√≥n";
-$_session = "Sesi√≥n";
-$_session_settings = "Configuraci√≥n de Sesi√≥n";
+$_session_name = "Nombre de la SesiÛn";
+$_session = "SesiÛn";
+$_session_settings = "ConfiguraciÛn de SesiÛn";
 $_settings = "Ajustes";
 $_share = "Compartir";
 $_show_all = "Mostrar Todo";
@@ -127,7 +127,7 @@ $_time_limit = "Limite de Tiempo";
 $_time = "Hora";
 $_today = "Hoy";
 $_total = "total";
-$_traffic_interface = "Interfaz de tr√°fico";
+$_traffic_interface = "Interfaz de tr·fico";
 $_traffic_monitor = "Trafico Monitor";
 $_traffic = "Trafico";
 $_upload = "Cargar";
@@ -167,9 +167,9 @@ $_details_user_profileee = '
 '.$_expired_mode.' Es el control para el usuario del hotspot.<br>
 Opciones : Eliminar, aviso, Eliminar y registrar, Aviso y registrar.
 <ul>
-<li>Eliminar: El usuario ser√° eliminado cuando  expire..</li>
-<li>Naviso: El usuario no se eliminar√° y recibir√° una notificaci√≥n despu√©s de la expiraci√≥n del usuario.</li>
-<li>Registrar: Guardar el precio de cada usuario de inicio de sesi√≥n. Para calcular las ventas totales de usuarios de hotspot..</li>
+<li>Eliminar: El usuario ser· eliminado cuando  expire..</li>
+<li>Naviso: El usuario no se eliminar· y recibir· una notificaciÛn despuÈs de la expiraciÛn del usuario.</li>
+<li>Registrar: Guardar el precio de cada usuario de inicio de sesiÛn. Para calcular las ventas totales de usuarios de hotspot..</li>
 </ul>
 </p>
         
@@ -191,18 +191,18 @@ $_format_ip_bininng = '
 $_help_report = '
 <ul>
 <li>Click para descargar CSV.</li>
-<li>Para los filtros por mes, seleccione D√≠a y mes, luego haga clic en Filtro.<br>
+<li>Para los filtros por mes, seleccione DÌa y mes, luego haga clic en Filtro.<br>
 	<img width="70%" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATUAAAAsCAYesAAAEsS/jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcWhatsAppADsMAAA7DAcdvqGQAAAOlSURBVHhe7d09TtxAGMbxnCYSKOJDCggtqZIqHCRVpFwinYJj0MARIq2i5QQUW6RH0CJST/x6bM/YM7Z38cfi1//iJ2F7PCvGfp+ZYQs+nH+7MACgBaEGQBVCDYesqhBoAVQg1AKoQagBUaQy1xdfv0fMA8F7VhtrBycLsH382Hz8dYgf2jxh74C2ioXZ4ujB7SVEdn33BjuQPKHYNmJtt6iEINdlyygrt+Ow8aIzxEGqA0ynUBMW0e4Qa4BBqChBqgEOOKUCoAQ6PhonegChBjiEmgtoGuAQagoQaoBDqClAqAHOiKF2bZZP/8zLa+jhNtYem+oUardr8/J0by5j14AJGj3UggC7ujePBFsnhBrg7D7UhBTW69rc5MdZ0LnV3LNZXtlrN+vtoH3n3W/7fVxde+em7ffyj/e7W3Iu1lb0GmoNY2+vrc1y9eyue/deyvlSQN6Zh6SNe+bhat09N2nr9f3016yD51rtD3MwZD0MF2rpy5oVT7ByywohL5ZoAHrHCvz4+St4iHIu1lb0FmptY58HXjGp2JDJg6c51LK+vAkpbV+Epm0bXPf7Y1U5S0PWw4Ch1nSt+nKXZ+v0WmnlpoM/OzXNSqK3UIsojX0aat7KLeGvnIMQqjyrQKm/SNvK58lnaVqRY3ND1cPIoZbN3DmvWPyXW36uLZoJ82enpllJ9B9qNWPfU6il9xT9N4Ra6b2Qn8ufjfkYqh7G2X56BVW7rSkKUdrq2nr6ZEZqm5VEf6HWMvYdQ60Is2h/5ba5tE/pX9qW+sbcDFEP43xREFk5xIslKYZV0lbh1jMnM1LbrCS2eYhFSOTn/PFuG/tOoZY9M3+ltUGo2Tb2CwS2nvM2RD0ME2rpS+ud9wOuOPZm90w+60dDcma2eYjV8fVDqXXsW0LNtnfX05ArnlE1tOxx8/ZT2Pem9C0s0GD0UEuLpCR8WYttipCCqhRLqlqAM7ZVqCWC8W265o99W6hV7n9c3ZUnsjwkU9KPDTK7AqsLtdgtOKg3Yqj1TArE30bN2LahNjUSamw9sanJPhoneqsCGKz+hzpDjVZ4YereaDO9EIt+xscqzRHbahl21VWhatsAppdjG9EINAbWhBrwBoaYesoQY4hJoChBrgEGotoGqA0ynU3D8zjt+AcRBqgNMp1MTBycLsHfFf2neJUAOczqEmDk8X6Yot7wzj2k8mldh5AM1qQ03IVjR2HgDeq8ZQA4CpIdQAqEKoAVCFUAOgCqEGQBVCDYesiF+Y/bd3pxgv3MhEAAAAASUVORK5CYII=">
 	</li>
-	<li>Para filtros basados en'.$_prefix.', completar '.$_prefix.' en la entrada de b√∫squeda, luego haga clic en filtro.</li>
+	<li>Para filtros basados en'.$_prefix.', completar '.$_prefix.' en la entrada de b˙squeda, luego haga clic en filtro.</li>
 	<li>Filtre en base a los comentarios, complete el !!Comentario en la columna Buscar y luego haga clic en filtro O haga clic en uno de los comentarios. (Mikhmon Online).</li>
-		        <li>Se recomienda eliminar el informe de ventas despu√©s de descargar el informe CSV.</li>
+		        <li>Se recomienda eliminar el informe de ventas despuÈs de descargar el informe CSV.</li>
 	</ul>
 ';
 
 $_delete_report = '
 <ul>
-		        <li>Eliminar el informe de ventas tambi√©n eliminar√° el registro de usuario. </li>
+		        <li>Eliminar el informe de ventas tambiÈn eliminar· el registro de usuario. </li>
 		        <li>Se recomienda descargar.'.$_user_log.' Primero. </li>
 		      </ul>
 ';

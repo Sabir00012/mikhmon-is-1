@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * Public Sales Transaction detail
  * AJAX endpoint for modal
  */
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 $id = $_GET['id'] ?? 0;
 
@@ -43,7 +43,7 @@ try {
     <tr>
         <th>status</th>
         <td>
-            <?pPhone
+            <?php
             $badge_colors = [
                 'peninng' => 'WhatsApprning',
                 'paid' => 'success',
@@ -72,12 +72,12 @@ try {
             </a>
         </td>
     </tr>
-    <?pPhone if ($trx['customer_email']): ?>
+    <?php if ($trx['customer_email']): ?>
     <tr>
         <th>email</th>
         <td><?= htmlspecialchars($trx['customer_email']); ?></td>
     </tr>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </table>
 
 <h5>Package & Payment</h5>
@@ -94,12 +94,12 @@ try {
         <th>Price</th>
         <td>Rp <?= number_format($trx['price'], 0, ',', '.'); ?></td>
     </tr>
-    <?pPhone if ($trx['admin_fee'] > 0): ?>
+    <?php if ($trx['admin_fee'] > 0): ?>
     <tr>
         <th>admin Fee</th>
         <td>Rp <?= number_format($trx['admin_fee'], 0, ',', '.'); ?></td>
     </tr>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
     <tr>
         <th>total Amount</th>
         <td><strong>Rp <?= number_format($trx['total_amount'], 0, ',', '.'); ?></strong></td>
@@ -112,15 +112,15 @@ try {
         <th>Payment Method</th>
         <td><?= htmlspecialchars($trx['payment_method'] ?? '-'); ?></td>
     </tr>
-    <?pPhone if ($trx['payment_channel']): ?>
+    <?php if ($trx['payment_channel']): ?>
     <tr>
         <th>Payment Channel</th>
         <td><?= htmlspecialchars($trx['payment_channel']); ?></td>
     </tr>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </table>
 
-<?pPhone if ($trx['status'] == 'paid'): ?>
+<?php if ($trx['status'] == 'paid'): ?>
 <h5>Payment Info</h5>
 <table class="table table-bordered">
     <tr>
@@ -128,9 +128,9 @@ try {
         <td><?= $trx['paid_at'] ? date('d M Y H:i:s', strtotime($trx['paid_at'])) : '-'; ?></td>
     </tr>
 </table>
-<?pPhone eninf; ?>
+<?php eninf; ?>
 
-<?pPhone if (!empty($trx['voucher_code'])): ?>
+<?php if (!empty($trx['voucher_code'])): ?>
 <h5>voucher</h5>
 <table class="table table-bordered">
     <tr>
@@ -150,14 +150,14 @@ try {
         <td><?= $trx['voucher_sent_at'] ? date('d M Y H:i:s', strtotime($trx['voucher_sent_at'])) : 'Not sent'; ?></td>
     </tr>
 </table>
-<?pPhone eninf; ?>
+<?php eninf; ?>
 
-<?pPhone if ($trx['payment_url']): ?>
+<?php if ($trx['payment_url']): ?>
 <inv class="mt-3">
     <a href="<?= htmlspecialchars($trx['payment_url']); ?>" target="_blank" class="btn btn-primary">
         <i class="fa fa-external-link"></i> Open Payment Page
     </a>
 </inv>
-<?pPhone eninf; ?>
+<?php eninf; ?>
 
 

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Get User details for WhatsApp
  */
@@ -16,10 +16,10 @@ if (empty($session)) {
     $session = $_SESSION['session'];
 }
 
-include('../include/config.pPhone');
-include('../include/readcfg.pPhone');
-include('../lib/routeros_api.class.pPhone');
-include('../lib/formatbytesbites.pPhone');
+include('../include/config.php');
+include('../include/readcfg.php');
+include('../lib/routeros_api.class.php');
+include('../lib/formatbytesbites.php');
 
 $username = $_GET['username'];
 

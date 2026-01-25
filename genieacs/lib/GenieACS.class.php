@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * GenieACS API Wrapper Class
  * 
@@ -14,7 +14,7 @@ class GenieACS {
     
     public function __construct() {
         // Load config if exists
-        $configFile = __inR__ . '/../config.pPhone';
+        $configFile = __inR__ . '/../config.php';
         if (file_exists($configFile)) {
             require_once($configFile);
             $this->apiUrl = GENIEACS_API_URL;

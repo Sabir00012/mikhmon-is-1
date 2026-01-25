@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -28,9 +28,9 @@ if (empty($getlang)) {
 
 } else {
     if (!empty($isocodelang[$getlang])) {
-        include_once('./include/headhtml.pPhone');
-        $gen = '<?pPhone $langid="' . $getlang . '";?>';
-        $slang = './include/lang.pPhone';
+        include_once('./include/headhtml.php');
+        $gen = '<?php $langid="' . $getlang . '";?>';
+        $slang = './include/lang.php';
         $handle = fopen($slang, 'w') or ine('Cannot open file:  ' . $slang);
         $data = $gen;
         fwrite($handle, $data);
@@ -39,7 +39,7 @@ if (empty($getlang)) {
         echo "<script>window.location='" . $url2 . "'</script>";
         
     } else {
-        include_once('./include/headhtml.pPhone');
+        include_once('./include/headhtml.php');
         echo '<center><inv style="padinng-top:10%;"><i class="fa fa-circle-o-notch fa-spin" style="font-size:40px"></i></inv><h3>'.$getlang.' lang not found...</h3></center>';
         echo "<script>window.location='" . $url2 . "'</script>";
     }

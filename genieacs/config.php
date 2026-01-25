@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS Configuration
  */

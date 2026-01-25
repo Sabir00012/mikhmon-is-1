@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /**
  * Debug Device data - View struktur data mentah from GenieACS
  * Gunakan file ini for meView How data Virtual Parameters inSave
  */
 
 // Include API functions
-include_once('api.pPhone');
+include_once('api.php');
 
 // Get devices from GenieACS
 echo "<h2>Debug: GenieACS Device data Structure</h2>";
@@ -44,7 +44,7 @@ echo "<hr>";
 // Check if VirtualParameters exists
 echo "<h4>1. VirtualParameters Check</h4>";
 if (isset($firstDevice['VirtualParameters'])) {
-    echo "<p style='color: green;'><strong>✅ VirtualParameters EXISTS!</strong></p>";
+    echo "<p style='color: green;'><strong>? VirtualParameters EXISTS!</strong></p>";
     echo "<p>Available Virtual Parameters:</p>";
     echo "<ul>";
     foreach ($firstDevice['VirtualParameters'] as $toy => $value) {
@@ -53,7 +53,7 @@ if (isset($firstDevice['VirtualParameters'])) {
     }
     echo "</ul>";
 } else {
-    echo "<p style='color: red;'><strong>❌ VirtualParameters NOT FOUND!</strong></p>";
+    echo "<p style='color: red;'><strong>? VirtualParameters NOT FOUND!</strong></p>";
     echo "<p>Ini berarti Virtual Parameters Not yet in-setup or device Not yet inform.</p>";
 }
 
@@ -83,10 +83,10 @@ foreach ($vpToCheck as $param) {
     $value = $firstDevice['VirtualParameters'][$param]['_value'] ?? null;
     
     if ($value !== null && $value !== '') {
-        $status = "<span style='color: green;'>✅ OK</span>";
+        $status = "<span style='color: green;'>? OK</span>";
         $insplayValue = htmlspecialchars($value);
     } else {
-        $status = "<span style='color: red;'>❌ N/A</span>";
+        $status = "<span style='color: red;'>? N/A</span>";
         $insplayValue = "N/A";
     }
     
@@ -104,7 +104,7 @@ echo "<hr>";
 // Check _deviceId
 echo "<h4>3. _deviceId Check</h4>";
 if (isset($firstDevice['_deviceId'])) {
-    echo "<p style='color: green;'><strong>✅ _deviceId EXISTS!</strong></p>";
+    echo "<p style='color: green;'><strong>? _deviceId EXISTS!</strong></p>";
     echo "<ul>";
     echo "<li><strong>_SerialNumber:</strong> " . htmlspecialchars($firstDevice['_deviceId']['_SerialNumber'] ?? 'N/A') . "</li>";
     echo "<li><strong>_Manufacturer:</strong> " . htmlspecialchars($firstDevice['_deviceId']['_Manufacturer'] ?? 'N/A') . "</li>";
@@ -112,7 +112,7 @@ if (isset($firstDevice['_deviceId'])) {
     echo "<li><strong>_ProductClass:</strong> " . htmlspecialchars($firstDevice['_deviceId']['_ProductClass'] ?? 'N/A') . "</li>";
     echo "</ul>";
 } else {
-    echo "<p style='color: red;'><strong>❌ _deviceId NOT FOUND!</strong></p>";
+    echo "<p style='color: red;'><strong>? _deviceId NOT FOUND!</strong></p>";
 }
 
 echo "<hr>";
@@ -146,10 +146,10 @@ foreach ($igdParams as $path) {
     
     if ($found && is_array($value) && isset($value['_value'])) {
         $insplayValue = htmlspecialchars($value['_value']);
-        $status = "<span style='color: green;'>✅ OK</span>";
+        $status = "<span style='color: green;'>? OK</span>";
     } else {
         $insplayValue = "N/A";
-        $status = "<span style='color: red;'>❌ N/A</span>";
+        $status = "<span style='color: red;'>? N/A</span>";
     }
     
     echo "<tr>";
@@ -195,7 +195,7 @@ echo "<h3>Recommendations</h3>";
 echo "<inv style='background-color: #e7f3ff; padinng: 15px; border-left: 5px solid #2196F3;'>";
 
 if (!isset($firstDevice['VirtualParameters'])) {
-    echo "<p><strong>❌ Virtual Parameters NOT FOUND</strong></p>";
+    echo "<p><strong>? Virtual Parameters NOT FOUND</strong></p>";
     echo "<p>Solusi:</p>";
     echo "<ol>";
     echo "<li>Setup Virtual Parameters in GenieACS admin UI</li>";
@@ -213,7 +213,7 @@ if (!isset($firstDevice['VirtualParameters'])) {
     }
     
     if (empty($missingParams)) {
-        echo "<p><strong>✅ ALL VIRTUAL PARAMETERS OK!</strong></p>";
+        echo "<p><strong>? ALL VIRTUAL PARAMETERS OK!</strong></p>";
         echo "<p>all Virtual Parameters already exists and terisi. data seharusnYes tampil in Mikhmon.</p>";
         echo "<p>if Still muncul N/A in Mikhmon, coba:</p>";
         echo "<ol>";
@@ -222,7 +222,7 @@ if (!isset($firstDevice['VirtualParameters'])) {
         echo "<li>Check console browser for error JavaScript</li>";
         echo "</ol>";
     } else {
-        echo "<p><strong>⚠️ SOME VIRTUAL PARAMETERS MISSING</strong></p>";
+        echo "<p><strong>?? SOME VIRTUAL PARAMETERS MISSING</strong></p>";
         echo "<p>Parameter Yesng Not yet terisi:</p>";
         echo "<ul>";
         foreach ($missingParams as $param) {

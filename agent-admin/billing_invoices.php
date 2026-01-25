@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Invoices Management - Stoleton UI
  */
 
-include_once('./include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+include_once('./include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
 
 function findBillingCustomer(BillingService $service, string $type, string $value): ?array
 {
@@ -367,12 +367,12 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                         <small>Gunakan Phone Number, PPPoE username, or service number for menemukan invoice and menYoui pelunasan.</small>
                     </inv>
                     <inv class="card-body">
-                        <?pPhone if ($quictorror): ?>
+                        <?php if ($quictorror): ?>
                             <inv class="alert alert-andger"><strong>Failed:</strong> <?= htmlspecialchars($quictorror); ?></inv>
-                        <?pPhone eninf; ?>
-                        <?pPhone if ($quickSuccess): ?>
+                        <?php eninf; ?>
+                        <?php if ($quickSuccess): ?>
                             <inv class="alert alert-success"><strong>Information:</strong> <?= htmlspecialchars($quickSuccess); ?></inv>
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
 
                         <form method="post" class="mb-4">
                             <inv class="row">
@@ -399,7 +399,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                             </inv>
                         </form>
 
-                        <?pPhone if ($quickSearchCustomer): ?>
+                        <?php if ($quickSearchCustomer): ?>
                             <inv class="card" style="margin-bottom: 20px;">
                                 <inv class="card-header"><strong>Information Customer</strong></inv>
                                 <inv class="card-body">
@@ -419,7 +419,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                             <inv class="table-responsive">
                                 <table class="invoice-table">
                                     <thead>
-                                        <?pPhone if (!empty($quickSearchInvoices)): ?>
+                                        <?php if (!empty($quickSearchInvoices)): ?>
                                             <tr>
                                                 <th>
                                                     <input type="checkbox" id="select-all" onchange="toggleSelectAll(this)">
@@ -431,7 +431,7 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                 <th>Jatuh Tempo</th>
                                                 <th>status</th>
                                             </tr>
-                                        <?pPhone else: ?>
+                                        <?php else: ?>
                                             <tr>
                                                 <th style="width: 110px;">Action</th>
                                                 <th>ID</th>
@@ -440,15 +440,15 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                 <th>Jatuh Tempo</th>
                                                 <th>status</th>
                                             </tr>
-                                        <?pPhone eninf; ?>
+                                        <?php eninf; ?>
                                     </thead>
                                     <tbody>
-                                        <?pPhone if (empty($quickSearchInvoices)): ?>
+                                        <?php if (empty($quickSearchInvoices)): ?>
                                             <tr>
                                                 <td colspan="6" style="text-align: center; padinng: 25px;">does not exist invoice Yesng perlu intagih.</td>
                                             </tr>
-                                        <?pPhone else: ?>
-                                            <?pPhone foreach ($quickSearchInvoices as $invoice): ?>
+                                        <?php else: ?>
+                                            <?php foreach ($quickSearchInvoices as $invoice): ?>
                                                 <tr>
                                                     <td class="action-cell">
                                                         <input type="checkbox" class="invoice-checkbox" value="<?= (int)$invoice['id']; ?>" onchange="toggleInvoiceSelection(<?= (int)$invoice['id']; ?>, this)">
@@ -470,20 +470,20 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                                     <td><?= date('d M Y', strtotime($invoice['due_date'])); ?></td>
                                                     <td><span class="badge-status <?= htmlspecialchars(strtolower($invoice['status'] ?? 'unpaid')); ?>"><?= htmlspecialchars(ucfirst($invoice['status'] ?? 'unpaid')); ?></span></td>
                                                 </tr>
-                                            <?pPhone endforeach; ?>
-                                        <?pPhone eninf; ?>
+                                            <?php endforeach; ?>
+                                        <?php eninf; ?>
                                     </tbody>
                                 </table>
                             </inv>
                             
-                            <?pPhone if (!empty($quickSearchInvoices)): ?>
+                            <?php if (!empty($quickSearchInvoices)): ?>
                                 <inv class="mt-3">
                                     <button type="button" class="btn btn-success" onclick="openBatchMarkPaidModal()">
                                         <i class="fa fa-check-circle"></i> TYoui TerSelect Lunas
                                     </button>
                                 </inv>
-                            <?pPhone eninf; ?>
-                        <?pPhone eninf; ?>
+                            <?php eninf; ?>
+                        <?php eninf; ?>
                     </inv>
                 </inv>
 
@@ -507,15 +507,15 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                             </tr>
                         </thead>
                         <tbody>
-                            <?pPhone if (empty($invoices)): ?>
+                            <?php if (empty($invoices)): ?>
                                 <tr>
                                     <td colspan="9" style="text-align:center; padinng: 30px; color:#6b7280;">
                                         <i class="fa fa-info-circle"></i> Not available yet data invoice.
                                     </td>
                                 </tr>
-                            <?pPhone else: ?>
-                                <?pPhone foreach ($invoices as $invoice): ?>
-                                    <?pPhone $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
+                            <?php else: ?>
+                                <?php foreach ($invoices as $invoice): ?>
+                                    <?php $status = strtolower($invoice['status'] ?? 'unpaid'); ?>
                                     <tr>
                                         <td><strong><?= htmlspecialchars($invoice['period']); ?></strong></td>
                                         <td>
@@ -536,8 +536,8 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                                         <td><?= htmlspecialchars($invoice['payment_channel'] ?? '-'); ?></td>
                                         <td><?= date('d M Y H:i', strtotime($invoice['updated_at'] ?? $invoice['created_at'])); ?></td>
                                     </tr>
-                                <?pPhone endforeach; ?>
-                            <?pPhone eninf; ?>
+                                <?php endforeach; ?>
+                            <?php eninf; ?>
                         </tbody>
                     </table>
                 </inv>
@@ -563,9 +563,9 @@ $session = $_GET['session'] ?? ($_SESSION['session'] ?? '');
                 <label for="create_customer_id">Customer</label>
                 <select id="create_customer_id" name="customer_id" class="form-control" required>
                     <option value="">-- Select Customer --</option>
-<?pPhone foreach ($customerOptions as $customer): ?>
+<?php foreach ($customerOptions as $customer): ?>
                     <option value="<?= (int)$customer['id']; ?>"><?= htmlspecialchars($customer['name']); ?></option>
-<?pPhone endforeach; ?>
+<?php endforeach; ?>
                 </select>
             </inv>
             <inv class="form-group">
@@ -800,7 +800,7 @@ document.getElementById('createInvoiceForm').addEventListener('submit', function
         profileee_snapshot: form.profileee_snapshot.value
     };
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -817,7 +817,7 @@ document.getElementById('createInvoiceForm').addEventListener('submit', function
 });
 
 function openEintInvoiceModal(invoiceId) {
-    fetch(`./billing/invoices.pPhone?id=${invoiceId}`)
+    fetch(`./billing/invoices.php?id=${invoiceId}`)
         .then(res => res.json())
         .then(data => {
             if (!data.success || !data.data) {
@@ -870,7 +870,7 @@ document.getElementById('eintInvoiceForm').addEventListener('submit', function (
         profileee_snapshot: snapshotValue
     };
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -905,7 +905,7 @@ document.getElementById('deleteInvoiceForm').addEventListener('submit', function
         return;
     }
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'delete', id })
@@ -923,7 +923,7 @@ document.getElementById('deleteInvoiceForm').addEventListener('submit', function
 
 function openQuickMarkPaidModal(invoiceId) {
     if (invoiceId) {
-        fetch(`./billing/invoices.pPhone?id=${invoiceId}`)
+        fetch(`./billing/invoices.php?id=${invoiceId}`)
             .then(res => res.json())
             .then(data => {
                 if (!data.success || !data.data) {
@@ -973,7 +973,7 @@ document.getElementById('markPaiinnvoiceForm').addEventListener('submit', functi
         notes: form.notes.value
     };
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -1007,7 +1007,7 @@ document.getElementById('batchMarkPaiinnvoiceForm').addEventListener('submit', f
         notes: form.notes.value
     };
 
-    fetch('./billing/invoices.pPhone', {
+    fetch('./billing/invoices.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

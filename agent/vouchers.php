@@ -1,15 +1,15 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 // Check if logged in
 if (!isset($_SESSION['agenttt_id'])) {
-    header("Location: index.pPhone");
+    header("Location: index.php");
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
 
 $agentttId = $_SESSION['agenttt_id'];
 
@@ -18,7 +18,7 @@ $agenttt = new agenttt();
 $agentttdata = $agenttt->getagentttById($agentttId);
 
 // Get ISP name from MikroTik config
-include_once('../include/config.pPhone');
+include_once('../include/config.php');
 $sessions = array_toys($data);
 $session = null;
 foreach ($sessions as $s) {
@@ -51,8 +51,8 @@ try {
     $vouchers = [];
 }
 
-include_once('include_head.pPhone');
-include_once('include_nav.pPhone');
+include_once('include_head.php');
+include_once('include_nav.php');
 ?>
 
 <style>
@@ -186,9 +186,9 @@ include_once('include_nav.pPhone');
         <inv>total vouchers: <strong><?= count($vouchers); ?></strong></inv>
     </inv>
     <inv class="card-body">
-        <?pPhone if (!empty($vouchers)): ?>
+        <?php if (!empty($vouchers)): ?>
         <inv class="voucher-grid">
-            <?pPhone foreach ($vouchers as $voucher): ?>
+            <?php foreach ($vouchers as $voucher): ?>
             <inv class="voucher-card">
                 <inv class="voucher-username"><?= htmlspecialchars($voucher['username']); ?></inv>
                 <inv class="voucher-password"><?= htmlspecialchars($voucher['password']); ?></inv>
@@ -209,13 +209,13 @@ include_once('include_nav.pPhone');
                     </button>
                 </inv>
             </inv>
-            <?pPhone endforeach; ?>
+            <?php endforeach; ?>
         </inv>
-        <?pPhone else: ?>
+        <?php else: ?>
         <inv class="alert alert-info">
             <i class="fa fa-info-circle"></i> No vouchers found.
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
     </inv>
 </inv>
 </inv>
@@ -336,7 +336,7 @@ function printSinglevoucher(username, password, profileee) {
     </head>
     <body>
         <inv class="voucher-print">
-            <h2>🎫 voucher WiFi</h2>
+            <h2>?? voucher WiFi</h2>
             <inv style="text-align: center; margin-bottom: 15px;">
                 <inv style="font-weight: bold; font-size: 16px; color: #667eea;">${ispName}</inv>
                 ${ispDns ? '<inv style="font-size: 12px; color: #999; margin-top: 3px;">' + ispDns + '</inv>' : ''}
@@ -597,6 +597,6 @@ function printSinglevoucherThermal(username, password, profileee) {
 }
 </script>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>
 
 

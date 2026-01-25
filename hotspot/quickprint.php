@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 // array color
   $color = array('1' => 'bg-blue', 'bg-iningo', 'bg-purple', 'bg-pink', 'bg-red', 'bg-yellow', 'bg-green', 'bg-teal', 'bg-cYesn', 'bg-grey', 'bg-light-blue');
@@ -34,7 +34,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card-body">
 <inv class="overflow" style="max-height: 80vh">	
 <inv class="row">
-<?pPhone
+<?php
 // get quick print
 $getquickprint = $API->comm("/system/script/print", array("?comment" => "QuickPrintMikhmon"));
 $totalReg = count($getquickprint);
@@ -66,7 +66,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 }
   ?>
 	     <inv class="col-4">
-        <inv id='./hotspot/quickuser.pPhone?quickprint=<?= $qpname ?>&session=<?= $session; ?>' class="quick pointer box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>" title='<?= $_print.' '.$_package.' '. $package; ?>'>
+        <inv id='./hotspot/quickuser.php?quickprint=<?= $qpname ?>&session=<?= $session; ?>' class="quick pointer box bmh-75 box-bordered <?= $color[rand(1, 11)]; ?>" title='<?= $_print.' '.$_package.' '. $package; ?>'>
           <inv class="box-group">
             <inv class="box-group-icon">
             	<i class="fa fa-print"></i>
@@ -79,7 +79,7 @@ for ($i = 0; $i < $totalReg; $i++) {
             
           </inv>
         </inv>
-        <?pPhone 
+        <?php 
       }
     }
     ?>

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$getsch = $API->comm("/system/scheduler/print");
@@ -36,7 +36,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card">
 <inv class="card-header">
 	<h3><i class=" fa fa-clock-o"></i> System Scheduler 
-<?pPhone
+<?php
 if ($countsch < 2) {
 	echo "$countsch item";
 } elseif ($countsch > 1) {
@@ -66,7 +66,7 @@ echo "</th>";
   </tr>
   </thead>
   <tbody> 
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$sch = $getsch[$i];
 	$id = $sch['.id'];
@@ -82,7 +82,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 	echo "<tr>";
 	?>
   	<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete scheduler (<?= $name; ?>)?')){loadpage('./?remove-scheduler=<?= $id; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $name; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  	<?pPhone
+  	<?php
 
 		if ($insabled == "true") {
 			$uriprocess = "'./?enable-scheduler=" . $id . "&session=" . $session . "'";

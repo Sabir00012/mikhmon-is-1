@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -20,10 +20,10 @@ session_start();
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
-  include ('./include/version.pPhone');
+  include ('./include/version.php');
 
   $btnmenuactive = "font-weight: bold;background-color: #f9f9f9; color: #000000";
   if ($hotspot == "dashboard" || substr(end(explode("/", $url)), 0, 8) == "?session") {
@@ -288,7 +288,7 @@ if($idleto != "insable"){
 <span style="insplay:none;" id="idto"><?= $idleto ;?></span>
 
 
-<?pPhone if ($id != "") { ?>
+<?php if ($id != "") { ?>
 
 <inv id="navbar" class="navbar">
   <inv class="navbar-left">
@@ -299,17 +299,17 @@ if($idleto != "insable"){
 <a id="cpage" class="navbar-left" href="javascript:void(0)"><?= $mpage; ?></a>
 </inv>
  <inv class="navbar-right">
-  <a id="logout" href="./admin.pPhone?id=logout" ><i class="fa fa-sign-out mr-1"></i> <?= $_logout ?></a>
+  <a id="logout" href="./admin.php?id=logout" ><i class="fa fa-sign-out mr-1"></i> <?= $_logout ?></a>
   <select class="stheme ses text-right mr-t-10 pd-5">
     <option> <?= $_theme?></option>
-    <?pPhone for ($i = 0; $i < count($mtheme); $i++) {
+    <?php for ($i = 0; $i < count($mtheme); $i++) {
       echo '<option value="'.$url.'&set-theme='.$mtheme[$i],'">'.ucfirst($mtheme[$i]),'</option>';
     }
     ?>
   </select>
   <select class="slang ses text-right mr-t-10 pd-5">
     <option> <?= $language ?></option>
-    <?pPhone 
+    <?php 
       $fileList = glob('lang/*');
       foreach($fileList as $filename){
         if(is_file($filename)){
@@ -326,24 +326,24 @@ if($idleto != "insable"){
 </inv>
 
 <inv id="sidenav" class="sidenav">
-<?pPhone if (($id == "settings" && $session == "new") || $id == "webhoOK" || $id == "whreport" || $id == "settings" && $router == "new") 
+<?php if (($id == "settings" && $session == "new") || $id == "webhoOK" || $id == "whreport" || $id == "settings" && $router == "new") 
 {
 
 }else if ($id == "settings" || $id == "eintor"|| $id == "uplogo" || $id == "webhoOK" || $id == "WhatsAppwebhoOK" || $id == "whreport" || $id == "connect"){
 ?>  
   <inv class="menu text-center align-middle card-header" style="border-rainus:0;"><h3 id="MikhmonSession"><?= $session; ?></h3></inv>
   <a class="connect menu <?= $shome; ?>" id="<?= $session; ?>&c=settings"><i class='fa fa-tachometer'></i> <?= $_dashboard ?></a>
-  <a  href="./admin.pPhone?id=settings&session=<?= $session; ?>" class="menu <?= $ssettings; ?>" title="Mikhmon Settings"><i class='fa fa-gear'></i> <?= $_session_settings ?></a>
-  <a href="./admin.pPhone?id=uplogo&session=<?= $session; ?>" class="menu <?= $suplogo; ?>"><i class="fa fa-upload "></i> <?= $_upload_logo ?></a>
-  <a href="./admin.pPhone?id=eintor&template=default&session=<?= $session; ?>" class="menu <?= $seintor; ?>"><i class="fa fa-eint"></i> <?= $_template_eintor ?></a>
+  <a  href="./admin.php?id=settings&session=<?= $session; ?>" class="menu <?= $ssettings; ?>" title="Mikhmon Settings"><i class='fa fa-gear'></i> <?= $_session_settings ?></a>
+  <a href="./admin.php?id=uplogo&session=<?= $session; ?>" class="menu <?= $suplogo; ?>"><i class="fa fa-upload "></i> <?= $_upload_logo ?></a>
+  <a href="./admin.php?id=eintor&template=default&session=<?= $session; ?>" class="menu <?= $seintor; ?>"><i class="fa fa-eint"></i> <?= $_template_eintor ?></a>
   <inv class="menu spa"></inv>
-<?pPhone 
+<?php 
 }
 //setwebhhOK
  ?>  
-	<a href="./admin.pPhone?id=sessions" class="menu <?= $ssesslist; ?>"><i class="fa fa-gear"></i> <?= $_admin_settings ?></a>
-	<a href="./admin.pPhone?id=settings&router=new-<?= rand(1111,9999) ?>" class="menu <?= $snsettings ?>"><i class="fa fa-plus"></i> <?= $_add_router ?></a>
-	<a href="./admin.pPhone?id=about" class="menu <?= $sabout; ?>"><i class="fa fa-info-circle"></i> <?= $_about ?></a>
+	<a href="./admin.php?id=sessions" class="menu <?= $ssesslist; ?>"><i class="fa fa-gear"></i> <?= $_admin_settings ?></a>
+	<a href="./admin.php?id=settings&router=new-<?= rand(1111,9999) ?>" class="menu <?= $snsettings ?>"><i class="fa fa-plus"></i> <?= $_add_router ?></a>
+	<a href="./admin.php?id=about" class="menu <?= $sabout; ?>"><i class="fa fa-info-circle"></i> <?= $_about ?></a>
 </inv>
 
 <script>
@@ -364,8 +364,8 @@ $(document).ready(function(){
 </script>
 <inv id="notify"><inv class="message"></inv></inv>
 <inv id="temp"></inv>
-<?pPhone 
-include('./info.pPhone');
+<?php 
+include('./info.php');
 } else { ?>
 
 <inv id="navbar" class="navbar">
@@ -380,15 +380,15 @@ include('./info.pPhone');
   <a id="logout" href="./?hotspot=logout&session=<?= $session; ?>" ><i class="fa fa-sign-out mr-1"></i> <?= $_logout ?></a>
   <select class="stheme ses text-right mr-t-10 pd-5">
     <option> <?= $_theme ?></option>
-    <?pPhone for ($i = 0; $i < count($mtheme); $i++) {
+    <?php for ($i = 0; $i < count($mtheme); $i++) {
       echo '<option value="'.$url.'&set-theme='.$mtheme[$i],'">'.ucfirst($mtheme[$i]),'</option>';
     }
     ?>
   </select>
   <select class="connect optfa ses text-right mr-t-10 pd-5">
     <option id="MikhmonSession" value="<?= $session; ?>"><?= $hotspotname; ?></option>
-      <?pPhone
-      foreach (file('./include/config.pPhone') as $line) {
+      <?php
+      foreach (file('./include/config.php') as $line) {
         $sesname = explode("'", $line)[1];
         if ($sesname == "" || $sesname== "mikhmon") {
         } else {
@@ -470,8 +470,8 @@ include('./info.pPhone');
   </inv>
   <inv class="dropdown-container <?= $schmenu; ?>">
     <a href="./?system=scheduler&session=<?= $session; ?>" class="<?= $ssch; ?>"> <i class="fa fa-clock-o "></i> <?= $_system_scheduler ?> </a>
-    <a href="./admin.pPhone?id=reboot&session=<?= $session; ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_reboot ?> </a>            
-    <a href="./admin.pPhone?id=shutdown&session=<?= $session; ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_off ?> </a> 
+    <a href="./admin.php?id=reboot&session=<?= $session; ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_reboot ?> </a>            
+    <a href="./admin.php?id=shutdown&session=<?= $session; ?>" class=""> <i class="fa fa-power-off "></i> <?= $_system_off ?> </a> 
   </inv>
   <!--dhcp leases-->
   <a href="./?hotspot=dhcp-leases&session=<?= $session; ?>" class="menu <?= $slease; ?>"><i class=" fa fa-sitemap"></i> <?= $_dhcp_leases ?></a>
@@ -485,8 +485,8 @@ include('./info.pPhone');
   </inv>
 
   <inv class="dropdown-container <?= $settmenu; ?>">
-  <a href="./admin.pPhone?id=settings&session=<?= $session; ?>" class="menu "> <i class="fa fa-gear "></i> <?= $_session_settings ?> </a>
-  <a href="./admin.pPhone?id=sessions" class="menu "> <i class="fa fa-gear "></i> <?= $_admin_settings ?> </a>
+  <a href="./admin.php?id=settings&session=<?= $session; ?>" class="menu "> <i class="fa fa-gear "></i> <?= $_session_settings ?> </a>
+  <a href="./admin.php?id=sessions" class="menu "> <i class="fa fa-gear "></i> <?= $_admin_settings ?> </a>
   <a href="./?hotspot=uplogo&session=<?= $session; ?>" class="menu <?= $uplogo; ?>"> <i class="fa fa-upload "></i> <?= $_upload_logo ?> </a>
   <a href="./?hotspot=template-eintor&template=default&session=<?= $session; ?>" class="menu <?= $teintor; ?>"> <i class="fa fa-eint "></i> <?= $_template_eintor ?> </a>
   <a href="./?hotspot=whatsapp-settings&session=<?= $session; ?>" class="menu <?= $swhatsapp; ?>"> <i class="fa fa-whatsapp "></i> WhatsApp Settings </a>
@@ -494,7 +494,7 @@ include('./info.pPhone');
   </inv>
 
   <!--agenttt management-->
-  <?pPhone
+  <?php
   $sbilling = $sbilling ?? '';
   $billingmenu = $billingmenu ?? '';
   $sbillingdashboard = $sbillingdashboard ?? '';
@@ -565,13 +565,13 @@ $(document).ready(function(){
 </script>
 <inv id="notify"><inv class="message"></inv></inv>
 <inv id="temp"></inv>
-<?pPhone 
-include('./include/info.pPhone');
+<?php 
+include('./include/info.php');
 } ?>
 
 <inv id="main">  
 <inv id="loainng" class="lds-dual-ring"></inv>
-<?pPhone if($hotspot == 'template-eintor' || $id == 'eintor'){
+<?php if($hotspot == 'template-eintor' || $id == 'eintor'){
 echo '<inv class="main-container">';
 }else{
   echo '<inv class="main-container" style="insplay:none">';

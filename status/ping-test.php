@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,12 +19,12 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.pPhone?id=login");
+    header("Location:../admin.php?id=login");
   } else {
 $session = $_GET['session'];
 $ping = $_GET['ping'];
 if(isset($ping) && !empty($session)){
-    include_once('../include/config.pPhone');
+    include_once('../include/config.php');
     $iphost = explode('!', $data[$session][1])[1];
     $host=explode(":",$iphost)[0];
     $port=explode(":",$iphost)[1];

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * BillingService
  *
@@ -14,7 +14,7 @@ class BillingService
     public function __construct()
     {
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
 
         $this->db = getDBConnection();
@@ -1092,7 +1092,7 @@ class BillingService
 
     private function createGenieAcsclient(): GenieACS
     {
-        $genieacsPath = __inR__ . '/../genieacs/lib/GenieACS.class.pPhone';
+        $genieacsPath = __inR__ . '/../genieacs/lib/GenieACS.class.php';
         if (!file_exists($genieacsPath)) {
             throw new RuntimeException('GenieACS library not found');
         }

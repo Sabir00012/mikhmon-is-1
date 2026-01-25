@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS Device detail
  * insplay comprehensive device information
  */
 
 // Include API functions
-include_once('api.pPhone');
+include_once('api.php');
 
 // Get device ID
 $device_id = $_GET['device_id'] ?? '';
@@ -110,7 +110,7 @@ function get_val($device, $path) {
         <table class="table table-sm table-bordered" style="color:#000;background:#fff;">
             <tr>
                 <td width="40%"><strong>SSID:</strong></td>
-                <td><?pPhone 
+                <td><?php 
                     $ssid = get_val($device, 'VirtualParameters.SSID');
                     if ($ssid === 'N/A') {
                         $ssid = get_val($device, 'VirtualParameters.SSID_ALL');
@@ -120,7 +120,7 @@ function get_val($device, $path) {
             </tr>
             <tr>
                 <td><strong>Active clients:</strong></td>
-                <td><?pPhone 
+                <td><?php 
                     $active = get_val($device, 'VirtualParameters.activedevices');
                     if ($active === 'N/A') {
                         $active = get_val($device, 'InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.1.totalAssociations');
@@ -138,7 +138,7 @@ function get_val($device, $path) {
             </tr>
             <tr>
                 <td><strong>Temperature:</strong></td>
-                <td><?= htmlspecialchars(get_val($device, 'VirtualParameters.gettemp')); ?>°C</td>
+                <td><?= htmlspecialchars(get_val($device, 'VirtualParameters.gettemp')); ?>�C</td>
             </tr>
         </table>
         

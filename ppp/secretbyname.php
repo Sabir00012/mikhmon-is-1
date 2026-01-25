@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.pPhone?id=login");
+    header("Location:../admin.php?id=login");
 } else {
 
     $getprofileee = $API->comm("/ppp/profileee/print");
@@ -117,7 +117,7 @@ if (!isset($_SESSION["mikhmon"])) {
                         <tr>
                             <td class="align-middle">Service</td>
                             <td>
-                                <?pPhone if ($service == 'any') { ?>
+                                <?php if ($service == 'any') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any" selected>any</option>
                                     <option value="async">async</option>
@@ -127,7 +127,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == 'async') { ?>
+                                <?php } elseif ($service == 'async') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async" selected>async</option>
@@ -137,7 +137,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == '12tp') { ?>
+                                <?php } elseif ($service == '12tp') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -147,7 +147,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == 'ovpn') { ?>
+                                <?php } elseif ($service == 'ovpn') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -157,7 +157,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == 'pppoe') { ?>
+                                <?php } elseif ($service == 'pppoe') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -167,7 +167,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == 'pptp') { ?>
+                                <?php } elseif ($service == 'pptp') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -177,7 +177,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp" selected>pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } elseif ($service == 'sstp') { ?>
+                                <?php } elseif ($service == 'sstp') { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -187,7 +187,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp" selected>sstp</option>
                                 </select>
-                                <?pPhone } else { ?>
+                                <?php } else { ?>
                                 <select class="form-control" name="service" required="1">
                                     <option value="any">any</option>
                                     <option value="async">async</option>
@@ -197,7 +197,7 @@ if (!isset($_SESSION["mikhmon"])) {
                                     <option value="pptp">pptp</option>
                                     <option value="sstp">sstp</option>
                                 </select>
-                                <?pPhone } ?>
+                                <?php } ?>
                             </td>
                         </tr>
                         <tr>
@@ -209,8 +209,8 @@ if (!isset($_SESSION["mikhmon"])) {
                             <td class="align-middle">profileee</td>
                             <td>
                                 <select class="form-control" name="profileee" required="1">
-                                    <option value="<?pPhone echo $profileee; ?>"><?pPhone echo $profileee; ?></option>
-                                    <?pPhone $totalReg = count($getprofileee);
+                                    <option value="<?php echo $profileee; ?>"><?php echo $profileee; ?></option>
+                                    <?php $totalReg = count($getprofileee);
                                     for ($i = 0; $i < $totalReg; $i++) {
                                         echo "<option value='" . $getprofileee[$i]['name'] . "' >" . $getprofileee[$i]['name'] . "</option>";
                                     }
@@ -219,9 +219,9 @@ if (!isset($_SESSION["mikhmon"])) {
                             </td>
                         </tr>
                         <tr>
-                            <input type="hidden" name="schid" value="<?pPhone echo $schid; ?>">
+                            <input type="hidden" name="schid" value="<?php echo $schid; ?>">
                             <td class="align-middle">Interval</td>
-                            <td><input class="form-control" value="<?pPhone echo $schinterval; ?>" type="text" size="4"
+                            <td><input class="form-control" value="<?php echo $schinterval; ?>" type="text" size="4"
                                     autocomplete="off" name="interval"></td>
                         </tr>
                     </table>

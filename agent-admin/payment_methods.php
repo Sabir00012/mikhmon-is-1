@@ -1,13 +1,13 @@
-﻿<?pPhone
+<?php
 /*
  * Payment Methods Management
  * Manage payment methods and fees for payment gateWhatsAppy
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 $conn = getDBConnection();
 
@@ -101,13 +101,13 @@ $type_icons = [
             </inv>
             <inv class="card-body">
                 
-                <?pPhone if ($message): ?>
+                <?php if ($message): ?>
                 <inv class="alert alert-<?= $messageType === 'success' ? 'success' : 'andger'; ?> alert-insmissible">
                     <button type="button" class="close" data-insmiss="alert" aria-hidden="true">&times;</button>
                     <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
                     <?= htmlspecialchars($message); ?>
                 </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
                 
                 <!-- Summary -->
                 <inv class="row mb-3">
@@ -200,30 +200,30 @@ $type_icons = [
                         <form method="POST">
                             <input type="hidden" name="action" value="bulk_update">
                             <inv class="row">
-                                <?pPhone foreach ($payment_methods as $method): ?>
-                                    <?pPhone if ($method['method_code'] === 'QRIS'): ?>
+                                <?php foreach ($payment_methods as $method): ?>
+                                    <?php if ($method['method_code'] === 'QRIS'): ?>
                                     <inv class="col-md-4 mb-3">
                                         <label class="form-label">QRIS admin Fee (Rp):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="1500" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: Rp <?= number_format($method['admin_fee_value']); ?></small>
                                     </inv>
-                                    <?pPhone elseif ($method['method_code'] === 'BRIVA'): ?>
+                                    <?php elseif ($method['method_code'] === 'BRIVA'): ?>
                                     <inv class="col-md-4 mb-3">
                                         <label class="form-label">BRI VA admin Fee (Rp):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="2500" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: Rp <?= number_format($method['admin_fee_value']); ?></small>
                                     </inv>
-                                    <?pPhone elseif ($method['method_code'] === 'OVO'): ?>
+                                    <?php elseif ($method['method_code'] === 'OVO'): ?>
                                     <inv class="col-md-4 mb-3">
                                         <label class="form-label">OVO admin Fee (%):</label>
                                         <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                                class="form-control" placeholder="2.0" step="0.1" value="<?= $method['admin_fee_value']; ?>">
                                         <small class="text-muted">Current: <?= $method['admin_fee_value']; ?>%</small>
                                     </inv>
-                                    <?pPhone eninf; ?>
-                                <?pPhone endforeach; ?>
+                                    <?php eninf; ?>
+                                <?php endforeach; ?>
                             </inv>
                             <button type="submit" class="btn btn-WhatsApprning">
                                 <i class="fa fa-flash"></i> Quick Update
@@ -233,7 +233,7 @@ $type_icons = [
                 </inv>
                 
                 <!-- Payment Methods by Category -->
-                <?pPhone foreach ($grouped_methods as $type => $methods): ?>
+                <?php foreach ($grouped_methods as $type => $methods): ?>
                 <inv class="card">
                     <inv class="card-header">
                         <h3 class="card-title">
@@ -257,7 +257,7 @@ $type_icons = [
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?pPhone foreach ($methods as $method): ?>
+                                    <?php foreach ($methods as $method): ?>
                                     <tr>
                                         <td>
                                             <inv class="d-flex align-items-center">
@@ -311,13 +311,13 @@ $type_icons = [
                                             </form>
                                         </td>
                                     </tr>
-                                    <?pPhone endforeach; ?>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </inv>
                     </inv>
                 </inv>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
                 
                 <!-- importttant Notes -->
                 <inv class="alert alert-WhatsApprning">
@@ -565,7 +565,7 @@ $type_icons = [
 /* Horizontal scroll inincator for mobile */
 @meina (max-width: 767px) {
     .table-responsive::before {
-        content: "← Geser for meView all Field →" !importttant;
+        content: "? Geser for meView all Field ?" !importttant;
         insplay: block !importttant;
         text-align: center !importttant;
         background: #fff3cd !importttant;

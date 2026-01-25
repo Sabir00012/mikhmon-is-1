@@ -1,9 +1,9 @@
-﻿<?pPhone
+<?php
 /**
  * ingiflazz Helper Functions
  * Functions for Displaying List Price and penSearchan Product
  * 
- * Include file ini in whatsapp_webhoOK.pPhone
+ * Include file ini in whatsapp_webhoOK.php
  */
 
 /**
@@ -11,7 +11,7 @@
  */
 function showingiflazzPriceList($phone, $category) {
     if (!function_exists('getDBConnection')) {
-        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\ndatabase not available.");
+        sendWhatsAppMessage($phone, "? *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -32,13 +32,13 @@ function showingiflazzPriceList($phone, $category) {
         $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($products)) {
-            sendWhatsAppMessage($phone, "ℹ️ *does not exist Product*\n\nKategori: {$category}\n\nNot available yet Product dalam kategori ini.");
+            sendWhatsAppMessage($phone, "?? *does not exist Product*\n\nKategori: {$category}\n\nNot available yet Product dalam kategori ini.");
             return;
         }
         
         // Format message
-        $message = "💰 *List Price {$category}*\n";
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $message = "?? *List Price {$category}*\n";
+        $message .= "????????????????????\n\n";
         
         $currentBrand = '';
         foreach ($products as $product) {
@@ -48,7 +48,7 @@ function showingiflazzPriceList($phone, $category) {
                     $message .= "\n";
                 }
                 $currentBrand = $product['brand'];
-                $message .= "📱 *{$currentBrand}*\n";
+                $message .= "?? *{$currentBrand}*\n";
             }
             
             $sku = $product['buyer_sku_code'];
@@ -56,21 +56,21 @@ function showingiflazzPriceList($phone, $category) {
             $price = (int)($product['seller_price'] ?: $product['price']);
             $priceFormatted = number_format($price, 0, ',', '.');
             
-            $message .= "• `{$sku}` - Rp {$priceFormatted}\n";
+            $message .= "� `{$sku}` - Rp {$priceFormatted}\n";
             $message .= "  {$name}\n";
         }
         
-        $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "📝 *Cara Order:*\n";
+        $message .= "\n????????????????????\n";
+        $message .= "?? *Cara Order:*\n";
         $message .= "totik: `<SKU> <Number>`\n";
         $message .= "Contoh: `{$products[0]['buyer_sku_code']} 081234567890`\n\n";
-        $message .= "💡 totik *Product inGIFLAZZ* for View all kategori";
+        $message .= "?? totik *Product inGIFLAZZ* for View all kategori";
         
         sendWhatsAppMessage($phone, $message);
         
     } catch (Exception $e) {
         error_log("Error in showingiflazzPriceList: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR*\n\nFailed mengambil List Price.\n\n" . $e->getMessage());
+        sendWhatsAppMessage($phone, "? *ERROR*\n\nFailed mengambil List Price.\n\n" . $e->getMessage());
     }
 }
 
@@ -79,7 +79,7 @@ function showingiflazzPriceList($phone, $category) {
  */
 function showingiflazzCategories($phone) {
     if (!function_exists('getDBConnection')) {
-        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\ndatabase not available.");
+        sendWhatsAppMessage($phone, "? *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -100,37 +100,37 @@ function showingiflazzCategories($phone) {
         $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($categories)) {
-            sendWhatsAppMessage($phone, "ℹ️ *does not exist Product*\n\nNot available yet Product ingiflazz Yesng terseina.");
+            sendWhatsAppMessage($phone, "?? *does not exist Product*\n\nNot available yet Product ingiflazz Yesng terseina.");
             return;
         }
         
         // Format message
-        $message = "📦 *KATEGORI Product inGIFLAZZ*\n";
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $message = "?? *KATEGORI Product inGIFLAZZ*\n";
+        $message .= "????????????????????\n\n";
         
         foreach ($categories as $cat) {
             $category = $cat['category'];
             $total = $cat['total'];
             
             // Icon based on category
-            $icon = '📱';
-            if (stripos($category, 'data') !== false) $icon = '📶';
-            elseif (stripos($category, 'game') !== false) $icon = '🎮';
-            elseif (stripos($category, 'money') !== false) $icon = '💳';
-            elseif (stripos($category, 'pln') !== false) $icon = '⚡';
-            elseif (stripos($category, 'voucher') !== false) $icon = '🎫';
+            $icon = '??';
+            if (stripos($category, 'data') !== false) $icon = '??';
+            elseif (stripos($category, 'game') !== false) $icon = '??';
+            elseif (stripos($category, 'money') !== false) $icon = '??';
+            elseif (stripos($category, 'pln') !== false) $icon = '?';
+            elseif (stripos($category, 'voucher') !== false) $icon = '??';
             
             $message .= "{$icon} *{$category}* ({$total} Product)\n";
         }
         
-        $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "📝 *Cara View Price:*\n\n";
-        $message .= "• Price PULSA\n";
-        $message .= "• Price data\n";
-        $message .= "• Price EMONEY\n";
-        $message .= "• Price GAME\n";
-        $message .= "• Price PLN\n\n";
-        $message .= "🔍 *Search Product:*\n";
+        $message .= "\n????????????????????\n";
+        $message .= "?? *Cara View Price:*\n\n";
+        $message .= "� Price PULSA\n";
+        $message .= "� Price data\n";
+        $message .= "� Price EMONEY\n";
+        $message .= "� Price GAME\n";
+        $message .= "� Price PLN\n\n";
+        $message .= "?? *Search Product:*\n";
         $message .= "totik: `Search <toyword>`\n";
         $message .= "Contoh: `Search telkomsel`";
         
@@ -138,7 +138,7 @@ function showingiflazzCategories($phone) {
         
     } catch (Exception $e) {
         error_log("Error in showingiflazzCategories: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR*\n\nFailed mengambil kategori.\n\n" . $e->getMessage());
+        sendWhatsAppMessage($phone, "? *ERROR*\n\nFailed mengambil kategori.\n\n" . $e->getMessage());
     }
 }
 
@@ -147,7 +147,7 @@ function showingiflazzCategories($phone) {
  */
 function searchingiflazzProducts($phone, $toyword) {
     if (!function_exists('getDBConnection')) {
-        sendWhatsAppMessage($phone, "❌ *System ERROR*\n\ndatabase not available.");
+        sendWhatsAppMessage($phone, "? *System ERROR*\n\ndatabase not available.");
         return;
     }
     
@@ -179,13 +179,13 @@ function searchingiflazzProducts($phone, $toyword) {
         $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         if (empty($products)) {
-            sendWhatsAppMessage($phone, "🔍 *PENSearchAN: {$toyword}*\n\ndoes not exist Product Yesng intemukan.\n\nCoba kata Lock Other or totik *Product inGIFLAZZ* for View all kategori.");
+            sendWhatsAppMessage($phone, "?? *PENSearchAN: {$toyword}*\n\ndoes not exist Product Yesng intemukan.\n\nCoba kata Lock Other or totik *Product inGIFLAZZ* for View all kategori.");
             return;
         }
         
         // Format message
-        $message = "🔍 *HASIL PENSearchAN: {$toyword}*\n";
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+        $message = "?? *HASIL PENSearchAN: {$toyword}*\n";
+        $message .= "????????????????????\n";
         $message .= "intemukan " . count($products) . " Product\n\n";
         
         foreach ($products as $product) {
@@ -195,14 +195,14 @@ function searchingiflazzProducts($phone, $toyword) {
             $price = (int)($product['seller_price'] ?: $product['price']);
             $priceFormatted = number_format($price, 0, ',', '.');
             
-            $message .= "📦 *{$name}*\n";
+            $message .= "?? *{$name}*\n";
             $message .= "   SKU: `{$sku}`\n";
             $message .= "   Kategori: {$category}\n";
             $message .= "   Price: Rp {$priceFormatted}\n\n";
         }
         
-        $message .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $message .= "📝 *Cara Order:*\n";
+        $message .= "????????????????????\n";
+        $message .= "?? *Cara Order:*\n";
         $message .= "totik: `<SKU> <Number>`\n";
         $message .= "Contoh: `{$products[0]['buyer_sku_code']} 081234567890`";
         
@@ -210,7 +210,7 @@ function searchingiflazzProducts($phone, $toyword) {
         
     } catch (Exception $e) {
         error_log("Error in searchingiflazzProducts: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ *ERROR*\n\nFailed menSearch Product.\n\n" . $e->getMessage());
+        sendWhatsAppMessage($phone, "? *ERROR*\n\nFailed menSearch Product.\n\n" . $e->getMessage());
     }
 }
 

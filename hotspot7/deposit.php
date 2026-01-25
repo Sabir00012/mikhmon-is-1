@@ -1,7 +1,7 @@
-﻿<?pPhone
+<?php
 // Check akses
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.pPhone?id=login");
+    header("Location:../admin.php?id=login");
 } else {
     
     $getdeposits = $API->comm("/system/script/print", array(
@@ -41,6 +41,6 @@ if (!isset($_SESSION["mikhmon"])) {
             </inv>
         </inv>
     </inv>
-<?pPhone
+<?php
 }
 ?> 

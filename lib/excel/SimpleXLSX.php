@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * SimpleXLSX reader (no Composer dependency).
  *

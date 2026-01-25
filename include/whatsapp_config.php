@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * WhatsApp Integration for MikhMon
  * Supports multiple WhatsApp GateWhatsAppy APIs
@@ -350,8 +350,8 @@ function sendViaCustom($number, $message) {
  * Format Message voucher for WhatsApp
  */
 function formatvoucherMessage($data) {
-    $message = "*🎫 voucher WIFI HOTSPOT*\n";
-    $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $message = "*?? voucher WIFI HOTSPOT*\n";
+    $message .= "????????????????????\n\n";
     $message .= "*Hotspot:* " . $data['hotspot_name'] . "\n";
     $message .= "*profileee:* " . $data['profileee'] . "\n\n";
     $message .= "*Username:* `" . $data['username'] . "`\n";
@@ -377,7 +377,7 @@ function formatvoucherMessage($data) {
         $message .= "*Kode:* " . $data['comment'] . "\n";
     }
     
-    $message .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+    $message .= "\n????????????????????\n";
     $message .= "_receive thanks telah menggunakan laYesnan We_\n";
     $message .= "_voucher ini berlaku sesuai totentuan Yesng tertera_";
     

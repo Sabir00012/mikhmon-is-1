@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -21,7 +21,7 @@ error_reporting(0);
 $session = $_GET['session'];
 $uname = $_GET['name'];
 
-include_once('../include/config.pPhone');
+include_once('../include/config.php');
 $iphost=explode('!',$data[$session][1])[1]; 
 $userhost=explode('@|@',$data[$session][2])[1];
 $passwdhost=explode('#|#',$data[$session][3])[1]; 
@@ -30,7 +30,7 @@ $dnsname=explode('^',$data[$session][5])[1];
 $curency=explode('&',$data[$session][6])[1];
 
 
-include_once('../lib/routeros_api.class.pPhone');
+include_once('../lib/routeros_api.class.php');
 
 $API = new RouterosAPI();
 $API->debug = false;

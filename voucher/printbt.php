@@ -1,4 +1,4 @@
-﻿<?pPhone date_default_timezone_set($_SESSION['timezone']); ?>
+<?php date_default_timezone_set($_SESSION['timezone']); ?>
 <script>
 function sendToQuickPrinterChrome(){
  
@@ -8,28 +8,28 @@ function sendToQuickPrinterChrome(){
                         //"<line0>\n" +
                         "<center><?= date("Y-m-d h:i:sa") ?>\n" +
                         "<line0>\n" +
-                        <?pPhone if($uname == $upass){
+                        <?php if($uname == $upass){
                         echo '"'.$_voucher_code.' :;; '. $uname.'\n" +';
                         }else{
                           echo '"'.$_user_name.' :;; '. $uname.'\n" +
                         "'.$_password.' :;; '. $upass.'\n" +';
                         }?>
-                        <?pPhone if($getvalid != ""){
+                        <?php if($getvalid != ""){
                           echo '"'.$_valiinty.' :;; '.$valiinty.'\n" +';
                         }?>
-                        <?pPhone if($utimelimit != ""){
+                        <?php if($utimelimit != ""){
                           echo '"'.$_time_limit.' :;; '.$timelimit.'\n" +';
                         }?>
-                        <?pPhone if($udatalimit != ""){
+                        <?php if($udatalimit != ""){
                           echo '"'.$_data_limit.' :;; '.$udatalimit.$MG.'\n" +';
                         }?>
-                        <?pPhone if ($getprice != 0) {
+                        <?php if ($getprice != 0) {
                           echo '"'.$_price.' :;; '.$pricebt.'\n" +';
                         }?>
                         "<line0>\n" +
                         "<center>Login : http://<?= $dnsname ?>\n" +
                         //"<line0>\n" +
-                        <?pPhone if($qrbt == "enable"){
+                        <?php if($qrbt == "enable"){
                           echo '"<center><image>" + "'.$qrcode.'" +"\n"';
                         }else{echo '"\n"';}?>
                         + "<cut>"

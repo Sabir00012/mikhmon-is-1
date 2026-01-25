@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * GenieACS refresh Device
  * Summon Virtual Parameters and refresh device data
@@ -7,7 +7,7 @@
 header('Content-Type: application/json');
 
 // Include API functions
-include_once('api.pPhone');
+include_once('api.php');
 
 // Get POST data
 $device_id = $_POST['device_id'] ?? '';

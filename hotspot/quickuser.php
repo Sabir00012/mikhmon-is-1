@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -20,7 +20,7 @@ session_start();
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 // time zone
@@ -32,17 +32,17 @@ $session = $_GET['session'];
 $quickprint = $_GET['quickprint'];
 $qty = 1;
 // lang
-include('../include/lang.pPhone');
-include('../lang/'.$langid.'.pPhone');
+include('../include/lang.php');
+include('../lang/'.$langid.'.php');
 // quick bt
-include('../include/quickbt.pPhone');
+include('../include/quickbt.php');
 // load config
-include('../include/config.pPhone');
-include('../include/readcfg.pPhone');
+include('../include/config.php');
+include('../include/readcfg.php');
 
 // routeros api
-include_once('../lib/routeros_api.class.pPhone');
-include_once('../lib/formatbytesbites.pPhone');
+include_once('../lib/routeros_api.class.php');
+include_once('../lib/formatbytesbites.php');
 $API = new RouterosAPI();
 $API->debug = false;
 $API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -249,7 +249,7 @@ if ($currency == in_array($currency, $Checkindo['indo'])) {
     $valiinty = $getvalid;
   }
 	if($qrbt == "enable"){$qr = "yes";}	
-	include('../voucher/printbt.pPhone');
+	include('../voucher/printbt.php');
 ?>
 
 <script>
@@ -259,11 +259,11 @@ if ($currency == in_array($currency, $Checkindo['indo'])) {
 					sendToQuickPrinterChrome();
   			} else if (w > 800) {
 
-					window.open('./voucher/print.pPhone?user=<?= $usermode ?>-<?= $uname ?>&qr=<?= $qr ?>&session=<?= $session ?>','_blank','width=310,height=450').print();
+					window.open('./voucher/print.php?user=<?= $usermode ?>-<?= $uname ?>&qr=<?= $qr ?>&session=<?= $session ?>','_blank','width=310,height=450').print();
 					//window.location.href="./?hotspot-user=<?= $u[1] ?>&session=<?= $session ?>";
   			}
     //sendToQuickPrinterChrome();
 });
 </script>
-<?pPhone } ?>
+<?php } ?>
 

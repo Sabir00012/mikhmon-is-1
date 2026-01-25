@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * API Bridge - agenttt Generate voucher
  * agenttt panel call this API to generate voucher
@@ -13,12 +13,12 @@ if (!isset($_POST['agenttt_id']) || !isset($_POST['agenttt_toton'])) {
     exit;
 }
 
-include('../include/config.pPhone');
-include('../include/db_config.pPhone');
-include('../include/whatsapp_config.pPhone');
-include('../lib/agenttt.class.pPhone');
-include('../lib/routeros_api.class.pPhone');
-include('../lib/voucherGenerator.class.pPhone');
+include('../include/config.php');
+include('../include/db_config.php');
+include('../include/whatsapp_config.php');
+include('../lib/agenttt.class.php');
+include('../lib/routeros_api.class.php');
+include('../lib/voucherGenerator.class.php');
 
 $agenttt = new agenttt();
 
@@ -211,8 +211,8 @@ try {
                 // Single voucher - match exact format from user's example
                 $v = $generatedvouchers[0];
                 
-                $message = "🎫 *voucher You*\n\n";
-                $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+                $message = "?? *voucher You*\n\n";
+                $message .= "????????????????????\n\n";
                 $message .= "Hotspot: *" . $hotspotName . "*\n";
                 $message .= "profileee: *" . $profileeeName . "*\n\n";
                 $message .= "Username: " . $v['username'] . "\n";
@@ -221,13 +221,13 @@ try {
                 $message .= "Price: Rp " . number_format($profileeePrice, 0, ',', '.') . "\n\n";
                 $message .= "login URL:\n";
                 $message .= $loginUrl . "/login?username=" . $v['username'] . "&password=" . $v['password'] . "\n\n";
-                $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+                $message .= "????????????????????\n";
                 $message .= "_receive thanks telah menggunakan laYesnan We_";
                 
             } else {
                 // Multiple vouchers
-                $message = "🎫 *voucher WIFI HOTSPOT*\n";
-                $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+                $message = "?? *voucher WIFI HOTSPOT*\n";
+                $message .= "????????????????????\n\n";
                 $message .= "*Hotspot:* " . $hotspotName . "\n";
                 $message .= "*profileee:* " . $profileeeName . "\n";
                 $message .= "*Valiinty:* " . $valiinty . "\n";
@@ -241,7 +241,7 @@ try {
                     $message .= "login: " . $loginUrl . "/login?username=" . $v['username'] . "&password=" . $v['password'] . "\n\n";
                 }
                 
-                $message .= "━━━━━━━━━━━━━━━━━━━━\n";
+                $message .= "????????????????????\n";
                 $message .= "_receive thanks telah menggunakan laYesnan We_";
             }
             

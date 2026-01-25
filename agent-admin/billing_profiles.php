@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * Billing profileees Management - Stoleton UI
  */
 
-include_once('./include/db_config.pPhone');
-include_once('./include/config.pPhone');
-include_once('./lib/routeros_api.class.pPhone');
+include_once('./include/db_config.php');
+include_once('./include/config.php');
+include_once('./lib/routeros_api.class.php');
 
 try {
     $db = getDBConnection();
@@ -253,7 +253,7 @@ if ($sessionName) {
                             })), 0); ?>
                                 <span style="font-size: 15px;">premium</span>
                             </h1>
-                            <inv><i class="fa fa-star"></i> Price ≥ 100K</inv>
+                            <inv><i class="fa fa-star"></i> Price = 100K</inv>
                         </inv>
                     </inv>
                 </inv>
@@ -262,11 +262,11 @@ if ($sessionName) {
                     <strong>Note:</strong> PengInput data profilee akan Connected with MikroTik. Pastikan profilee normal and profilee isolasi terseina in haOldn PPP > profileees.
                 </inv>
 
-                <?pPhone if (empty($profileees)): ?>
+                <?php if (empty($profileees)): ?>
                     <inv class="alert bg-WhatsApprning">
                         <i class="fa fa-info-circle"></i> Not available yet profilee billing Yesng terSave. Gunakan formulir in Bottom for menyiapkan Package langganan.
                     </inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                     <inv class="table-responsive">
                         <table class="profileee-table">
                             <thead>
@@ -281,7 +281,7 @@ if ($sessionName) {
                                 </tr>
                             </thead>
                             <tbody>
-                                <?pPhone foreach ($profileees as $profileee): ?>
+                                <?php foreach ($profileees as $profileee): ?>
                                     <tr>
                                         <td class="action-cell">
                                             <inv class="btn-group">
@@ -300,11 +300,11 @@ if ($sessionName) {
                                         <td><?= htmlspecialchars($profileee['speed_label'] ?? '-'); ?></td>
                                         <td><?= date('d M Y H:i', strtotime($profileee['created_at'])); ?></td>
                                     </tr>
-                                <?pPhone endforeach; ?>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>
@@ -317,7 +317,7 @@ if ($sessionName) {
             <h3 style="margin: 0;"><i class="fa fa-plus-circle"></i> Add profilee Billing New</h3>
             <button type="button" onclick="hideAddprofileeeModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
         </inv>
-        <form data-api-form data-api-endpoint="./billing/profileees.pPhone" data-success-reload="true">
+        <form data-api-form data-api-endpoint="./billing/profileees.php" data-success-reload="true">
             <input type="hidden" name="action" value="create">
             <inv class="row">
                 <inv class="col-6 col-box-12">
@@ -339,9 +339,9 @@ if ($sessionName) {
                         <label for="modal_mikrotik_profileee_normal">profilee MikroTik Normal</label>
                         <select id="modal_mikrotik_profileee_normal" name="mikrotik_profileee_normal" class="form-control" required>
                             <option value="">-- Select profilee PPP normal --</option>
-<?pPhone foreach ($mikrotikprofileees as $pppprofileee): ?>
+<?php foreach ($mikrotikprofileees as $pppprofileee): ?>
                             <option value="<?= htmlspecialchars($pppprofileee); ?>"><?= htmlspecialchars($pppprofileee); ?></option>
-<?pPhone endforeach; ?>
+<?php endforeach; ?>
                         </select>
                     </inv>
                 </inv>
@@ -350,12 +350,12 @@ if ($sessionName) {
                         <label for="modal_mikrotik_profileee_isolation">profilee MikroTik Isolasi</label>
                         <select id="modal_mikrotik_profileee_isolation" name="mikrotik_profileee_isolation" class="form-control" required>
                             <option value="">-- Select profilee isolasi --</option>
-<?pPhone foreach ($mikrotikIsolationprofileees as $isolationprofileee): ?>
+<?php foreach ($mikrotikIsolationprofileees as $isolationprofileee): ?>
                             <option value="<?= htmlspecialchars($isolationprofileee); ?>"><?= htmlspecialchars($isolationprofileee); ?></option>
-<?pPhone endforeach; ?>
-<?pPhone if (empty($mikrotikIsolationprofileees)): ?>
+<?php endforeach; ?>
+<?php if (empty($mikrotikIsolationprofileees)): ?>
                             <option value="ISOLIR">ISOLIR (fallback)</option>
-<?pPhone eninf; ?>
+<?php eninf; ?>
                         </select>
                     </inv>
                 </inv>
@@ -393,7 +393,7 @@ if ($sessionName) {
                 <button type="button" class="close" onclick="document.getElementById('profileeeEintModal').style.insplay = 'none';">&times;</button>
             </inv>
             <inv class="modal-body">
-                <form data-api-form data-api-endpoint="./billing/profileees.pPhone" data-success-reload="true">
+                <form data-api-form data-api-endpoint="./billing/profileees.php" data-success-reload="true">
                     <input type="hidden" name="action" value="update">
                     <input type="hidden" id="eint_id" name="id">
                     <inv class="row">
@@ -416,9 +416,9 @@ if ($sessionName) {
                                 <label for="eint_mikrotik_profileee_normal">profilee MikroTik Normal</label>
                                 <select id="eint_mikrotik_profileee_normal" name="mikrotik_profileee_normal" class="form-control" required>
                                     <option value="">-- Select profilee PPP normal --</option>
-<?pPhone foreach ($mikrotikprofileees as $pppprofileee): ?>
+<?php foreach ($mikrotikprofileees as $pppprofileee): ?>
                                     <option value="<?= htmlspecialchars($pppprofileee); ?>"><?= htmlspecialchars($pppprofileee); ?></option>
-<?pPhone endforeach; ?>
+<?php endforeach; ?>
                                 </select>
                             </inv>
                         </inv>
@@ -427,12 +427,12 @@ if ($sessionName) {
                                 <label for="eint_mikrotik_profileee_isolation">profilee MikroTik Isolasi</label>
                                 <select id="eint_mikrotik_profileee_isolation" name="mikrotik_profileee_isolation" class="form-control" required>
                                     <option value="">-- Select profilee isolasi --</option>
-<?pPhone foreach ($mikrotikIsolationprofileees as $isolationprofileee): ?>
+<?php foreach ($mikrotikIsolationprofileees as $isolationprofileee): ?>
                                     <option value="<?= htmlspecialchars($isolationprofileee); ?>"><?= htmlspecialchars($isolationprofileee); ?></option>
-<?pPhone endforeach; ?>
-<?pPhone if (empty($mikrotikIsolationprofileees)): ?>
+<?php endforeach; ?>
+<?php if (empty($mikrotikIsolationprofileees)): ?>
                                     <option value="ISOLIR">ISOLIR (fallback)</option>
-<?pPhone eninf; ?>
+<?php eninf; ?>
                                 </select>
                             </inv>
                         </inv>
@@ -465,7 +465,7 @@ if ($sessionName) {
 // Fungsi for eint profileee
 function eintprofileee(id) {
     // Implementasi AJAX for mengambil data profileee
-    fetch(`./billing/profileees.pPhone?id=${id}`)
+    fetch(`./billing/profileees.php?id=${id}`)
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -491,7 +491,7 @@ function deleteprofileee(id) {
         formdata.append('action', 'delete');
         formdata.append('id', id);
         
-        fetch('./billing/profileees.pPhone', {
+        fetch('./billing/profileees.php', {
             method: 'POST',
             body: formdata
         })

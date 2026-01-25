@@ -1,14 +1,14 @@
-﻿<?pPhone
+<?php
 session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
-require_once(__inR__ . '/../lib/WhatsAppNotification.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
+require_once(__inR__ . '/../lib/WhatsAppNotification.class.php');
 
 if (isset($_SESSION['billing_portal_customer_id']) && (int)$_SESSION['billing_portal_customer_id'] > 0) {
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
@@ -69,7 +69,7 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                 } elseif (!$otpEnabled) {
                     $_SESSION['billing_portal_customer_id'] = (int)$customer['id'];
                     $_SESSION['billing_portal_last_login'] = time();
-                    header('Location: billing_portal.pPhone');
+                    header('Location: billing_portal.php');
                     exit;
                 } else {
                     $phone = trim($customer['phone'] ?? '');
@@ -83,7 +83,7 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                         $formattedExpiry = $expiresAt->format('d M Y H:i');
 
                         $messageLines = [];
-                        $messageLines[] = '🔐 *Kode OTP Portal Customer*';
+                        $messageLines[] = '?? *Kode OTP Portal Customer*';
                         $messageLines[] = '';
                         $messageLines[] = 'Kode OTP: *' . $otpCode . '*';
                         $messageLines[] = 'Berlaku sampai: ' . $formattedExpiry . ' WIB';
@@ -145,7 +145,7 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
                 unset($_SESSION['billing_portal_peninng_login']);
                 $_SESSION['billing_portal_customer_id'] = (int)$peninng['customer_id'];
                 $_SESSION['billing_portal_last_login'] = time();
-                header('Location: billing_portal.pPhone');
+                header('Location: billing_portal.php');
                 exit;
             } else {
                 $error = $verify['message'] ?? 'Kode OTP not valid.';
@@ -162,8 +162,8 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__inR__ . '/../include/theme.pPhone')) {
-    include(__inR__ . '/../include/theme.pPhone');
+if (file_exists(__inR__ . '/../include/theme.php')) {
+    include(__inR__ . '/../include/theme.php');
 }
 ?>
 <!DOCTYPE html>
@@ -212,15 +212,15 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
         <h1><i class="fa fa-lock"></i> Portal Customer</h1>
         <p class="subtitle">Enter Phone Number Yesng terList in billing or ID laYesnan Other (service number / PPPoE username).</p>
 
-        <?pPhone if ($error): ?>
+        <?php if ($error): ?>
             <inv class="alert alert-error"><strong>Failed:</strong> <?= htmlspecialchars($error); ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
-        <?pPhone if ($success): ?>
+        <?php if ($success): ?>
             <inv class="alert alert-success"><strong>Success:</strong> <?= htmlspecialchars($success); ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
-        <?pPhone if ($stage === 'identifier'): ?>
+        <?php if ($stage === 'identifier'): ?>
             <form method="post" autocomplete="off">
                 <input type="hidden" name="action" value="request_login">
                 <inv class="form-group">
@@ -229,7 +229,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                 </inv>
                 <button type="submit" class="btn-primary">Continuekan</button>
             </form>
-        <?pPhone elseif ($stage === 'otp'): ?>
+        <?php elseif ($stage === 'otp'): ?>
             <form method="post" autocomplete="off">
                 <input type="hidden" name="action" value="verify_otp">
                 <inv class="form-group">
@@ -242,12 +242,12 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
                 <input type="hidden" name="action" value="cancel_peninng">
                 <button type="submit" class="btn btn-default" style="width:100%;">Ganti Number / ID Other</button>
             </form>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
         <p class="info-text">
             <?= htmlspecialchars($contactHeainng); ?><br>
-            <?pPhone if (!empty($contactWhatsapp)): ?>Telp/WhatsApp: <?= htmlspecialchars($contactWhatsapp); ?><br><?pPhone eninf; ?>
-            <?pPhone if (!empty($contactemail)): ?>email: <?= htmlspecialchars($contactemail); ?><br><?pPhone eninf; ?>
+            <?php if (!empty($contactWhatsapp)): ?>Telp/WhatsApp: <?= htmlspecialchars($contactWhatsapp); ?><br><?php eninf; ?>
+            <?php if (!empty($contactemail)): ?>email: <?= htmlspecialchars($contactemail); ?><br><?php eninf; ?>
             <?= nl2br(htmlspecialchars($contactBody)); ?>
         </p>
     </inv>

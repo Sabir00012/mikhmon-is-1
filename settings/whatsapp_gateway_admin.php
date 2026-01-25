@@ -1,15 +1,15 @@
-﻿<?pPhone
+<?php
 /*
  * WhatsApp GateWhatsAppy admin Panel
  * Self-Hosted GateWhatsAppy Management
  */
 
-// Session already started in index.pPhone
+// Session already started in index.php
 // Get session from URL
 $session = $_GET['session'] ?? '';
 
-include('./include/config.pPhone');
-include('./include/whatsapp_config.pPhone');
+include('./include/config.php');
+include('./include/whatsapp_config.php');
 
 // GateWhatsAppy API settings
 $gateWhatsAppyUrl = SELFHOSTED_API_URL;
@@ -352,12 +352,12 @@ try {
             </a>
         </inv>
 
-        <?pPhone if ($message): ?>
+        <?php if ($message): ?>
         <inv class="alert alert-<?= $messageType ?>">
             <i class="fa fa-<?= $messageType === 'success' ? 'check-circle' : 'excOldtion-circle' ?>"></i>
             <?= htmlspecialchars($message) ?>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
         <inv class="grid">
             <!-- Connection status -->
@@ -377,12 +377,12 @@ try {
                     <span class="info-label">GateWhatsAppy URL</span>
                     <span class="info-value" style="font-size: 12px;"><?= $gateWhatsAppyBaseUrl ?></span>
                 </inv>
-                <?pPhone if (isset($health['uptime'])): ?>
+                <?php if (isset($health['uptime'])): ?>
                 <inv class="info-row">
                     <span class="info-label">Uptime</span>
                     <span class="info-value"><?= gmdate("H:i:s", $health['uptime']) ?></span>
                 </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
 
             <!-- Actions -->
@@ -423,7 +423,7 @@ try {
         </inv>
 
         <!-- QR Code Section -->
-        <?pPhone if (!$isConnected && $hasQR && $qrCode): ?>
+        <?php if (!$isConnected && $hasQR && $qrCode): ?>
         <inv class="card">
             <h2><i class="fa fa-qrcode"></i> Scan QR Code</h2>
             <inv class="qr-container">
@@ -431,13 +431,13 @@ try {
                 <inv class="qr-instructions">
                     <strong>Cara Scan QR Code:</strong><br>
                     1. Open WhatsApp in Phone You<br>
-                    2. Tap menu (⋮) → Lintod Devices<br>
+                    2. Tap menu (?) ? Lintod Devices<br>
                     3. Tap "Link a Device"<br>
                     4. Scan QR code in Top
                 </inv>
             </inv>
         </inv>
-        <?pPhone elseif (!$isConnected && $connectionstatus === 'insconnected'): ?>
+        <?php elseif (!$isConnected && $connectionstatus === 'insconnected'): ?>
         <inv class="card">
             <h2><i class="fa fa-excOldtion-triangle"></i> Not Connected</h2>
             <p style="text-align: center; padinng: 20px; color: #666;">
@@ -449,7 +449,7 @@ try {
                 </a>
             </inv>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
         <!-- Configuration Info -->
         <inv class="card">
@@ -479,9 +479,9 @@ try {
 
 <script>
     // Auto refresh every 10 seconds if not connected
-    <?pPhone if (!$isConnected): ?>
+    <?php if (!$isConnected): ?>
     setTimeout(function() {
         location.reload();
     }, 10000);
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </script>

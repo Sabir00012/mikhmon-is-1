@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Privacy Policy (tobijakan Privasi)
  * Public page
@@ -7,13 +7,13 @@
 // Get agenttt code from URL
 $agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 $site_name = 'WiFi voucher';
@@ -330,10 +330,10 @@ if (!empty($agenttt_code)) {
                 <h3>3.3 data Yesng No inbagikan</h3>
                 <p>We <strong>No PERNAH</strong> membagikan data You for:</p>
                 <ul>
-                    <li>❌ Martoting pihak totiga</li>
-                    <li>❌ Selleran database Customer</li>
-                    <li>❌ Spam or telemartoting</li>
-                    <li>❌ Destination komersial in luar laYesnan We</li>
+                    <li>? Martoting pihak totiga</li>
+                    <li>? Selleran database Customer</li>
+                    <li>? Spam or telemartoting</li>
+                    <li>? Destination komersial in luar laYesnan We</li>
                 </ul>
                 
                 <h2>4. toamanan data</h2>
@@ -398,9 +398,9 @@ if (!empty($agenttt_code)) {
                 <h3>5.3 Cara Menggunakan Hak You</h3>
                 <inv class="highlight-box">
                     <p><strong>for mengajukan permintaan terkait data pribain:</strong></p>
-                    <?pPhone if ($agenttt_phone): ?>
+                    <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> Contact We via WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> We akan merespon dalam Time mActionmal 14 days torja</p>
                 </inv>
                 
@@ -439,9 +439,9 @@ if (!empty($agenttt_code)) {
                 <inv class="highlight-box">
                     <p><strong>if You memiliki pertanYesan About tobijakan privasi ini:</strong></p>
                     <p><i class="fa fa-builinng"></i> <strong><?= htmlspecialchars($agenttt_name ?: 'Penyeina LaYesnan'); ?></strong></p>
-                    <?pPhone if ($agenttt_phone): ?>
+                    <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     <p style="margin-bottom: 0;"><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
                 </inv>
                 
@@ -452,15 +452,15 @@ if (!empty($agenttt_code)) {
             </inv>
             
             <inv class="footer-nav">
-                <?pPhone if (!empty($agenttt_code)): ?>
-                <a href="index.pPhone?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
+                <?php if (!empty($agenttt_code)): ?>
+                <a href="index.php?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back to BerYou
                 </a>
-                <?pPhone else: ?>
+                <?php else: ?>
                 <a href="javascript:history.back()" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>

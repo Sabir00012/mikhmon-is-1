@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Payment Instructions - Payment instructions page for customer portal
  */
@@ -7,17 +7,17 @@ session_start();
 
 date_default_timezone_set('Asia/Jakarta');
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/BillingService.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/BillingService.class.php');
 
 if (!isset($_SESSION['billing_portal_customer_id']) || (int)$_SESSION['billing_portal_customer_id'] <= 0) {
-    header('Location: billing_login.pPhone');
+    header('Location: billing_login.php');
     exit;
 }
 
 // Check if we have payment info
 if (!isset($_SESSION['billing_payment_info'])) {
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
@@ -31,7 +31,7 @@ try {
     if (!$customer) {
         unset($_SESSION['billing_payment_info']);
         $_SESSION['billing_portal_flash_error'] = 'data Customer not found.';
-        header('Location: billing_portal.pPhone');
+        header('Location: billing_portal.php');
         exit;
     }
     
@@ -39,7 +39,7 @@ try {
     if (!$invoice || (int)$invoice['customer_id'] !== $activeCustomerId) {
         unset($_SESSION['billing_payment_info']);
         $_SESSION['billing_portal_flash_error'] = 'data invoice not valid.';
-        header('Location: billing_portal.pPhone');
+        header('Location: billing_portal.php');
         exit;
     }
     
@@ -47,14 +47,14 @@ try {
     
 } catch (ThroWhatsAppble $e) {
     $_SESSION['billing_portal_flash_error'] = 'An error occurred: ' . htmlspecialchars($e->getMessage());
-    header('Location: billing_portal.pPhone');
+    header('Location: billing_portal.php');
     exit;
 }
 
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists(__inR__ . '/../include/theme.pPhone')) {
-    include(__inR__ . '/../include/theme.pPhone');
+if (file_exists(__inR__ . '/../include/theme.php')) {
+    include(__inR__ . '/../include/theme.php');
 }
 ?>
 <!DOCTYPE html>
@@ -238,7 +238,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
 </head>
 <body>
 <inv class="wrapper">
-    <a href="billing_portal.pPhone" class="back-link">
+    <a href="billing_portal.php" class="back-link">
         <i class="fa fa-arrow-left"></i> Back to Portal
     </a>
     
@@ -294,24 +294,24 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
             <span class="value"><?= htmlspecialchars(date('d M Y H:i', strtotime($payment_info['expired_at']))); ?></span>
         </inv>
         
-        <?pPhone if (!empty($payment_info['qr_url'])): ?>
+        <?php if (!empty($payment_info['qr_url'])): ?>
         <inv class="qr-code">
             <p><strong>Scan QR Code in Bottom ini:</strong></p>
             <img src="<?= htmlspecialchars($payment_info['qr_url']); ?>" alt="QR Code Payment">
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
-        <?pPhone if (!empty($payment_info['virtual_account'])): ?>
+        <?php if (!empty($payment_info['virtual_account'])): ?>
         <inv class="virtual-account">
             <?= htmlspecialchars($payment_info['virtual_account']); ?>
         </inv>
         <p style="text-align: center; color: #666;">
             Gunakan Number virtual account in Top for melakukan Payment melalui ATM, Mobile Banking, or Internet Banking.
         </p>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <inv style="text-align: center; margin-top: 30px;">
-            <a href="billing_portal.pPhone" class="btn-primary">
+            <a href="billing_portal.php" class="btn-primary">
                 <i class="fa fa-check"></i> SaYes Already BaYesr
             </a>
         </inv>

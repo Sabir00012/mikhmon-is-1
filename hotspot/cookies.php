@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$getcookies = $API->comm("/ip/hotspot/cookie/print");
@@ -36,7 +36,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card">
 <inv class="card-header">
 	<h3><i class=" fa fa-sitemap"></i> Hotspot Cookies 
-<?pPhone
+<?php
 if ($countcookies < 2) {
 	echo "$countcookies item";
 } elseif ($countcookies > 1) {
@@ -63,7 +63,7 @@ echo "</th>";
   </tr>
   </thead>
   <tbody> 
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$cookies = $getcookies[$i];
 	$id = $cookies['.id'];

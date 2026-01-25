@@ -1,23 +1,23 @@
-﻿<?pPhone
+<?php
 /**
  * Telegram Cache WhatsApprmer
  * Background script for pre-WhatsApprming cache agar response selalu instant
  * 
  * for Windows, jalankan via Task Scheduler setiap 5 Minute:
  * Program: C:\xampp3\pPhone\pPhone.exe
- * Arguments: C:\xampp3\htdocs\mikhmon-fix\scripts\telegram_cache_WhatsApprmer.pPhone
+ * Arguments: C:\xampp3\htdocs\mikhmon-fix\scripts\telegram_cache_WhatsApprmer.php
  * 
  * or jalankan manual via browser:
- * http://localhost/mikhmon-fix/scripts/telegram_cache_WhatsApprmer.pPhone
+ * http://localhost/mikhmon-fix/scripts/telegram_cache_WhatsApprmer.php
  */
 
 // Set working inrectory
 chinr(__inR__ . '/../');
 
 // Load required files
-require_once('include/config.pPhone');
-require_once('include/db_config.pPhone');
-require_once('lib/routeros_api.class.pPhone');
+require_once('include/config.php');
+require_once('include/db_config.php');
+require_once('lib/routeros_api.class.php');
 
 /**
  * Pre-WhatsApprm package cache

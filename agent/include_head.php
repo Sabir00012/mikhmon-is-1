@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * agenttt Head HTML - Consistent with MikhMon styling
  * This file provides MikhMon styling for agenttt pages

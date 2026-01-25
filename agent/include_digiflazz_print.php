@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 if (!defined('inGIFLAZZ_PRINT_COMPONENT')) {
     define('inGIFLAZZ_PRINT_COMPONENT', true);
 
@@ -581,7 +581,7 @@ if (!defined('inGIFLAZZ_PRINT_COMPONENT')) {
         });
     })();
     </script>
-<?pPhone
+<?php
 }
 ?>
 

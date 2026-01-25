@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 // load session MikroTik
@@ -27,16 +27,16 @@ if (!isset($_SESSION["mikhmon"])) {
 	$serveractive = $_GET['server'];
 
 // load config
-	include('../include/config.pPhone');
-	include('../include/readcfg.pPhone');
+	include('../include/config.php');
+	include('../include/readcfg.php');
 	
 // lang
-  include('../include/lang.pPhone');
-  include('../lang/'.$langid.'.pPhone');
+  include('../include/lang.php');
+  include('../lang/'.$langid.'.php');
 
 // routeros api
-	include_once('../lib/routeros_api.class.pPhone');
-	include_once('../lib/formatbytesbites.pPhone');
+	include_once('../lib/routeros_api.class.php');
+	include_once('../lib/formatbytesbites.php');
 	$API = new RouterosAPI();
 	$API->debug = false;
 	$API->connect($iphost, $userhost, decrypt($passwdhost));
@@ -64,7 +64,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="col-12">
 	<inv class="card">
 		<inv class="card-header">
-    		<h3><i class="fa fa-wifi"></i> <?= $_hotspot_active ?> <?pPhone
+    		<h3><i class="fa fa-wifi"></i> <?= $_hotspot_active ?> <?php
 				if ($serveractive == "") {
 				} else {
 					echo $serveractive . " ";
@@ -98,7 +98,7 @@ if (!isset($_SESSION["mikhmon"])) {
   </tr>
   </thead>
   <tbody>
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$hotspotactive = $gethotspotactive[$i];
 	$id = $hotspotactive['.id'];

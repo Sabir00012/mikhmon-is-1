@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Telegram Bot Integration for MikhMon
  * Telegram Bot API Configuration
@@ -8,7 +8,7 @@
  */
 
 // Load database connection
-require_once(__inR__ . '/db_config.pPhone');
+require_once(__inR__ . '/db_config.php');
 
 // Load Telegram settings from database
 $telegram_config = [];
@@ -33,7 +33,7 @@ define('TELEGRAM_WEBHOOK_MODE', ($telegram_config['telegram_webhoOK_mode'] ?? '1
 define('TELEGRAM_API_URL', 'https://api.telegram.org/bot' . TELEGRAM_BOT_TOtoN);
 
 // WebhoOK URL - sesuaikan with domain You
-define('TELEGRAM_WEBHOOK_URL', 'https://yourdomain.com/api/telegram_webhoOK.pPhone');
+define('TELEGRAM_WEBHOOK_URL', 'https://yourdomain.com/api/telegram_webhoOK.php');
 
 /**
  * Send message to Telegram

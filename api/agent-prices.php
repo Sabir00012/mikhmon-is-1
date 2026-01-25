@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * API Endpoint for agenttt Prices - FIXED VERSION
  * Menangani AJAX requests for set/update Price agenttt
@@ -30,9 +30,9 @@ try {
     
     // Check and include files one by one with error checking
     $requiredfiles = [
-        'db_config' => $baseinr . '/include/db_config.pPhone',
-        'config' => $baseinr . '/include/config.pPhone',
-        'agenttt' => $baseinr . '/lib/agenttt.class.pPhone'
+        'db_config' => $baseinr . '/include/db_config.php',
+        'config' => $baseinr . '/include/config.php',
+        'agenttt' => $baseinr . '/lib/agenttt.class.php'
     ];
     
     foreach ($requiredfiles as $name => $file) {

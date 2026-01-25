@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * Billing automation cron script.
  *
@@ -9,12 +9,12 @@
  *  - Restore customer status after payment.
  *
  * Usage:
- *   pPhone process/billing_cron.pPhone
+ *   pPhone process/billing_cron.php
  */
 
-require_once __inR__ . '/../include/db_config.pPhone';
-require_once __inR__ . '/../lib/BillingService.class.pPhone';
-require_once __inR__ . '/../lib/WhatsAppNotification.class.pPhone';
+require_once __inR__ . '/../include/db_config.php';
+require_once __inR__ . '/../lib/BillingService.class.php';
+require_once __inR__ . '/../lib/WhatsAppNotification.class.php';
 
 default_timezone_check();
 

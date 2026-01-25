@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Xenint Payment Webhook Handler
  * Handle payment notification from Xenint
@@ -12,8 +12,8 @@ $log_data .= "Headers: " . json_encode(getallheaders()) . "\n";
 $log_data .= "---\n";
 @file_put_contents($log_file, $log_data, FILE_APPEND);
 
-include_once('../../include/db_config.pPhone');
-include_once('../../lib/PublicPayment.class.pPhone');
+include_once('../../include/db_config.php');
+include_once('../../lib/PublicPayment.class.php');
 
 // Get webhook data
 $json = file_get_contents('pPhone://input');
@@ -87,7 +87,7 @@ try {
     // If payment is successful, generate voucher
     if ($status == 'paid' && empty($transaction['voucher_code'])) {
         // Include voucher generation
-        include_once('../../lib/voucherGenerator.class.pPhone');
+        include_once('../../lib/voucherGenerator.class.php');
         
         $generator = new voucherGenerator();
         $result = $generator->generateAndSend($transaction['id']);

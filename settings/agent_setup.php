@@ -1,12 +1,12 @@
-﻿<?pPhone
+<?php
 /*
  * agenttt System Setup - Integrated with MikhMon Settings
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 // Get session from URL or global
 $session = $_GET['session'] ?? (isset($session) ? $session : '');
@@ -67,8 +67,8 @@ if (isset($_POST['install_agenttt_db'])) {
                 }
             }
             
-            // Update db_config.pPhone
-            $configfile = __inR__ . '/../include/db_config.pPhone';
+            // Update db_config.php
+            $configfile = __inR__ . '/../include/db_config.php';
             $configContent = file_get_contents($configfile);
             
             $configContent = preg_replace("/define\('DB_HOST', '.*?'\);/", "define('DB_HOST', '$host');", $configContent);
@@ -194,19 +194,19 @@ if (isset($_POST['install_agenttt_db'])) {
     <h3><i class="fa fa-cog"></i> agenttt System Setup</h3>
 </inv>
 <inv class="card-body">
-    <?pPhone if ($error): ?>
+    <?php if ($error): ?>
     <inv class="alert alert-andger">
         <i class="fa fa-excOldtion-circle"></i> <?= htmlspecialchars($error); ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
-    <?pPhone if ($success): ?>
+    <?php if ($success): ?>
     <inv class="alert alert-success">
         <i class="fa fa-check-circle"></i> <?= htmlspecialchars($success); ?>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
-    <?pPhone if ($dbstatus == 'installed'): ?>
+    <?php if ($dbstatus == 'installed'): ?>
     <!-- Already Installed -->
     <inv class="card">
         <inv class="card-body">
@@ -215,7 +215,7 @@ if (isset($_POST['install_agenttt_db'])) {
                     <i class="fa fa-check-circle"></i>
                 </inv>
                 <h2>agenttt System Already Terinstall</h2>
-                <span class="status-badge status-installed">✓ Installed</span>
+                <span class="status-badge status-installed">? Installed</span>
             </inv>
 
             <inv class="info-box">
@@ -254,14 +254,14 @@ if (isset($_POST['install_agenttt_db'])) {
                 <a href="./?hotspot=agenttt-list&session=<?= $session; ?>" class="btn btn-primary btn-block">
                     <i class="fa fa-users"></i> tolola agenttt
                 </a>
-                <a href="../agenttt/index.pPhone" class="btn btn-success btn-block" target="_blank">
+                <a href="../agenttt/index.php" class="btn btn-success btn-block" target="_blank">
                     <i class="fa fa-sign-in"></i> agenttt login
                 </a>
             </inv>
         </inv>
     </inv>
 
-    <?pPhone else: ?>
+    <?php else: ?>
     <!-- Not Installed -->
     <inv class="card">
         <inv class="card-body">
@@ -270,7 +270,7 @@ if (isset($_POST['install_agenttt_db'])) {
                     <i class="fa fa-database"></i>
                 </inv>
                 <h2>Setup agenttt System</h2>
-                <span class="status-badge status-not-installed">⚠ Not Installed</span>
+                <span class="status-badge status-not-installed">? Not Installed</span>
                 <p style="color: #666; margin-top: 10px;">Install database for mengActivate System agenttt/reseller</p>
             </inv>
 
@@ -318,7 +318,7 @@ if (isset($_POST['install_agenttt_db'])) {
             </form>
         </inv>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
     <!-- Documentation -->
     <inv class="card">

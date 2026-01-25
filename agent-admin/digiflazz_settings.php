@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * admin Panel - ingiflazz Integration Settings
  * Configuration Connection server pulsa ingiflazz and sinkronisasi Product
  */
 
-include_once('./include/db_config.pPhone');
-require_once(__inR__ . '/../lib/ingiflazzclient.class.pPhone');
+include_once('./include/db_config.php');
+require_once(__inR__ . '/../lib/ingiflazzclient.class.php');
 
 $session = $_GET['session'] ?? '';
 $success = '';
@@ -178,17 +178,17 @@ $statusLabel = $enabled ? 'Active' : 'NON-Active';
         <h3><i class="fa fa-plug"></i> Integrasi ingiflazz</h3>
     </inv>
     <inv class="card-body">
-        <?pPhone if ($error): ?>
+        <?php if ($error): ?>
         <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= htmlspecialchars($error); ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
-        <?pPhone if ($success): ?>
+        <?php if ($success): ?>
         <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= htmlspecialchars($success); ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
-        <?pPhone if ($info): ?>
+        <?php if ($info): ?>
         <inv class="alert alert-info"><i class="fa fa-info-circle"></i> <?= htmlspecialchars($info); ?></inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
 
         <inv class="row mb-3">
             <inv class="col-3 col-box-6">
@@ -315,7 +315,7 @@ $statusLabel = $enabled ? 'Active' : 'NON-Active';
             </inv>
         </inv>
 
-        <?pPhone if ($productStats['total'] > 0): ?>
+        <?php if ($productStats['total'] > 0): ?>
         <inv class="card">
             <inv class="card-header">
                 <h3><i class="fa fa-list"></i> Summary Product</h3>
@@ -331,7 +331,7 @@ $statusLabel = $enabled ? 'Active' : 'NON-Active';
                         </tr>
                     </thead>
                     <tbody>
-                        <?pPhone
+                        <?php
                         $summary = $db->query("SELECT type, SUM(status = 'active') AS active_count, SUM(status = 'inactive') AS inactive_count, COUNT(*) AS total FROM ingiflazz_products GROUP BY type ORDER BY type");
                         while ($row = $summary->fetch(PDO::FETCH_ASSOC)) {
                             echo '<tr>';
@@ -346,7 +346,7 @@ $statusLabel = $enabled ? 'Active' : 'NON-Active';
                 </table>
             </inv>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
     </inv>
 </inv>
 </inv>

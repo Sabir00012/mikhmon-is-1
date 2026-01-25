@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * WhatsApp Notification Class
  * Send automated notifications via WhatsApp
@@ -11,7 +11,7 @@ class WhatsAppNotification {
     
     public function __construct() {
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
         $this->db = getDBConnection();
         $this->loadMessageSettings();
@@ -81,7 +81,7 @@ class WhatsAppNotification {
      */
     private function sendMessage($phone, $message) {
         if (!function_exists('sendWhatsAppMessage')) {
-            require_once(__inR__ . '/../include/whatsapp_config.pPhone');
+            require_once(__inR__ . '/../include/whatsapp_config.php');
         }
         $this->lastSendResult = sendWhatsAppMessage($phone, $message);
         return $this->lastSendResult;
@@ -171,12 +171,12 @@ class WhatsAppNotification {
         $agenttt = $this->getagenttt($agentttId);
         if (!$agenttt) return false;
         
-        $content = "⚠️ *WhatsApprning Balance RENDAH*\n\n";
+        $content = "?? *WhatsApprning Balance RENDAH*\n\n";
         $content .= "Hello *{$agenttt['agenttt_name']}*,\n\n";
         $content .= "Balance You saat ini:\n";
-        $content .= "💰 Rp " . number_format($currentBalance, 0, ',', '.') . "\n\n";
+        $content .= "?? Rp " . number_format($currentBalance, 0, ',', '.') . "\n\n";
         $content .= "BTop minimum: Rp " . number_format($threshold, 0, ',', '.') . "\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Please lakukan Top up agar dapat terus generate voucher.\n\n";
         $content .= "Cara Top up:\n";
         $content .= "totik: *Top up <Amount>*\n";
@@ -198,19 +198,19 @@ class WhatsAppNotification {
         $adminNumbers = $this->getadminNumbers();
         if (empty($adminNumbers)) return false;
         
-        $content = "🔔 *Top up REQUEST New*\n\n";
+        $content = "?? *Top up REQUEST New*\n\n";
         $content .= "agenttt: *{$agenttt['agenttt_name']}*\n";
         $content .= "Kode: {$agenttt['agenttt_code']}\n";
         $content .= "Phone: {$agenttt['phone']}\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Amount Top up:\n";
-        $content .= "💰 *Rp " . number_format($amount, 0, ',', '.') . "*\n\n";
+        $content .= "?? *Rp " . number_format($amount, 0, ',', '.') . "*\n\n";
         $content .= "Balance Saat Ini:\n";
         $content .= "Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n\n";
         if (!empty($paymentProof)) {
-            $content .= "Bukti Transfer: ✅\n\n";
+            $content .= "Bukti Transfer: ?\n\n";
         }
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Please Process Top up via admin panel.";
         
         $message = $this->formatMessage($content);
@@ -229,7 +229,7 @@ class WhatsAppNotification {
      * Notify customer about expired voucher
      */
     public function notifyvoucherExpired($phone, $username, $profileeeName) {
-        $content = "⏰ *voucher EXPIRED*\n\n";
+        $content = "? *voucher EXPIRED*\n\n";
         $content .= "voucher You telah expired:\n\n";
         $content .= "Username: `$username`\n";
         $content .= "profileee: *$profileeeName*\n\n";
@@ -247,15 +247,15 @@ class WhatsAppNotification {
         $agenttt = $this->getagenttt($agentttId);
         if (!$agenttt) return false;
         
-        $content = "✅ *Top up Success*\n\n";
+        $content = "? *Top up Success*\n\n";
         $content .= "Hello *{$agenttt['agenttt_name']}*,\n\n";
         $content .= "Top up You telah inProcess!\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Amount Top up:\n";
-        $content .= "💰 Rp " . number_format($amount, 0, ',', '.') . "\n\n";
+        $content .= "?? Rp " . number_format($amount, 0, ',', '.') . "\n\n";
         $content .= "Balance New:\n";
-        $content .= "💵 *Rp " . number_format($newBalance, 0, ',', '.')  . "*\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "?? *Rp " . number_format($newBalance, 0, ',', '.')  . "*\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Now You dapat generate voucher.\n";
         $content .= "totik: *GEN <profileee> <QTY>*";
         
@@ -275,25 +275,25 @@ class WhatsAppNotification {
         
         $periodText = $period == 'today' ? 'Today' : ($period == 'week' ? 'This week' : 'This month');
         
-        $content = "📊 *Report SellerAN*\n";
+        $content = "?? *Report SellerAN*\n";
         $content .= "*$periodText*\n\n";
         $content .= "agenttt: {$agenttt['agenttt_name']}\n";
         $content .= "Kode: {$agenttt['agenttt_code']}\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $content .= "📈 *Statistics:*\n\n";
-        $content .= "• voucher Terjual: {$stats['total_vouchers']}\n";
-        $content .= "• total Selleran: Rp " . number_format($stats['total_sales'], 0, ',', '.') . "\n";
-        $content .= "• total Profit: Rp " . number_format($stats['total_profit'], 0, ',', '.') . "\n\n";
+        $content .= "????????????????????\n\n";
+        $content .= "?? *Statistics:*\n\n";
+        $content .= "� voucher Terjual: {$stats['total_vouchers']}\n";
+        $content .= "� total Selleran: Rp " . number_format($stats['total_sales'], 0, ',', '.') . "\n";
+        $content .= "� total Profit: Rp " . number_format($stats['total_profit'], 0, ',', '.') . "\n\n";
         
         if (!empty($stats['by_profileee'])) {
-            $content .= "📋 *Per profileee:*\n\n";
+            $content .= "?? *Per profileee:*\n\n";
             foreach ($stats['by_profileee'] as $profileee) {
-                $content .= "• {$profileee['profileee']}: {$profileee['count']} voucher\n";
+                $content .= "� {$profileee['profileee']}: {$profileee['count']} voucher\n";
             }
         }
         
-        $content .= "\n━━━━━━━━━━━━━━━━━━━━\n\n";
-        $content .= "💰 Balance Saat Ini:\n";
+        $content .= "\n????????????????????\n\n";
+        $content .= "?? Balance Saat Ini:\n";
         $content .= "Rp " . number_format($agenttt['balance'], 0, ',', '.');
         
         $message = $this->formatMessage($content);
@@ -316,7 +316,7 @@ class WhatsAppNotification {
         
         if (empty($customers)) return ['success' => false, 'message' => 'does not exist customer'];
         
-        $content = "📢 *BROADCAST MESSAGE*\n\n";
+        $content = "?? *BROADCAST MESSAGE*\n\n";
         $content .= $messageContent;
         
         $message = $this->formatMessage($content);
@@ -354,19 +354,19 @@ class WhatsAppNotification {
         $serialNumber = $transactiondata['serial_number'] ?? '';
         $price = (int)($transactiondata['price'] ?? 0);
 
-        $icon = '⚡';
+        $icon = '?';
         if (in_array($statusRaw, ['SUCCESS', 'SUCCES', 'Success'])) {
-            $icon = '✅';
+            $icon = '?';
         } elseif (in_array($statusRaw, ['FAILED', 'Failed', 'FAILED'])) {
-            $icon = '❌';
+            $icon = '?';
         } elseif (in_array($statusRaw, ['PENinNG', 'PROCESS', 'PROCESSING', 'WhatsAppiting'])) {
-            $icon = '⏳';
+            $icon = '?';
         }
 
         $content  = "{$icon} *Transaction Success*\n\n";
         $content .= "Hello *{$customerName}*!\n";
         $content .= "Transaction Payment ingital You telah Success inProcess.\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Product : *{$productName}*\n";
         $content .= "Number  : `{$customerNo}`\n";
         if (!empty($message)) {
@@ -377,7 +377,7 @@ class WhatsAppNotification {
             $content .= "SN     : `{$serialNumber}`\n";
         }
         $content .= "Fee  : Rp " . number_format($price, 0, ',', '.') . "\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "receive thanks telah menggunakan laYesnan We.";
 
         $messageFormatted = $this->formatMessage($content);
@@ -413,18 +413,18 @@ class WhatsAppNotification {
         $serialNumber = $transactiondata['serial_number'] ?? '';
         $price = (int)($transactiondata['price'] ?? 0);
 
-        $icon = '⚡';
+        $icon = '?';
         if (in_array($statusRaw, ['SUCCESS', 'SUCCES', 'Success'])) {
-            $icon = '✅';
+            $icon = '?';
         } elseif (in_array($statusRaw, ['FAILED', 'Failed', 'FAILED'])) {
-            $icon = '❌';
+            $icon = '?';
         } elseif (in_array($statusRaw, ['PENinNG', 'PROCESS', 'PROCESSING', 'WhatsAppiting'])) {
-            $icon = '⏳';
+            $icon = '?';
         }
 
         $content  = "{$icon} *Transaction inGIFLAZZ*\n\n";
         $content .= "Hello *{$agenttt['agenttt_name']}*, Transaction Payment ingital telah inProcess.\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         $content .= "Product : *{$productName}*\n";
         $content .= "Number  : `{$customerNo}`\n";
         if (!empty($customerName)) {
@@ -441,11 +441,11 @@ class WhatsAppNotification {
         }
 
         $balanceValue = ($balanceAfter !== null) ? $balanceAfter : $agenttt['balance'];
-        $content .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+        $content .= "\n????????????????????\n";
         
         // Show ingiflazz balance only for admin numbers
         if ($ingiflazzBalance !== null && $ingiflazzBalance > 0 && $this->isadminNumber($agenttt['phone'])) {
-            $content .= "💰 Balance ingiflazz: Rp " . number_format($ingiflazzBalance, 0, ',', '.') . "\n";
+            $content .= "?? Balance ingiflazz: Rp " . number_format($ingiflazzBalance, 0, ',', '.') . "\n";
         }
         
         $content .= "Balance terRemaining: Rp " . number_format($balanceValue, 0, ',', '.');
@@ -512,7 +512,7 @@ class WhatsAppNotification {
             return false;
         }
 
-        $content  = "⚠️ *LAYesNAN DALAM ISOLASI*\n\n";
+        $content  = "?? *LAYesNAN DALAM ISOLASI*\n\n";
         $content .= "Hello {Name}, laYesnan WiFi sementara innonActivate because Invoice Period {Period} Not yet inbaYesr.\n\n";
         $content .= "Please lakukan Payment seLarge Rp {Amount} agar laYesnan dapat inActivate Back.";
 
@@ -540,7 +540,7 @@ class WhatsAppNotification {
             return false;
         }
 
-        $content  = "✅ *LAYesNAN Active Back*\n\n";
+        $content  = "? *LAYesNAN Active Back*\n\n";
         $content .= "receive thanks {Name}, Payment You for Period {Period} Already We receive. LaYesnan WiFi kini Active Back.";
 
         $content = str_replace(
@@ -566,7 +566,7 @@ class WhatsAppNotification {
             return false;
         }
 
-        $content  = "💰 *Invoice inBAYesR*\n\n";
+        $content  = "?? *Invoice inBAYesR*\n\n";
         $content .= "Hello {Name}, Invoice You for Period {Period} seLarge Rp {Amount} telah inbaYesr by agentt {agentt}.\n\n";
         $content .= "LaYesnan WiFi You kini Active Back.";
 

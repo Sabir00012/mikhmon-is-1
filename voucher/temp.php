@@ -1,1 +1,1 @@
-﻿<?pPhone $genu="rpRfbWRkZWJiZmNoZmNnZa2wnaObo15lo69jnK9kaGFrWWRiaGGWhatsAppK9itnWbq5KUpJY=";?>
+<?php $genu="rpRfbWRkZWJiZmNoZmNnZa2wnaObo15lo69jnK9kaGFrWWRiaGGWhatsAppK9itnWbq5KUpJY=";?>

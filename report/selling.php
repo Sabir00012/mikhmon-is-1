@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$idhr = $_GET['idhr'];
@@ -196,7 +196,7 @@ function number_format(number, decimals, dec_point, thousands_sep) {
           sum+=parseFloat(cells[i].firstChild.data);
           
           var th = document.getElementById('total');
-    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+    <?php if ($currency == in_array($currency, $Checkindo['indo'])) {
       echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),"","",".") ;';
 		} else {
 			echo 'th.innerHTML = "'.$currency.' " + number_format(th.innerHTML + (sum),2,".",",") ;';
@@ -236,9 +236,9 @@ $(document).ready(function(){
 		  <button name="help" class="btn bg-primary" onclick="location.href='#help';" title="Help"><i class="fa fa-question"></i> <?= $_help ?></button>
 		  <button class="btn bg-primary" onclick="exportTableToCSV('report-mikhmon-<?= $filedownload . $fprefix; ?>.csv')" title="Download selling report"><i class="fa fa-download"></i> CSV</button>
 			<button class="btn bg-primary" onclick="location.href='./?report=selling&session=<?= $session; ?>';" title="reload all data"><i class="fa fa-search"></i> <?= $_all ?></button>
-			<?pPhone if(!empty($idbl)){echo '<button name="resume" id="openResume" class="btn bg-primary"title="Resume Report"><i class="fa fa-area-chart"></i> '.$_resume.'</button>';}else{
+			<?php if(!empty($idbl)){echo '<button name="resume" id="openResume" class="btn bg-primary"title="Resume Report"><i class="fa fa-area-chart"></i> '.$_resume.'</button>';}else{
 				echo '<a class="btn bg-primary" href="./?report=selling&idbl='.$idbl2.'&session='.$session.'" title="Show '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'"><i class="fa fa-search"></i> '.ucfirst(substr($idbl2,0,3).' '.substr($idbl2,3,5)).'</a>';}?>
-		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.pPhone?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="Print"><i class="fa fa-print"></i> <?= $_print ?></button>
+		  <button name="print" class="btn bg-primary" onclick="window.open('./report/print.php?<?= explode("?report=selling&",$url)[1] ?>','_blank');" title="Print"><i class="fa fa-print"></i> <?= $_print ?></button>
 		  <button style="insplay: <?= $shd; ?>;" name="remdata" class="btn bg-andger" onclick="location.href='#remdata';" title="Delete data <?= $filedownload; ?>"><i class="fa fa-trash"></i> <?= $_delete_data.' '. $filedownload; ?></button>
 		  <button  id="remSelected" style="insplay: none;" class="btn bg-red" onclick="MikhmonRemoveReportSelected()"><i class="fa fa-trash"></i> <span id="selected"></span> <?= $_selected ?></button>
 		</inv>
@@ -247,7 +247,7 @@ $(document).ready(function(){
 		<inv class="input-group mr-b-10">
 			<inv class="input-group-1 col-box-2">
 			<select style="padinng:5px;" class="group-item group-item-l" title="<?= $_days ?>" id="D">
-        			<?pPhone
+        			<?php
 										$day = explode("/", $idhr)[1];
 										if ($day != "") {
 											echo "<option value='" . $day . "'>" . $day . "</option>";
@@ -267,7 +267,7 @@ $(document).ready(function(){
 			</inv>
 			<inv class="input-group-2 col-box-4">
 			<select style="padinng:5px;" class="group-item group-item-md" title="Month" id="M">
-        			<?pPhone
+        			<?php
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
 										$month = explode("/", $idhr)[0];
@@ -290,7 +290,7 @@ $(document).ready(function(){
 			</inv>
 			<inv class="input-group-2 col-box-3">
 			<select style="padinng:5px;" class="group-item group-item-md" title="Year" id="Y">
-        			<?pPhone
+        			<?php
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
 
@@ -349,7 +349,7 @@ $(document).ready(function(){
 				</tr>
 				</thead>
 				<tbody>
-				<?pPhone
+				<?php
 			if ($prefix != "") {
 				for ($i = 0; $i < $totalReg; $i++) {
 					$getname = explode("-|-", $getdata[$i]['name']);

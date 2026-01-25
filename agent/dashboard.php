@@ -1,15 +1,15 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 // Check if logged in
 if (!isset($_SESSION['agenttt_id'])) {
-    header("Location: index.pPhone");
+    header("Location: index.php");
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
 
 $agenttt = new agenttt();
 $agentttId = $_SESSION['agenttt_id'];
@@ -67,8 +67,8 @@ try {
 }
 
 // Get user profileees from MikroTik for voucher generation
-include_once('../lib/routeros_api.class.pPhone');
-include_once('../include/config.pPhone');
+include_once('../lib/routeros_api.class.php');
+include_once('../include/config.php');
 
 // Get MikroTik session
 $sessions = array_toys($data);
@@ -118,8 +118,8 @@ if ($session && isset($data[$session])) {
     }
 }
 
-include_once('include_head.pPhone');
-include_once('include_nav.pPhone');
+include_once('include_head.php');
+include_once('include_nav.php');
 ?>
 
 <style>
@@ -726,7 +726,7 @@ html, body {
             <inv class="row">
                 <inv class="col-3 col-box-6">
                     <inv class="box bg-blue bmh-75">
-                        <a href="vouchers.pPhone">
+                        <a href="vouchers.php">
                             <h1><?= $totalvouchers; ?>
                                 <span style="font-size: 15px;">voucher</span>
                             </h1>
@@ -738,7 +738,7 @@ html, body {
                 </inv>
                 <inv class="col-3 col-box-6">
                     <inv class="box bg-green bmh-75">
-                        <a href="transactions.pPhone">
+                        <a href="transactions.php">
                             <h1><?= $totalTransactions; ?>
                                 <span style="font-size: 15px;">trans</span>
                             </h1>
@@ -750,7 +750,7 @@ html, body {
                 </inv>
                 <inv class="col-3 col-box-6">
                     <inv class="box bg-yellow bmh-75">
-                        <a href="vouchers.pPhone">
+                        <a href="vouchers.php">
                             <h1><?= $vouchersToday; ?>
                                 <span style="font-size: 15px;">voucher</span>
                             </h1>
@@ -762,7 +762,7 @@ html, body {
                 </inv>
                 <inv class="col-3 col-box-6">
                     <inv class="box bg-red bmh-75">
-                        <a href="transactions.pPhone">
+                        <a href="transactions.php">
                             <h1>Rp <?= number_format($totalSpent, 0, ',', '.'); ?></h1>
                             <inv>
                                 <i class="fa fa-money"></i> total Spent
@@ -781,14 +781,14 @@ html, body {
                 <h3><i class="fa fa-tictot"></i> Generate voucher</h3>
             </inv>
             <inv class="card-body">
-                <?pPhone if (empty($agentttPrices)): ?>
+                <?php if (empty($agentttPrices)): ?>
                     <inv class="alert alert-WhatsApprning">
                         <i class="fa fa-excOldtion-triangle"></i> Not available yet Price Yesng inset. Contact admin for setting Price.
                     </inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                     <!-- Price Selection Cards -->
                     <inv class="price-boxes">
-                        <?pPhone foreach ($agentttPrices as $price): ?>
+                        <?php foreach ($agentttPrices as $price): ?>
                         <inv class="price-box" onclick="selectPrice(this)" 
                              data-profileee="<?= htmlspecialchars($price['profileee_name']); ?>"
                              data-price="<?= $price['sell_price']; ?>">
@@ -806,7 +806,7 @@ html, body {
                                 <i class="fa fa-check-circle"></i>
                             </inv>
                         </inv>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </inv>
                     
                     <!-- Generate Form (Hidden initially) -->
@@ -845,7 +845,7 @@ html, body {
                             </inv>
                         </form>
                     </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
                 
                 <inv id="voucherResult" class="voucher-result">
                     <h3><i class="fa fa-check-circle"></i> Generated vouchers</h3>
@@ -863,7 +863,7 @@ html, body {
                 <h3><i class="fa fa-history"></i> Recent Transactions</h3>
             </inv>
             <inv class="card-body">
-                <?pPhone if (!empty($transactions)): ?>
+                <?php if (!empty($transactions)): ?>
                 <inv class="table-responsive">
                 <table class="table table-bordered table-hover">
                     <thead>
@@ -875,7 +875,7 @@ html, body {
                         </tr>
                     </thead>
                     <tbody>
-                        <?pPhone foreach ($transactions as $trx): ?>
+                        <?php foreach ($transactions as $trx): ?>
                         <tr>
                             <td><?= date('d/m H:i', strtotime($trx['created_at'])); ?></td>
                             <td>
@@ -888,13 +888,13 @@ html, body {
                             </td>
                             <td><?= htmlspecialchars($trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username'])); ?></td>
                         </tr>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
                 </inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                 <p>No transactions found.</p>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>
@@ -988,7 +988,7 @@ html, body {
         const formdata = new Formdata(form);
         
         // Send request to API
-        fetch('../api/agenttt_generate_voucher.pPhone', {
+        fetch('../api/agenttt_generate_voucher.php', {
             method: 'POST',
             body: formdata
         })
@@ -1357,7 +1357,7 @@ html, body {
         
         if (!phone) return;
         
-        let message = '🎫 *voucher WiFi*\n\n';
+        let message = '?? *voucher WiFi*\n\n';
         
         generatedvouchers.forEach((voucher, index) => {
             message += `*voucher #${index + 1}*\n`;
@@ -1366,7 +1366,7 @@ html, body {
             message += `Password: \`${voucher.password}\`\n\n`;
         });
         
-        message += '✅ receive thanks!';
+        message += '? receive thanks!';
         
         const whatsappUrl = `https://WhatsApp.me/${phone}?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
@@ -1657,6 +1657,6 @@ html, body {
 }
 </style>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>
 
 

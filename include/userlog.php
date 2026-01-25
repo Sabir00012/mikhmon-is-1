@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$idhr = $_GET['idhr'];
@@ -111,7 +111,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		<inv class="input-group mr-b-10">  
 			<inv class="input-group-1 col-box-2">
 			<select style="padinng:5px;" class="group-item group-item-l" title="Day" id="D">
-        			<?pPhone
+        			<?php
 										$day = explode("/", $idhr)[1];
 										if ($day != "") {
 											echo "<option value='" . $day . "'>" . $day . "</option>";
@@ -131,7 +131,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			</inv>
 			<inv class="input-group-2 col-box-4">
 			<select style="padinng:5px;" class="group-item group-item-md" title="Month" id="M">
-        			<?pPhone 
+        			<?php 
 										$idbls = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "okt", "nov", "dec");
 										$idblf = array(1 => "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
 										$month = explode("/", $idhr)[0];
@@ -154,7 +154,7 @@ if (!isset($_SESSION["mikhmon"])) {
 			</inv>
 			<inv class="input-group-2 col-box-3">
 			<select style="padinng:5px;" class="group-item group-item-md" title="Year" id="Y">
-        			<?pPhone 
+        			<?php 
 										$year = explode("/", $idhr)[2];
 										$year1 = substr($idbl, 3, 4);
 
@@ -209,7 +209,7 @@ if (!isset($_SESSION["mikhmon"])) {
 				</tr>
 				</thead>
 				<tbody>
-				<?pPhone
+				<?php
 			$totalReg = count($ARRAY);
 
 			for ($i = 0; $i < $totalReg; $i++) {

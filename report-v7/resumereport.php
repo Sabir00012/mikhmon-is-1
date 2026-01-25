@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,15 +19,15 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 // load session MikroTik
 $session = $_GET['session'];
 
 
 // load config
-  include('../include/config.pPhone');
-  include('../include/readcfg.pPhone');
+  include('../include/config.php');
+  include('../include/readcfg.php');
 
 $idbl = $_GET['idbl'];
 $thisM = substr($idbl,0,3);
@@ -36,7 +36,7 @@ $thisY = substr($idbl,-4);
 $ms = array(1 => "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec");
 $mn = array_search($thisM, $ms);
 
-// https://secure.pPhone.net/manual/en/function.cal-days-in-month.pPhone#38666
+// https://secure.php.net/manual/en/function.cal-days-in-month.php#38666
 function days_in_month($month, $year) 
 { 
 // calculate number of days in a month 
@@ -129,7 +129,7 @@ Highcharts.chart('container', {
     series: [{
         name: 'Report',
         data: [
-<?pPhone
+<?php
 
 for ($i = 1; $i < $totD; $i++) {
         if (strlen($i) == "1") {

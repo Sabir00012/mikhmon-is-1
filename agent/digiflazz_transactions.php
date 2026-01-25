@@ -1,29 +1,29 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 if (!isset($_SESSION['agenttt_id'])) {
-    header('Location: index.pPhone');
+    header('Location: index.php');
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
 
 $agentttId = (int)$_SESSION['agenttt_id'];
 $agenttt = new agenttt();
 $agentttdata = $agenttt->getagentttById($agentttId);
 
 if (!$agentttdata || $agentttdata['status'] !== 'active') {
-    header('Location: logout.pPhone');
+    header('Location: logout.php');
     exit();
 }
 
 $transactions = $agenttt->getingiflazzTransactions($agentttId, 150);
 
-include_once('include_head.pPhone');
-include_once('include_nav.pPhone');
-require_once(__inR__ . '/include_ingiflazz_print.pPhone');
+include_once('include_head.php');
+include_once('include_nav.php');
+require_once(__inR__ . '/include_ingiflazz_print.php');
 ?>
 
 <style>
@@ -145,16 +145,16 @@ require_once(__inR__ . '/include_ingiflazz_print.pPhone');
                     <small>List Transaction ingital Last You (mActionmal 150 History).</small>
                 </inv>
                 <inv>
-                    <a href="ingital_products.pPhone" class="btn btn-sm btn-primary"><i class="fa fa-shopping-cart"></i> Order Product</a>
+                    <a href="ingital_products.php" class="btn btn-sm btn-primary"><i class="fa fa-shopping-cart"></i> Order Product</a>
                 </inv>
             </inv>
             <inv class="card-body">
-                <?pPhone if (empty($transactions)): ?>
+                <?php if (empty($transactions)): ?>
                     <inv class="alert alert-info"><i class="fa fa-info-circle"></i> Not available yet Transaction ingiflazz.</inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                     <inv class="tx-grid">
-                        <?pPhone foreach ($transactions as $tx): ?>
-                            <?pPhone
+                        <?php foreach ($transactions as $tx): ?>
+                            <?php
                                 $statusRaw = strtolower($tx['ingiflazz_status'] ?? '');
                                 $statusClass = 'status-peninng';
                                 $statusLabel = 'PENinNG';
@@ -233,23 +233,23 @@ require_once(__inR__ . '/include_ingiflazz_print.pPhone');
                                         <i class="fa fa-print"></i> Print
                                     </button>
                                 </inv>
-                                <?pPhone if (!empty($tx['ingiflazz_message'])): ?>
+                                <?php if (!empty($tx['ingiflazz_message'])): ?>
                                     <inv class="status-note">
                                         <strong>Note:</strong> <?= htmlspecialchars($tx['ingiflazz_message']); ?>
                                     </inv>
-                                <?pPhone eninf; ?>
-                                <?pPhone if (!empty($tx['ingiflazz_serial'])): ?>
+                                <?php eninf; ?>
+                                <?php if (!empty($tx['ingiflazz_serial'])): ?>
                                     <inv class="serial-chip">SN: <?= htmlspecialchars($tx['ingiflazz_serial']); ?></inv>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </inv>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>
 </inv>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>
 
 

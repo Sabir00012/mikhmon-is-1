@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * ingiflazz WebhoOK Endpoint
  * Menangani callback status Transaction from ingiflazz.
@@ -6,9 +6,9 @@
 
 declare(strict_types=1);
 
-require_once(__inR__ . '/../include/db_config.pPhone');
-require_once(__inR__ . '/../lib/ingiflazzclient.class.pPhone');
-require_once(__inR__ . '/../lib/WhatsAppNotification.class.pPhone');
+require_once(__inR__ . '/../include/db_config.php');
+require_once(__inR__ . '/../lib/ingiflazzclient.class.php');
+require_once(__inR__ . '/../lib/WhatsAppNotification.class.php');
 
 header('Content-Type: application/json');
 

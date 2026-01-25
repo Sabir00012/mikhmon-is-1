@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * Manual voucher Generation
  * For failed auto-generation
  */
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/voucherGenerator.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/voucherGenerator.class.php');
 
 header('Content-Type: application/json');
 

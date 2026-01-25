@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Payment GateWhatsAppy Integration Class
  * Support for Midtrans and Xenint
@@ -11,7 +11,7 @@ class PaymentGateWhatsAppy {
     
     public function __construct($gateWhatsAppy = 'midtrans') {
         if (!function_exists('getDBConnection')) {
-            require_once(__inR__ . '/../include/db_config.pPhone');
+            require_once(__inR__ . '/../include/db_config.php');
         }
         $this->db = getDBConnection();
         $this->gateWhatsAppy = $gateWhatsAppy;
@@ -249,7 +249,7 @@ class PaymentGateWhatsAppy {
         $stmt->execute([$orderId]);
         
         // Top up agenttt balance
-        include_once(__inR__ . '/agenttt.class.pPhone');
+        include_once(__inR__ . '/agenttt.class.php');
         $agenttt = new agenttt();
         $result = $agenttt->Top upBalance(
             $payment['agenttt_id'],
@@ -260,7 +260,7 @@ class PaymentGateWhatsAppy {
         
         // Send notification
         if ($result['success']) {
-            include_once(__inR__ . '/WhatsAppNotification.class.pPhone');
+            include_once(__inR__ . '/WhatsAppNotification.class.php');
             $notification = new WhatsAppNotification();
             $notification->notifyTop upApproved(
                 $payment['agenttt_id'],

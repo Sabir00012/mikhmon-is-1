@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -20,21 +20,21 @@
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   if ($id == "settings" && explode("-",$router)[0] == "new") {
     $data = '$data';
-    $f = fopen('./include/config.pPhone', 'a');
+    $f = fopen('./include/config.php', 'a');
     fwrite($f, "\n'$'data['".$router."'] = array ('1'=>'".$router."!','".$router."@|@','".$router."#|#','".$router."%','".$router."^','".$router."&Rp','".$router."*10','".$router."(1','".$router.")','".$router."=10','".$router."@!@insable');");
     fclose($f);
     $search = "'$'data";
     $replace = (string)"$data";
-    $file = file("./include/config.pPhone");
-    $content = file_get_contents("./include/config.pPhone");
+    $file = file("./include/config.php");
+    $content = file_get_contents("./include/config.php");
     $newcontent = str_replace((string)$search, (string)$replace, "$content");
-    file_put_contents("./include/config.pPhone", "$newcontent");
-    echo "<script>window.location='./admin.pPhone?id=settings&session=" . $router . "'</script>";
+    file_put_contents("./include/config.php", "$newcontent");
+    echo "<script>window.location='./admin.php?id=settings&session=" . $router . "'</script>";
   }
 
   if (isset($_POST['save'])) {
@@ -65,16 +65,16 @@ if (!isset($_SESSION["mikhmon"])) {
     $replace = array('1' => "$sesname!$siphost", "$sesname@|@$suserhost", "$sesname#|#$spasswdhost", "$sesname%$shotspotname", "$sesname^$sdnsname", "$sesname&$scurrency", "$sesname*$sreload", "$sesname($siface", "$sesname)$sinfolp", "$sesname=$sidleto", "'$sesname'", "$sesname@!@$slivereport");
 
     for ($i = 1; $i < 15; $i++) {
-      $file = file("./include/config.pPhone");
-      $content = file_get_contents("./include/config.pPhone");
+      $file = file("./include/config.php");
+      $content = file_get_contents("./include/config.php");
       $newcontent = str_replace((string)$search[$i], (string)$replace[$i], "$content");
-      file_put_contents("./include/config.pPhone", "$newcontent");
+      file_put_contents("./include/config.php", "$newcontent");
     }
     $_SESSION["connect"] = "";
-    echo "<script>window.location='./admin.pPhone?id=settings&session=" . $sesname . "'</script>";
+    echo "<script>window.location='./admin.php?id=settings&session=" . $sesname . "'</script>";
   }
   if ($currency == "") {
-    echo "<script>window.location='./admin.pPhone?id=settings&session=" . $session . "'</script>";
+    echo "<script>window.location='./admin.php?id=settings&session=" . $session . "'</script>";
   }
 }
 ?>
@@ -115,7 +115,7 @@ if (!isset($_SESSION["mikhmon"])) {
                   <table class="table">
                     <tr>
                       <td><?= $_session_name ?></td>
-                      <td><input class="form-control" id="sessname" type="text" name="sessname" title="Session Name" value="<?pPhone if (explode("-",$session)[0] == "new") {
+                      <td><input class="form-control" id="sessname" type="text" name="sessname" title="Session Name" value="<?php if (explode("-",$session)[0] == "new") {
                                                                                                                               echo "";
                                                                                                                             } else {
                                                                                                                               echo $session;
@@ -228,7 +228,7 @@ if (!isset($_SESSION["mikhmon"])) {
 	<tr>
 	<td class="align-middle"><?= $_traffic_interface ?></td><td><input class="form-control" type="number" min="1" max="99" name="iface" title="Traffic Interface" value="<?= $iface; ?>" required="1"/></td>
 	</tr>
-  <?pPhone if (empty($livereport)) {
+  <?php if (empty($livereport)) {
   } else { ?>
   <tr>
     <td><?= $_live_report ?></td>
@@ -240,7 +240,7 @@ if (!isset($_SESSION["mikhmon"])) {
 		  </select>
     </td>
   </tr>
-  <?pPhone 
+  <?php 
 } ?>
 </table>
 </inv>

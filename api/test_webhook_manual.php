@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Test Telegram Webhook Manually
  * Simulate Telegram seninng a message to webhook
@@ -18,7 +18,7 @@ echo "<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h2>🧪 Test Telegram Webhook</h2>
+    <h2>?? Test Telegram Webhook</h2>
 ";
 
 // Test data - simulate Telegram message
@@ -45,12 +45,12 @@ $testData = [
     ]
 ];
 
-echo "<h3>📤 Seninng Test Request</h3>";
+echo "<h3>?? Seninng Test Request</h3>";
 echo "<p>Simulating Telegram seninng: <strong>/start</strong></p>";
-echo "<p>To webhook: <code>https://" . $_SERVER['HTTP_HOST'] . "/api/telegram_webhook.pPhone</code></p>";
+echo "<p>To webhook: <code>https://" . $_SERVER['HTTP_HOST'] . "/api/telegram_webhook.php</code></p>";
 
 // Send POST request to webhook
-$webhookUrl = 'https://' . $_SERVER['HTTP_HOST'] . '/api/telegram_webhook.pPhone';
+$webhookUrl = 'https://' . $_SERVER['HTTP_HOST'] . '/api/telegram_webhook.php';
 
 $ch = curl_init($webhookUrl);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -65,11 +65,11 @@ $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlError = curl_error($ch);
 curl_close($ch);
 
-echo "<h3>📥 Response from Webhook</h3>";
+echo "<h3>?? Response from Webhook</h3>";
 
 if ($curlError) {
     echo "<inv class='result error'>";
-    echo "<strong>❌ cURL Error:</strong><br>";
+    echo "<strong>? cURL Error:</strong><br>";
     echo htmlspecialchars($curlError);
     echo "</inv>";
 } else {
@@ -78,9 +78,9 @@ if ($curlError) {
     echo "<strong>HTTP Status Code:</strong> $httpCode<br>";
     
     if ($httpCode == 200) {
-        echo "✅ Webhook responded successfully!";
+        echo "? Webhook responded successfully!";
     } else {
-        echo "❌ Webhook returned error status";
+        echo "? Webhook returned error status";
     }
     echo "</inv>";
     
@@ -96,10 +96,10 @@ if ($curlError) {
 }
 
 // Check if message WhatsApps logged
-echo "<h3>📊 Check Database Log</h3>";
+echo "<h3>?? Check Database Log</h3>";
 
 try {
-    require_once('../include/db_config.pPhone');
+    require_once('../include/db_config.php');
     $db = getDBConnection();
     
     $stmt = $db->query("SELECT * FROM telegram_webhook_log WHERE chat_id = '567858628' ORDER BY created_at DESC LIMIT 1");
@@ -107,26 +107,26 @@ try {
     
     if ($log) {
         echo "<inv class='result success'>";
-        echo "✅ Message WhatsApps logged to database!<br>";
+        echo "? Message WhatsApps logged to database!<br>";
         echo "<strong>Time:</strong> {$log['created_at']}<br>";
         echo "<strong>Message:</strong> " . htmlspecialchars($log['message']) . "<br>";
         echo "<strong>Status:</strong> {$log['status']}";
         echo "</inv>";
     } else {
         echo "<inv class='result error'>";
-        echo "❌ Message WhatsApps NOT logged to database<br>";
+        echo "? Message WhatsApps NOT logged to database<br>";
         echo "Webhook mungkin error seNot yet logging";
         echo "</inv>";
     }
 } catch (Exception $e) {
     echo "<inv class='result error'>";
-    echo "❌ Database Error: " . htmlspecialchars($e->getMessage());
+    echo "? Database Error: " . htmlspecialchars($e->getMessage());
     echo "</inv>";
 }
 
 echo "<hr>";
-echo "<p><a href='check_webhook_log.pPhone'>📊 View All Webhook Logs</a></p>";
-echo "<p><a href='test_telegram_config.pPhone'>⚙️ Test Telegram Config</a></p>";
+echo "<p><a href='check_webhook_log.php'>?? View All Webhook Logs</a></p>";
+echo "<p><a href='test_telegram_config.php'>?? Test Telegram Config</a></p>";
 
 echo "</body></html>";
 ?>

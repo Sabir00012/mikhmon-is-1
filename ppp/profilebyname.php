@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 
@@ -251,17 +251,17 @@ if (!isset($_SESSION["mikhmon"])) {
               <td class="align-middle">Remote Address</td>
               <td><input class="form-control" type="text" required="1" size="4" value="<?= $remoteaddress; ?>" autocomplete="off" name="remoteaddress"></td>
             </tr>
-            <?pPhone if (count($getbridge) != 0) { ?>
+            <?php if (count($getbridge) != 0) { ?>
               <tr>
                 <td class="align-middle">Bridge</td>
                 <td>
                   <select class="form-control " name="bridge">
-                    <?pPhone if ($bridge == '') { ?>
+                    <?php if ($bridge == '') { ?>
                         <option value="">==Select==</option>
-                    <?pPhone } else { ?>
-                        <option value="<?pPhone echo $bridge; ?>"><?pPhone echo $bridge ?></option>
-                    <?pPhone } ?>
-                    <?pPhone
+                    <?php } else { ?>
+                        <option value="<?php echo $bridge; ?>"><?php echo $bridge ?></option>
+                    <?php } ?>
+                    <?php
                     $totalReg = count($getbridge);
                     for ($i = 0; $i < $totalReg; $i++) {
                       echo "<option value='" . $getbridge[$i]['name'] . "'>" . $getbridge[$i]['name'] . "</option>";
@@ -270,73 +270,73 @@ if (!isset($_SESSION["mikhmon"])) {
                   </select>
                 </td>
               </tr>
-            <?pPhone } ?>
+            <?php } ?>
             <tr>
               <td class="align-middle">Incoming filter</td>
               <td>
-                <?pPhone if ($incomingfilter == 'forWhatsApprd') { ?>
+                <?php if ($incomingfilter == 'forWhatsApprd') { ?>
                   <select class="form-control" id="incomingfilter" name="incomingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd" selected>forWhatsApprd</option>
                     <option value="output">output</option>
                   </select>
-                <?pPhone  } elseif ($incomingfilter == 'output') { ?>
+                <?php  } elseif ($incomingfilter == 'output') { ?>
                   <select class="form-control" id="incomingfilter" name="incomingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output" selected>output</option>
                   </select>
-                <?pPhone } elseif ($incomingfilter == 'input') { ?>
+                <?php } elseif ($incomingfilter == 'input') { ?>
                   <select class="form-control" id="incomingfilter" name="incomingfilter">
                     <option value="">== Select ==</option>
                     <option value="input" selected>input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output">output</option>
                   </select>
-                <?pPhone } else { ?>
+                <?php } else { ?>
                   <select class="form-control" id="incomingfilter" name="incomingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output">output</option>
                   </select>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
               <td class="align-middle">Outgoing filter</td>
               <td>
-                <?pPhone if ($outgoingfilter == 'forWhatsApprd') { ?>
+                <?php if ($outgoingfilter == 'forWhatsApprd') { ?>
                   <select class="form-control" id="outgoingfilter" name="outgoingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd" selected>forWhatsApprd</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone  } elseif ($outgoingfilter == 'output') { ?>
+                <?php  } elseif ($outgoingfilter == 'output') { ?>
                   <select class="form-control" id="outgoingfilter" name="outgoingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output" selected>output</option>
                   </select>
-                <?pPhone } elseif ($outgoingfilter == 'input') { ?>
+                <?php } elseif ($outgoingfilter == 'input') { ?>
                   <select class="form-control" id="outgoingfilter" name="outgoingfilter">
                     <option value="">== Select ==</option>
                     <option value="input" selected>input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output">output</option>
                   </select>
-                <?pPhone } else { ?>
+                <?php } else { ?>
                   <select class="form-control" id="outgoingfilter" name="outgoingfilter">
                     <option value="">== Select ==</option>
                     <option value="input">input</option>
                     <option value="forWhatsApprd">forWhatsApprd</option>
                     <option value="output">output</option>
                   </select>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
@@ -354,49 +354,49 @@ if (!isset($_SESSION["mikhmon"])) {
             <tr>
               <td class="align-middle">Change TCP MSS</td>
               <td>
-                <?pPhone if ($changetcp == 'no') { ?>
+                <?php if ($changetcp == 'no') { ?>
                   <select class="form-control" id="changetcp" name="changetcp">
                     <option value="default">default</option>
                     <option value="no" selected>no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone  } elseif ($changetcp == 'yes') { ?>
+                <?php  } elseif ($changetcp == 'yes') { ?>
                   <select class="form-control" id="changetcp" name="changetcp">
                     <option value="default">default</option>
                     <option value="no">no</option>
                     <option value="yes" selected>yes</option>
                   </select>
-                <?pPhone } elseif ($changetcp == 'default') { ?>
+                <?php } elseif ($changetcp == 'default') { ?>
                   <select class="form-control" id="changetcp" name="changetcp">
                     <option value="default" selected>default</option>
                     <option value="no">no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
               <td class="align-middle">Use UPnP</td>
               <td>
-                <?pPhone if ($useupnp == 'no') { ?>
+                <?php if ($useupnp == 'no') { ?>
                   <select class="form-control" id="useupnp" name="useupnp">
                     <option value="default">default</option>
                     <option value="no" selected>no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone  } elseif ($useupnp == 'yes') { ?>
+                <?php  } elseif ($useupnp == 'yes') { ?>
                   <select class="form-control" id="useupnp" name="useupnp">
                     <option value="default">default</option>
                     <option value="no">no</option>
                     <option value="yes" selected>yes</option>
                   </select>
-                <?pPhone } elseif ($useupnp == 'default') { ?>
+                <?php } elseif ($useupnp == 'default') { ?>
                   <select class="form-control" id="useupnp" name="useupnp">
                     <option value="default" selected>default</option>
                     <option value="no">no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
@@ -406,25 +406,25 @@ if (!isset($_SESSION["mikhmon"])) {
             <tr>
               <td class="align-middle">Only One</td>
               <td>
-                <?pPhone if ($onlyone == 'no') { ?>
+                <?php if ($onlyone == 'no') { ?>
                   <select class="form-control" id="onlyone" name="onlyone">
                     <option value="default">default</option>
                     <option value="no" selected>no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone  } elseif ($onlyone == 'yes') { ?>
+                <?php  } elseif ($onlyone == 'yes') { ?>
                   <select class="form-control" id="onlyone" name="onlyone">
                     <option value="default">default</option>
                     <option value="no">no</option>
                     <option value="yes" selected>yes</option>
                   </select>
-                <?pPhone } elseif ($onlyone == 'default') { ?>
+                <?php } elseif ($onlyone == 'default') { ?>
                   <select class="form-control" id="onlyone" name="onlyone">
                     <option value="default" selected>default</option>
                     <option value="no">no</option>
                     <option value="yes">yes</option>
                   </select>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
@@ -436,23 +436,23 @@ if (!isset($_SESSION["mikhmon"])) {
             <tr>
               <td class="align-middle"><?= $is_isolir_profileee ? 'profileee ISOLIR' : 'Konversi to ISOLIR' ?></td>
               <td>
-                <?pPhone if ($is_isolir_profileee) { ?>
+                <?php if ($is_isolir_profileee) { ?>
                   <inv class="alert alert-success" style="margin: 0; padinng: 8px;">
                     <i class="fa fa-check-circle"></i> <strong>profileee ISOLIR TerdeTexti</strong>
                     <br><small>profileee ini Already inConfiguration as profileee isolir</small>
                   </inv>
-                  <?pPhone if (empty($profileee_script)) { ?>
+                  <?php if (empty($profileee_script)) { ?>
                     <button type="button" class="btn btn-info btn-sm mt-2" onclick="refreshIsolirScript()">
                       <i class="fa fa-refresh"></i> Isi Script ISOLIR
                     </button>
                     <small class="text-muted d-block">Script Empty, klik for mengisi script auto-delete scheduler</small>
-                  <?pPhone } ?>
-                <?pPhone } else { ?>
+                  <?php } ?>
+                <?php } else { ?>
                   <button type="button" class="btn btn-WhatsApprning btn-sm" onclick="convertToIsolirprofileee()">
                     <i class="fa fa-ban"></i> Konversi to profileee ISOLIR
                   </button>
                   <small class="text-muted d-block mt-1">MengChange profileee ini menjain profileee isolir with script auto-delete scheduler</small>
-                <?pPhone } ?>
+                <?php } ?>
               </td>
             </tr>
             <tr>
@@ -474,7 +474,7 @@ if (!isset($_SESSION["mikhmon"])) {
               <td>
                 <select class="form-control" name="isolir_profileee" id="isolir_profileee">
                   <option value="">== Select profileee ISOLIR ==</option>
-                  <?pPhone 
+                  <?php 
                   $totalprofileees = count($getprofileees);
                   for ($i = 0; $i < $totalprofileees; $i++) {
                     $profileeeName = $getprofileees[$i]['name'];

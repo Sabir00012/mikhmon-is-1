@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Debug agenttt admin Pages
  */
@@ -14,14 +14,14 @@ echo "\n";
 
 echo "=== file PATHS ===\n";
 echo "Current inr: " . __inR__ . "\n";
-echo "db_config.pPhone exists: " . (file_exists('./include/db_config.pPhone') ? 'YES' : 'NO') . "\n";
-echo "agenttt.class.pPhone exists: " . (file_exists('./lib/agenttt.class.pPhone') ? 'YES' : 'NO') . "\n";
+echo "db_config.php exists: " . (file_exists('./include/db_config.php') ? 'YES' : 'NO') . "\n";
+echo "agenttt.class.php exists: " . (file_exists('./lib/agenttt.class.php') ? 'YES' : 'NO') . "\n";
 echo "\n";
 
 echo "=== dataBASE CONNECTION ===\n";
 try {
-    include_once('./include/db_config.pPhone');
-    echo "db_config.pPhone included: YES\n";
+    include_once('./include/db_config.php');
+    echo "db_config.php included: YES\n";
     echo "DB_HOST: " . DB_HOST . "\n";
     echo "DB_NAME: " . DB_NAME . "\n";
     
@@ -45,8 +45,8 @@ echo "\n";
 
 echo "=== agenttT CLASS ===\n";
 try {
-    include_once('./lib/agenttt.class.pPhone');
-    echo "agenttt.class.pPhone included: YES\n";
+    include_once('./lib/agenttt.class.php');
+    echo "agenttt.class.php included: YES\n";
     
     $agenttt = new agenttt();
     echo "agenttt instantiated: YES\n";

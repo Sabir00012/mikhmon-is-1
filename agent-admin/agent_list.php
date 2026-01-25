@@ -1,14 +1,14 @@
-﻿<?pPhone
+<?php
 /*
  * admin Panel - List agenttt
  * Integrated with MikhMon sidebar
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
-include_once('./lib/agenttt.class.pPhone');
+include_once('./include/db_config.php');
+include_once('./lib/agenttt.class.php');
 
 $agenttt = new agenttt();
 $agenttts = $agenttt->getAllagenttts();
@@ -111,7 +111,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
         </inv>
     </inv>
 
-    <?pPhone if (empty($agenttts)): ?>
+    <?php if (empty($agenttts)): ?>
     <inv class="row pd-t-10">
         <inv class="col-12 text-center" style="padinng: 60px 20px; color: #999;">
             <i class="fa fa-users" style="font-size: 64px; opacity: 0.3; margin-bottom: 20px;"></i>
@@ -119,7 +119,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
             <p>Click button "Add agenttt" for Addingkan agenttt New</p>
         </inv>
     </inv>
-    <?pPhone else: ?>
+    <?php else: ?>
     <!-- Mobile Scroll Hint -->
     <inv class="d-block d-md-none" style="background: #fff3cd; padinng: 8px 12px; margin-bottom: 10px; border-rainus: 3px; font-size: 12px; color: #856404;">
         <i class="fa fa-hand-o-right"></i> Geser Table to Right for meView all Field
@@ -141,7 +141,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                 </tr>
             </thead>
             <tbody>
-                <?pPhone foreach ($agenttts as $agt): ?>
+                <?php foreach ($agenttts as $agt): ?>
                 <tr>
                     <td><strong><?= htmlspecialchars($agt['agenttt_code']); ?></strong></td>
                     <td><?= htmlspecialchars($agt['agenttt_name']); ?></td>
@@ -168,31 +168,31 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                            class="btn btn-sm btn-success" title="Top up">
                             <i class="fa fa-money"></i>
                         </a>
-                        <?pPhone if ($agt['status'] == 'active'): ?>
+                        <?php if ($agt['status'] == 'active'): ?>
                         <a href="?hotspot=agenttt-list&action=deactivate&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
                            class="btn btn-sm btn-andger" title="NonActivate"
                            onclick="return confirm('NonActivate agenttt ini?')">
                             <i class="fa fa-ban"></i>
                         </a>
-                        <?pPhone else: ?>
+                        <?php else: ?>
                         <a href="?hotspot=agenttt-list&action=activate&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
                            class="btn btn-sm btn-success" title="Activate"
                            onclick="return confirm('Activate agenttt ini?')">
                             <i class="fa fa-check"></i>
                         </a>
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                         <a href="?hotspot=agenttt-list&action=delete&agenttt_id=<?= $agt['id']; ?>&session=<?= $session; ?>" 
                            class="btn btn-sm btn-andger" title="Delete"
-                           onclick="return confirm('⚠️ WhatsApprning!\n\nDo You Yeskin ingin mengDelete agenttt ini?\n\nagenttt: <?= htmlspecialchars($agt['agenttt_name']); ?>\nKode: <?= htmlspecialchars($agt['agenttt_code']); ?>\n\ndata Yesng akan inDelete:\n- all Transaction agenttt\n- all pricing agenttt\n- all Selleran public\n\nTindakan ini No DAPAT inCancel!')">
+                           onclick="return confirm('?? WhatsApprning!\n\nDo You Yeskin ingin mengDelete agenttt ini?\n\nagenttt: <?= htmlspecialchars($agt['agenttt_name']); ?>\nKode: <?= htmlspecialchars($agt['agenttt_code']); ?>\n\ndata Yesng akan inDelete:\n- all Transaction agenttt\n- all pricing agenttt\n- all Selleran public\n\nTindakan ini No DAPAT inCancel!')">
                             <i class="fa fa-trash"></i>
                         </a>
                     </td>
                 </tr>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </inv>
 </inv>
 </inv>

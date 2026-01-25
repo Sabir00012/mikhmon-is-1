@@ -1,9 +1,9 @@
-﻿<?pPhone
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+<?php
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
-include_once('./lib/agenttt.class.pPhone');
+include_once('./include/db_config.php');
+include_once('./lib/agenttt.class.php');
 
 $agenttt = new agenttt();
 $agentttId = $_GET['agenttt_id'] ?? 0;
@@ -94,18 +94,18 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                     <label>Select agenttt</label>
                     <select name="agenttt_id" class="form-control" onchange="this.form.submit()">
                         <option value="">-- Select agenttt --</option>
-                        <?pPhone foreach ($agenttts as $agt): ?>
+                        <?php foreach ($agenttts as $agt): ?>
                         <option value="<?= $agt['id']; ?>" <?= $agentttId == $agt['id'] ? 'selected' : ''; ?>>
                             <?= htmlspecialchars($agt['agenttt_name']); ?> (<?= htmlspecialchars($agt['agenttt_code']); ?>)
                         </option>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </select>
                 </inv>
             </form>
         </inv>
     </inv>
 
-    <?pPhone if ($agentttdata && !empty($transactions)): ?>
+    <?php if ($agentttdata && !empty($transactions)): ?>
     <inv class="card">
         <inv class="card-header">
             <h3><?= htmlspecialchars($agentttdata['agenttt_name']); ?> - Balance: Rp <?= number_format($agentttdata['balance'], 0, ',', '.'); ?></h3>
@@ -126,7 +126,7 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                 </tr>
             </thead>
             <tbody>
-                <?pPhone foreach ($transactions as $trx): ?>
+                <?php foreach ($transactions as $trx): ?>
                 <tr>
                     <td><?= date('d M Y H:i', strtotime($trx['created_at'])); ?></td>
                     <td><span class="badge badge-<?= $trx['transaction_type']; ?>"><?= ucfirst($trx['transaction_type']); ?></span></td>
@@ -134,8 +134,8 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                         <?= $trx['transaction_type'] == 'Top up' ? '+' : '-'; ?>Rp <?= number_format($trx['amount'], 0, ',', '.'); ?>
                     </td>
                     <td>
-                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz'): ?>
-                            <?pPhone
+                        <?php if ($trx['transaction_type'] === 'ingiflazz'): ?>
+                            <?php
                                 $statusRaw = strtolower($trx['ingiflazz_status'] ?? '');
                                 $statusClass = 'status-peninng';
                                 $statusLabel = 'PENinNG';
@@ -152,31 +152,31 @@ $session = $_GET['session'] ?? (isset($session) ? $session : '');
                                 }
                             ?>
                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                            <?pPhone if (!empty($trx['ingiflazz_message'])): ?>
+                            <?php if (!empty($trx['ingiflazz_message'])): ?>
                                 <inv class="status-note"><?= htmlspecialchars($trx['ingiflazz_message']); ?></inv>
-                            <?pPhone eninf; ?>
-                        <?pPhone else: ?>
+                            <?php eninf; ?>
+                        <?php else: ?>
                             -
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                     </td>
                     <td>
-                        <?pPhone if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
+                        <?php if ($trx['transaction_type'] === 'ingiflazz' && !empty($trx['ingiflazz_serial'])): ?>
                             <span class="badge-status" style="background:#e0f2fe;color:#0f172a;font-family:'Courier New',monospace;letter-spacing:0.4px;"><?= htmlspecialchars($trx['ingiflazz_serial']); ?></span>
-                        <?pPhone else: ?>
+                        <?php else: ?>
                             -
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                     </td>
                     <td>Rp <?= number_format($trx['balance_before'], 0, ',', '.'); ?></td>
                     <td>Rp <?= number_format($trx['balance_after'], 0, ',', '.'); ?></td>
                     <td><?= htmlspecialchars($trx['description'] ?: ($trx['profileee_name'] . ' - ' . $trx['voucher_username'])); ?></td>
                 </tr>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
             </tbody>
         </table>
         </inv>
         </inv>
     </inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 </inv>
 </inv>
 </inv>

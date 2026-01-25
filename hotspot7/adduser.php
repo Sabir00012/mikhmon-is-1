@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   $getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
@@ -90,7 +90,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <inv class="card-body">
 <form autocomplete="off" method="post" action="">  
   <inv>
-  <?pPhone if ($_SESSION['ubp'] != "") {
+  <?php if ($_SESSION['ubp'] != "") {
     echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
   } else {
     echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=all&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
@@ -105,7 +105,7 @@ if (!isset($_SESSION["mikhmon"])) {
     <td>
 			<select class="form-control" name="server" required="1">
 				<option>all</option>
-				<?pPhone $totalReg = count($srvlist);
+				<?php $totalReg = count($srvlist);
     for ($i = 0; $i < $totalReg; $i++) {
       echo "<option>" . $srvlist[$i]['name'] . "</option>";
     }
@@ -133,7 +133,7 @@ if (!isset($_SESSION["mikhmon"])) {
   <tr>
     <td class="align-middle"><?= $_profileee ?></td><td>
 			<select class="form-control" onchange="GetVP();"  id="uprof" name="profileee" required="1">
-				<?pPhone $totalReg = count($getprofileee);
+				<?php $totalReg = count($getprofileee);
     for ($i = 0; $i < $totalReg; $i++) {
       echo "<option>" . $getprofileee[$i]['name'] . "</option>";
     }
@@ -195,7 +195,7 @@ if (!isset($_SESSION["mikhmon"])) {
 // get valid $ price
 function GetVP(){
   var prof = document.getElementById('uprof').value;
-  $("#GetValidPrice").load("./process/getvalidprice.pPhone?name="+prof+"&session=<?= $session; ?> #getdata");
+  $("#GetValidPrice").load("./process/getvalidprice.php?name="+prof+"&session=<?= $session; ?> #getdata");
 }  
 </script>
 </inv>

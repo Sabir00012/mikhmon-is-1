@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * QR Code Generator Class
  * Generate QR codes for vouchers

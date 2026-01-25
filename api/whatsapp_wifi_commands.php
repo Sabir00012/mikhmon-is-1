@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /**
  * WhatsApp WiFi Commands Handler
  * Handles GANTI WIFI and GANTI SANin commands via GenieACS
@@ -31,7 +31,7 @@ function processWiFiCommand($phone, $messageLower, $messageTrimmed) {
                 changeCustomerWiFiSSIDBYesdmin($phone, $identifier, $ssid);
             } else {
                 error_log("FATAL: changeCustomerWiFiSSIDBYesdmin function NOT FOUND!");
-                sendWhatsAppMessage($phone, "❌ *SYSTEM ERROR*\n\nFungsi not found. Contact developer.");
+                sendWhatsAppMessage($phone, "? *SYSTEM ERROR*\n\nFungsi not found. Contact developer.");
             }
         } elseif (count($parts) == 1) {
             // Customer format: GANTI WIFI <SSID>
@@ -42,10 +42,10 @@ function processWiFiCommand($phone, $messageLower, $messageTrimmed) {
                 changeCustomerWiFiSSID($phone, $ssid);
             } else {
                 error_log("FATAL: changeCustomerWiFiSSID function NOT FOUND!");
-                sendWhatsAppMessage($phone, "❌ *SYSTEM ERROR*\n\nFungsi not found. Contact developer.");
+                sendWhatsAppMessage($phone, "? *SYSTEM ERROR*\n\nFungsi not found. Contact developer.");
             }
         } else {
-            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat:\n• Customer: GANTI WIFI <SSID_New>\n• admin: GANTI WIFI <Number/USERNAME> <SSID_New>\n\nContoh:\n• GANTI WIFI MyWiFi\n• GANTI WIFI 081234567890 MyWiFi");
+            sendWhatsAppMessage($phone, "? *Invalid format*\n\nFormat:\n� Customer: GANTI WIFI <SSID_New>\n� admin: GANTI WIFI <Number/USERNAME> <SSID_New>\n\nContoh:\n� GANTI WIFI MyWiFi\n� GANTI WIFI 081234567890 MyWiFi");
         }
         return true;
     }
@@ -81,7 +81,7 @@ function processWiFiCommand($phone, $messageLower, $messageTrimmed) {
                 error_log("FATAL: changeCustomerWiFiPassword function NOT FOUND!");
             }
         } else {
-            sendWhatsAppMessage($phone, "❌ *Invalid format*\n\nFormat:\n• Customer: GANTI SANin <PASSWORD_New>\n• admin: GANTI SANin <Number/USERNAME> <PASSWORD_New>\n\nContoh:\n• GANTI SANin password123\n• GANTI SANin 081234567890 password123");
+            sendWhatsAppMessage($phone, "? *Invalid format*\n\nFormat:\n� Customer: GANTI SANin <PASSWORD_New>\n� admin: GANTI SANin <Number/USERNAME> <PASSWORD_New>\n\nContoh:\n� GANTI SANin password123\n� GANTI SANin 081234567890 password123");
         }
         return true;
     }
@@ -101,7 +101,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
     
     // Validate SSID (1-32 characters)
     if (strlen($ssid) < 1 || strlen($ssid) > 32) {
-        sendWhatsAppMessage($phone, "❌ *SSID not valid*\n\nSSID harus 1-32 Character.");
+        sendWhatsAppMessage($phone, "? *SSID not valid*\n\nSSID harus 1-32 Character.");
         return;
     }
     
@@ -110,7 +110,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
     
     // Load database for customer info
     if (!function_exists('getDBConnection')) {
-        require_once(__inR__ . '/../include/db_config.pPhone');
+        require_once(__inR__ . '/../include/db_config.php');
     }
     
     try {
@@ -118,7 +118,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         $genieacs = new GenieACS();
         
         if (!$genieacs->isEnabled()) {
-            sendWhatsAppMessage($phone, "❌ *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
             return;
         }
         
@@ -130,7 +130,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         error_log("GANTI WIFI - Phone: {$phone} (normalized: {$normalizedPhone}), Query result: " . json_encode(['success' => $devicesResult['success'], 'count' => count($devicesResult['data'] ?? [])]));
         
         if (!$devicesResult['success'] || empty($devicesResult['data'])) {
-            sendWhatsAppMessage($phone, "❌ *DEVICE not found*\n\nDevice GenieACS with tag Number You not found.\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with Number: {$normalizedPhone}\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *DEVICE not found*\n\nDevice GenieACS with tag Number You not found.\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with Number: {$normalizedPhone}\n\nPlease Contact admin.");
             return;
         }
         
@@ -142,7 +142,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         error_log("GANTI WIFI - Device ID: {$deviceId}");
         
         if (empty($deviceId)) {
-            sendWhatsAppMessage($phone, "❌ *DEVICE ID not valid*\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *DEVICE ID not valid*\n\nPlease Contact admin.");
             return;
         }
         
@@ -165,7 +165,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         }
         
         // Send processing message
-        sendWhatsAppMessage($phone, "⏳ *Processing PERChangeAN SSID*\n\nPlease WhatsAppit WhatsAppit...");
+        sendWhatsAppMessage($phone, "? *Processing PERChangeAN SSID*\n\nPlease WhatsAppit WhatsAppit...");
         
         // Change SSID only (password = null)
         $result = $genieacs->changeWiFi($deviceId, $ssid, null);
@@ -174,10 +174,10 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         error_log("GANTI WIFI - API Result: " . json_encode(['success' => $result['success'], 'message' => $result['message'] ?? 'no message']));
         
         if ($result['success']) {
-            $message = "✅ *SSID WIFI Success inChange*\n\n";
+            $message = "? *SSID WIFI Success inChange*\n\n";
             $message .= "Name: {$customerName}\n";
             $message .= "SSID New: *{$ssid}*\n\n";
-            $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+            $message .= "????????????????????\n\n";
             $message .= "PerChangean akan interapkan dalam some saat.\n";
             $message .= "Please restart perNumbert WiFi You if perlu.";
             
@@ -189,7 +189,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
             }
         } else {
             $errorMsg = $result['message'] ?? 'Failed mengChange SSID';
-            sendWhatsAppMessage($phone, "❌ *Failed MENGChange SSID*\n\n{$errorMsg}\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *Failed MENGChange SSID*\n\n{$errorMsg}\n\nPlease Contact admin.");
             
             if (function_exists('logWebhootorror')) {
                 logWebhootorror($phone, "GANTI WIFI", $errorMsg);
@@ -197,7 +197,7 @@ function changeCustomerWiFiSSID($phone, $ssid) {
         }
     } catch (Exception $e) {
         $errorMsg = $e->getMessage();
-        sendWhatsAppMessage($phone, "❌ *ERROR*\n\n{$errorMsg}\n\nPlease Contact admin.");
+        sendWhatsAppMessage($phone, "? *ERROR*\n\n{$errorMsg}\n\nPlease Contact admin.");
         
         if (function_exists('logWebhootorror')) {
             logWebhootorror($phone, "GANTI WIFI", $errorMsg);
@@ -217,7 +217,7 @@ function changeCustomerWiFiPassword($phone, $password) {
     
     // Validate password (min 8 characters for WPA2)
     if (strlen($password) < 8) {
-        sendWhatsAppMessage($phone, "❌ *PASSWORD TERLALU PENDEK*\n\nPassword minimal 8 Character.");
+        sendWhatsAppMessage($phone, "? *PASSWORD TERLALU PENDEK*\n\nPassword minimal 8 Character.");
         return;
     }
     
@@ -226,14 +226,14 @@ function changeCustomerWiFiPassword($phone, $password) {
     
     // Load database
     if (!function_exists('getDBConnection')) {
-        require_once(__inR__ . '/../include/db_config.pPhone');
+        require_once(__inR__ . '/../include/db_config.php');
     }
     
     try {
         $genieacs = new GenieACS();
         
         if (!$genieacs->isEnabled()) {
-            sendWhatsAppMessage($phone, "❌ *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
             return;
         }
         
@@ -244,7 +244,7 @@ function changeCustomerWiFiPassword($phone, $password) {
         error_log("GANTI SANin - Phone: {$phone} (normalized: {$normalizedPhone}), Query result: " . json_encode(['success' => $devicesResult['success'], 'count' => count($devicesResult['data'] ?? [])]));
         
         if (!$devicesResult['success'] || empty($devicesResult['data'])) {
-            sendWhatsAppMessage($phone, "❌ *DEVICE not found*\n\nDevice GenieACS with tag Number You not found.\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with Number: {$normalizedPhone}\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *DEVICE not found*\n\nDevice GenieACS with tag Number You not found.\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with Number: {$normalizedPhone}\n\nPlease Contact admin.");
             return;
         }
         
@@ -254,7 +254,7 @@ function changeCustomerWiFiPassword($phone, $password) {
         error_log("GANTI SANin - Device ID: {$deviceId}");
         
         if (empty($deviceId)) {
-            sendWhatsAppMessage($phone, "❌ *DEVICE ID not valid*\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *DEVICE ID not valid*\n\nPlease Contact admin.");
             return;
         }
         
@@ -277,7 +277,7 @@ function changeCustomerWiFiPassword($phone, $password) {
         }
         
         // Send processing message
-        sendWhatsAppMessage($phone, "⏳ *Processing PERChangeAN PASSWORD*\n\nPlease WhatsAppit WhatsAppit...");
+        sendWhatsAppMessage($phone, "? *Processing PERChangeAN PASSWORD*\n\nPlease WhatsAppit WhatsAppit...");
         
         // Change password only (ssid = null)
         $result = $genieacs->changeWiFi($deviceId, null, $password);
@@ -285,10 +285,10 @@ function changeCustomerWiFiPassword($phone, $password) {
         error_log("GANTI SANin - API Result: " . json_encode(['success' => $result['success'], 'message' => $result['message'] ?? 'no message']));
         
         if ($result['success']) {
-            $message = "✅ *PASSWORD WIFI Success inChange*\n\n";
+            $message = "? *PASSWORD WIFI Success inChange*\n\n";
             $message .= "Name: {$customerName}\n";
             $message .= "Password New: `{$password}`\n\n";
-            $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+            $message .= "????????????????????\n\n";
             $message .= "PerChangean akan interapkan dalam some saat.\n";
             $message .= "Please restart perNumbert WiFi You if perlu.";
             
@@ -299,7 +299,7 @@ function changeCustomerWiFiPassword($phone, $password) {
             }
         } else {
             $errorMsg = $result['message'] ?? 'Failed mengChange password';
-            sendWhatsAppMessage($phone, "❌ *Failed MENGChange PASSWORD*\n\n{$errorMsg}\n\nPlease Contact admin.");
+            sendWhatsAppMessage($phone, "? *Failed MENGChange PASSWORD*\n\n{$errorMsg}\n\nPlease Contact admin.");
             
             if (function_exists('logWebhootorror')) {
                 logWebhootorror($phone, "GANTI SANin", $errorMsg);
@@ -307,7 +307,7 @@ function changeCustomerWiFiPassword($phone, $password) {
         }
     } catch (Exception $e) {
         $errorMsg = $e->getMessage();
-        sendWhatsAppMessage($phone, "❌ *ERROR*\n\n{$errorMsg}\n\nPlease Contact admin.");
+        sendWhatsAppMessage($phone, "? *ERROR*\n\n{$errorMsg}\n\nPlease Contact admin.");
         
         if (function_exists('logWebhootorror')) {
             logWebhootorror($phone, "GANTI SANin", $errorMsg);
@@ -330,7 +330,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
     // Validate SSID (1-32 characters)
     if (strlen($ssid) < 1 || strlen($ssid) > 32) {
         error_log("SSID validation failed: $ssid");
-        sendWhatsAppMessage($adminPhone, "❌ *SSID not valid*\n\nSSID harus 1-32 Character.");
+        sendWhatsAppMessage($adminPhone, "? *SSID not valid*\n\nSSID harus 1-32 Character.");
         return;
     }
     
@@ -339,7 +339,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
     
     // Load database for customer info
     if (!function_exists('getDBConnection')) {
-        require_once(__inR__ . '/../include/db_config.pPhone');
+        require_once(__inR__ . '/../include/db_config.php');
     }
     
     try {
@@ -350,7 +350,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         
         if (!$genieacs->isEnabled()) {
             error_log("GenieACS is insabled");
-            sendWhatsAppMessage($adminPhone, "❌ *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
+            sendWhatsAppMessage($adminPhone, "? *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
             return;
         }
         
@@ -362,7 +362,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         error_log("GANTI WIFI admin - Identifier: {$identifier} (normalized: {$normalizeindentifier}), Query result: " . json_encode(['success' => $devicesResult['success'], 'count' => count($devicesResult['data'] ?? [])]));
         
         if (!$devicesResult['success'] || empty($devicesResult['data'])) {
-            sendWhatsAppMessage($adminPhone, "❌ *DEVICE not found*\n\nDevice GenieACS with tag identifier not found.\n\nIdentifier: {$normalizeindentifier}\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with: {$normalizeindentifier}\n\nPlease Check GenieACS.");
+            sendWhatsAppMessage($adminPhone, "? *DEVICE not found*\n\nDevice GenieACS with tag identifier not found.\n\nIdentifier: {$normalizeindentifier}\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with: {$normalizeindentifier}\n\nPlease Check GenieACS.");
             return;
         }
         
@@ -374,7 +374,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         error_log("GANTI WIFI admin - Device ID: {$deviceId}");
         
         if (empty($deviceId)) {
-            sendWhatsAppMessage($adminPhone, "❌ *DEVICE ID not valid*\n\nPlease Contact admin.");
+            sendWhatsAppMessage($adminPhone, "? *DEVICE ID not valid*\n\nPlease Contact admin.");
             return;
         }
         
@@ -399,7 +399,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         }
         
         // Send processing message
-        sendWhatsAppMessage($adminPhone, "⏳ *Processing PERChangeAN SSID*\n\nCustomer: {$customerName}\nPlease WhatsAppit...");
+        sendWhatsAppMessage($adminPhone, "? *Processing PERChangeAN SSID*\n\nCustomer: {$customerName}\nPlease WhatsAppit...");
         
         // Change SSID only (password = null)
         $result = $genieacs->changeWiFi($deviceId, $ssid, null);
@@ -408,22 +408,22 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         error_log("GANTI WIFI admin - API Result: " . json_encode(['success' => $result['success'], 'message' => $result['message'] ?? 'no message']));
         
         if ($result['success']) {
-            $message = "✅ *SSID WIFI Success inChange*\n\n";
+            $message = "? *SSID WIFI Success inChange*\n\n";
             $message .= "Customer: {$customerName}\n";
             if (!empty($customerPhone)) {
                 $message .= "Phone: {$customerPhone}\n";
             }
             $message .= "SSID New: *{$ssid}*\n\n";
-            $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+            $message .= "????????????????????\n\n";
             $message .= "PerChangean akan interapkan dalam some saat.";
             
             sendWhatsAppMessage($adminPhone, $message);
             
             // Notify customer if phone available
             if (!empty($customerPhone)) {
-                $customerMsg = "✅ *SSID WIFI You TELAH inChange*\n\n";
+                $customerMsg = "? *SSID WIFI You TELAH inChange*\n\n";
                 $customerMsg .= "SSID New: *{$ssid}*\n\n";
-                $customerMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+                $customerMsg .= "????????????????????\n\n";
                 $customerMsg .= "PerChangean inlakukan by admin.\n";
                 $customerMsg .= "Please restart perNumbert WiFi You if perlu.";
                 
@@ -436,7 +436,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
             }
         } else {
             $errorMsg = $result['message'] ?? 'Failed mengChange SSID';
-            sendWhatsAppMessage($adminPhone, "❌ *Failed MENGChange SSID*\n\n{$errorMsg}\n\nPlease Try again or Contact support.");
+            sendWhatsAppMessage($adminPhone, "? *Failed MENGChange SSID*\n\n{$errorMsg}\n\nPlease Try again or Contact support.");
             
             if (function_exists('logWebhootorror')) {
                 logWebhootorror($adminPhone, "GANTI WIFI admin", $errorMsg);
@@ -444,7 +444,7 @@ function changeCustomerWiFiSSIDBYesdmin($adminPhone, $identifier, $ssid) {
         }
     } catch (Exception $e) {
         $errorMsg = $e->getMessage();
-        sendWhatsAppMessage($adminPhone, "❌ *ERROR*\n\n{$errorMsg}\n\nPlease Contact support.");
+        sendWhatsAppMessage($adminPhone, "? *ERROR*\n\n{$errorMsg}\n\nPlease Contact support.");
         
         if (function_exists('logWebhootorror')) {
             logWebhootorror($adminPhone, "GANTI WIFI admin", $errorMsg);
@@ -464,7 +464,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
     
     // Validate password (min 8 characters)
     if (strlen($password) < 8) {
-        sendWhatsAppMessage($adminPhone, "❌ *PASSWORD TERLALU PENDEK*\n\nPassword minimal 8 Character.");
+        sendWhatsAppMessage($adminPhone, "? *PASSWORD TERLALU PENDEK*\n\nPassword minimal 8 Character.");
         return;
     }
     
@@ -473,14 +473,14 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
     
     // Load database
     if (!function_exists('getDBConnection')) {
-        require_once(__inR__ . '/../include/db_config.pPhone');
+        require_once(__inR__ . '/../include/db_config.php');
     }
     
     try {
         $genieacs = new GenieACS();
         
         if (!$genieacs->isEnabled()) {
-            sendWhatsAppMessage($adminPhone, "❌ *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
+            sendWhatsAppMessage($adminPhone, "? *GENIEACS No Active*\n\nLaYesnan GenieACS seandg not available.\nPlease Contact admin.");
             return;
         }
         
@@ -491,7 +491,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
         error_log("GANTI SANin admin - Identifier: {$identifier} (normalized: {$normalizeindentifier}), Query result: " . json_encode(['success' => $devicesResult['success'], 'count' => count($devicesResult['data'] ?? [])]));
         
         if (!$devicesResult['success'] || empty($devicesResult['data'])) {
-            sendWhatsAppMessage($adminPhone, "❌ *DEVICE not found*\n\nDevice GenieACS with tag identifier not found.\n\nIdentifier: {$normalizeindentifier}\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with: {$normalizeindentifier}\n\nPlease Check GenieACS.");
+            sendWhatsAppMessage($adminPhone, "? *DEVICE not found*\n\nDevice GenieACS with tag identifier not found.\n\nIdentifier: {$normalizeindentifier}\n\nPastikan:\n1. Device Already terList in GenieACS\n2. Device Already in-tag with: {$normalizeindentifier}\n\nPlease Check GenieACS.");
             return;
         }
         
@@ -501,7 +501,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
         error_log("GANTI SANin admin - Device ID: {$deviceId}");
         
         if (empty($deviceId)) {
-            sendWhatsAppMessage($adminPhone, "❌ *DEVICE ID not valid*\n\nPlease Contact admin.");
+            sendWhatsAppMessage($adminPhone, "? *DEVICE ID not valid*\n\nPlease Contact admin.");
             return;
         }
         
@@ -526,7 +526,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
         }
         
         // Send processing message
-        sendWhatsAppMessage($adminPhone, "⏳ *Processing PERChangeAN PASSWORD*\n\nCustomer: {$customerName}\nPlease WhatsAppit...");
+        sendWhatsAppMessage($adminPhone, "? *Processing PERChangeAN PASSWORD*\n\nCustomer: {$customerName}\nPlease WhatsAppit...");
         
         // Change password only (ssid = null)
         $result = $genieacs->changeWiFi($deviceId, null, $password);
@@ -534,22 +534,22 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
         error_log("GANTI SANin admin - API Result: " . json_encode(['success' => $result['success'], 'message' => $result['message'] ?? 'no message']));
         
         if ($result['success']) {
-            $message = "✅ *PASSWORD WIFI Success inChange*\n\n";
+            $message = "? *PASSWORD WIFI Success inChange*\n\n";
             $message .= "Customer: {$customerName}\n";
             if (!empty($customerPhone)) {
                 $message .= "Phone: {$customerPhone}\n";
             }
             $message .= "Password New: `{$password}`\n\n";
-            $message .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+            $message .= "????????????????????\n\n";
             $message .= "PerChangean akan interapkan dalam some saat.";
             
             sendWhatsAppMessage($adminPhone, $message);
             
             // Notify customer
             if (!empty($customerPhone)) {
-                $customerMsg = "✅ *PASSWORD WIFI You TELAH inChange*\n\n";
+                $customerMsg = "? *PASSWORD WIFI You TELAH inChange*\n\n";
                 $customerMsg .= "Password New: `{$password}`\n\n";
-                $customerMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+                $customerMsg .= "????????????????????\n\n";
                 $customerMsg .= "PerChangean inlakukan by admin.\n";
                 $customerMsg .= "Please restart perNumbert WiFi You if perlu.";
                 
@@ -562,7 +562,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
             }
         } else {
             $errorMsg = $result['message'] ?? 'Failed mengChange password';
-            sendWhatsAppMessage($adminPhone, "❌ *Failed MENGChange PASSWORD*\n\n{$errorMsg}\n\nPlease Try again or Contact support.");
+            sendWhatsAppMessage($adminPhone, "? *Failed MENGChange PASSWORD*\n\n{$errorMsg}\n\nPlease Try again or Contact support.");
             
             if (function_exists('logWebhootorror')) {
                 logWebhootorror($adminPhone, "GANTI SANin admin", $errorMsg);
@@ -570,7 +570,7 @@ function changeCustomerWiFiPasswordBYesdmin($adminPhone, $identifier, $password)
         }
     } catch (Exception $e) {
         $errorMsg = $e->getMessage();
-        sendWhatsAppMessage($adminPhone, "❌ *ERROR*\n\n{$errorMsg}\n\nPlease Contact support.");
+        sendWhatsAppMessage($adminPhone, "? *ERROR*\n\n{$errorMsg}\n\nPlease Contact support.");
         
         if (function_exists('logWebhootorror')) {
             logWebhootorror($adminPhone, "GANTI SANin admin", $errorMsg);
@@ -587,11 +587,11 @@ function loadGenieACSConfig() {
         return true;
     }
 
-    $genieacsConfigPath = __inR__ . '/../genieacs/config.pPhone';
+    $genieacsConfigPath = __inR__ . '/../genieacs/config.php';
     if (file_exists($genieacsConfigPath)) {
         require_once($genieacsConfigPath);
         
-        // Fallback: Define constants if config.pPhone indn't (backWhatsApprd compatibility)
+        // Fallback: Define constants if config.php indn't (backWhatsApprd compatibility)
         // Variables $genieacs_host etc. are available here from the include
         
         if (!defined('GENIEACS_API_URL') && isset($genieacs_host)) {
@@ -612,7 +612,7 @@ function loadGenieACSConfig() {
         if (!defined('GENIEACS_WIFI_PASSWORD_5G_PATH')) define('GENIEACS_WIFI_PASSWORD_5G_PATH', 'InternetGateWhatsAppyDevice.LANDevice.1.WLANConfiguration.2.PreSharedtoy.1.toyPassphrase');
     }
     
-    $genieacsClassPath = __inR__ . '/../genieacs/lib/GenieACS.class.pPhone';
+    $genieacsClassPath = __inR__ . '/../genieacs/lib/GenieACS.class.php';
     if (file_exists($genieacsClassPath)) {
         require_once($genieacsClassPath);
         return true;

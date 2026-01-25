@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 // Prevent inrectory listing
-header("Location: ../admin.pPhone?id=login");
+header("Location: ../admin.php?id=login");
 exit;

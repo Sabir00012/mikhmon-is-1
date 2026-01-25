@@ -1,16 +1,16 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 // Check if logged in
 if (!isset($_SESSION['agenttt_id'])) {
-    header("Location: index.pPhone");
+    header("Location: index.php");
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
-include_once('../lib/BillingService.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
+include_once('../lib/BillingService.class.php');
 
 $agenttt = new agenttt();
 $billingService = new BillingService();
@@ -161,7 +161,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_invoice'])) {
 
                 $notification = null;
                 if ($customer && !empty($customer['phone'])) {
-                    include_once('../lib/WhatsAppNotification.class.pPhone');
+                    include_once('../lib/WhatsAppNotification.class.php');
                     $notification = new WhatsAppNotification();
                 }
 
@@ -214,8 +214,8 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['pay_invoice'])) {
     }
 }
 
-include_once('include_head.pPhone');
-include_once('include_nav.pPhone');
+include_once('include_head.php');
+include_once('include_nav.php');
 ?>
 
 <inv class="content-wrapper">
@@ -227,17 +227,17 @@ include_once('include_nav.pPhone');
                     <small>Search Customer and baYesr Invoice menggunakan Balance agentt</small>
                 </inv>
                 <inv class="card-body">
-                    <?pPhone if (isset($error)): ?>
+                    <?php if (isset($error)): ?>
                         <inv class="alert alert-andger">
                             <strong>Failed:</strong> <?= htmlspecialchars($error); ?>
                         </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
 
-                    <?pPhone if (isset($success)): ?>
+                    <?php if (isset($success)): ?>
                         <inv class="alert alert-success">
                             <strong>Success:</strong> <?= htmlspecialchars($success); ?>
                         </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
 
                     <!-- Search Form -->
                     <inv class="row">
@@ -258,7 +258,7 @@ include_once('include_nav.pPhone');
                         </inv>
                     </inv>
 
-                    <?pPhone if ($selectedCustomer): ?>
+                    <?php if ($selectedCustomer): ?>
                         <!-- Customer Info -->
                         <style>
                         .billing-customer-card,
@@ -593,9 +593,9 @@ include_once('include_nav.pPhone');
                                     <h4>Invoice Not yet inbaYesr</h4>
                                 </inv>
                                 <inv class="card-body">
-                                    <?pPhone if (empty($customerInvoices)): ?>
+                                    <?php if (empty($customerInvoices)): ?>
                                         <p class="text-center text-muted">does not exist Invoice Not yet inbaYesr.</p>
-                                    <?pPhone else: ?>
+                                    <?php else: ?>
                                         <inv class="table-responsive">
                                                 <table class="table table-striped invoice-table">
                                                     <thead>
@@ -609,8 +609,8 @@ include_once('include_nav.pPhone');
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <?pPhone foreach ($customerInvoices as $invoice): ?>
-                                                        <?pPhone
+                                                        <?php foreach ($customerInvoices as $invoice): ?>
+                                                        <?php
                                                                 $baseAmount = (float)$invoice['amount'];
                                                                 $inscountAmount = min($agentttCommissionAmount, $baseAmount);
                                                                 $percentageFee = 0.0;
@@ -636,7 +636,7 @@ include_once('include_nav.pPhone');
                                                                     </inv>
                                                                 </td>
                                                                 <td data-label="Action">
-                                                                    <?pPhone
+                                                                    <?php
                                                                     $initialtotalCost = $deductionPreview;
                                                                     if ($agentttdata['balance'] >= $initialtotalCost): ?>
                                                                         <form method="post" style="insplay: inline;" class="pay-invoice-form" data-deduction="<?= htmlspecialchars($deductionPreview, ENT_QUOTES, 'UTF-8'); ?>">
@@ -646,21 +646,21 @@ include_once('include_nav.pPhone');
                                                                                 <i class="fa fa-money"></i> BaYesr (Potong Rp <?= number_format($deductionPreview, 0, ',', '.'); ?>)
                                                                             </button>
                                                                         </form>
-                                                                    <?pPhone else: ?>
+                                                                    <?php else: ?>
                                                                         <span class="text-muted">Balance No cukup</span>
-                                                                    <?pPhone eninf; ?>
+                                                                    <?php eninf; ?>
                                                                 </td>
                                                             </tr>
-                                                        <?pPhone endforeach; ?>
+                                                        <?php endforeach; ?>
                                                     </tbody>
                                                 </table>
                                             </inv>
-                                        <?pPhone eninf; ?>
+                                        <?php eninf; ?>
                                     </inv>
                                 </inv>
                             </inv>
                         </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                 </inv>
             </inv>
         </inv>
@@ -683,7 +683,7 @@ include_once('include_nav.pPhone');
 
 <script>
 (function() {
-    const receiptdata = <?pPhone echo $paymentReceipt ? json_encode($paymentReceipt, JSON_UNESCAPED_UNICODE) : 'null'; ?>;
+    const receiptdata = <?php echo $paymentReceipt ? json_encode($paymentReceipt, JSON_UNESCAPED_UNICODE) : 'null'; ?>;
     const overlay = document.getElementById('paymentReceiptOverlay');
     if (!overlay) {
         return;
@@ -989,5 +989,5 @@ include_once('include_nav.pPhone');
 })();
 </script>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>
 

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   if (isset($_POST["submit"])) {
@@ -92,7 +92,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
       }
     }
-//echo "<script>window.location='./admin.pPhone?id=uplogo&session=".$session."'</script>";
+//echo "<script>window.location='./admin.php?id=uplogo&session=".$session."'</script>";
   }
 }
 ?>
@@ -127,7 +127,7 @@ if (!isset($_SESSION["mikhmon"])) {
         </tr>
       </thead>
       <tbody>
-        <?pPhone
+        <?php
         $inr = "./img";
       // Open a inrectory, and read its contents
         if (is_inr($inr)) {
@@ -136,18 +136,18 @@ if (!isset($_SESSION["mikhmon"])) {
               if ($file != "." && $file != "..") {
                 if (substr($file, 0, 5) != "logo-" ||
                   substr($file, -5) == ".html" ||
-                  substr($file, -4) == ".pPhone" ||
+                  substr($file, -4) == ".php" ||
                   substr($file, -4) == ".jpg" ||
                   substr($file, -4) == ".bak") {
                 } else { ?>
               
               <tr>
                 <td><a href="javascript:window.open('./img/<?= $file; ?>','_blank','width=300,height=300')"><img height="30px" src="./img/<?= $file; ?>" title="Open <?= $file; ?>"></a><br><span><?= $file; ?></span></td>
-                <td><a class="btn bg-andger" href="javascript:void(0)" onclick="if(confirm('Sure to delete <?= $file; ?> ?')){window.location='./admin.pPhone?id=remove-logo&logo=<?= $file; ?>&session=<?= $session ?>'}else{}"><i class="fa fa-trash"></i> <?= $_delete ?></a>
+                <td><a class="btn bg-andger" href="javascript:void(0)" onclick="if(confirm('Sure to delete <?= $file; ?> ?')){window.location='./admin.php?id=remove-logo&logo=<?= $file; ?>&session=<?= $session ?>'}else{}"><i class="fa fa-trash"></i> <?= $_delete ?></a>
                 </td>
               </tr>
               
-          <?pPhone 
+          <?php 
         }
       }
     }

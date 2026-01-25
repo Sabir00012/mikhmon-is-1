@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,19 +19,19 @@ session_start();
 // hide all error
 error_reporting(0);
 if(!isset($_SESSION["mikhmon"])){
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 }else{
 // load session MikroTik
 $session = $_GET['session'];
 $interface = $_GET['iface'];
 //echo $interface
 // load config
-include('../include/config.pPhone');
-include('../include/readcfg.pPhone');
+include('../include/config.php');
+include('../include/readcfg.php');
 
 // routeros api
-include_once('../lib/routeros_api.class.pPhone');
-include_once('../lib/formatbytesbites.pPhone');
+include_once('../lib/routeros_api.class.php');
+include_once('../lib/formatbytesbites.php');
 $API = new RouterosAPI();
 $API->debug = false;
   

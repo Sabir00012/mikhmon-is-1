@@ -1,4 +1,4 @@
-﻿	            	              	            	              
+	            	              	            	              
 <table class="voucher" style=" width: 160px;">
   <tbody>
     <tr>
@@ -12,7 +12,7 @@
       <td>
         <table style="width:100%;">
 <!-- Username = Password    -->
-<?pPhone if ($usermode == "vc") { ?>
+<?php if ($usermode == "vc") { ?>
         <tr>
           <td >Kode voucher</td>
         </tr>
@@ -24,7 +24,7 @@
         </tr>
 <!-- /  -->
 <!-- Username & Password  -->
-<?pPhone 
+<?php 
 } elseif ($usermode == "up") { ?>
           <tr>
           <td style="width: 50%">Username</td>
@@ -37,7 +37,7 @@
         <tr>
           <td colspan="2" style="border: 1px solid black; font-weight:bold;"><?= $valiinty; ?> <?= $timelimit; ?> <?= $datalimit; ?> <?= $price; ?></td>
         </tr>
-<?pPhone 
+<?php 
 } ?>
 <!-- /  -->
         </table>

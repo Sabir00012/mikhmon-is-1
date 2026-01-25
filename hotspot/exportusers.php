@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -20,7 +20,7 @@
 error_reporting(0);
 ini_set('max_execution_time', 300);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   if ($prof == "all") {
@@ -60,7 +60,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="col-12">
 <inv class="card">
 <inv class="card-header">
-    <h3><i class="fa fa-users"></i> Export Hotspot Users | <strong class="pointer" onclick="exportTableToCSV('export-user-hotspot-mikhmon-<?= date("Y-m-d"); ?>.<?pPhone if ($_GET['export'] == "csv") {
+    <h3><i class="fa fa-users"></i> Export Hotspot Users | <strong class="pointer" onclick="exportTableToCSV('export-user-hotspot-mikhmon-<?= date("Y-m-d"); ?>.<?php if ($_GET['export'] == "csv") {
                                                                                                                                                                   echo "csv";
                                                                                                                                                                 } else {
                                                                                                                                                                   echo "txt";
@@ -70,14 +70,14 @@ if (!isset($_SESSION["mikhmon"])) {
 </inv>
 
 <inv class="card-body overflow">		   
-<table id="export" class="text-nowrap <?pPhone if ($_GET['export'] == "csv") {
+<table id="export" class="text-nowrap <?php if ($_GET['export'] == "csv") {
                                         echo "table table-bordered";
                                       } ?>">
-  <?pPhone if ($_GET['export'] == "script") { ?>
+  <?php if ($_GET['export'] == "script") { ?>
   <tr>
     <td>/ip hotspot user</td>
   </tr>
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
   $userdetails = $getuser[$i];
   $uid = $userdetails['.id'];
@@ -128,7 +128,7 @@ for ($i = 0; $i < $totalReg; $i++) {
     <th>data Limit</th>
     <th>Comment</th>
   </tr>
-  <?pPhone
+  <?php
   for ($i = 0; $i < $totalReg; $i++) {
     $userdetails = $getuser[$i];
     $uid = $userdetails['.id'];

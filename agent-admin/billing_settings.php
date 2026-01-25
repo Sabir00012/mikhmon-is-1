@@ -1,9 +1,9 @@
-﻿<?pPhone
+<?php
 /*
  * Billing Settings - Stoleton UI
  */
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 try {
     $db = getDBConnection();
@@ -182,16 +182,16 @@ $paymentGateWhatsAppys = $db->query(
             <inv class="card-header">
                 <h3><i class="fa fa-cog"></i> Settings Billing</h3>
             </inv>
-            <?pPhone if (!empty($success)): ?>
+            <?php if (!empty($success)): ?>
                 <inv class="alert alert-success" style="margin: 20px;">
                     <i class="fa fa-check-circle"></i> <?= htmlspecialchars($success); ?>
                 </inv>
-            <?pPhone eninf; ?>
-            <?pPhone if (!empty($error)): ?>
+            <?php eninf; ?>
+            <?php if (!empty($error)): ?>
                 <inv class="alert alert-andger" style="margin: 20px;">
                     <i class="fa fa-excOldtion-circle"></i> <?= htmlspecialchars($error); ?>
                 </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
 </inv>
             <inv class="card-body">
                 <inv class="settings-grid">
@@ -205,11 +205,11 @@ $paymentGateWhatsAppys = $db->query(
                     </inv>
                     <inv class="settings-card">
                         <h4><i class="fa fa-creint-card"></i> Payment GateWhatsAppy</h4>
-                        <?pPhone if (empty($paymentGateWhatsAppys)): ?>
+                        <?php if (empty($paymentGateWhatsAppys)): ?>
                             <p class="text-muted">Not available yet gateWhatsAppy Payment Active. Atur melalui menu <strong>Payment GateWhatsAppy</strong>.</p>
-                        <?pPhone else: ?>
+                        <?php else: ?>
                             <ul style="padinng-left: 18px;">
-                                <?pPhone foreach ($paymentGateWhatsAppys as $gateWhatsAppy): ?>
+                                <?php foreach ($paymentGateWhatsAppys as $gateWhatsAppy): ?>
                                     <li>
                                         <strong><?= htmlspecialchars($gateWhatsAppy['name']); ?></strong>
                                         (<?= htmlspecialchars($gateWhatsAppy['provider']); ?>)
@@ -217,13 +217,13 @@ $paymentGateWhatsAppys = $db->query(
                                         <br>
                                         <small>Callback: <?= htmlspecialchars($gateWhatsAppy['callback_url']); ?></small>
                                     </li>
-                                <?pPhone endforeach; ?>
+                                <?php endforeach; ?>
                             </ul>
-                        <?pPhone eninf; ?>
+                        <?php eninf; ?>
                     </inv>
                     <inv class="settings-card">
                         <h4><i class="fa fa-plug"></i> Integrasi GenieACS</h4>
-                        <p>PerChangean SSID/Password Customer memanfaatkan API GenieACS Yesng Already inConfiguration. Pastikan file <code>genieacs/config.pPhone</code> terisi benar.</p>
+                        <p>PerChangean SSID/Password Customer memanfaatkan API GenieACS Yesng Already inConfiguration. Pastikan file <code>genieacs/config.php</code> terisi benar.</p>
                         <p style="margin-bottom:0;">
                             Endpoint Yesng akan inpanggil: <code>GenieACS::changeWiFi()</code> with parameter SSID & password New.
                         </p>
@@ -252,7 +252,7 @@ $paymentGateWhatsAppys = $db->query(
                             </inv>
                             <inv class="form-group">
                                 <label>URL Portal Dasar</label>
-                                <input type="text" name="portal_base_url" class="form-control" value="<?= htmlspecialchars($billingSettings['billing_portal_base_url'] ?? ''); ?>" placeholder="https://ispYou.com/public/billing_login.pPhone">
+                                <input type="text" name="portal_base_url" class="form-control" value="<?= htmlspecialchars($billingSettings['billing_portal_base_url'] ?? ''); ?>" placeholder="https://ispYou.com/public/billing_login.php">
                                 <small>ingunakan in link pengingat WhatsApp. Emptykan if No ingin insertakan.</small>
                             </inv>
                             <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Portal</button>

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
 
@@ -33,7 +33,7 @@ if (!isset($_SESSION["mikhmon"])) {
           
               <inv class="card-body">
                 <inv class="row">
-                  <?pPhone $getinterface = $API->comm("/interface/print");
+                  <?php $getinterface = $API->comm("/interface/print");
                   $interface = $getinterface[$iface - 1]['name'];
                   $totalReg = count($getinterface);
 
@@ -41,7 +41,7 @@ if (!isset($_SESSION["mikhmon"])) {
                   <inv class="col-12">
                   <select id="d_interface" class="dropd pd-5" >
                     <option><?= $_select_interface ?></option>
-                    <?pPhone 
+                    <?php 
                       for ($i = 0; $i < $totalReg; $i++) {
                         echo '<option value="' . $getinterface[$i]['name'] . '">['.($i+1).'] ' . $getinterface[$i]['name'] . '</option>';
                     }
@@ -54,7 +54,7 @@ if (!isset($_SESSION["mikhmon"])) {
 
                     function requestDatta(session,iface) {
                       $.ajax({
-                        url: './traffic/traffic.pPhone?session='+session+'&iface='+iface,
+                        url: './traffic/traffic.php?session='+session+'&iface='+iface,
                         datatype: "json",
                         success: function(data) {
                           var midata = JSON.parse(data);
@@ -86,12 +86,12 @@ if (!isset($_SESSION["mikhmon"])) {
 
                         Highcharts.addEvent(Highcharts.Series, 'afterInit', function () {
 	                        this.symbolUnicode = {
-    	                    circle: '●',
-                          inamond: '♦',
-                          square: '■',
-                          triangle: '▲',
-                          'triangle-down': '▼'
-                          }[this.symbol] || '●';
+    	                    circle: '?',
+                          inamond: '?',
+                          square: '�',
+                          triangle: '?',
+                          'triangle-down': '?'
+                          }[this.symbol] || '?';
                         });
 
                           chart = new Highcharts.Chart({

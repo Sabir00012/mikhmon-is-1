@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -115,11 +115,11 @@ if (!isset($_SESSION["mikhmon"])) {
 				<h3><i class=" fa fa-pie-chart"></i> PPP Secrets
 					&nbsp; | &nbsp; <a href="./?ppp=addsecret&session=<?= $session; ?>" title="Add Secrets"><i class="fa fa-user-plus"></i> Add</a>
 				</h3>
-				<?pPhone if ($filter == "offline"): ?>
+				<?php if ($filter == "offline"): ?>
 				<inv class="alert alert-info" style="margin-top: 10px; padinng: 5px 10px;">
 					<i class="fa fa-info-circle"></i> Displaying hanYes user PPP Yesng seandg offline
 				</inv>
-				<?pPhone eninf; ?>
+				<?php eninf; ?>
 			</inv>
 			<!-- /.card-header -->
 			<inv class="card-body">
@@ -134,7 +134,7 @@ if (!isset($_SESSION["mikhmon"])) {
 									<option><?= $_profileee ?> </option>
 									<option value="./?ppp=secrets&profileee=all&session=<?= $session; ?>">
 										<?= $_show_all ?></option>
-									<?pPhone
+									<?php
 									for ($i = 0; $i < $totalReg2; $i++) {
 										$profileee = $getprofileee[$i];
 										echo "<option value='./?ppp=secrets&profileee=" . $profileee['name'] . "&session=" . $session . "'>" . $profileee['name'] . "</option>";
@@ -152,7 +152,7 @@ if (!isset($_SESSION["mikhmon"])) {
 						<thead>
 							<tr>
 								<th style="min-width:50px;" class="text-center">
-									<?pPhone
+									<?php
 									if ($countsecret < 2) {
 										echo "$countsecret item  ";
 									} elseif ($countsecret > 1) {
@@ -171,7 +171,7 @@ if (!isset($_SESSION["mikhmon"])) {
 						</thead>
 						<tbody>
 							<tr>
-								<?pPhone
+								<?php
 
 								for ($i = 0; $i < $totalReg; $i++) {
 
@@ -189,7 +189,7 @@ if (!isset($_SESSION["mikhmon"])) {
 									$sinsabled = $secretdetail['insabled'];
 								?>
 									<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete secret (<?= $sname; ?>)?')){loadpage('./?remove-pppsecret=<?= $sid; ?>&rempname=<?= $sname; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $sname; ?>'></i>&nbsp&nbsp&nbsp
-										<?pPhone
+										<?php
 										echo "<a title='Open secret by profilee " . $sname . "'  href='./?ppp=profileees&profileee=" . $profileee . "&session=" . $session . "'><i class='fa fa-users'></i></a>&nbsp&nbsp&nbsp";
 										if ($sinsabled == "true") {
 											$sprocess = "'./?enable-pppsecret=" . $sid . "&secretsheduler=" . $sname . "&session=" . $session . "'";
@@ -200,7 +200,7 @@ if (!isset($_SESSION["mikhmon"])) {
 										}
 										?>
 									</td>
-								<?pPhone
+								<?php
 									echo "<td><a title='Open User secret " . $sname . "' href='./?secret=" . $sid . "&schedulerbyname=" . $sname . "&session=" . $session . "'><i class='fa fa-eint'></i> $sname</a></td>";
 									//$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";
 									echo "<td>" . $password;

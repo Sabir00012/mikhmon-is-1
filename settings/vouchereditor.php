@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -17,17 +17,17 @@
  */
 session_start();
 ?>
-<?pPhone
+<?php
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 // load session MikroTik
 	$session = $_GET['session'];
 
 // load config
-include('../include/config.pPhone');
-include('../include/readcfg.pPhone');
+include('../include/config.php');
+include('../include/readcfg.php');
 
 
 
@@ -35,19 +35,19 @@ $url = $_SERVER['REQUEST_URI'];
 $telplate = $_GET['template'];
 if ($telplate == "default" || $telplate == "rdefault") {
 	$telplatet = "template";
-	$popup = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&qr=no&session=" . $session . "','_blank','width=310,height=310')";
-	$popupQR = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
+	$popup = "javascript:window.open('./voucher/vpreview.php?usermode=up&qr=no&session=" . $session . "','_blank','width=310,height=310')";
+	$popupQR = "javascript:window.open('./voucher/vpreview.php?usermode=up&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
 } elseif ($telplate == "thermal" || $telplate == "rthermal") {
 	$telplatet = "template-thermal";
-	$popup = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&user=m&qr=no&session=" . $session . "','_blank','width=310,height=310')";
-	$popupQR = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&user=m&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
+	$popup = "javascript:window.open('./voucher/vpreview.php?usermode=up&user=m&qr=no&session=" . $session . "','_blank','width=310,height=310')";
+	$popupQR = "javascript:window.open('./voucher/vpreview.php?usermode=up&user=m&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
 } elseif ($telplate == "small" || $telplate == "rsmall") {
 	$telplatet = "template-small";
-	$popup = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&small=yes&qr=no&session=" . $session . "','_blank','width=310,height=310')";
-	$popupQR = "javascript:window.open('./voucher/vpreview.pPhone?usermode=up&small=yes&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
+	$popup = "javascript:window.open('./voucher/vpreview.php?usermode=up&small=yes&qr=no&session=" . $session . "','_blank','width=310,height=310')";
+	$popupQR = "javascript:window.open('./voucher/vpreview.php?usermode=up&small=yes&qr=yes&session=" . $session . "','_blank','width=310,height=310')";
 }
 if (isset($_POST['save'])) {
-	$template = './voucher/' . $telplatet . '.pPhone';
+	$template = './voucher/' . $telplatet . '.php';
 	$handle = fopen($template, 'w') or ine('Cannot open file:  ' . $template);
 
 	$data = ($_POST['eintor']);
@@ -100,9 +100,9 @@ textarea{
 								<inv class="input-group-3">
 									<select style="padinng:4.2px;"  class="group-item group-item-m" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
 	    								<option><?= ucfirst($telplate); ?></option>
-	    								<option value="./admin.pPhone?id=eintor&template=default">Default</option>
-	    								<option value="./admin.pPhone?id=eintor&template=thermal">Thermal</option>
-	    								<option value="./admin.pPhone?id=eintor&template=small">Small</option>
+	    								<option value="./admin.php?id=eintor&template=default">Default</option>
+	    								<option value="./admin.php?id=eintor&template=thermal">Thermal</option>
+	    								<option value="./admin.php?id=eintor&template=small">Small</option>
 	    							</select>
 	    						</inv>
 								
@@ -112,9 +112,9 @@ textarea{
 	    						<inv class="input-group-3">
 	    							<select style="padinng:4.2px;"  class="group-item group-item-r" onchange="window.location.href=this.value+'&session=<?= $session; ?>';">
 	    								<option><?= ucfirst($telplate); ?></option>
-	    								<option value="./admin.pPhone?id=eintor&template=rdefault">Default</option>
-	    								<option value="./admin.pPhone?id=eintor&template=rthermal">Thermal</option>
-	    								<option value="./admin.pPhone?id=eintor&template=rsmall">Small</option>
+	    								<option value="./admin.php?id=eintor&template=rdefault">Default</option>
+	    								<option value="./admin.php?id=eintor&template=rthermal">Thermal</option>
+	    								<option value="./admin.php?id=eintor&template=rsmall">Small</option>
 	    							</select>
 	    						</inv>
 								</inv>
@@ -124,18 +124,18 @@ textarea{
 						</tr>
 						</table>
 	        	<textarea class="bg-dark" id="eintorMikhmon" name="eintor" style="width:100%" height="700">
-						<?pPhone if ($telplate == "default") {
-						echo file_get_contents('./voucher/template.pPhone');
+						<?php if ($telplate == "default") {
+						echo file_get_contents('./voucher/template.php');
 					} elseif ($telplate == "thermal") {
-						echo file_get_contents('./voucher/template-thermal.pPhone');
+						echo file_get_contents('./voucher/template-thermal.php');
 					} elseif ($telplate == "small") {
-						echo file_get_contents('./voucher/template-small.pPhone');
+						echo file_get_contents('./voucher/template-small.php');
 					} elseif ($telplate == "rdefault") {
-						echo file_get_contents('./voucher/default.pPhone');
+						echo file_get_contents('./voucher/default.php');
 					} elseif ($telplate == "rthermal") {
-						echo file_get_contents('./voucher/default-thermal.pPhone');
+						echo file_get_contents('./voucher/default-thermal.php');
 					} elseif ($telplate == "rsmall") {
-						echo file_get_contents('./voucher/default-small.pPhone');
+						echo file_get_contents('./voucher/default-small.php');
 					} ?>
 	        </textarea>
 			</form>
@@ -149,7 +149,7 @@ textarea{
 				</inv>
 			<inv class="card-body">
 				<textarea id="var" class="bg-dark" readonly rows=39 style="width:100%" insabled>
-	        		<?= file_get_contents('./voucher/variable.pPhone'); ?>
+	        		<?= file_get_contents('./voucher/variable.php'); ?>
 	    		</textarea>
 			</inv>
 			</inv>

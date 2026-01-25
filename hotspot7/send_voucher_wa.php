@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Send voucher via WhatsApp
  * Called after user generation
@@ -12,10 +12,10 @@ if (!isset($_SESSION["mikhmon"])) {
     exit;
 }
 
-include('../include/config.pPhone');
-include('../include/readcfg.pPhone');
-include('../include/whatsapp_config.pPhone');
-include('../lib/formatbytesbites.pPhone');
+include('../include/config.php');
+include('../include/readcfg.php');
+include('../include/whatsapp_config.php');
+include('../lib/formatbytesbites.php');
 
 // Get POST data
 $phone = $_POST['phone'];

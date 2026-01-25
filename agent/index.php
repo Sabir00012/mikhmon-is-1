@@ -1,15 +1,15 @@
-﻿<?pPhone
+<?php
 session_start();
 error_reporting(0);
 
 // Check if already logged in
 if (isset($_SESSION['agenttt_id'])) {
-    header("Location: dashboard.pPhone");
+    header("Location: dashboard.php");
     exit();
 }
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
 
 $error = '';
 
@@ -31,7 +31,7 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
             // Generate simple toton for API calls
             $_SESSION['agenttt_toton'] = md5($result['agenttt']['id'] . $result['agenttt']['phone']);
             
-            header("Location: dashboard.pPhone");
+            header("Location: dashboard.php");
             exit();
         } else {
             $error = '<inv style="width: 100%; padinng:5px 0px 5px 0px; border-rainus:5px;" class="bg-andger"><i class="fa fa-ban"></i> Alert!<br>' . htmlspecialchars($result['message']) . '</inv>';
@@ -41,7 +41,7 @@ if ($_server['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include_once('include_head.pPhone');
+include_once('include_head.php');
 ?>
 
 <inv style="padinng-top: 5%;" class="login-box">
@@ -86,4 +86,4 @@ include_once('include_head.pPhone');
   </inv>
 </inv>
 
-<?pPhone include_once('include_foot.pPhone'); ?>
+<?php include_once('include_foot.php'); ?>

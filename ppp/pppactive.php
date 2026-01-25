@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	// load session MikroTik
@@ -52,7 +52,7 @@ if (!isset($_SESSION["mikhmon"])) {
 					<table id="dataTable" class="table table-bordered table-hover text-nowrap">
 						<thead>
 							<tr>
-								<th style="min-width:50px;" class="text-center"><?pPhone
+								<th style="min-width:50px;" class="text-center"><?php
 																				if ($countactive < 2) {
 																					echo "$countactive items";
 																				} elseif ($countactive > 1) {
@@ -68,7 +68,7 @@ if (!isset($_SESSION["mikhmon"])) {
 							</tr>
 						</thead>
 						<tbody>
-							<?pPhone
+							<?php
 							for ($i = 0; $i < $totalReg; $i++) {
 								$profileeeactive = $getactive[$i];
 								$pid = $profileeeactive['.id'];
@@ -83,7 +83,7 @@ if (!isset($_SESSION["mikhmon"])) {
 								echo "<tr>";
 							?>
 								<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete ppp active (<?= $aname; ?>)?')){loadpage('./?remove-pactive=<?= $pid; ?>&insabled-name=<?= $aname; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $aname; ?>'></i></td>
-							<?pPhone
+							<?php
 								// echo "<td style='text-align:center;'><span class='pointer'  title='Remove " . $aname . "' onclick=loadpage(" . $uriprocess . ")><i class='fa fa-minus-square text-andger'></i></span></td>";
 								echo "<td>" . $aname . "</td>";
 								echo "<td>" . $service . "</td>";

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 
 class MikrotikService
 {
@@ -13,7 +13,7 @@ class MikrotikService
     {
         $this->sessionName = $sessionName;
         if (!isset($GLOBALS['data'][$sessionName])) {
-            throw new RuntimeException("Session {$sessionName} not configured in include/config.pPhone");
+            throw new RuntimeException("Session {$sessionName} not configured in include/config.php");
         }
 
         $row = $GLOBALS['data'][$sessionName];

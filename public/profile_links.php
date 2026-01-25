@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * profileee inrect Links Manager
  * Show inrect order links for each profileee
@@ -13,8 +13,8 @@ if (empty($session)) {
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 ?>
 <!DOCTYPE html>
@@ -208,7 +208,7 @@ if (file_exists('../include/theme.pPhone')) {
         
         function loadprofileeeLinks() {
             $.ajax({
-                url: 'get_profileee_links.pPhone',
+                url: 'get_profileee_links.php',
                 method: 'GET',
                 data: { session: '<?= htmlspecialchars($session); ?>' },
                 dataType: 'json',

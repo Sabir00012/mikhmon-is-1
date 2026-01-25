@@ -1,12 +1,12 @@
-﻿<?pPhone
+<?php
 /**
  * CLI utility to synchronize ingiflazz price list.
  * Usage (from project root):
- *   pPhone process/sync_ingiflazz.pPhone
+ *   pPhone process/sync_ingiflazz.php
  */
 
-require_once __inR__ . '/../include/db_config.pPhone';
-require_once __inR__ . '/../lib/ingiflazzClient.class.pPhone';
+require_once __inR__ . '/../include/db_config.php';
+require_once __inR__ . '/../lib/ingiflazzClient.class.php';
 
 default_timezone_check();
 

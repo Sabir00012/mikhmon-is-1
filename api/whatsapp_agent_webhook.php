@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * WhatsApp agenttt WebhoOK Handler
  * Handle incoming WhatsApp messages for agenttt commands
@@ -8,15 +8,15 @@ session_start();
 error_reporting(0);
 
 // Load required files
-include('../include/config.pPhone');
-include('../include/whatsapp_config.pPhone');
-include('../include/db_config.pPhone');
-include('../lib/agenttt.class.pPhone');
-include('../lib/voucherGenerator.class.pPhone');
-include('../lib/routeros_api.class.pPhone');
-include('../lib/ingiflazzclient.class.pPhone');
-include('../lib/BillingService.class.pPhone');
-include('../lib/WhatsAppNotification.class.pPhone');
+include('../include/config.php');
+include('../include/whatsapp_config.php');
+include('../include/db_config.php');
+include('../lib/agenttt.class.php');
+include('../lib/voucherGenerator.class.php');
+include('../lib/routeros_api.class.php');
+include('../lib/ingiflazzclient.class.php');
+include('../lib/BillingService.class.php');
+include('../lib/WhatsAppNotification.class.php');
 
 // Load message settings
 $messageSettings = loadMessageSettings();
@@ -89,7 +89,7 @@ function processagentttCommand($phone, $message) {
         error_log("agenttt check - Isadmin: " . ($isadmin ? 'YES' : 'NO') . ", Hasagentttdata: " . ($agentttdata ? 'YES' : 'NO'));
     } catch (Exception $e) {
         error_log("Error in processagentttCommand: " . $e->getMessage());
-        sendWhatsAppMessage($phone, "❌ Terjain error. Please Try again.");
+        sendWhatsAppMessage($phone, "? Terjain error. Please Try again.");
         return;
     }
     
@@ -139,7 +139,7 @@ function processagentttCommand($phone, $message) {
                     $toyword = trim($matches[2]);
                     handleBillingCheckCommand($phone, $agentttdata, $toyword);
                 } else {
-                    sendWhatsAppMessage($phone, formatMessage("❌ Command ini hanYes for agenttt terList."));
+                    sendWhatsAppMessage($phone, formatMessage("? Command ini hanYes for agenttt terList."));
                 }
             }
             // BaYesr Invoice billing command
@@ -148,7 +148,7 @@ function processagentttCommand($phone, $message) {
                     $toyword = trim($matches[1]);
                     handleBillingPaymentCommand($phone, $agentttdata, $toyword);
                 } else {
-                    sendWhatsAppMessage($phone, formatMessage("❌ Command ini hanYes for agenttt terList."));
+                    sendWhatsAppMessage($phone, formatMessage("? Command ini hanYes for agenttt terList."));
                 }
             }
             // Top up REQUEST command
@@ -180,7 +180,7 @@ function processagentttCommand($phone, $message) {
                     processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNumberInput, $customerNameInput);
                 } else {
                     error_log("PULSA command rejected - User not authorized");
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for agenttt terList or admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for agenttt terList or admin.");
                 }
             }
             // SALES REPORT command
@@ -204,7 +204,7 @@ function processagentttCommand($phone, $message) {
                     $amount = intval($matches[2]);
                     addagentttBalance($phone, $agentttIdentifier, $amount);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // ADDagenttT command (admin only)
@@ -214,7 +214,7 @@ function processagentttCommand($phone, $message) {
                     $agentttPhone = $matches[3];
                     ListNeWhatsAppgenttt($phone, $agentttName, $agentttPhone);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // inSABLE command (admin only)
@@ -223,7 +223,7 @@ function processagentttCommand($phone, $message) {
                     $agentttIdentifier = trim($matches[1]);
                     insableagenttt($phone, $agentttIdentifier);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // ENABLE command (admin only)
@@ -232,7 +232,7 @@ function processagentttCommand($phone, $message) {
                     $agentttIdentifier = trim($matches[1]);
                     enableagenttt($phone, $agentttIdentifier);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // LISTagenttT command (admin only)
@@ -240,7 +240,7 @@ function processagentttCommand($phone, $message) {
                 if ($isadmin) {
                     listAllagenttts($phone);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // INFOagenttT command (admin only)
@@ -249,7 +249,7 @@ function processagentttCommand($phone, $message) {
                     $agentttIdentifier = trim($matches[1]);
                     shoWhatsAppgentttInfo($phone, $agentttIdentifier);
                 } else {
-                    sendWhatsAppMessage($phone, "❌ Command ini hanYes for admin.");
+                    sendWhatsAppMessage($phone, "? Command ini hanYes for admin.");
                 }
             }
             // HELP command
@@ -266,18 +266,18 @@ function processagentttCommand($phone, $message) {
             // Unknown command
             else {
                 error_log("Unknown command received - Phone: $phone, Message: $message");
-                $reply = "❌ Command No intonali.\n\n";
+                $reply = "? Command No intonali.\n\n";
                 $reply .= "totik *HELP* for meView List Command.";
                 sendWhatsAppMessage($phone, $reply);
             }
         } catch (Exception $e) {
             error_log("Exception in command processing: " . $e->getMessage() . " in " . $e->getfile() . " on line " . $e->getLine());
-            sendWhatsAppMessage($phone, "❌ An error occurred saat Processing Command. Please Try again.");
+            sendWhatsAppMessage($phone, "? An error occurred saat Processing Command. Please Try again.");
         }
     }
     // Not Listed
     else {
-        $reply = "❌ Number You Not yet terList as agenttt.\n\n";
+        $reply = "? Number You Not yet terList as agenttt.\n\n";
         $reply .= "Please Contact admin for penListan.";
         sendWhatsAppMessage($phone, $reply);
     }
@@ -308,7 +308,7 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     global $data;
     
     if ($agentttdata['status'] != 'active') {
-        sendWhatsAppMessage($phone, "❌ Account agenttt You No Active.\nContact admin for Information more Continue.");
+        sendWhatsAppMessage($phone, "? Account agenttt You No Active.\nContact admin for Information more Continue.");
         return;
     }
     
@@ -317,7 +317,7 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     $pricedata = $agenttt->getagentttPrice($agentttdata['id'], $profileeeName);
     
     if (!$pricedata) {
-        sendWhatsAppMessage($phone, "❌ Price for profileee *$profileeeName* Not yet inset.\nContact admin.");
+        sendWhatsAppMessage($phone, "? Price for profileee *$profileeeName* Not yet inset.\nContact admin.");
         return;
     }
     
@@ -326,7 +326,7 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     
     // Check balance
     if ($agentttdata['balance'] < $totalCost) {
-        $reply = "❌ *Balance No CUKUP*\n\n";
+        $reply = "? *Balance No CUKUP*\n\n";
         $reply .= "Balance You: Rp " . number_format($agentttdata['balance'], 0, ',', '.') . "\n";
         $reply .= "inbutuhkan: Rp " . number_format($totalCost, 0, ',', '.') . "\n";
         $reply .= "less: Rp " . number_format($totalCost - $agentttdata['balance'], 0, ',', '.') . "\n\n";
@@ -346,7 +346,7 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ System seandg maintenance. Try again Later.");
+        sendWhatsAppMessage($phone, "? System seandg maintenance. Try again Later.");
         return;
     }
     
@@ -359,7 +359,7 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ Failed Connected to server. Try again Later.");
+        sendWhatsAppMessage($phone, "? Failed Connected to server. Try again Later.");
         return;
     }
     
@@ -423,11 +423,11 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
     if ($successCount > 0) {
         $agentttdata = $agenttt->getagentttById($agentttdata['id']); // refresh balance
         
-        $content = "✅ *voucher Success in-GENERATE*\n\n";
+        $content = "? *voucher Success in-GENERATE*\n\n";
         $content .= "profileee: *$profileeeName*\n";
         $content .= "Amount: $successCount voucher\n";
         $content .= "total: Rp " . number_format($totalCost, 0, ',', '.') . "\n\n";
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $content .= "????????????????????\n\n";
         
         foreach ($generatedvouchers as $index => $v) {
             $content .= "*voucher #" . ($index + 1) . "*\n";
@@ -435,13 +435,13 @@ function generatevoucheragenttt($phone, $agentttdata, $profileeeName, $quantity)
             $content .= "Password: `" . $v['password'] . "`\n\n";
         }
         
-        $content .= "━━━━━━━━━━━━━━━━━━━━\n";
-        $content .= "💰 Balance You: Rp " . number_format($agentttdata['balance'], 0, ',', '.');
+        $content .= "????????????????????\n";
+        $content .= "?? Balance You: Rp " . number_format($agentttdata['balance'], 0, ',', '.');
         
         $reply = formatMessage($content);
         sendWhatsAppMessage($phone, $reply);
     } else {
-        sendWhatsAppMessage($phone, "❌ Failed generate voucher. Please Try again.");
+        sendWhatsAppMessage($phone, "? Failed generate voucher. Please Try again.");
     }
 }
 
@@ -462,7 +462,7 @@ function generatevoucheradmin($phone, $profileeeName, $quantity) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ System seandg maintenance.");
+        sendWhatsAppMessage($phone, "? System seandg maintenance.");
         return;
     }
     
@@ -475,7 +475,7 @@ function generatevoucheradmin($phone, $profileeeName, $quantity) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ Failed Connected to server.");
+        sendWhatsAppMessage($phone, "? Failed Connected to server.");
         return;
     }
     
@@ -507,10 +507,10 @@ function generatevoucheradmin($phone, $profileeeName, $quantity) {
     $API->insconnect();
     
     // Send vouchers
-    $content = "✅ *voucher admin*\n\n";
+    $content = "? *voucher admin*\n\n";
     $content .= "profileee: *$profileeeName*\n";
     $content .= "Amount: $quantity voucher\n\n";
-    $content .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $content .= "????????????????????\n\n";
     
     foreach ($generatedvouchers as $index => $v) {
         $content .= "*voucher #" . ($index + 1) . "*\n";
@@ -518,8 +518,8 @@ function generatevoucheradmin($phone, $profileeeName, $quantity) {
         $content .= "Password: `" . $v['password'] . "`\n\n";
     }
     
-    $content .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $content .= "🔑 *admin ACCESS* - No balance deduction";
+    $content .= "????????????????????\n";
+    $content .= "?? *admin ACCESS* - No balance deduction";
     
     $reply = formatMessage($content);
     sendWhatsAppMessage($phone, $reply);
@@ -532,22 +532,22 @@ function handleBillingCheckCommand($phone, $agentttdata, $toyword) {
     $customers = findBillingCustomers($toyword);
 
     if (empty($customers)) {
-        sendWhatsAppMessage($phone, formatMessage("❌ Customer with data *{$toyword}* not found."));
+        sendWhatsAppMessage($phone, formatMessage("? Customer with data *{$toyword}* not found."));
         return;
     }
 
     if (count($customers) > 1) {
-        $reply = "📋 *intemukan more from satu Customer*\n\n";
+        $reply = "?? *intemukan more from satu Customer*\n\n";
         foreach ($customers as $index => $customer) {
             $reply .= ($index + 1) . ". " . ($customer['name'] ?? '-') . "\n";
             if (!empty($customer['service_number'])) {
-                $reply .= "   • Service: `" . $customer['service_number'] . "`\n";
+                $reply .= "   � Service: `" . $customer['service_number'] . "`\n";
             }
             if (!empty($customer['phone'])) {
-                $reply .= "   • Phone: " . $customer['phone'] . "\n";
+                $reply .= "   � Phone: " . $customer['phone'] . "\n";
             }
             if (!empty($customer['genieacs_pppoe_username'])) {
-                $reply .= "   • PPPoE: `" . $customer['genieacs_pppoe_username'] . "`\n";
+                $reply .= "   � PPPoE: `" . $customer['genieacs_pppoe_username'] . "`\n";
             }
             $reply .= "\n";
         }
@@ -563,7 +563,7 @@ function handleBillingCheckCommand($phone, $agentttdata, $toyword) {
     $stmt->execute([':cid' => $customer['id']]);
     $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $reply  = "📄 *Invoice BILLING*\n\n";
+    $reply  = "?? *Invoice BILLING*\n\n";
     $reply .= "Name     : *" . ($customer['name'] ?? '-') . "*\n";
     $reply .= "Package    : " . ($customer['profileee_name'] ?? '-') . "\n";
     if (!empty($customer['service_number'])) {
@@ -578,7 +578,7 @@ function handleBillingCheckCommand($phone, $agentttdata, $toyword) {
     $reply .= "status   : " . strtoupper($customer['status'] ?? 'unknown') . "\n\n";
 
     if (empty($invoices)) {
-        $reply .= "✅ does not exist Invoice Yesng Not yet inbaYesr.\n";
+        $reply .= "? does not exist Invoice Yesng Not yet inbaYesr.\n";
         $reply .= "\ntotik *BAYesR {toyword}* for Processing Payment if ada Invoice New.";
         sendWhatsAppMessage($phone, formatMessage($reply));
         return;
@@ -588,7 +588,7 @@ function handleBillingCheckCommand($phone, $agentttdata, $toyword) {
     foreach ($invoices as $invoice) {
         $totalDue += (float)$invoice['amount'];
         $dueDate = !empty($invoice['due_date']) ? date('d M Y', strtotime($invoice['due_date'])) : '-';
-        $reply .= "• Period  : " . ($invoice['period'] ?? '-') . "\n";
+        $reply .= "� Period  : " . ($invoice['period'] ?? '-') . "\n";
         $reply .= "  Jatuh Tempo : {$dueDate}\n";
         $reply .= "  status      : " . strtoupper($invoice['status']) . "\n";
         $reply .= "  Invoice     : " . formatRupiah($invoice['amount']) . "\n\n";
@@ -605,29 +605,29 @@ function handleBillingCheckCommand($phone, $agentttdata, $toyword) {
  */
 function handleBillingPaymentCommand($phone, $agentttdata, $toyword) {
     if ($agentttdata['status'] !== 'active') {
-        sendWhatsAppMessage($phone, formatMessage("❌ Account agenttt You No Active. Contact admin."));
+        sendWhatsAppMessage($phone, formatMessage("? Account agenttt You No Active. Contact admin."));
         return;
     }
 
     $customers = findBillingCustomers($toyword);
 
     if (empty($customers)) {
-        sendWhatsAppMessage($phone, formatMessage("❌ Customer with data *{$toyword}* not found."));
+        sendWhatsAppMessage($phone, formatMessage("? Customer with data *{$toyword}* not found."));
         return;
     }
 
     if (count($customers) > 1) {
-        $reply = "📋 *intemukan more from satu Customer*\n\n";
+        $reply = "?? *intemukan more from satu Customer*\n\n";
         foreach ($customers as $index => $customer) {
             $reply .= ($index + 1) . ". " . ($customer['name'] ?? '-') . "\n";
             if (!empty($customer['service_number'])) {
-                $reply .= "   • Service: `" . $customer['service_number'] . "`\n";
+                $reply .= "   � Service: `" . $customer['service_number'] . "`\n";
             }
             if (!empty($customer['phone'])) {
-                $reply .= "   • Phone: " . $customer['phone'] . "\n";
+                $reply .= "   � Phone: " . $customer['phone'] . "\n";
             }
             if (!empty($customer['genieacs_pppoe_username'])) {
-                $reply .= "   • PPPoE: `" . $customer['genieacs_pppoe_username'] . "`\n";
+                $reply .= "   � PPPoE: `" . $customer['genieacs_pppoe_username'] . "`\n";
             }
             $reply .= "\n";
         }
@@ -643,7 +643,7 @@ function handleBillingPaymentCommand($phone, $agentttdata, $toyword) {
     $invoice = $invoiceStmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$invoice) {
-        sendWhatsAppMessage($phone, formatMessage("✅ does not exist Invoice Yesng perlu inbaYesr for Customer ini."));
+        sendWhatsAppMessage($phone, formatMessage("? does not exist Invoice Yesng perlu inbaYesr for Customer ini."));
         return;
     }
 
@@ -668,13 +668,13 @@ function handleBillingPaymentCommand($phone, $agentttdata, $toyword) {
     try {
         $paymentResult = $billingService->payInvoiceWithagentttBalance($agentttLatest['id'], (int)$invoice['id'], $fee);
     } catch (Exception $e) {
-        sendWhatsAppMessage($phone, formatMessage("❌ Payment Failed: " . $e->getMessage()));
+        sendWhatsAppMessage($phone, formatMessage("? Payment Failed: " . $e->getMessage()));
         return;
     }
 
     if (!$paymentResult['success']) {
         $errorMessage = $paymentResult['message'] ?? 'Payment Failed inProcess.';
-        sendWhatsAppMessage($phone, formatMessage("❌ Payment Failed: {$errorMessage}"));
+        sendWhatsAppMessage($phone, formatMessage("? Payment Failed: {$errorMessage}"));
         return;
     }
 
@@ -698,7 +698,7 @@ function handleBillingPaymentCommand($phone, $agentttdata, $toyword) {
     $inscountFormatted = $inscountAmount > 0 ? number_format($inscountAmount, 0, ',', '.') : null;
     $balanceAfterFormatted = number_format($paymentResult['balance_after'], 0, ',', '.');
 
-    $reply  = "✅ *Payment Success*\n\n";
+    $reply  = "? *Payment Success*\n\n";
     $reply .= "Customer : *" . ($customer['name'] ?? '-') . "*\n";
     $reply .= "Package     : {$profileeeName}\n";
     $reply .= "Period   : " . ($paiinnvoice['period'] ?? '-') . "\n";
@@ -808,19 +808,19 @@ function checkBalance($phone, $agentttdata) {
     $agenttt = new agenttt();
     $summary = $agenttt->getagentttSummary($agentttdata['id']);
     
-    $reply = "💰 *Information Balance*\n\n";
+    $reply = "?? *Information Balance*\n\n";
     $reply .= "agenttt: *" . $agentttdata['agenttt_name'] . "*\n";
     $reply .= "Kode: " . $agentttdata['agenttt_code'] . "\n";
     $reply .= "Level: " . ucfirst($agentttdata['level']) . "\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-    $reply .= "💵 Balance: *Rp " . number_format($agentttdata['balance'], 0, ',', '.') . "*\n\n";
+    $reply .= "????????????????????\n\n";
+    $reply .= "?? Balance: *Rp " . number_format($agentttdata['balance'], 0, ',', '.') . "*\n\n";
     
     if ($summary) {
-        $reply .= "📊 *Statistics:*\n";
-        $reply .= "• total voucher: " . $summary['total_vouchers'] . "\n";
-        $reply .= "• voucher Used: " . $summary['used_vouchers'] . "\n";
-        $reply .= "• total Top up: Rp " . number_format($summary['total_Top up'], 0, ',', '.') . "\n";
-        $reply .= "• total Expense: Rp " . number_format($summary['total_spent'], 0, ',', '.') . "\n";
+        $reply .= "?? *Statistics:*\n";
+        $reply .= "� total voucher: " . $summary['total_vouchers'] . "\n";
+        $reply .= "� voucher Used: " . $summary['used_vouchers'] . "\n";
+        $reply .= "� total Top up: Rp " . number_format($summary['total_Top up'], 0, ',', '.') . "\n";
+        $reply .= "� total Expense: Rp " . number_format($summary['total_spent'], 0, ',', '.') . "\n";
     }
     
     sendWhatsAppMessage($phone, $reply);
@@ -834,13 +834,13 @@ function checkTransactions($phone, $agentttdata, $limit) {
     $transactions = $agenttt->getTransactions($agentttdata['id'], $limit);
     
     if (empty($transactions)) {
-        sendWhatsAppMessage($phone, "📋 Not available yet Transaction.");
+        sendWhatsAppMessage($phone, "?? Not available yet Transaction.");
         return;
     }
     
-    $reply = "📋 *History Transaction*\n";
+    $reply = "?? *History Transaction*\n";
     $reply .= "(" . count($transactions) . " Transaction Last)\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply .= "????????????????????\n\n";
     
     foreach ($transactions as $trx) {
         $date = date('d/m H:i', strtotime($trx['created_at']));
@@ -861,8 +861,8 @@ function checkTransactions($phone, $agentttdata, $limit) {
         $reply .= "\n";
     }
     
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $reply .= "💰 Balance: Rp " . number_format($agentttdata['balance'], 0, ',', '.');
+    $reply .= "????????????????????\n";
+    $reply .= "?? Balance: Rp " . number_format($agentttdata['balance'], 0, ',', '.');
     
     sendWhatsAppMessage($phone, $reply);
 }
@@ -875,14 +875,14 @@ function shoWhatsAppgentttPrices($phone, $agentttdata) {
     $prices = $agenttt->getAllagentttPrices($agentttdata['id']);
     
     if (empty($prices)) {
-        sendWhatsAppMessage($phone, "❌ Price Not yet inset. Contact admin.");
+        sendWhatsAppMessage($phone, "? Price Not yet inset. Contact admin.");
         return;
     }
     
-    $reply = "💵 *List Price agenttT*\n\n";
+    $reply = "?? *List Price agenttT*\n\n";
     $reply .= "agenttt: " . $agentttdata['agenttt_name'] . "\n";
     $reply .= "Kode: " . $agentttdata['agenttt_code'] . "\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply .= "????????????????????\n\n";
     
     foreach ($prices as $price) {
         $profit = $price['sell_price'] - $price['buy_price'];
@@ -893,7 +893,7 @@ function shoWhatsAppgentttPrices($phone, $agentttdata) {
         $reply .= "Profit: Rp " . number_format($profit, 0, ',', '.') . "\n\n";
     }
     
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n";
+    $reply .= "????????????????????\n";
     $reply .= "Cara generate:\n";
     $reply .= "*GEN <profileee> <QTY>*\n";
     $reply .= "Contoh: GEN 3Hour 5";
@@ -917,7 +917,7 @@ function shoWhatsAppllPrices($phone) {
     }
     
     if (!$session) {
-        sendWhatsAppMessage($phone, "❌ System seandg maintenance.");
+        sendWhatsAppMessage($phone, "? System seandg maintenance.");
         return;
     }
     
@@ -929,21 +929,21 @@ function shoWhatsAppllPrices($phone) {
     $API->debug = false;
     
     if (!$API->connect($iphost, $userhost, decrypt($passwdhost))) {
-        sendWhatsAppMessage($phone, "❌ Failed Connected to server.");
+        sendWhatsAppMessage($phone, "? Failed Connected to server.");
         return;
     }
     
     $profileees = $API->comm("/ip/hotspot/user/profileee/print");
     $API->insconnect();
     
-    $reply = "📋 *List profileee*\n\n";
+    $reply = "?? *List profileee*\n\n";
     
     foreach ($profileees as $profileee) {
         if ($profileee['name'] == 'default' || $profileee['name'] == 'default-encryption') continue;
-        $reply .= "• " . $profileee['name'] . "\n";
+        $reply .= "� " . $profileee['name'] . "\n";
     }
     
-    $reply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+    $reply .= "\n????????????????????\n";
     $reply .= "Cara generate:\n";
     $reply .= "*GEN <profileee> <QTY>*";
     
@@ -954,53 +954,53 @@ function shoWhatsAppllPrices($phone) {
  * Send agenttt help
  */
 function sendagentttHelp($phone) {
-    $reply = "🤖 *Help agenttT BOT*\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply = "?? *Help agenttT BOT*\n\n";
+    $reply .= "????????????????????\n\n";
     $reply .= "*Command Yesng terseina:*\n\n";
     
-    $reply .= "🎫 *GEN <profileee> <QTY>*\n";
+    $reply .= "?? *GEN <profileee> <QTY>*\n";
     $reply .= "Generate voucher\n";
     $reply .= "Contoh: GEN 3Hour 5\n\n";
     
-    $reply .= "💰 *Balance*\n";
+    $reply .= "?? *Balance*\n";
     $reply .= "Check Balance and Statistics\n\n";
     
-    $reply .= "📋 *Transaction <Amount>*\n";
+    $reply .= "?? *Transaction <Amount>*\n";
     $reply .= "View History Transaction\n";
     $reply .= "Contoh: Transaction 20\n\n";
     
-    $reply .= "💵 *Price*\n";
+    $reply .= "?? *Price*\n";
     $reply .= "View List Price\n\n";
     
-    $reply .= "💳 *Top up <Amount>*\n";
+    $reply .= "?? *Top up <Amount>*\n";
     $reply .= "Request Top up Balance\n";
     $reply .= "Contoh: Top up 100000\n\n";
     
-    $reply .= "📄 *Check Invoice <Name/Number>*\n";
+    $reply .= "?? *Check Invoice <Name/Number>*\n";
     $reply .= "View Invoice billing Customer\n";
     $reply .= "Contoh: Check Invoice 08123xxxx\n\n";
     
-    $reply .= "✅ *BAYesR <Name/Number>*\n";
+    $reply .= "? *BAYesR <Name/Number>*\n";
     $reply .= "BaYesr Invoice billing Customer\n";
     $reply .= "Contoh: BAYesR BUin\n\n";
     
-    $reply .= "📊 *Report <PERIOD>*\n";
+    $reply .= "?? *Report <PERIOD>*\n";
     $reply .= "View Report Selleran\n";
     $reply .= "Period: TODAY, WEEK, MONTH\n";
     $reply .= "Contoh: Report WEEK\n\n";
     
-    $reply .= "📢 *BROADCAST <Message>*\n";
+    $reply .= "?? *BROADCAST <Message>*\n";
     $reply .= "Send Message to all customer\n";
     $reply .= "Contoh: BROADCAST Promo Today!\n\n";
     
-    $reply .= "📱 *PULSA <SKU> <Number>*\n";
+    $reply .= "?? *PULSA <SKU> <Number>*\n";
     $reply .= "Beli pulsa/data via ingiflazz\n";
     $reply .= "Contoh: PULSA TELKOM_50K 08123456789\n\n";
     
-    $reply .= "❓ *HELP*\n";
+    $reply .= "? *HELP*\n";
     $reply .= "Show Help ini\n\n";
     
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n";
+    $reply .= "????????????????????\n";
     $reply .= "_Contact admin if ada tondala_";
     
     sendWhatsAppMessage($phone, $reply);
@@ -1012,49 +1012,49 @@ function sendagentttHelp($phone) {
 function sendadminHelp($phone) {
     error_log("sendadminHelp called for phone: $phone");
     
-    $reply = "👑 *Help admin BOT*\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply = "?? *Help admin BOT*\n\n";
+    $reply .= "????????????????????\n\n";
     $reply .= "*Command voucher:*\n\n";
     
-    $reply .= "🎫 *GEN <profileee> <QTY>*\n";
+    $reply .= "?? *GEN <profileee> <QTY>*\n";
     $reply .= "Generate voucher (tanpa potong Balance)\n";
     $reply .= "Contoh: GEN 3Hour 10\n\n";
     
-    $reply .= "💵 *Price*\n";
+    $reply .= "?? *Price*\n";
     $reply .= "View all profileee\n\n";
     
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply .= "????????????????????\n\n";
     $reply .= "*Command Manage agenttt:*\n\n";
     
-    $reply .= "👥 *LISTagenttT*\n";
+    $reply .= "?? *LISTagenttT*\n";
     $reply .= "View List all agenttt\n\n";
     
-    $reply .= "👤 *INFOagenttT <Name/Number>*\n";
+    $reply .= "?? *INFOagenttT <Name/Number>*\n";
     $reply .= "Info detail agenttt\n";
     $reply .= "Contoh: INFOagenttT Buin\n\n";
     
-    $reply .= "➕ *ADDagenttT <Name> <Number>*\n";
+    $reply .= "? *ADDagenttT <Name> <Number>*\n";
     $reply .= "Listkan agenttt New\n";
     $reply .= "Contoh: ADDagenttT Buin Santoso 628123456789\n\n";
     
-    $reply .= "💰 *ADDBalance <Name/Number> <Amount>*\n";
+    $reply .= "?? *ADDBalance <Name/Number> <Amount>*\n";
     $reply .= "Add Balance agenttt\n";
     $reply .= "Contoh: ADDBalance Buin 100000\n\n";
     
-    $reply .= "❌ *inSABLE <Name/Number>*\n";
+    $reply .= "? *inSABLE <Name/Number>*\n";
     $reply .= "NonActivate agenttt\n";
     $reply .= "Contoh: inSABLE Buin\n\n";
     
-    $reply .= "✅ *ENABLE <Name/Number>*\n";
+    $reply .= "? *ENABLE <Name/Number>*\n";
     $reply .= "Activate Back agenttt\n";
     $reply .= "Contoh: ENABLE Buin\n\n";
     
-    $reply .= "📱 *PULSA <SKU> <Number>*\n";
+    $reply .= "?? *PULSA <SKU> <Number>*\n";
     $reply .= "Beli pulsa/data via ingiflazz (tanpa Balance)\n";
     $reply .= "Contoh: PULSA TELKOM_50K 08123456789\n\n";
     
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n";
-    $reply .= "🔑 *admin ACCESS ACTIVE*";
+    $reply .= "????????????????????\n";
+    $reply .= "?? *admin ACCESS ACTIVE*";
     
     error_log("Seninng admin help message to: $phone");
     error_log("Message content: " . $reply);
@@ -1068,10 +1068,10 @@ function sendadminHelp($phone) {
  * Send admin info
  */
 function sendadminInfo($phone) {
-    $reply = "👑 *admin ACCESS*\n\n";
-    $reply .= "status: ✅ Active\n";
+    $reply = "?? *admin ACCESS*\n\n";
+    $reply .= "status: ? Active\n";
     $reply .= "Privilege: Unlimited\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply .= "????????????????????\n\n";
     $reply .= "You dapat generate voucher tanpa bTop.\n";
     $reply .= "does not exist pemotongan Balance.\n";
     $reply .= "Beli pulsa/data via ingiflazz tanpa Balance.\n\n";
@@ -1085,7 +1085,7 @@ function sendadminInfo($phone) {
  */
 function requestTop up($phone, $agentttdata, $amount) {
     if ($amount < 10000) {
-        sendWhatsAppMessage($phone, "❌ Minimal Top up Rp 10,000");
+        sendWhatsAppMessage($phone, "? Minimal Top up Rp 10,000");
         return;
     }
     
@@ -1098,9 +1098,9 @@ function requestTop up($phone, $agentttdata, $amount) {
     $stmt->execute([$agentttdata['id'], $amount]);
     
     // Notify agenttt
-    $reply = "✅ *REQUEST Top up inSend*\n\n";
+    $reply = "? *REQUEST Top up inSend*\n\n";
     $reply .= "Amount: Rp " . number_format($amount, 0, ',', '.') . "\n\n";
-    $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+    $reply .= "????????????????????\n\n";
     $reply .= "Please transfer to:\n";
     $reply .= "BCA: 1234567890\n";
     $reply .= "a.n. Name Pemilik\n\n";
@@ -1110,7 +1110,7 @@ function requestTop up($phone, $agentttdata, $amount) {
     sendWhatsAppMessage($phone, $reply);
     
     // Notify admin
-    include_once('../lib/WhatsAppNotification.class.pPhone');
+    include_once('../lib/WhatsAppNotification.class.php');
     $notification = new WhatsAppNotification();
     $notification->notifyTop upRequest($agentttdata['id'], $amount);
 }
@@ -1126,14 +1126,14 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
 
         if ($agentttdata['status'] !== 'active') {
             error_log("processingiflazzPurchaseCommand - agenttt not active");
-            sendWhatsAppMessage($phone, "❌ Account agenttt You No Active. Contact admin for mengActivate Back.");
+            sendWhatsAppMessage($phone, "? Account agenttt You No Active. Contact admin for mengActivate Back.");
             return;
         }
 
         $customerNo = preg_replace('/\D+/', '', $customerNumberInput);
         if (strlen($customerNo) < 5) {
             error_log("processingiflazzPurchaseCommand - Invalid customer number: $customerNumberInput");
-            sendWhatsAppMessage($phone, "❌ Number Destination not valid. Pastikan hanYes berisi Number and minimal 5 ingit.");
+            sendWhatsAppMessage($phone, "? Number Destination not valid. Pastikan hanYes berisi Number and minimal 5 ingit.");
             return;
         }
 
@@ -1141,14 +1141,14 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
             $ingiflazzclient = new ingiflazzclient();
             if (!$ingiflazzclient->isEnabled()) {
                 error_log("processingiflazzPurchaseCommand - ingiflazz not enabled");
-                sendWhatsAppMessage($phone, "❌ Integrasi ingiflazz not configured yet. Contact administrator.");
+                sendWhatsAppMessage($phone, "? Integrasi ingiflazz not configured yet. Contact administrator.");
                 return;
             }
             $ingiflazzSettings = $ingiflazzclient->getSettings();
             $defaultMarkupNominal = isset($ingiflazzSettings['default_markup_nominal']) ? (int)$ingiflazzSettings['default_markup_nominal'] : 0;
         } catch (Exception $e) {
             error_log("processingiflazzPurchaseCommand - Exception: " . $e->getMessage());
-            sendWhatsAppMessage($phone, "❌ Failed menginisialisasi ingiflazz: " . $e->getMessage());
+            sendWhatsAppMessage($phone, "? Failed menginisialisasi ingiflazz: " . $e->getMessage());
             return;
         }
 
@@ -1167,7 +1167,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
 
         if (!$product) {
             error_log("processingiflazzPurchaseadmin - Product not found: $sku");
-            $reply = "❌ Product with SKU *{$sku}* not found or No Active.\n";
+            $reply = "? Product with SKU *{$sku}* not found or No Active.\n";
             $reply .= "Gunakan Command: *PULSA <SKU> <NO_Phone> [Name]*\n";
             $reply .= "Check katalog in menu ingital Products for meView SKU Yesng terseina.";
             sendWhatsAppMessage($phone, $reply);
@@ -1183,7 +1183,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
 
         if ($costPrice <= 0) {
             error_log("processingiflazzPurchaseCommand - Invalid product price: $sku");
-            sendWhatsAppMessage($phone, "❌ Price Product not valid for SKU {$sku}. Coba Product Other or Contact admin.");
+            sendWhatsAppMessage($phone, "? Price Product not valid for SKU {$sku}. Coba Product Other or Contact admin.");
             return;
         }
 
@@ -1202,13 +1202,13 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
         $agentttLatest = $agenttt->getagentttById($agentttdata['id']);
         if (!$agentttLatest || $agentttLatest['status'] !== 'active') {
             error_log("processingiflazzPurchaseCommand - agenttt data not found or not active");
-            sendWhatsAppMessage($phone, "❌ Account agenttt not found or No Active.");
+            sendWhatsAppMessage($phone, "? Account agenttt not found or No Active.");
             return;
         }
 
         if ($agentttLatest['balance'] < $sellPrice) {
             error_log("processingiflazzPurchaseCommand - Insufficient balance. Balance: " . $agentttLatest['balance'] . ", Required: $sellPrice");
-            $reply = "❌ *Balance No CUKUP*\n\n";
+            $reply = "? *Balance No CUKUP*\n\n";
             $reply .= "Balance You: " . formatRupiah($agentttLatest['balance']) . "\n";
             $reply .= "Price Product: " . formatRupiah($sellPrice) . "\n";
             $reply .= "less: " . formatRupiah($sellPrice - $agentttLatest['balance']) . "\n\n";
@@ -1236,7 +1236,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
             error_log("processingiflazzPurchaseCommand - Transaction response: " . json_encode($ingiflazzResponse));
         } catch (Exception $e) {
             error_log("processingiflazzPurchaseCommand - Transaction failed: " . $e->getMessage());
-            sendWhatsAppMessage($phone, "❌ Transaction ingiflazz Failed: " . $e->getMessage());
+            sendWhatsAppMessage($phone, "? Transaction ingiflazz Failed: " . $e->getMessage());
             return;
         }
 
@@ -1251,7 +1251,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
 
         if (!$deductResult['success']) {
             error_log("processingiflazzPurchaseCommand - Balance deduction failed: " . $deductResult['message']);
-            sendWhatsAppMessage($phone, "❌ Failed memotong Balance: " . $deductResult['message']);
+            sendWhatsAppMessage($phone, "? Failed memotong Balance: " . $deductResult['message']);
             return;
         }
 
@@ -1304,7 +1304,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
                 'Refund ingiflazz order failure (WhatsApp): ' . $product['product_name'],
                 'system'
             );
-            sendWhatsAppMessage($phone, "❌ Failed Saving data Transaction. " . $dbException->getMessage());
+            sendWhatsAppMessage($phone, "? Failed Saving data Transaction. " . $dbException->getMessage());
             return;
         }
 
@@ -1323,7 +1323,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
         ], $updatedagenttt['balance']);
 
         if (!$notified) {
-            $content  = "⚡ *Transaction inGIFLAZZ*\n\n";
+            $content  = "? *Transaction inGIFLAZZ*\n\n";
             $content .= "Product : *{$product['product_name']}*\n";
             $content .= "Number  : `{$customerNo}`\n";
             if (!empty($customerName)) {
@@ -1341,7 +1341,7 @@ function processingiflazzPurchaseCommand($phone, $agentttdata, $sku, $customerNu
         }
     } catch (Exception $e) {
         error_log("processingiflazzPurchaseCommand - Unexpected Error: " . $e->getMessage() . " in " . $e->getfile() . " on line " . $e->getLine());
-        sendWhatsAppMessage($phone, "❌ An error occurred No terduga. Please Try again or Contact administrator.");
+        sendWhatsAppMessage($phone, "? An error occurred No terduga. Please Try again or Contact administrator.");
     }
 }
 
@@ -1356,7 +1356,7 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
         $customerNo = preg_replace('/\D+/', '', $customerNumberInput);
         if (strlen($customerNo) < 5) {
             error_log("processingiflazzPurchaseadmin - Invalid customer number: $customerNumberInput");
-            sendWhatsAppMessage($phone, "❌ Number Destination not valid. Pastikan hanYes berisi Number and minimal 5 ingit.");
+            sendWhatsAppMessage($phone, "? Number Destination not valid. Pastikan hanYes berisi Number and minimal 5 ingit.");
             return;
         }
 
@@ -1364,14 +1364,14 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
             $ingiflazzclient = new ingiflazzclient();
             if (!$ingiflazzclient->isEnabled()) {
                 error_log("processingiflazzPurchaseadmin - ingiflazz not enabled");
-                sendWhatsAppMessage($phone, "❌ Integrasi ingiflazz not configured yet. Contact administrator.");
+                sendWhatsAppMessage($phone, "? Integrasi ingiflazz not configured yet. Contact administrator.");
                 return;
             }
             $ingiflazzSettings = $ingiflazzclient->getSettings();
             $defaultMarkupNominal = isset($ingiflazzSettings['default_markup_nominal']) ? (int)$ingiflazzSettings['default_markup_nominal'] : 0;
         } catch (Exception $e) {
             error_log("processingiflazzPurchaseadmin - Exception: " . $e->getMessage());
-            sendWhatsAppMessage($phone, "❌ Failed menginisialisasi ingiflazz: " . $e->getMessage());
+            sendWhatsAppMessage($phone, "? Failed menginisialisasi ingiflazz: " . $e->getMessage());
             return;
         }
 
@@ -1388,7 +1388,7 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
 
         if (!$product) {
             error_log("processingiflazzPurchaseadmin - Product not found: $sku");
-            $reply = "❌ Product with SKU *{$sku}* not found or No Active.\n";
+            $reply = "? Product with SKU *{$sku}* not found or No Active.\n";
             $reply .= "Gunakan Command: *PULSA <SKU> <NO_Phone> [Name]*\n";
             $reply .= "Check katalog in menu ingital Products for meView SKU Yesng terseina.";
             sendWhatsAppMessage($phone, $reply);
@@ -1404,7 +1404,7 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
 
         if ($costPrice <= 0) {
             error_log("processingiflazzPurchaseadmin - Invalid product price: $sku");
-            sendWhatsAppMessage($phone, "❌ Price Product not valid for SKU {$sku}. Coba Product Other or Contact admin.");
+            sendWhatsAppMessage($phone, "? Price Product not valid for SKU {$sku}. Coba Product Other or Contact admin.");
             return;
         }
 
@@ -1440,7 +1440,7 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
             error_log("processingiflazzPurchaseadmin - Transaction response: " . json_encode($ingiflazzResponse));
         } catch (Exception $e) {
             error_log("processingiflazzPurchaseadmin - Transaction failed: " . $e->getMessage());
-            sendWhatsAppMessage($phone, "❌ Transaction ingiflazz Failed: " . $e->getMessage());
+            sendWhatsAppMessage($phone, "? Transaction ingiflazz Failed: " . $e->getMessage());
             return;
         }
 
@@ -1489,12 +1489,12 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
             }
         } catch (Exception $dbException) {
             error_log("processingiflazzPurchaseadmin - database Error: " . $dbException->getMessage());
-            sendWhatsAppMessage($phone, "❌ Failed Saving data Transaction. " . $dbException->getMessage());
+            sendWhatsAppMessage($phone, "? Failed Saving data Transaction. " . $dbException->getMessage());
             return;
         }
 
         // Send success notification to admin
-        $content  = "⚡ *Transaction inGIFLAZZ (admin)*\n\n";
+        $content  = "? *Transaction inGIFLAZZ (admin)*\n\n";
         $content .= "Product : *{$product['product_name']}*\n";
         $content .= "Number  : `{$customerNo}`\n";
         if (!empty($customerName)) {
@@ -1505,13 +1505,13 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
         if (!empty($ingiflazzResponse['sn'])) {
             $content .= "SN     : `{$ingiflazzResponse['sn']}`\n";
         }
-        $content .= "\n✅ Transaction Success (tanpa pemotongan Balance)";
+        $content .= "\n? Transaction Success (tanpa pemotongan Balance)";
         
         error_log("processingiflazzPurchaseadmin - Seninng success message");
         sendWhatsAppMessage($phone, formatMessage($content));
     } catch (Exception $e) {
         error_log("processingiflazzPurchaseadmin - Unexpected Error: " . $e->getMessage() . " in " . $e->getfile() . " on line " . $e->getLine());
-        sendWhatsAppMessage($phone, "❌ An error occurred No terduga. Please Try again or Contact administrator.");
+        sendWhatsAppMessage($phone, "? An error occurred No terduga. Please Try again or Contact administrator.");
     }
 }
 
@@ -1519,7 +1519,7 @@ function processingiflazzPurchaseadmin($phone, $admindata, $sku, $customerNumber
  * Send sales report
  */
 function sendSalesReport($phone, $agentttdata, $period) {
-    include_once('../lib/WhatsAppNotification.class.pPhone');
+    include_once('../lib/WhatsAppNotification.class.php');
     $notification = new WhatsAppNotification();
     $notification->sendSalesReport($agentttdata['id'], $period);
 }
@@ -1528,17 +1528,17 @@ function sendSalesReport($phone, $agentttdata, $period) {
  * Broadcast message
  */
 function broadcastMessage($phone, $agentttdata, $messageContent) {
-    include_once('../lib/WhatsAppNotification.class.pPhone');
+    include_once('../lib/WhatsAppNotification.class.php');
     $notification = new WhatsAppNotification();
     $result = $notification->broadcastToCustomers($agentttdata['id'], $messageContent);
     
     if ($result['success']) {
-        $reply = "✅ *BROADCAST TERSend*\n\n";
+        $reply = "? *BROADCAST TERSend*\n\n";
         $reply .= "total Customer: {$result['total']}\n";
         $reply .= "TerSend: {$result['sent']}\n";
         $reply .= "Failed: " . ($result['total'] - $result['sent']);
     } else {
-        $reply = "❌ " . $result['message'];
+        $reply = "? " . $result['message'];
     }
     
     sendWhatsAppMessage($phone, $reply);
@@ -1655,7 +1655,7 @@ function addagentttBalance($adminPhone, $agentttIdentifier, $amount) {
         $agenttt = findagenttt($agentttIdentifier);
         
         if (!$agenttt) {
-            $reply = "❌ *agenttT not found*\n\n";
+            $reply = "? *agenttT not found*\n\n";
             $reply .= "agenttt with Name/Number *{$agentttIdentifier}* not found.\n\n";
             $reply .= "totik *LISTagenttT* for meView List agenttt.";
             sendWhatsAppMessage($adminPhone, $reply);
@@ -1663,7 +1663,7 @@ function addagentttBalance($adminPhone, $agentttIdentifier, $amount) {
         }
         
         if ($agenttt['status'] != 'active') {
-            $reply = "❌ *agenttT No Active*\n\n";
+            $reply = "? *agenttT No Active*\n\n";
             $reply .= "agenttt *{$agenttt['name']}* seandg nonActive.\n";
             $reply .= "Activate dulu with: *ENABLE {$agenttt['name']}*";
             sendWhatsAppMessage($adminPhone, $reply);
@@ -1680,30 +1680,30 @@ function addagentttBalance($adminPhone, $agentttIdentifier, $amount) {
         $stmt->execute([$agenttt['id'], $amount, "Top up by admin via WhatsApp"]);
         
         // Send success to admin
-        $reply = "✅ *Balance Success inAddKAN*\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply = "? *Balance Success inAddKAN*\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*agenttt:* {$agenttt['name']}\n";
         $reply .= "*Kode:* {$agenttt['agenttt_code']}\n";
         $reply .= "*Amount Top up:* Rp " . number_format($amount, 0, ',', '.') . "\n";
         $reply .= "*Balance Sebelum:* Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
         $reply .= "*Balance Now:* Rp " . number_format($newBalance, 0, ',', '.') . "\n";
-        $reply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-        $reply .= "✅ Top up Success inProcess";
+        $reply .= "\n????????????????????\n";
+        $reply .= "? Top up Success inProcess";
         sendWhatsAppMessage($adminPhone, $reply);
         
         // Notify agenttt
         if (!empty($agenttt['phone'])) {
-            $agentttReply = "✅ *Balance You TELAH inAddKAN*\n\n";
-            $agentttReply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+            $agentttReply = "? *Balance You TELAH inAddKAN*\n\n";
+            $agentttReply .= "????????????????????\n\n";
             $agentttReply .= "*Amount:* Rp " . number_format($amount, 0, ',', '.') . "\n";
             $agentttReply .= "*Balance New:* Rp " . number_format($newBalance, 0, ',', '.') . "\n";
-            $agentttReply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
-            $agentttReply .= "receive thanks! 🙏";
+            $agentttReply .= "\n????????????????????\n";
+            $agentttReply .= "receive thanks! ??";
             sendWhatsAppMessage($agenttt['phone'], $agentttReply);
         }
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }
@@ -1719,7 +1719,7 @@ function ListNeWhatsAppgenttt($adminPhone, $agentttName, $agentttPhone) {
         $stmt = $pdo->prepare("SELECT * FROM agenttts WHERE phone = ?");
         $stmt->execute([$agentttPhone]);
         if ($stmt->fetch()) {
-            $reply = "❌ *Number Already TERList*\n\n";
+            $reply = "? *Number Already TERList*\n\n";
             $reply .= "Number *{$agentttPhone}* Already terList as agenttt.";
             sendWhatsAppMessage($adminPhone, $reply);
             return;
@@ -1736,31 +1736,31 @@ function ListNeWhatsAppgenttt($adminPhone, $agentttName, $agentttPhone) {
         $stmt->execute([$agentttCode, $agentttName, $agentttPhone]);
         
         // Send success to admin
-        $reply = "✅ *agenttT Success inListKAN*\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply = "? *agenttT Success inListKAN*\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*Name:* {$agentttName}\n";
         $reply .= "*Kode:* {$agentttCode}\n";
         $reply .= "*Number WhatsApp:* {$agentttPhone}\n";
         $reply .= "*Balance AWhatsAppl:* Rp 0\n";
-        $reply .= "*status:* Active ✅\n";
-        $reply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+        $reply .= "*status:* Active ?\n";
+        $reply .= "\n????????????????????\n";
         $reply .= "agenttt dapat Live menggunakan bot WhatsApp.";
         sendWhatsAppMessage($adminPhone, $reply);
         
         // Send welcome to new agenttt
-        $welcomeMsg = "🎉 *SEOldT dataNG!*\n\n";
+        $welcomeMsg = "?? *SEOldT dataNG!*\n\n";
         $welcomeMsg .= "You telah terList as agenttt.\n\n";
-        $welcomeMsg .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $welcomeMsg .= "????????????????????\n\n";
         $welcomeMsg .= "*Name:* {$agentttName}\n";
         $welcomeMsg .= "*Kode agenttt:* {$agentttCode}\n";
         $welcomeMsg .= "*Balance:* Rp 0\n";
-        $welcomeMsg .= "\n━━━━━━━━━━━━━━━━━━━━\n\n";
+        $welcomeMsg .= "\n????????????????????\n\n";
         $welcomeMsg .= "totik *HELP* for meView Command Yesng terseina.\n";
         $welcomeMsg .= "Contact admin for Top up Balance pertama You.";
         sendWhatsAppMessage($agentttPhone, $welcomeMsg);
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }
@@ -1775,7 +1775,7 @@ function insableagenttt($adminPhone, $agentttIdentifier) {
         $agenttt = findagenttt($agentttIdentifier);
         
         if (!$agenttt) {
-            $reply = "❌ agenttt *{$agentttIdentifier}* not found.\n\n";
+            $reply = "? agenttt *{$agentttIdentifier}* not found.\n\n";
             $reply .= "totik *LISTagenttT* for meView List agenttt.";
             sendWhatsAppMessage($adminPhone, $reply);
             return;
@@ -1785,25 +1785,25 @@ function insableagenttt($adminPhone, $agentttIdentifier) {
         $stmt = $pdo->prepare("UPDATE agenttts SET status = 'inactive' WHERE id = ?");
         $stmt->execute([$agenttt['id']]);
         
-        $reply = "✅ *agenttT inNONActivate*\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply = "? *agenttT inNONActivate*\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*Name:* {$agenttt['name']}\n";
         $reply .= "*Kode:* {$agenttt['agenttt_code']}\n";
-        $reply .= "*status:* NonActive ❌\n";
-        $reply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+        $reply .= "*status:* NonActive ?\n";
+        $reply .= "\n????????????????????\n";
         $reply .= "agenttt No dapat lagi generate voucher.";
         sendWhatsAppMessage($adminPhone, $reply);
         
         // Notify agenttt
         if (!empty($agenttt['phone'])) {
-            $agentttMsg = "⚠️ *Account You inNONActivate*\n\n";
+            $agentttMsg = "?? *Account You inNONActivate*\n\n";
             $agentttMsg .= "Account agenttt You telah innonActivate by admin.\n";
             $agentttMsg .= "Contact admin for Information more Continue.";
             sendWhatsAppMessage($agenttt['phone'], $agentttMsg);
         }
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }
@@ -1818,7 +1818,7 @@ function enableagenttt($adminPhone, $agentttIdentifier) {
         $agenttt = findagenttt($agentttIdentifier);
         
         if (!$agenttt) {
-            $reply = "❌ agenttt *{$agentttIdentifier}* not found.\n\n";
+            $reply = "? agenttt *{$agentttIdentifier}* not found.\n\n";
             $reply .= "totik *LISTagenttT* for meView List agenttt.";
             sendWhatsAppMessage($adminPhone, $reply);
             return;
@@ -1828,25 +1828,25 @@ function enableagenttt($adminPhone, $agentttIdentifier) {
         $stmt = $pdo->prepare("UPDATE agenttts SET status = 'active' WHERE id = ?");
         $stmt->execute([$agenttt['id']]);
         
-        $reply = "✅ *agenttT inActivate*\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply = "? *agenttT inActivate*\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*Name:* {$agenttt['name']}\n";
         $reply .= "*Kode:* {$agenttt['agenttt_code']}\n";
-        $reply .= "*status:* Active ✅\n";
-        $reply .= "\n━━━━━━━━━━━━━━━━━━━━\n";
+        $reply .= "*status:* Active ?\n";
+        $reply .= "\n????????????????????\n";
         $reply .= "agenttt dapat Back generate voucher.";
         sendWhatsAppMessage($adminPhone, $reply);
         
         // Notify agenttt
         if (!empty($agenttt['phone'])) {
-            $agentttMsg = "✅ *Account You inActivate Back*\n\n";
+            $agentttMsg = "? *Account You inActivate Back*\n\n";
             $agentttMsg .= "Account agenttt You telah inActivate Back.\n";
             $agentttMsg .= "You dapat Back menggunakan bot WhatsApp.";
             sendWhatsAppMessage($agenttt['phone'], $agentttMsg);
         }
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }
@@ -1862,20 +1862,20 @@ function listAllagenttts($adminPhone) {
         $agenttts = $stmt->fetchAll();
         
         if (empty($agenttts)) {
-            $reply = "📋 Not available yet agenttt terList.";
+            $reply = "?? Not available yet agenttt terList.";
             sendWhatsAppMessage($adminPhone, $reply);
             return;
         }
         
-        $reply = "📋 *List agenttT*\n\n";
+        $reply = "?? *List agenttT*\n\n";
         $reply .= "total: " . count($agenttts) . " agenttt\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply .= "????????????????????\n\n";
         
         $activeCount = 0;
         $inactiveCount = 0;
         
         foreach ($agenttts as $agenttt) {
-            $statusIcon = $agenttt['status'] == 'active' ? '✅' : '❌';
+            $statusIcon = $agenttt['status'] == 'active' ? '?' : '?';
             $reply .= "*{$agenttt['agenttt_code']}* - {$agenttt['name']} {$statusIcon}\n";
             $reply .= "Balance: Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n";
             $reply .= "WhatsApp: {$agenttt['phone']}\n";
@@ -1888,14 +1888,14 @@ function listAllagenttts($adminPhone) {
             }
         }
         
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n";
+        $reply .= "????????????????????\n";
         $reply .= "Active: {$activeCount} | NonActive: {$inactiveCount}\n\n";
         $reply .= "totik *INFOagenttT <KODE>* for detail.";
         
         sendWhatsAppMessage($adminPhone, $reply);
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }
@@ -1910,7 +1910,7 @@ function shoWhatsAppgentttInfo($adminPhone, $agentttIdentifier) {
         $agenttt = findagenttt($agentttIdentifier);
         
         if (!$agenttt) {
-            $reply = "❌ agenttt *{$agentttIdentifier}* not found.\n\n";
+            $reply = "? agenttt *{$agentttIdentifier}* not found.\n\n";
             $reply .= "totik *LISTagenttT* for meView List agenttt.";
             sendWhatsAppMessage($adminPhone, $reply);
             return;
@@ -1929,32 +1929,32 @@ function shoWhatsAppgentttInfo($adminPhone, $agentttIdentifier) {
         $stmt->execute([$agenttt['id']]);
         $spentStats = $stmt->fetch();
         
-        $statusIcon = $agenttt['status'] == 'active' ? '✅ Active' : '❌ NonActive';
+        $statusIcon = $agenttt['status'] == 'active' ? '? Active' : '? NonActive';
         
-        $reply = "👤 *INFO agenttT*\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply = "?? *INFO agenttT*\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*Name:* {$agenttt['name']}\n";
         $reply .= "*Kode:* {$agenttt['agenttt_code']}\n";
         $reply .= "*Number WhatsApp:* {$agenttt['phone']}\n";
         $reply .= "*status:* {$statusIcon}\n";
         $reply .= "*TerList:* " . date('d/m/Y', strtotime($agenttt['created_at'])) . "\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
-        $reply .= "💰 *Balance*\n";
+        $reply .= "????????????????????\n\n";
+        $reply .= "?? *Balance*\n";
         $reply .= "Rp " . number_format($agenttt['balance'], 0, ',', '.') . "\n\n";
-        $reply .= "📊 *Statistics*\n";
-        $reply .= "• total voucher: " . ($voucherStats['total_vouchers'] ?? 0) . "\n";
-        $reply .= "• total Top up: Rp " . number_format($Top upStats['total_Top up'] ?? 0, 0, ',', '.') . "\n";
-        $reply .= "• total Expense: Rp " . number_format($spentStats['total_spent'] ?? 0, 0, ',', '.') . "\n\n";
-        $reply .= "━━━━━━━━━━━━━━━━━━━━\n\n";
+        $reply .= "?? *Statistics*\n";
+        $reply .= "� total voucher: " . ($voucherStats['total_vouchers'] ?? 0) . "\n";
+        $reply .= "� total Top up: Rp " . number_format($Top upStats['total_Top up'] ?? 0, 0, ',', '.') . "\n";
+        $reply .= "� total Expense: Rp " . number_format($spentStats['total_spent'] ?? 0, 0, ',', '.') . "\n\n";
+        $reply .= "????????????????????\n\n";
         $reply .= "*Command admin:*\n";
-        $reply .= "• ADDBalance {$agenttt['agenttt_code']} <Amount>\n";
-        $reply .= "• inSABLE {$agenttt['agenttt_code']}\n";
-        $reply .= "• ENABLE {$agenttt['agenttt_code']}";
+        $reply .= "� ADDBalance {$agenttt['agenttt_code']} <Amount>\n";
+        $reply .= "� inSABLE {$agenttt['agenttt_code']}\n";
+        $reply .= "� ENABLE {$agenttt['agenttt_code']}";
         
         sendWhatsAppMessage($adminPhone, $reply);
         
     } catch (Exception $e) {
-        $reply = "❌ Error: " . $e->getMessage();
+        $reply = "? Error: " . $e->getMessage();
         sendWhatsAppMessage($adminPhone, $reply);
     }
 }

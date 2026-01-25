@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   if (isset($_POST['submit'])) {
@@ -30,7 +30,7 @@ if (!isset($_SESSION["mikhmon"])) {
       $API->read();
     }
     session_destroy();
-    echo "<script>window.location='./admin.pPhone?id=login'</script>";
+    echo "<script>window.location='./admin.php?id=login'</script>";
   }
 }
 ?>

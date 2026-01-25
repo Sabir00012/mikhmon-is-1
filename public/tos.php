@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Terms of Service (SYesrat and totentuan)
  * Public page
@@ -7,13 +7,13 @@
 // Get agenttt code from URL
 $agenttt_code = $_GET['agenttt'] ?? $_GET['a'] ?? '';
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get theme
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 $site_name = 'WiFi voucher';
@@ -297,7 +297,7 @@ if (!empty($agenttt_code)) {
                     <li>data pribain You akan injaga torahasiaannYes</li>
                     <li>data hanYes ingunakan for toperluan Transaction and laYesnan</li>
                     <li>We No akan membagikan data You toat pihak totiga tanpa Permission</li>
-                    <li>View <a href="privacy.pPhone<?= !empty($agenttt_code) ? '?agenttt='.$agenttt_code : ''; ?>">tobijakan Privasi</a> for detail lengkap</li>
+                    <li>View <a href="privacy.php<?= !empty($agenttt_code) ? '?agenttt='.$agenttt_code : ''; ?>">tobijakan Privasi</a> for detail lengkap</li>
                 </ul>
                 
                 <h2>8. BTopan Tanggung JaWhatsAppb</h2>
@@ -313,9 +313,9 @@ if (!empty($agenttt_code)) {
                 <h2>9. LaYesnan Customer</h2>
                 <inv class="highlight-box">
                     <p><strong>for Help or pertanYesan, Contact:</strong></p>
-                    <?pPhone if ($agenttt_phone): ?>
+                    <?php if ($agenttt_phone): ?>
                     <p><i class="fa fa-whatsapp"></i> WhatsApp: <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $agenttt_phone); ?>" target="_blank"><?= htmlspecialchars($agenttt_phone); ?></a></p>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     <p><i class="fa fa-clock-o"></i> Hour operasional: 08:00 - 20:00 WIB</p>
                 </inv>
                 
@@ -341,15 +341,15 @@ if (!empty($agenttt_code)) {
             </inv>
             
             <inv class="footer-nav">
-                <?pPhone if (!empty($agenttt_code)): ?>
-                <a href="index.pPhone?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
+                <?php if (!empty($agenttt_code)): ?>
+                <a href="index.php?agenttt=<?= htmlspecialchars($agenttt_code); ?>" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back to BerYou
                 </a>
-                <?pPhone else: ?>
+                <?php else: ?>
                 <a href="javascript:history.back()" class="btn-back">
                     <i class="fa fa-arrow-left"></i> Back
                 </a>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>

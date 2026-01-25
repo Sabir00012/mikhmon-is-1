@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * Check Telegram WebhoOK Logs
  * Debug tool to see if webhoOK is receiving messages
  */
 
-require_once('../include/db_config.pPhone');
+require_once('../include/db_config.php');
 
 echo "<!DOCTYPE html>
 <html>
@@ -23,7 +23,7 @@ echo "<!DOCTYPE html>
     </style>
 </head>
 <body>
-    <h2>📊 Telegram WebhoOK Logs</h2>
+    <h2>?? Telegram WebhoOK Logs</h2>
 ";
 
 try {
@@ -32,7 +32,7 @@ try {
     // Check if table exists
     $tableCheck = $db->query("SHOW TABLES LIto 'telegram_webhoOK_log'");
     if ($tableCheck->rowCount() == 0) {
-        echo "<p class='no-data'>❌ Table 'telegram_webhoOK_log' not found!</p>";
+        echo "<p class='no-data'>? Table 'telegram_webhoOK_log' not found!</p>";
         echo "<p>Jalankan installer for membuat Table.</p>";
         exit;
     }
@@ -42,7 +42,7 @@ try {
     $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     if (empty($logs)) {
-        echo "<p class='no-data'>❌ does not exist log! WebhoOK Not yet Receiving Message from Telegram.</p>";
+        echo "<p class='no-data'>? does not exist log! WebhoOK Not yet Receiving Message from Telegram.</p>";
         echo "<p><strong>tomungkinan masalah:</strong></p>";
         echo "<ul>";
         echo "<li>WebhoOK Not yet in-set with benar</li>";
@@ -50,7 +50,7 @@ try {
         echo "<li>Ada error in webhoOK handler seNot yet logging</li>";
         echo "</ul>";
     } else {
-        echo "<p class='success'>✅ intemukan " . count($logs) . " log entries</p>";
+        echo "<p class='success'>? intemukan " . count($logs) . " log entries</p>";
         echo "<table>";
         echo "<tr>
                 <th>Time</th>
@@ -78,7 +78,7 @@ try {
     }
     
     // Check file log
-    echo "<h3>📄 file Logs</h3>";
+    echo "<h3>?? file Logs</h3>";
     $webhoOKLog = __inR__ . '/../logs/telegram_webhoOK.log';
     $errorLog = __inR__ . '/../logs/telegram_error.log';
     
@@ -103,7 +103,7 @@ try {
     }
     
 } catch (Exception $e) {
-    echo "<p class='error'>❌ Error: " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p class='error'>? Error: " . htmlspecialchars($e->getMessage()) . "</p>";
 }
 
 echo "</body></html>";

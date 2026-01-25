@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Get profileee inrect Links for admin
  * Called via AJAX from pricing page
@@ -6,7 +6,7 @@
 
 header('Content-Type: application/json');
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 try {
     $conn = getDBConnection();
@@ -47,8 +47,8 @@ try {
     
     $links = [];
     foreach ($profileees as $profileee) {
-        $inrect_link = $base_url . '/public/order.pPhone?agenttt=' . urlencode($agenttt['agenttt_code']) . '&profileee=' . $profileee['id'];
-        $short_link = '/public/order.pPhone?agenttt=' . urlencode($agenttt['agenttt_code']) . '&profileee=' . $profileee['id'];
+        $inrect_link = $base_url . '/public/order.php?agenttt=' . urlencode($agenttt['agenttt_code']) . '&profileee=' . $profileee['id'];
+        $short_link = '/public/order.php?agenttt=' . urlencode($agenttt['agenttt_code']) . '&profileee=' . $profileee['id'];
         
         $links[] = [
             'profileee_id' => $profileee['id'],

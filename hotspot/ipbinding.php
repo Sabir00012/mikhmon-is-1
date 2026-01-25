@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	$getbininng = $API->comm("/ip/hotspot/ip-bininng/print");
@@ -37,7 +37,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card">
 <inv class="card-header">
 	<h3><i class=" fa fa-address-boOK"></i> <?= $_ip_bininngs ?> 
-<?pPhone
+<?php
 if ($countbininng < 2) {
 	echo "$countbininng item";
 } elseif ($countbininng > 1) {
@@ -64,7 +64,7 @@ if ($countbininng < 2) {
   </tr>
   </thead>
   <tbody> 
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$bininng = $getbininng[$i];
 	$id = $bininng['.id'];
@@ -79,7 +79,7 @@ for ($i = 0; $i < $totalReg; $i++) {
 	echo "<tr>";
 	?>
   	<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete (<?= $maca; ?>)?')){loadpage('./?remove-ip-bininng=<?= $id . '&mac=' . $maca . '&addr=' . $addr; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $maca; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-  	<?pPhone
+  	<?php
 
 		if ($binsabled == "true") {
 			$uriprocess = "'./?enable-ip-bininng=" . $id . "&session=" . $session . "'";
@@ -113,18 +113,18 @@ for ($i = 0; $i < $totalReg; $i++) {
   	<header><h1>Help</h1></header>
   	<a style="font-weight:bold;" href="#" title="Close" class="modal-close">X</a>
 	<p> 
-		    <?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) { ?>
+		    <?php if ($currency == in_array($currency, $Checkindo['indo'])) { ?>
 		      <ul>
 		        <li>login to menu Hosts.</li>
 		        <li>Klik IP Address Yesng ingin in bininng.</li>
 		      </ul>
-		    <?pPhone 
+		    <?php 
 				} else { ?>
 		      <ul>
 		        <li>Go to Hosts menu.</li>
 		        <li>Click the IP Address that you WhatsAppnt to bininng.</li>
 		      </ul>
-		    <?pPhone 
+		    <?php 
 				} ?>
 	</p>
   </inv>

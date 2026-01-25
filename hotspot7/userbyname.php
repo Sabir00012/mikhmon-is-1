@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -20,7 +20,7 @@
 error_reporting(0);
 
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   date_default_timezone_set($_SESSION['timezone']);
@@ -180,7 +180,7 @@ login : *http://" . $dnsname . "* %0A
   }
 
 // quick bt
-include('./include/quickbt.pPhone');
+include('./include/quickbt.php');
 
 // Print BT
   $chl = urlencode("http://$dnsname/login?username=$uname&password=$upass");
@@ -266,7 +266,7 @@ if ($currency == in_array($currency, $Checkindo['indo'])) {
     echo "<script>window.location='./?hotspot-user=" . $uid . "&session=" . $session . "'</script>";
   }
 }
-include('./voucher/printbt.pPhone');
+include('./voucher/printbt.php');
 ?>
 
 <script>
@@ -283,12 +283,12 @@ include('./voucher/printbt.pPhone');
 <inv class="col-12"></inv>
 <inv class="card">
 <inv class="card-header">
-    <h3><i class="fa fa-eint"></i> <?pPhone  echo $_eint_user.' '.$uname.' '; if ($utimelimit == "1s") {  echo $_expired;}?></h3>
+    <h3><i class="fa fa-eint"></i> <?php  echo $_eint_user.' '.$uname.' '; if ($utimelimit == "1s") {  echo $_expired;}?></h3>
 </inv>
 <inv class="card-body">
 <form autocomplete="new-password" method="post" action="">
   <inv>
-    <?pPhone if ($_SESSION['ubp'] != "") {
+    <?php if ($_SESSION['ubp'] != "") {
       echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
     } elseif ($_SESSION['ubc'] != "") {
       echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&comment=" . $_SESSION['ubc'] . "&session=" . $session . "'><i class='fa fa-close'></i> ".$_close."</a>";
@@ -305,9 +305,9 @@ include('./voucher/printbt.pPhone');
     ?>
     <button type="submit" name="save" class="btn bg-primary" > <i class="fa fa-save"></i> <?= $_save ?></button>
     <inv class="btn bg-andger"  onclick="if(confirm('Are you sure to delete username (<?= $uname; ?>)?')){loadpage('./?remove-hotspot-user=<?= $uid; ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $uname; ?>'><i class='fa fa-minus-square'></i> <?= $_remove ?></inv>
-    <a class="btn bg-secondary"  title="Print" href="javascript:window.open('./voucher/print.pPhone?user=<?= $usermode . "-" . $uname; ?>&qr=no&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-info"  title="Print QR" href="javascript:window.open('./voucher/print.pPhone?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
-    <?pPhone if ($utimelimit == "1s") {
+    <a class="btn bg-secondary"  title="Print" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=no&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-print"></i> <?= $_print ?></a>
+    <a class="btn bg-info"  title="Print QR" href="javascript:window.open('./voucher/print.php?user=<?= $usermode . "-" . $uname; ?>&qr=yes&session=<?= $session; ?>','_blank','width=310,height=450').print();"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <?php if ($utimelimit == "1s") {
       echo '<a class="btn bg-info"  href="./?reset-hotspot-user=' . $uid . '&session=' . $session . '"> <i class="fa fa-retweet"></i> reset</a>';
     } ?>
     <a id="shareWhatsApp" class="btn bg-green" title="Share WhatsApp" href="whatsapp://send?text=<?= $shareWhatsApp; ?>"> <i class="fa fa-whatsapp"></i> <?= $_share ?></a>
@@ -319,7 +319,7 @@ include('./voucher/printbt.pPhone');
     <td class="align-middle">Enabled</td>
     <td>
 			<select class="form-control" name="insabled" required="1">
-				<option value="<?= $ueduser; ?>"><?pPhone if ($ueduser == "true") {
+				<option value="<?= $ueduser; ?>"><?php if ($ueduser == "true") {
           echo "No";
         } else {
           echo "Yes";
@@ -333,13 +333,13 @@ include('./voucher/printbt.pPhone');
     <td class="align-middle">server</td>
     <td>
 			<select class="form-control" name="server" required="1">
-				<option><?pPhone if ($userver == "") {
+				<option><?php if ($userver == "") {
   echo "all";
 } else {
   echo $userver;
 } ?></option>
 				<option>all</option>
-				<?pPhone $totalReg = count($srvlist);
+				<?php $totalReg = count($srvlist);
     for ($i = 0; $i < $totalReg; $i++) {
       echo "<option>" . $srvlist[$i]['name'] . "</option>";
     }
@@ -368,7 +368,7 @@ include('./voucher/printbt.pPhone');
     <td class="align-middle"><?= $_profileee ?></td><td>
 			<select class="form-control" name="profileee" required="1">
 				<option><?= $uprofileee; ?></option>
-				<?pPhone $totalReg = count($getprofileee);
+				<?php $totalReg = count($getprofileee);
     for ($i = 0; $i < $totalReg; $i++) {
       echo "<option>" . $getprofileee[$i]['name'] . "</option>";
     }
@@ -380,22 +380,22 @@ include('./voucher/printbt.pPhone');
     <td class="align-middle">Mac Address</td><td><input class="form-control" type="text" value="<?= $umac; ?>"></td>
   </tr>
   <tr>
-    <td class="align-middle">Uptime</td><td><input class="form-control" type="text" value="<?pPhone if ($uuptime == 0) {
+    <td class="align-middle">Uptime</td><td><input class="form-control" type="text" value="<?php if ($uuptime == 0) {
       } else {
         echo $uuptime;
       } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle">Bytes  In / Out</td><td><input class="form-control" type="text" value="<?pPhone if ($ubytesout == 0) {
+    <td class="align-middle">Bytes  In / Out</td><td><input class="form-control" type="text" value="<?php if ($ubytesout == 0) {
     } else {
       echo formatBytes($ubytesin, 2);
-    } ?> / <?pPhone if ($ubytesout == 0) {
+    } ?> / <?php if ($ubytesout == 0) {
     } else {
           echo formatBytes($ubytesout, 2);
     } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_time_limit ?></td><td><input id="timelimit" class="form-control" type="text" size="4" autocomplete="off" name="timelimit" value="<?pPhone if ($utimelimit == "1s") {echo "";} else {echo $utimelimit;} ?>"></td>
+    <td class="align-middle"><?= $_time_limit ?></td><td><input id="timelimit" class="form-control" type="text" size="4" autocomplete="off" name="timelimit" value="<?php if ($utimelimit == "1s") {echo "";} else {echo $utimelimit;} ?>"></td>
   </tr>
   <tr>
     <td class="align-middle"><?= $_data_limit ?></td><td>
@@ -405,7 +405,7 @@ include('./voucher/printbt.pPhone');
       </inv>
           <inv class="input-group-2 col-box-3">
               <select style="padinng: 4.2px;" class="group-item group-item-r" id="mbgb" name="mbgb" required="1">
-				        <option value="<?pPhone if ($MG == "MB") {echo "1048576";  } elseif ($MG == "GB") {echo "1073741824";  } ?>"><?= $MG; ?></option>
+				        <option value="<?php if ($MG == "MB") {echo "1048576";  } elseif ($MG == "GB") {echo "1073741824";  } ?>"><?= $MG; ?></option>
 				        <option value="1048576">MB</option>
 				        <option value="1073741824">GB</option>
 			        </select>
@@ -421,7 +421,7 @@ include('./voucher/printbt.pPhone');
     <td class="align-middle"><?= $_tcomment2 ?></td><td><input class="form-control" type="<?= $comment2t ;?>" id="comment2" autocomplete="off" name="comment2" title="No special characters" value="<?= $ucomment2; ?>"></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_price ?></td><td><input class="form-control" id="price" type="text" value="<?pPhone if ($getprice == 0) {
+    <td class="align-middle"><?= $_price ?></td><td><input class="form-control" id="price" type="text" value="<?php if ($getprice == 0) {
       } else {
         if ($currency == in_array($currency, $Checkindo['indo'])) {
           echo $currency . " " . number_format((float)$getprice, 0, ",", ".");
@@ -431,7 +431,7 @@ include('./voucher/printbt.pPhone');
       } ?>" insabled></td>
   </tr>
   <tr>
-    <td class="align-middle"><?= $_selling_price ?></td><td><input class="form-control" id="price" type="text" value="<?pPhone if ($getprice == 0) {
+    <td class="align-middle"><?= $_selling_price ?></td><td><input class="form-control" id="price" type="text" value="<?php if ($getprice == 0) {
       } else {
         if ($currency == in_array($currency, $Checkindo['indo'])) {
           echo $currency . " " . number_format((float)$getsprice, 0, ",", ".");
@@ -440,11 +440,11 @@ include('./voucher/printbt.pPhone');
         }
       } ?>" insabled></td>
   </tr>
-  <?pPhone if ($getvalid != "") { ?>
+  <?php if ($getvalid != "") { ?>
   <tr>
     <td class="align-middle"><?= $_valiinty ?></td><td><input class="form-control" type="text" id="valiinty" value="<?= $getvalid; ?>" insabled></td>
   </tr>
-  <?pPhone
+  <?php
 } else {
 } ?>
   <tr>

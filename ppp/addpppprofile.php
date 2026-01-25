@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-  header("Location:../admin.pPhone?id=login");
+  header("Location:../admin.php?id=login");
 } else {
 
   $getbridge = $API->comm("/interface/bridge/print");
@@ -160,7 +160,7 @@ if (!isset($_SESSION["mikhmon"])) {
                <td>
                   <select class="form-control " name="remoteaddress" required="1">
                     <option value="">==Select==</option>
-                    <?pPhone $totalRemote = count($getremoteaddress);
+                    <?php $totalRemote = count($getremoteaddress);
                     for ($i = 0; $i < $totalRemote; $i++) {
                       echo "<option value='" . $getremoteaddress[$i]['name'] . "'>" . $getremoteaddress[$i]['name'] . "</option>";
                     }
@@ -168,13 +168,13 @@ if (!isset($_SESSION["mikhmon"])) {
                   </select>
                 </td>
             </tr>
-            <?pPhone if (count($getbridge) != 0) { ?>
+            <?php if (count($getbridge) != 0) { ?>
               <tr>
                 <td class="align-middle">Bridge</td>
                 <td>
                   <select class="form-control " name="bridge">
                     <option value="">==Select==</option>
-                    <?pPhone $totalbridge = count($getbridge);
+                    <?php $totalbridge = count($getbridge);
                     for ($i = 0; $i < $totalbridge; $i++) {
                       echo "<option value='" . $getbridge[$i]['name'] . "'>" . $getbridge[$i]['name'] . "</option>";
                     }
@@ -182,7 +182,7 @@ if (!isset($_SESSION["mikhmon"])) {
                   </select>
                 </td>
               </tr>
-            <?pPhone } ?>
+            <?php } ?>
             <tr>
               <td class="align-middle">Incoming filter</td>
               <td>
@@ -300,7 +300,7 @@ if (!isset($_SESSION["mikhmon"])) {
               <td>
                 <select class="form-control" name="isolir_profileee" id="isolir_profileee">
                   <option value="">== Select profileee ISOLIR ==</option>
-                  <?pPhone 
+                  <?php 
                   $totalprofileees = count($getprofileees);
                   for ($i = 0; $i < $totalprofileees; $i++) {
                     $profileeeName = $getprofileees[$i]['name'];
@@ -340,7 +340,7 @@ if (!isset($_SESSION["mikhmon"])) {
   function remSpace() {
     var upName = document.getElementsByName("name")[0];
     var newUpName = upName.value.replace(/\s/g, "-");
-    //alert("<?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+    //alert("<?php if ($currency == in_array($currency, $Checkindo['indo'])) {
                 echo "Name profileee No bby berisi spasi";
               } else {
                 echo "profileee name can't containing white space!";

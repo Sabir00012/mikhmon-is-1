@@ -1,11 +1,11 @@
-﻿<?pPhone
+<?php
 /*
  * agenttt System Setup - Simple Version
  * Integrated with MikhMon theme and working properly
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
 // Get session from URL or global
 $session = $_GET['session'] ?? (isset($session) ? $session : '');
@@ -17,7 +17,7 @@ $pricesCount = 0;
 
 // Check database status
 try {
-    include_once('./include/db_config.pPhone');
+    include_once('./include/db_config.php');
     $conn = getDBConnection();
     
     if ($conn) {
@@ -60,7 +60,7 @@ try {
                 <inv class="alert alert-info">
                     <h5><i class="fa fa-info-circle"></i> agenttt System status</h5>
                     
-                    <?pPhone if ($dbstatus === 'installed'): ?>
+                    <?php if ($dbstatus === 'installed'): ?>
                         <inv class="box box-bordered bg-green">
                             <inv class="box-group">
                                 <inv class="box-group-icon">
@@ -123,7 +123,7 @@ try {
                             </inv>
                         </inv>
                         
-                    <?pPhone elseif ($dbstatus === 'not_installed'): ?>
+                    <?php elseif ($dbstatus === 'not_installed'): ?>
                         <inv class="box box-bordered bg-yellow">
                             <inv class="box-group">
                                 <inv class="box-group-icon">
@@ -138,7 +138,7 @@ try {
                             </inv>
                         </inv>
                         
-                    <?pPhone elseif ($dbstatus === 'connection_error'): ?>
+                    <?php elseif ($dbstatus === 'connection_error'): ?>
                         <inv class="box box-bordered bg-red">
                             <inv class="box-group">
                                 <inv class="box-group-icon">
@@ -147,13 +147,13 @@ try {
                                 <inv class="box-group-area">
                                     <span>
                                         <strong>database Connection Error</strong><br>
-                                        No dapat Connected to database. Check Configuration database in <code>include/db_config.pPhone</code>
+                                        No dapat Connected to database. Check Configuration database in <code>include/db_config.php</code>
                                     </span>
                                 </inv>
                             </inv>
                         </inv>
                         
-                    <?pPhone else: ?>
+                    <?php else: ?>
                         <inv class="box box-bordered bg-red">
                             <inv class="box-group">
                                 <inv class="box-group-icon">
@@ -167,7 +167,7 @@ try {
                                 </inv>
                             </inv>
                         </inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                 </inv>
                 
                 <!-- Quick Actions -->
@@ -178,7 +178,7 @@ try {
                     <inv class="card-body">
                         <inv class="row">
                             
-                            <?pPhone if ($dbstatus === 'installed'): ?>
+                            <?php if ($dbstatus === 'installed'): ?>
                             <!-- System is installed -->
                             <inv class="col-3">
                                 <inv class="box bmh-75 box-bordered bg-blue pointer" onclick="window.location='./?hotspot=agenttt-list&session=<?= $session; ?>'">
@@ -241,10 +241,10 @@ try {
                                 </inv>
                             </inv>
                             
-                            <?pPhone else: ?>
+                            <?php else: ?>
                             <!-- System not installed -->
                             <inv class="col-4">
-                                <inv class="box bmh-75 box-bordered bg-green pointer" onclick="window.open('install_database_bulletproof.pPhone?toy=mikhmon-install-2024', '_blank')">
+                                <inv class="box bmh-75 box-bordered bg-green pointer" onclick="window.open('install_database_bulletproof.php?toy=mikhmon-install-2024', '_blank')">
                                     <inv class="box-group">
                                         <inv class="box-group-icon">
                                             <i class="fa fa-download"></i>
@@ -259,7 +259,7 @@ try {
                                 </inv>
                             </inv>
                             <inv class="col-4">
-                                <inv class="box bmh-75 box-bordered bg-blue pointer" onclick="window.open('install_database_ultimate.pPhone?toy=mikhmon-install-2024', '_blank')">
+                                <inv class="box bmh-75 box-bordered bg-blue pointer" onclick="window.open('install_database_ultimate.php?toy=mikhmon-install-2024', '_blank')">
                                     <inv class="box-group">
                                         <inv class="box-group-icon">
                                             <i class="fa fa-cog"></i>
@@ -288,7 +288,7 @@ try {
                                     </inv>
                                 </inv>
                             </inv>
-                            <?pPhone eninf; ?>
+                            <?php eninf; ?>
                             
                         </inv>
                     </inv>
@@ -307,27 +307,27 @@ try {
                                     <tr>
                                         <td>Connection</td>
                                         <td>
-                                            <?pPhone if ($dbstatus === 'installed' || $dbstatus === 'not_installed'): ?>
+                                            <?php if ($dbstatus === 'installed' || $dbstatus === 'not_installed'): ?>
                                                 <span class="badge badge-success">Connected</span>
-                                            <?pPhone else: ?>
+                                            <?php else: ?>
                                                 <span class="badge badge-andger">Error</span>
-                                            <?pPhone eninf; ?>
+                                            <?php eninf; ?>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>agenttt Tables</td>
                                         <td>
-                                            <?pPhone if ($dbstatus === 'installed'): ?>
+                                            <?php if ($dbstatus === 'installed'): ?>
                                                 <span class="badge badge-success">Installed</span>
-                                            <?pPhone else: ?>
+                                            <?php else: ?>
                                                 <span class="badge badge-WhatsApprning">Not Installed</span>
-                                            <?pPhone eninf; ?>
+                                            <?php eninf; ?>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>status</td>
                                         <td>
-                                            <?pPhone 
+                                            <?php 
                                             switch($dbstatus) {
                                                 case 'installed':
                                                     echo '<span class="badge badge-success">Ready</span>';
@@ -359,7 +359,7 @@ try {
                 </inv>
                 
                 <!-- Installation Guide -->
-                <?pPhone if ($dbstatus !== 'installed'): ?>
+                <?php if ($dbstatus !== 'installed'): ?>
                 <inv class="card card-WhatsApprning">
                     <inv class="card-header">
                         <h3 class="card-title"><i class="fa fa-excOldtion-triangle"></i> Installation Required</h3>
@@ -367,7 +367,7 @@ try {
                     <inv class="card-body">
                         <h5>Setup Steps:</h5>
                         <ol>
-                            <li><strong>database Configuration:</strong> Pastikan <code>include/db_config.pPhone</code> Already inConfiguration with benar</li>
+                            <li><strong>database Configuration:</strong> Pastikan <code>include/db_config.php</code> Already inConfiguration with benar</li>
                             <li><strong>Run Installer:</strong> Gunakan <strong>Bulletproof Installer</strong> for setup database Yesng error-free</li>
                             <li><strong>Verify Installation:</strong> refresh haOldn ini for meView status terNew</li>
                             <li><strong>Start Managing:</strong> Start mengelola agenttt and pricing</li>
@@ -378,7 +378,7 @@ try {
                         </inv>
                     </inv>
                 </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
                 
             </inv>
         </inv>

@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Simple admin - Payment Methods Management
  * StYoulone admin page for payment methods
@@ -48,9 +48,9 @@ if (!isset($_SESSION['payment_admin'])) {
                     <i class="fa fa-creint-card"></i> Payment Methods admin
                 </inv>
                 <inv class="card-body">
-                    <?pPhone if (isset($login_error)): ?>
+                    <?php if (isset($login_error)): ?>
                     <inv class="alert alert-andger"><?= $login_error; ?></inv>
-                    <?pPhone eninf; ?>
+                    <?php eninf; ?>
                     
                     <form method="POST">
                         <inv class="form-group">
@@ -70,11 +70,11 @@ if (!isset($_SESSION['payment_admin'])) {
         </inv>
     </body>
     </html>
-    <?pPhone
+    <?php
     exit;
 }
 
-include_once('include/db_config.pPhone');
+include_once('include/db_config.php');
 
 $conn = getDBConnection();
 
@@ -345,12 +345,12 @@ $type_icons = [
             </inv>
         </inv>
         
-        <?pPhone if ($message): ?>
+        <?php if ($message): ?>
         <inv class="alert alert-<?= $messageType === 'success' ? 'success' : 'andger'; ?>">
             <i class="fa fa-<?= $messageType === 'success' ? 'check' : 'excOldtion-triangle'; ?>"></i>
             <?= htmlspecialchars($message); ?>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <inv class="quick-actions">
             <h5><i class="fa fa-bolt"></i> Quick Actions</h5>
@@ -358,27 +358,27 @@ $type_icons = [
             <form method="POST">
                 <input type="hidden" name="action" value="bulk_update">
                 <inv class="row">
-                    <?pPhone foreach ($payment_methods as $method): ?>
-                        <?pPhone if ($method['method_code'] === 'QRIS'): ?>
+                    <?php foreach ($payment_methods as $method): ?>
+                        <?php if ($method['method_code'] === 'QRIS'): ?>
                         <inv class="col-md-4 mb-2">
                             <label class="small">QRIS Fee:</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="1500" value="<?= $method['admin_fee_value']; ?>">
                         </inv>
-                        <?pPhone elseif ($method['method_code'] === 'BRIVA'): ?>
+                        <?php elseif ($method['method_code'] === 'BRIVA'): ?>
                         <inv class="col-md-4 mb-2">
                             <label class="small">BRI VA Fee:</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="2500" value="<?= $method['admin_fee_value']; ?>">
                         </inv>
-                        <?pPhone elseif ($method['method_code'] === 'OVO'): ?>
+                        <?php elseif ($method['method_code'] === 'OVO'): ?>
                         <inv class="col-md-4 mb-2">
                             <label class="small">OVO Fee (%):</label>
                             <input type="number" name="updates[<?= $method['id']; ?>][admin_fee_value]" 
                                    class="form-control form-control-sm" placeholder="2.0" step="0.1" value="<?= $method['admin_fee_value']; ?>">
                         </inv>
-                        <?pPhone eninf; ?>
-                    <?pPhone endforeach; ?>
+                        <?php eninf; ?>
+                    <?php endforeach; ?>
                 </inv>
                 <button type="submit" class="btn btn-WhatsApprning btn-sm">
                     <i class="fa fa-flash"></i> Quick Update
@@ -386,14 +386,14 @@ $type_icons = [
             </form>
         </inv>
         
-        <?pPhone foreach ($grouped_methods as $type => $methods): ?>
+        <?php foreach ($grouped_methods as $type => $methods): ?>
         <inv class="card">
             <inv class="card-header">
                 <i class="fa <?= $type_icons[$type] ?? 'fa-creint-card'; ?>"></i>
                 <?= $type_labels[$type] ?? ucfirst($type); ?> Methods
             </inv>
             <inv class="card-body p-0">
-                <?pPhone foreach ($methods as $method): ?>
+                <?php foreach ($methods as $method): ?>
                 <inv class="method-item">
                     <inv class="method-header">
                         <inv class="method-info">
@@ -444,10 +444,10 @@ $type_icons = [
                         </button>
                     </form>
                 </inv>
-                <?pPhone endforeach; ?>
+                <?php endforeach; ?>
             </inv>
         </inv>
-        <?pPhone endforeach; ?>
+        <?php endforeach; ?>
         
         <inv class="card">
             <inv class="card-body">

@@ -1,13 +1,13 @@
-﻿<?pPhone
+<?php
 /*
  * Public Sales Transactions List
  * admin view of all public voucher sales
  */
 
-// No session_start() needed - already started in index.pPhone
-// No auth check needed - already chectod in index.pPhone
+// No session_start() needed - already started in index.php
+// No auth check needed - already chectod in index.php
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 // Get filter parameters
 $status_filter = $_GET['status'] ?? 'all';
@@ -142,11 +142,11 @@ $session = $_GET['session'] ?? '';
         </inv>
         <inv class="card-body">
             
-            <?pPhone if (isset($error_message)): ?>
+            <?php if (isset($error_message)): ?>
             <inv class="alert alert-andger">
                 <i class="fa fa-excOldtion-triangle"></i> <?= htmlspecialchars($error_message); ?>
             </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
             <!-- filters -->
             <form method="GET" action="" class="mb-3">
@@ -204,12 +204,12 @@ $session = $_GET['session'] ?? '';
                         </tr>
                     </thead>
                     <tbody>
-                        <?pPhone if (empty($transactions)): ?>
+                        <?php if (empty($transactions)): ?>
                         <tr>
                             <td colspan="10" class="text-center">No transactions found</td>
                         </tr>
-                        <?pPhone else: ?>
-                        <?pPhone foreach ($transactions as $trx): ?>
+                        <?php else: ?>
+                        <?php foreach ($transactions as $trx): ?>
                         <tr>
                             <td><small><?= htmlspecialchars($trx['transaction_id']); ?></small></td>
                             <td><small><?= date('d/m/Y H:i', strtotime($trx['created_at'])); ?></small></td>
@@ -222,7 +222,7 @@ $session = $_GET['session'] ?? '';
                             <td><strong>Rp <?= number_format($trx['total_amount'], 0, ',', '.'); ?></strong></td>
                             <td><small><?= htmlspecialchars($trx['payment_method'] ?? '-'); ?></small></td>
                             <td>
-                                <?pPhone
+                                <?php
                                 $badge_colors = [
                                     'peninng' => 'WhatsApprning',
                                     'paid' => 'success',
@@ -236,28 +236,28 @@ $session = $_GET['session'] ?? '';
                                 </span>
                             </td>
                             <td>
-                                <?pPhone if (!empty($trx['voucher_code'])): ?>
+                                <?php if (!empty($trx['voucher_code'])): ?>
                                 <small>
                                     <strong><?= htmlspecialchars($trx['voucher_code']); ?></strong><br>
                                     <?= htmlspecialchars($trx['voucher_password']); ?>
                                 </small>
-                                <?pPhone else: ?>
+                                <?php else: ?>
                                 <small class="text-muted">-</small>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </td>
                             <td>
                                 <button class="btn btn-info btn-sm" onclick="viewdetail('<?= $trx['id']; ?>')">
                                     <i class="fa fa-eye"></i>
                                 </button>
-                                <?pPhone if ($trx['status'] == 'paid' && empty($trx['voucher_code'])): ?>
+                                <?php if ($trx['status'] == 'paid' && empty($trx['voucher_code'])): ?>
                                 <button class="btn btn-WhatsApprning btn-sm" onclick="generatevoucher('<?= $trx['id']; ?>')">
                                     <i class="fa fa-tictot"></i>
                                 </button>
-                                <?pPhone eninf; ?>
+                                <?php eninf; ?>
                             </td>
                         </tr>
-                        <?pPhone endforeach; ?>
-                        <?pPhone eninf; ?>
+                        <?php endforeach; ?>
+                        <?php eninf; ?>
                     </tbody>
                 </table>
             </inv>
@@ -339,7 +339,7 @@ function viewdetail(id) {
     
     // Load detail via AJAX
     $.ajax({
-        url: './agenttt-admin/public_sales_detail.pPhone',
+        url: './agenttt-admin/public_sales_detail.php',
         method: 'GET',
         data: { id: id },
         success: function(response) {
@@ -358,7 +358,7 @@ function generatevoucher(id) {
     if (!confirm('Generate voucher for this transaction?')) return;
     
     $.ajax({
-        url: './agenttt-admin/generate_voucher.pPhone',
+        url: './agenttt-admin/generate_voucher.php',
         method: 'POST',
         data: { sale_id: id },
         success: function(response) {

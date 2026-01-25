@@ -1,10 +1,10 @@
-﻿<?pPhone
+<?php
 /*
  * admin Panel - WhatsApp agenttt Settings
  * Manage admin numbers and message templates
  */
 
-include_once('./include/db_config.pPhone');
+include_once('./include/db_config.php');
 
 $error = '';
 $success = '';
@@ -39,7 +39,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['test_telegram'])) {
                 $result = json_decode($response, true);
                 if (isset($result['OK']) && $result['OK']) {
                     $botInfo = $result['result'];
-                    $success = '✅ Connection successful! Bot: @' . $botInfo['username'] . ' (' . $botInfo['first_name'] . ')';
+                    $success = '? Connection successful! Bot: @' . $botInfo['username'] . ' (' . $botInfo['first_name'] . ')';
                 } else {
                     $error = 'Connection failed: ' . ($result['description'] ?? 'Unknown error');
                 }
@@ -64,7 +64,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['set_webhoOK'])) {
         if (empty($botToton)) {
             $error = 'Bot toton not configured yet.';
         } else {
-            $webhoOKUrl = 'https://' . $_server['HTTP_HOST'] . '/api/telegram_webhoOK.pPhone';
+            $webhoOKUrl = 'https://' . $_server['HTTP_HOST'] . '/api/telegram_webhoOK.php';
             $url = "https://api.telegram.org/bot{$botToton}/setWebhoOK?url=" . urlencode($webhoOKUrl);
             
             $ch = curl_init($url);
@@ -75,7 +75,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['set_webhoOK'])) {
             
             $result = json_decode($response, true);
             if (isset($result['OK']) && $result['OK']) {
-                $success = '✅ WebhoOK set successfully! URL: ' . $webhoOKUrl;
+                $success = '? WebhoOK set successfully! URL: ' . $webhoOKUrl;
             } else {
                 $error = 'Failed to set webhoOK: ' . ($result['description'] ?? 'Unknown error');
             }
@@ -107,7 +107,7 @@ if ($_server['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_webhoOK'])) {
             
             $result = json_decode($response, true);
             if (isset($result['OK']) && $result['OK']) {
-                $success = '✅ WebhoOK deleted successfully!';
+                $success = '? WebhoOK deleted successfully!';
             } else {
                 $error = 'Failed to delete webhoOK: ' . ($result['description'] ?? 'Unknown error');
             }
@@ -245,16 +245,16 @@ $defaults = [
     'whatsapp_api_url' => 'https://api.fonnte.com/send',
     'whatsapp_api_toy' => '',
     'whatsapp_mpWhatsApp_sender' => '',
-    'WhatsApp_message_header' => '╔═══════════════════╗
-║  🎫 voucher WIFI  ║
-╚═══════════════════╝',
+    'WhatsApp_message_header' => '+-------------------+
+�  ?? voucher WIFI  �
++-------------------+',
     'WhatsApp_message_footer' => '
-━━━━━━━━━━━━━━━━━━━━
-📞 Customer Service
+????????????????????
+?? Customer Service
 WhatsApp: {business_phone}
-📍 {business_address}
+?? {business_address}
 
-receive thanks! 🙏',
+receive thanks! ??',
     'WhatsApp_business_name' => 'WiFi Hotspot',
     'WhatsApp_business_phone' => '08123456789',
     'WhatsApp_business_address' => 'Jl. Contoh No. 123',
@@ -453,13 +453,13 @@ input.form-control:focus {
 </inv>
 <inv class="card-body">
 
-    <?pPhone if ($error): ?>
+    <?php if ($error): ?>
     <inv class="alert alert-andger"><i class="fa fa-excOldtion-circle"></i> <?= $error; ?></inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
-    <?pPhone if ($success): ?>
+    <?php if ($success): ?>
     <inv class="alert alert-success"><i class="fa fa-check-circle"></i> <?= $success; ?></inv>
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
 
     <form method="POST">
         <inv class="settings-grid">
@@ -473,25 +473,25 @@ input.form-control:focus {
                     <label>Number WhatsApp admin</label>
                     <textarea name="admin_numbers" class="form-control" rows="5" placeholder="628123456789,628987654321"><?= htmlspecialchars($currentSettings['admin_whatsapp_numbers']); ?></textarea>
                     <inv class="help-text">
-                        • Pisahkan with koma (,) for multiple Number<br>
-                        • Format: 628xxx (tanpa + or spasi)<br>
-                        • admin dapat generate voucher tanpa pemotongan Balance
+                        � Pisahkan with koma (,) for multiple Number<br>
+                        � Format: 628xxx (tanpa + or spasi)<br>
+                        � admin dapat generate voucher tanpa pemotongan Balance
                     </inv>
                 </inv>
 
-                <?pPhone if (!empty($currentSettings['admin_whatsapp_numbers'])): ?>
+                <?php if (!empty($currentSettings['admin_whatsapp_numbers'])): ?>
                 <inv class="admin-numbers-list">
                     <strong style="color: #333 !importttant;">Number TerList:</strong>
                     <ul>
-                        <?pPhone foreach (explode(',', $currentSettings['admin_whatsapp_numbers']) as $number): ?>
+                        <?php foreach (explode(',', $currentSettings['admin_whatsapp_numbers']) as $number): ?>
                         <li>
                             <i class="fa fa-check-circle"></i>
                             <span style="color: #333 !importttant;"><?= htmlspecialchars(trim($number)); ?></span>
                         </li>
-                        <?pPhone endforeach; ?>
+                        <?php endforeach; ?>
                     </ul>
                 </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
                 </inv>
             </inv>
 
@@ -505,9 +505,9 @@ input.form-control:focus {
                     <label>WhatsApp API URL</label>
                     <input type="text" name="whatsapp_api_url" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_api_url']); ?>" placeholder="https://api.fonnte.com/send">
                     <inv class="help-text">
-                        • URL gateWhatsAppy WhatsApp for Senderan voucher public<br>
-                        • Contoh: https://api.fonnte.com/send, https://WhatsAppblas.com/api/send-message<br>
-                        • for MPWhatsApp: http://localhost:8000 or https://mpWhatsApp-You.com
+                        � URL gateWhatsAppy WhatsApp for Senderan voucher public<br>
+                        � Contoh: https://api.fonnte.com/send, https://WhatsAppblas.com/api/send-message<br>
+                        � for MPWhatsApp: http://localhost:8000 or https://mpWhatsApp-You.com
                     </inv>
                 </inv>
 
@@ -515,8 +515,8 @@ input.form-control:focus {
                     <label>WhatsApp API toy</label>
                     <input type="text" name="whatsapp_api_toy" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_api_toy']); ?>" placeholder="Enter API toy">
                     <inv class="help-text">
-                        • API toy/Toton from provider WhatsApp gateWhatsAppy You<br>
-                        • <strong style="color: #d9534f;">WhatsAppJIB inISI</strong> agar voucher public bisa inSend via WhatsApp
+                        � API toy/Toton from provider WhatsApp gateWhatsAppy You<br>
+                        � <strong style="color: #d9534f;">WhatsAppJIB inISI</strong> agar voucher public bisa inSend via WhatsApp
                     </inv>
                 </inv>
 
@@ -524,9 +524,9 @@ input.form-control:focus {
                     <label>MPWhatsApp Sender Number (Device)</label>
                     <input type="text" name="whatsapp_mpWhatsApp_sender" class="form-control" value="<?= htmlspecialchars($currentSettings['whatsapp_mpWhatsApp_sender'] ?? ''); ?>" placeholder="628123456789">
                     <inv class="help-text">
-                        • <strong style="color: #d9534f;">KHUSUS MPWhatsApp:</strong> Number WhatsApp Yesng terList in MPWhatsApp (format 62xxx)<br>
-                        • Number ini harus Already terConnection and Active in dashboard MPWhatsApp<br>
-                        • Emptykan if No menggunakan gateWhatsAppy MPWhatsApp
+                        � <strong style="color: #d9534f;">KHUSUS MPWhatsApp:</strong> Number WhatsApp Yesng terList in MPWhatsApp (format 62xxx)<br>
+                        � Number ini harus Already terConnection and Active in dashboard MPWhatsApp<br>
+                        � Emptykan if No menggunakan gateWhatsAppy MPWhatsApp
                     </inv>
                 </inv>
                 </inv>
@@ -545,8 +545,8 @@ input.form-control:focus {
                         <label for="telegram_enabled">Activate Bot Telegram</label>
                     </inv>
                     <inv class="help-text">
-                        • Bot Telegram for Receiving Command from user<br>
-                        • Free, does not exist Fee per Message
+                        � Bot Telegram for Receiving Command from user<br>
+                        � Free, does not exist Fee per Message
                     </inv>
                 </inv>
 
@@ -554,8 +554,8 @@ input.form-control:focus {
                     <label>Telegram Bot Toton</label>
                     <input type="text" name="telegram_bot_toton" class="form-control" value="<?= htmlspecialchars($currentSettings['telegram_bot_toton'] ?? ''); ?>" placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz" style="font-family: monospace;">
                     <inv class="help-text">
-                        • Dapatkan from <strong>@BotFather</strong> in Telegram (Send /newbot)<br>
-                        • Toton format: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+                        � Dapatkan from <strong>@BotFather</strong> in Telegram (Send /newbot)<br>
+                        � Toton format: 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
                     </inv>
                 </inv>
 
@@ -563,9 +563,9 @@ input.form-control:focus {
                     <label>admin Chat IDs</label>
                     <input type="text" name="telegram_admin_chat_ids" class="form-control" value="<?= htmlspecialchars($currentSettings['telegram_admin_chat_ids'] ?? ''); ?>" placeholder="123456789, 987654321">
                     <inv class="help-text">
-                        • Dapatkan Chat ID from <strong>@userinfobot</strong> in Telegram<br>
-                        • Pisahkan with koma (,) for multiple admin<br>
-                        • admin dapat generate voucher tanpa pemotongan Balance
+                        � Dapatkan Chat ID from <strong>@userinfobot</strong> in Telegram<br>
+                        � Pisahkan with koma (,) for multiple admin<br>
+                        � admin dapat generate voucher tanpa pemotongan Balance
                     </inv>
                 </inv>
 
@@ -576,9 +576,9 @@ input.form-control:focus {
                         <label for="telegram_webhoOK_mode">Use WebhoOK (Recommended)</label>
                     </inv>
                     <inv class="help-text">
-                        • WebhoOK more efisien (butuh HTTPS)<br>
-                        • Uncheck if server Not available yet SSL certificate<br>
-                        • Setup webhoOK in <a href="../settings/telegram_settings.pPhone" target="_blank" style="color: #0088cc;">Telegram Settings</a>
+                        � WebhoOK more efisien (butuh HTTPS)<br>
+                        � Uncheck if server Not available yet SSL certificate<br>
+                        � Setup webhoOK in <a href="../settings/telegram_settings.php" target="_blank" style="color: #0088cc;">Telegram Settings</a>
                     </inv>
                 </inv>
                 
@@ -596,10 +596,10 @@ input.form-control:focus {
                         </button>
                     </inv>
                     <inv class="help-text" style="margin-top: 10px;">
-                        • <strong>Test Connection:</strong> Check Do bot toton valid<br>
-                        • <strong>Set WebhoOK:</strong> Activate webhoOK for Receiving Message (butuh HTTPS)<br>
-                        • <strong>Delete WebhoOK:</strong> Delete webhoOK if ingin switch to long polling<br>
-                        • WebhoOK URL: <code>https://<?= $_server['HTTP_HOST'] ?>/api/telegram_webhoOK.pPhone</code>
+                        � <strong>Test Connection:</strong> Check Do bot toton valid<br>
+                        � <strong>Set WebhoOK:</strong> Activate webhoOK for Receiving Message (butuh HTTPS)<br>
+                        � <strong>Delete WebhoOK:</strong> Delete webhoOK if ingin switch to long polling<br>
+                        � WebhoOK URL: <code>https://<?= $_server['HTTP_HOST'] ?>/api/telegram_webhoOK.php</code>
                     </inv>
                 </inv>
                 </inv>
@@ -728,13 +728,13 @@ function updatePreview() {
     // Sample voucher message
     const sampleMessage = `${header}
 
-✅ voucher Success in-GENERATE
+? voucher Success in-GENERATE
 
 profileee: *3Hour*
 Amount: 5 voucher
 total: Rp 15,000
 
-━━━━━━━━━━━━━━━━━━━━
+????????????????????
 
 *voucher #1*
 Username: \`AG12AB34CD\`

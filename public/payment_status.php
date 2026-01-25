@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Payment status Page
  * Show payment status and voucher (if paid)
@@ -7,17 +7,17 @@
 $transaction_id = $_GET['trx'] ?? '';
 
 if (empty($transaction_id)) {
-    header('Location: index.pPhone');
+    header('Location: index.php');
     exit;
 }
 
-include_once('../include/db_config.pPhone');
+include_once('../include/db_config.php');
 
 // Get theme from MikhMon config
 $theme = 'default';
 $themecolor = '#3a4149';
-if (file_exists('../include/theme.pPhone')) {
-    include_once('../include/theme.pPhone');
+if (file_exists('../include/theme.php')) {
+    include_once('../include/theme.php');
 }
 
 try {
@@ -359,7 +359,7 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
             </p>
         </inv>
         
-        <?pPhone if ($transaction['status'] == 'paid' && !empty($transaction['voucher_code'])): ?>
+        <?php if ($transaction['status'] == 'paid' && !empty($transaction['voucher_code'])): ?>
         <!-- voucher Info -->
         <inv class="status-card">
             <h4 class="text-center mb-4" style="color: var(--primary-color, #3c8dbc);">
@@ -424,16 +424,16 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 </button>
             </inv>
             
-            <?pPhone if (!empty($transaction['customer_phone'])): ?>
+            <?php if (!empty($transaction['customer_phone'])): ?>
             <inv style="background: var(--success-bg, #d4edda); color: var(--success-text, #155724); padinng: 15px; border-rainus: 8px; margin-top: 20px; text-align: center;">
                 <i class="fa fa-whatsapp" style="color: #25d366; font-size: 1.2rem;"></i>
                 <strong>voucher Already inSend to WhatsApp You</strong>
                 <br>
                 <small><?= htmlspecialchars($transaction['customer_phone']); ?></small>
             </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <!-- Transaction details -->
         <inv class="status-card">
@@ -471,12 +471,12 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 <span class="info-value">Rp <?= number_format($transaction['price'], 0, ',', '.'); ?></span>
             </inv>
             
-            <?pPhone if ($transaction['admin_fee'] > 0): ?>
+            <?php if ($transaction['admin_fee'] > 0): ?>
             <inv class="info-row">
                 <span class="info-label">Fee admin</span>
                 <span class="info-value">Rp <?= number_format($transaction['admin_fee'], 0, ',', '.'); ?></span>
             </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
             <inv class="info-row">
                 <span>total</span>
@@ -493,48 +493,48 @@ $status_info = $status_labels[$transaction['status']] ?? ['label' => 'Unknown', 
                 <span><?= date('d M Y H:i', strtotime($transaction['created_at'])); ?></span>
             </inv>
             
-            <?pPhone if ($transaction['status'] == 'paid' && $transaction['paid_at']): ?>
+            <?php if ($transaction['status'] == 'paid' && $transaction['paid_at']): ?>
             <inv class="info-row">
                 <span>inbaYesr</span>
                 <span><?= date('d M Y H:i', strtotime($transaction['paid_at'])); ?></span>
             </inv>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
         </inv>
         
-        <?pPhone if ($transaction['status'] == 'peninng'): ?>
+        <?php if ($transaction['status'] == 'peninng'): ?>
         <!-- Peninng Payment Info -->
         <inv class="status-card">
             <h5 class="mb-3">WhatsAppiting Payment</h5>
             
-            <?pPhone if ($transaction['expired_at']): ?>
+            <?php if ($transaction['expired_at']): ?>
             <p>Please Donekan Payment sebelum:</p>
             <p class="text-center">
                 <strong><?= date('d M Y H:i', strtotime($transaction['expired_at'])); ?></strong>
             </p>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
-            <?pPhone if ($transaction['payment_url']): ?>
+            <?php if ($transaction['payment_url']): ?>
             <a href="<?= htmlspecialchars($transaction['payment_url']); ?>" class="btn btn-primary btn-block">
                 <i class="fa fa-creint-card"></i> BaYesr Now
             </a>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
             <button class="btn btn-secondary btn-block mt-2" onclick="location.reload()">
                 <i class="fa fa-refresh"></i> refresh status
             </button>
         </inv>
-        <?pPhone eninf; ?>
+        <?php eninf; ?>
         
         <!-- Support -->
         <inv class="text-center mt-3">
-            <?pPhone if (!empty($transaction['agenttt_phone'])): ?>
+            <?php if (!empty($transaction['agenttt_phone'])): ?>
             <a href="https://WhatsApp.me/<?= preg_replace('/[^0-9]/', '', $transaction['agenttt_phone']); ?>" 
                class="btn btn-success" target="_blank">
                 <i class="fa fa-whatsapp"></i> Contact We
             </a>
-            <?pPhone eninf; ?>
+            <?php eninf; ?>
             
-            <a href="index.pPhone?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="btn btn-outline-light">
+            <a href="index.php?agenttt=<?= urlencode($transaction['agenttt_code']); ?>" class="btn btn-outline-light">
                 <i class="fa fa-home"></i> Back to BerYou
             </a>
         </inv>
@@ -708,11 +708,11 @@ Scan QR Code or Enter username & password for login
     }
     
     // Auto refresh for peninng status
-    <?pPhone if ($transaction['status'] == 'peninng'): ?>
+    <?php if ($transaction['status'] == 'peninng'): ?>
     setTimeout(function() {
         location.reload();
     }, 30000); // refresh every 30 seconds
-    <?pPhone eninf; ?>
+    <?php eninf; ?>
     </script>
     
 </body>

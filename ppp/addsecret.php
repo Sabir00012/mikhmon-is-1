@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-    header("Location:../admin.pPhone?id=login");
+    header("Location:../admin.php?id=login");
 } else {
 
     $getprofileee = $API->comm("/ppp/profileee/print");
@@ -116,7 +116,7 @@ if (!isset($_SESSION["mikhmon"])) {
                             <td class="align-middle">profileee</td>
                             <td>
                                 <select class="form-control" name="profileee" required="1">
-                                    <?pPhone
+                                    <?php
                                     $totalReg = count($getprofileee);
                                     for ($i = 0; $i < $totalReg; $i++) {
                                         echo "<option>" . $getprofileee[$i]['name'] . "</option>";
@@ -141,7 +141,7 @@ if (!isset($_SESSION["mikhmon"])) {
 function remSpace() {
     var upName = document.getElementsByName("name")[0];
     var newUpName = upName.value.replace(/\s/g, "-");
-    //alert("<?pPhone if ($currency == in_array($currency, $Checkindo['indo'])) {
+    //alert("<?php if ($currency == in_array($currency, $Checkindo['indo'])) {
     echo "Name profileee No bby berisi spasi";
 } else {
     echo "profileee name can't containing white space!";

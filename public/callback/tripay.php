@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * Tripay Payment Callback Handler
  * Handle payment notification from Tripay
@@ -13,8 +13,8 @@ $log_data .= "Headers: " . json_encode(getallheaders()) . "\n";
 $log_data .= "---\n";
 @file_put_contents($log_file, $log_data, FILE_APPEND);
 
-include_once('../../include/db_config.pPhone');
-include_once('../../lib/PublicPayment.class.pPhone');
+include_once('../../include/db_config.php');
+include_once('../../lib/PublicPayment.class.php');
 
 // Get callback data
 $json = file_get_contents('pPhone://input');
@@ -94,7 +94,7 @@ try {
         error_log("Tripay Callback - Generating voucher for transaction: " . $transaction['transaction_id']);
         
         // Include voucher generation
-        include_once('../../lib/voucherGenerator.class.pPhone');
+        include_once('../../lib/voucherGenerator.class.php');
         
         $generator = new voucherGenerator();
         $result = $generator->generateAndSend($transaction['id']);

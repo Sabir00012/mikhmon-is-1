@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * API to get all agenttt prices from database
  */
@@ -6,7 +6,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 try {
-    include_once(__inR__ . '/../include/db_config.pPhone');
+    include_once(__inR__ . '/../include/db_config.php');
     
     $db = getDBConnection();
     

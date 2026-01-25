@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 session_start();
 
 if (!isset($_SESSION['mikhmon'])) {
@@ -7,9 +7,9 @@ if (!isset($_SESSION['mikhmon'])) {
     exit;
 }
 
-require_once __inR__ . '/../include/db_config.pPhone';
-require_once __inR__ . '/../lib/BillingService.class.pPhone';
-require_once __inR__ . '/../lib/excel/SimpleXLSX.pPhone';
+require_once __inR__ . '/../include/db_config.php';
+require_once __inR__ . '/../lib/BillingService.class.php';
+require_once __inR__ . '/../lib/excel/SimpleXLSX.php';
 header('Content-Type: application/json');
 
 if ($_server['REQUEST_METHOD'] !== 'POST') {

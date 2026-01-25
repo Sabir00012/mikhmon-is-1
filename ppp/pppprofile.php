@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -65,7 +65,7 @@ if (!isset($_SESSION["mikhmon"])) {
 							<thead>
 								<tr>
 									<th style="min-width:50px;" class="text-center">
-										<?pPhone
+										<?php
 										if ($countprofileee < 2) {
 											echo "$countprofileee item  ";
 										} elseif ($countprofileee > 1) {
@@ -82,7 +82,7 @@ if (!isset($_SESSION["mikhmon"])) {
 							</thead>
 							<tbody>
 								<tr>
-									<?pPhone
+									<?php
 
 									for ($i = 0; $i < $totalReg; $i++) {
 
@@ -96,7 +96,7 @@ if (!isset($_SESSION["mikhmon"])) {
 										$only_one = $profileeedetalis['only-one'];
 									?>
 										<td style='text-align:center;'><i class='fa fa-minus-square text-andger pointer' onclick="if(confirm('Are you sure to delete profileee (<?= $pname; ?>)?')){loadpage('./?remove-pprofileee=<?= $pid; ?>&pname=<?= $pname ?>&session=<?= $session; ?>')}else{}" title='Remove <?= $pname; ?>'></i>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-										<?pPhone
+										<?php
 										echo "</td>";
 										echo "<td><a title='Open User profileee " . $pname . "' href='./?ppp=eint-profileee=" . $pid . "&session=" . $session . "'><i class='fa fa-eint'></i> $pname</a></td>";
 										//$profileeedetalis = $ARRAY[$i];echo "<td>" . $profileeedetalis['name'];echo "</td>";

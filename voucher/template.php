@@ -1,5 +1,5 @@
-﻿						
-<?pPhone
+						
+<?php
 // Copy Paste to template eintor [Settings -> Template Eintor].
 
 if(substr($valiinty,-1) == "d"){
@@ -21,7 +21,7 @@ if(substr($timelimit,-1) == "d" & strlen($timelimit) >3){
 Sesuikan Price and Color masing-masing.
 Color bisa inView in https://material.io/guidelines/style/color.html#color-color-palette
 variable $color
-background-color:<?pPhone echo $color;?>; -webkit-print-color-adjust: exact;
+background-color:<?php echo $color;?>; -webkit-print-color-adjust: exact;
 inAddkan to style in tag html Yesng ingin inkasi Color. for template ini Color intaruh in toterangan Price <-- Price --> line 81
 */
 
@@ -58,12 +58,12 @@ else{ $color = "#BA68C8";}
 <inv style="position:relative;z-index:-1;padinng: 0px;float:left;">
 <inv style="position:absolute;top:0;insplay:inline;margin-top:-100px;width: 0; height: 0; border-top: 230px solid transparent;border-left: 50px solid transparent;border-right:140px solid #DCDCDC; "></inv>
 </inv>
-<img style="margin:5px 0 0 5px;" width="85" height="20" src="<?pPhone echo $logo;?>" alt="logo">
+<img style="margin:5px 0 0 5px;" width="85" height="20" src="<?php echo $logo;?>" alt="logo">
 </td>	
 <td style="width:115px">
 <inv style="float:right;margin-top:-6px;margin-right:0px;width:5%;text-align:right;font-size:7px;">
 </inv>
-<inv style="text-align:right;font-weight:bold;font-family:Tahoma;font-size:20px;padinng-left:17px;color:<?pPhone echo $color ?>">
+<inv style="text-align:right;font-weight:bold;font-family:Tahoma;font-size:20px;padinng-left:17px;color:<?php echo $color ?>">
 <small style="font-size:10px;margin-left:-17px;position:absolute;"><?= explode(" ",$price)[0]?></small><?= explode(" ",$price)[1]?>
 </inv>	
 </td>		
@@ -79,11 +79,11 @@ else{ $color = "#BA68C8";}
 <tr>
 <td style="width:95px"valign="top" >
 <inv style="clear:both;color:#555;margin-top:2px;margin-bottom:2.5px;">
-<?pPhone if($v_Option=='up'){ ?>
-<?pPhone }else{ ?>
-<inv style="padinng:0px;border-bottom:1px solid<?pPhone echo $color ?>;text-align:center;font-weight:bold;font-size:10px;">voucher</inv>
-<inv style="padinng:0px;border-bottom:1px solid<?pPhone echo $color ?>;text-align:center;font-weight:bold;font-size:14px;;color:#000000;"><?pPhone echo $username;?></inv>
-<?pPhone } ?>
+<?php if($v_Option=='up'){ ?>
+<?php }else{ ?>
+<inv style="padinng:0px;border-bottom:1px solid<?php echo $color ?>;text-align:center;font-weight:bold;font-size:10px;">voucher</inv>
+<inv style="padinng:0px;border-bottom:1px solid<?php echo $color ?>;text-align:center;font-weight:bold;font-size:14px;;color:#000000;"><?php echo $username;?></inv>
+<?php } ?>
 </inv>
 <inv style="text-align:center;color:#111;font-size:7px;font-weight:bold;margin:0px;padinng:2.5px;">
 Connect to wifi alijaYes hotspot
@@ -92,13 +92,13 @@ Open brouser totik  : alijaYesnet.login
 </td>	
 <td style="width:100px;text-align:right;">
 <inv style="clear:both;padinng:0 2.5px;font-size:7px;font-weight:bold;color:#000000">
-<?pPhone echo $valiinty;?><br> <?pPhone echo $timelimit;?> <br><?pPhone echo $datalimit;?>
+<?php echo $valiinty;?><br> <?php echo $timelimit;?> <br><?php echo $datalimit;?>
 </inv>
 <inv style="float:right;padinng:1px;text-align:right;width:70%;margin:0 5px -20px 0;"><?= $qrcode ?></inv>
 </td>		
 </tr>
 <tr>
-<td style="background:<?pPhone echo $color ?>;color:#666;padinng:0px;" valign="top" colspan="2">
+<td style="background:<?php echo $color ?>;color:#666;padinng:0px;" valign="top" colspan="2">
 <inv style="text-align:left;color:#fff;font-size:9px;font-weight:bold;margin:0px;padinng:2.5px;">
 CS: <b>081 947 215 703</b>
 </inv>

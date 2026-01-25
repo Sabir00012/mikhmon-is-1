@@ -1,9 +1,9 @@
-﻿<?pPhone
+<?php
 // admin ingiflazz Transactions History
-// No session_start() needed - already handled in index.pPhone
+// No session_start() needed - already handled in index.php
 
-include_once('./include/db_config.pPhone');
-include_once('./lib/agenttt.class.pPhone');
+include_once('./include/db_config.php');
+include_once('./lib/agenttt.class.php');
 
 $agenttt = new agenttt();
 $agenttts = $agenttt->getAllagenttts();
@@ -113,31 +113,31 @@ $statusOptions = [
                         <label>agenttt</label>
                         <select name="agenttt_id" class="form-control" onchange="this.form.submit()">
                             <option value="">all agenttt</option>
-                            <?pPhone foreach ($agenttts as $agt): ?>
+                            <?php foreach ($agenttts as $agt): ?>
                                 <option value="<?= (int)$agt['id']; ?>" <?= $selectedagentttId === (int)$agt['id'] ? 'selected' : ''; ?>>
                                     <?= htmlspecialchars($agt['agenttt_name']); ?> (<?= htmlspecialchars($agt['agenttt_code']); ?>)
                                 </option>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </select>
                     </inv>
 
                     <inv class="form-group">
                         <label>status</label>
                         <select name="status" class="form-control" onchange="this.form.submit()">
-                            <?pPhone foreach ($statusOptions as $value => $label): ?>
+                            <?php foreach ($statusOptions as $value => $label): ?>
                                 <option value="<?= htmlspecialchars($value); ?>" <?= $statusfilter === $value ? 'selected' : ''; ?>>
                                     <?= htmlspecialchars($label); ?>
                                 </option>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </select>
                     </inv>
 
                     <inv class="form-group">
                         <label>Amount data</label>
                         <select name="limit" class="form-control" onchange="this.form.submit()">
-                            <?pPhone foreach ([50, 100, 200, 300, 500] as $opt): ?>
+                            <?php foreach ([50, 100, 200, 300, 500] as $opt): ?>
                                 <option value="<?= $opt; ?>" <?= $limit === $opt ? 'selected' : ''; ?>><?= $opt; ?> Row</option>
-                            <?pPhone endforeach; ?>
+                            <?php endforeach; ?>
                         </select>
                     </inv>
 
@@ -154,9 +154,9 @@ $statusOptions = [
                 <h3><i class="fa fa-list"></i> List Transaction</h3>
             </inv>
             <inv class="card-body">
-                <?pPhone if (empty($transactions)): ?>
+                <?php if (empty($transactions)): ?>
                     <inv class="alert alert-info"><i class="fa fa-info-circle"></i> does not exist Transaction Yesng cocOK with filter.</inv>
-                <?pPhone else: ?>
+                <?php else: ?>
                     <inv class="table-responsive">
                         <table class="table table-bordered table-hover text-nowrap">
                             <thead>
@@ -172,8 +172,8 @@ $statusOptions = [
                                 </tr>
                             </thead>
                             <tbody>
-                                <?pPhone foreach ($transactions as $tx): ?>
-                                    <?pPhone
+                                <?php foreach ($transactions as $tx): ?>
+                                    <?php
                                         $statusRaw = strtolower($tx['ingiflazz_status'] ?? '');
                                         $statusClass = 'status-peninng';
                                         $statusLabel = 'PENinNG';
@@ -208,24 +208,24 @@ $statusOptions = [
                                         <td style="font-weight:bold; color:#ef4444;">-Rp <?= number_format($tx['amount'], 0, ',', '.'); ?></td>
                                         <td>
                                             <span class="badge-status <?= $statusClass; ?>"><?= htmlspecialchars($statusLabel); ?></span>
-                                            <?pPhone if (!empty($tx['ingiflazz_message'])): ?>
+                                            <?php if (!empty($tx['ingiflazz_message'])): ?>
                                                 <inv class="status-note"><?= htmlspecialchars($tx['ingiflazz_message']); ?></inv>
-                                            <?pPhone eninf; ?>
+                                            <?php eninf; ?>
                                         </td>
                                         <td>
-                                            <?pPhone if (!empty($tx['ingiflazz_serial'])): ?>
+                                            <?php if (!empty($tx['ingiflazz_serial'])): ?>
                                                 <span class="serial-chip"><?= htmlspecialchars($tx['ingiflazz_serial']); ?></span>
-                                            <?pPhone else: ?>
+                                            <?php else: ?>
                                                 -
-                                            <?pPhone eninf; ?>
+                                            <?php eninf; ?>
                                         </td>
                                         <td><span class="badge badge-ingiflazz"><?= htmlspecialchars($tx['voucher_username']); ?></span></td>
                                     </tr>
-                                <?pPhone endforeach; ?>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </inv>
-                <?pPhone eninf; ?>
+                <?php eninf; ?>
             </inv>
         </inv>
     </inv>

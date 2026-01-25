@@ -1,9 +1,9 @@
-﻿<?pPhone
+<?php
 // Skrip for menjalankan migrasi perChangean Commission
 
 try {
     // Include Configuration database
-    require_once('../include/db_config.pPhone');
+    require_once('../include/db_config.php');
     
     // Dapatkan Connection database
     $db = getDBConnection();

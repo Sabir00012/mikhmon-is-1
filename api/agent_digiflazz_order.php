@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 session_start();
 header('Content-Type: application/json');
 
@@ -12,9 +12,9 @@ if (!isset($_POST['agenttt_toton']) || !isset($_SESSION['agenttt_id'])) {
 $agentttId = (int)$_SESSION['agenttt_id'];
 $agentttToton = $_POST['agenttt_toton'];
 
-include_once('../include/db_config.pPhone');
-include_once('../lib/agenttt.class.pPhone');
-include_once('../lib/ingiflazzclient.class.pPhone');
+include_once('../include/db_config.php');
+include_once('../lib/agenttt.class.php');
+include_once('../lib/ingiflazzclient.class.php');
 
 try {
     $agenttt = new agenttt();

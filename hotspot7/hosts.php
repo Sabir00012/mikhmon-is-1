@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -19,7 +19,7 @@ session_start();
 // hide all error
 error_reporting(0);
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 
 	if ($hotspot == "hostp") {
@@ -59,7 +59,7 @@ if (!isset($_SESSION["mikhmon"])) {
 <inv class="card">
 <inv class="card-header align-middle">
 	<h3><i class="fa fa-laptop"></i> Hosts  
-		<?pPhone
+		<?php
 	if ($counthosts < 2) {
 		echo "$counthosts item";
 	} elseif ($counthosts > 1) {
@@ -90,7 +90,7 @@ if (!isset($_SESSION["mikhmon"])) {
 	<th class="pointer" title="Click to sort"><i class="fa fa-sort"></i> <?= $_comment ?></th>
   </thead>
   <tbody>  	
-<?pPhone
+<?php
 for ($i = 0; $i < $totalReg; $i++) {
 	$hosts = $gethosts[$i];
 	$id = $hosts['.id'];

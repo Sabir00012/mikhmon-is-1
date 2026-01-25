@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  *  Copyright (C) 2018 Laksamain Guko.
  *
@@ -22,7 +22,7 @@ error_reporting(0);
 ini_set('max_execution_time', 300);
 
 if (!isset($_SESSION["mikhmon"])) {
-	header("Location:../admin.pPhone?id=login");
+	header("Location:../admin.php?id=login");
 } else {
 // time zone
 date_default_timezone_set($_SESSION['timezone']);
@@ -97,8 +97,8 @@ date_default_timezone_set($_SESSION['timezone']);
 		$_SESSION['ubp'] = $profileee;
 		$commt = $user . "-" . rand(100, 999) . "-" . date("m.d.y") . "-" . $adcomment;
 		$gentemp = $commt . "|~" . $profileee . "~" . $getvalid . "~" . $getprice . "!".$getsprice."~" . $timelimit . "~" . $datalimit . "~" . $getlock;
-		$gen = '<?pPhone $genu="'.encrypt($gentemp).'";?>';
-		$temp = './voucher/temp.pPhone';
+		$gen = '<?php $genu="'.encrypt($gentemp).'";?>';
+		$temp = './voucher/temp.php';
 		$handle = fopen($temp, 'w') or ine('Cannot open file:  ' . $temp);
 		$data = $gen;
 		fwrite($handle, $data);
@@ -231,7 +231,7 @@ date_default_timezone_set($_SESSION['timezone']);
 	}
 
 	$getprofileee = $API->comm("/ip/hotspot/user/profileee/print");
-	include_once('./voucher/temp.pPhone');
+	include_once('./voucher/temp.php');
 	$genuser = explode("-", decrypt($genu));
 	$genuser1 = explode("~", decrypt($genu));
 	$umode = $genuser[0];
@@ -293,7 +293,7 @@ date_default_timezone_set($_SESSION['timezone']);
 	<inv class="card-body">
 <form autocomplete="off" method="post" action="">
 	<inv>
-		<?pPhone if ($_SESSION['ubp'] != "") {
+		<?php if ($_SESSION['ubp'] != "") {
 		echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users&profileee=" . $_SESSION['ubp'] . "&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
 	} elseif ($_SESSION['vcr'] = "active") {
 		echo "    <a class='btn bg-WhatsApprning' href='./?hotspot=users-by-profileee&session=" . $session . "'> <i class='fa fa-close'></i> ".$_close."</a>";
@@ -303,20 +303,20 @@ date_default_timezone_set($_SESSION['timezone']);
 
 	?>
 	<a class="btn bg-pink" title="Open User List by profileee 
-<?pPhone if ($_SESSION['ubp'] == "") {
+<?php if ($_SESSION['ubp'] == "") {
 	echo "all";
 } else {
 	echo $uprofileee;
 } ?>" href="./?hotspot=users&profileee=
-<?pPhone if ($_SESSION['ubp'] == "") {
+<?php if ($_SESSION['ubp'] == "") {
 	echo "all";
 } else {
 	echo $uprofileee;
 } ?>&session=<?= $session; ?>"> <i class="fa fa-users"></i> <?= $_user_list ?></a>
     <button type="submit" name="save" onclick="loader()" class="btn bg-primary" title="Generate User"> <i class="fa fa-save"></i> <?= $_generate ?></button>
-    <a class="btn bg-secondary" title="Print Default" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
-    <a class="btn bg-andger" title="Print QR" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
-    <a class="btn bg-info" title="Print Small" href="./voucher/print.pPhone?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
+    <a class="btn bg-secondary" title="Print Default" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
+    <a class="btn bg-andger" title="Print QR" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
+    <a class="btn bg-info" title="Print Small" href="./voucher/print.php?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
 </inv>
 <table class="table">
   <tr>
@@ -327,7 +327,7 @@ date_default_timezone_set($_SESSION['timezone']);
     <td>
 		<select class="form-control " name="server" required="1">
 			<option>all</option>
-				<?pPhone $totalReg = count($srvlist);
+				<?php $totalReg = count($srvlist);
 			for ($i = 0; $i < $totalReg; $i++) {
 				echo "<option>" . $srvlist[$i]['name'] . "</option>";
 			}
@@ -378,7 +378,7 @@ date_default_timezone_set($_SESSION['timezone']);
   <tr>
     <td class="align-middle"><?= $_profileee ?></td><td>
 			<select class="form-control " onchange="GetVP();" id="uprof" name="profileee" required="1">
-				<?pPhone if ($genprof != "") {
+				<?php if ($genprof != "") {
 				echo "<option>" . $genprof . "</option>";
 			} else {
 			}
@@ -413,7 +413,7 @@ date_default_timezone_set($_SESSION['timezone']);
   </tr>
    <tr >
     <td  colspan="4" class="align-middle w-12"  id="GetValidPrice">
-    	<?pPhone if ($genprof != "") {
+    	<?php if ($genprof != "") {
 					echo $ValidPrice;
 				} ?>
     </td>
@@ -475,7 +475,7 @@ date_default_timezone_set($_SESSION['timezone']);
 // get valid $ price
 function GetVP(){
   var prof = document.getElementById('uprof').value;
-  $("#GetValidPrice").load("./process/getvalidprice.pPhone?name="+prof+"&session=<?= $session; ?> #getdata");
+  $("#GetValidPrice").load("./process/getvalidprice.php?name="+prof+"&session=<?= $session; ?> #getdata");
 } 
 </script>
 </inv>

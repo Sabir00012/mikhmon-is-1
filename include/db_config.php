@@ -1,4 +1,4 @@
-﻿<?pPhone
+<?php
 /*
  * database Configuration for agenttt System
  * MikhMon WhatsApp Integration
