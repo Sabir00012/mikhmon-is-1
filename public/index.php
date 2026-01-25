@@ -78,7 +78,7 @@ $site_name = $agenttt['agenttt_name'] ?? 'WiFi voucher';
 $site_phone = $agenttt['phone'] ?? '';
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">

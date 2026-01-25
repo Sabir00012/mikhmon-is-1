@@ -167,7 +167,7 @@ if (file_exists(__inR__ . '/../include/theme.pPhone')) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

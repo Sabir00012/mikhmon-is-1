@@ -2,26 +2,26 @@
 
 ## 📋 Overview
 
-Implementasi Fast Parser untuk meningkatkan performa parsing data ONU dari GenieACS hingga **10x lebih cepat**.
+Fast Parser implementation to improve ONU data parsing performance from GenieACS up to **10x faster**.
 
-## 🎯 Tujuan
+## 🎯 Objectives
 
-1. **Meningkatkan performa** - Parsing 400+ devices dari 8-12 detik menjadi 0.8-1.2 detik
-2. **Menambah data points** - Status, ping, MAC address, connected devices count
-3. **Memperbaiki UX** - Badge warna, status real-time, statistik lengkap
-4. **Maintain compatibility** - Class lama tetap bisa dipakai
+1. **Improve performance** - Parse 400+ devices from 8-12 seconds to 0.8-1.2 seconds
+2. **Add data points** - Status, ping, MAC address, connected devices count
+3. **Improve UX** - Color badges, real-time status, complete statistics
+4. **Maintain compatibility** - Old class can still be used
 
-## 📁 File yang Dibuat
+## 📁 Files Created
 
 ### 1. GenieACS_Fast.class.php
 **Location:** `genieacs/lib/GenieACS_Fast.class.php`
 
 **Features:**
 - ✅ Direct array access (no string parsing)
-- ✅ Null coalescing operator (??) untuk fallback
+- ✅ Null coalescing operator (??) for fallback
 - ✅ Status detection (online/offline)
 - ✅ Ping estimation
-- ✅ MAC address construction dari OUI + Serial
+- ✅ MAC address construction from OUI + Serial
 - ✅ Connected devices count
 - ✅ Statistics calculation
 - ✅ Helper methods (formatUptime, getStatusBadge, getPingBadge)
@@ -51,18 +51,18 @@ $badge = GenieACS_Fast::getPingBadge(15); // <span class="badge badge-info">15 m
 **Location:** `genieacs/api_devices_fast.php`
 
 **Features:**
-- ✅ Menggunakan Fast Parser
-- ✅ Menampilkan statistik lengkap
+- ✅ Uses Fast Parser
+- ✅ Displays complete statistics
 - ✅ Parse time monitoring
-- ✅ Status badge dengan warna
-- ✅ Ping badge dengan color coding
+- ✅ Status badge with colors
+- ✅ Ping badge with color coding
 - ✅ Manufacturer distribution chart
-- ✅ Row highlighting (hijau = online, abu = offline)
+- ✅ Row highlighting (green = online, gray = offline)
 
 **New Columns:**
 - Status (online/offline badge)
 - MAC Address
-- Ping (dengan color coding)
+- Ping (with color coding)
 - Connected Devices Count (badge)
 
 ### 3. test_fast_parser.php
@@ -83,23 +83,23 @@ http://localhost/mikhmon-agent/genieacs/test_fast_parser.php
 ### 4. ANALYSIS_GENIEACS_FAST.md
 **Location:** `genieacs/ANALYSIS_GENIEACS_FAST.md`
 
-Analisis lengkap tentang:
-- Status saat ini
-- Masalah yang ditemukan
-- Solusi dari GenieACS_Fast.php
-- Rekomendasi implementasi
+Complete analysis of:
+- Current status
+- Issues found
+- Solutions from GenieACS_Fast.php
+- Implementation recommendations
 
-## 🔧 Cara Implementasi
+## 🔧 Implementation Methods
 
 ### Option 1: Replace Existing (Recommended)
 
-**Step 1:** Backup file lama
+**Step 1:** Backup old files
 ```bash
 cd c:\xampp3\htdocs\mikhmon-agent\genieacs
 copy api_devices.php api_devices.old.php
 ```
 
-**Step 2:** Replace dengan fast version
+**Step 2:** Replace with fast version
 ```bash
 copy api_devices_fast.php api_devices.php
 ```
@@ -111,11 +111,11 @@ http://localhost/mikhmon-agent/?hotspot=genieacs
 
 ### Option 2: Side-by-Side (Testing)
 
-**Step 1:** Biarkan file lama tetap ada
+**Step 1:** Keep old files
 
-**Step 2:** Modifikasi `index.php` untuk gunakan fast version
+**Step 2:** Modify `index.php` to use fast version
 
-Cari di `genieacs/index.php`:
+Find in `genieacs/index.php`:
 ```php
 // OLD
 include('api_devices.php');
@@ -124,13 +124,13 @@ include('api_devices.php');
 include('api_devices_fast.php');
 ```
 
-**Step 3:** Test dan compare
+**Step 3:** Test and compare
 
 ### Option 3: Gradual Migration
 
-**Step 1:** Tambahkan toggle di settings
+**Step 1:** Add toggle in settings
 
-Di `genieacs/settings.php`, tambahkan:
+In `genieacs/settings.php`, add:
 ```php
 <div class="form-group">
     <label>Use Fast Parser</label>
@@ -146,7 +146,7 @@ Di `genieacs/settings.php`, tambahkan:
 
 **Step 2:** Conditional loading
 
-Di `genieacs/index.php`:
+In `genieacs/index.php`:
 ```php
 $useFastParser = $_SESSION['genieacs_use_fast_parser'] ?? true;
 
@@ -258,7 +258,7 @@ Parse Time: 1.1 ms
 ## ⚠️ Important Notes
 
 ### 1. Virtual Parameters Required
-Pastikan Virtual Parameters sudah di-setup di GenieACS server:
+Ensure Virtual Parameters are already setup in GenieACS server:
 - `VirtualParameters.pppoeUsername`
 - `VirtualParameters.SSID_ALL`
 - `VirtualParameters.RXPower`
@@ -269,7 +269,7 @@ Pastikan Virtual Parameters sudah di-setup di GenieACS server:
 - `VirtualParameters.getSerialNumber`
 - `VirtualParameters.pppoeIP`
 
-Lihat: `genieacs/SETUP_VIRTUAL_PARAMETERS.md`
+See: `genieacs/SETUP_VIRTUAL_PARAMETERS.md`
 
 ### 2. Key Structure Differences
 ```php
@@ -284,7 +284,7 @@ $serial = $device['InternetGatewayDevice']['DeviceInfo']['SerialNumber']['_value
 ```
 
 ### 3. Browser Compatibility
-Fast Parser menggunakan modern PHP syntax (null coalescing operator `??`).
+Fast Parser uses modern PHP syntax (null coalescing operator `??`).
 Minimal PHP version: **7.0+**
 
 Check PHP version:
@@ -293,14 +293,14 @@ php -v
 ```
 
 ### 4. Memory Limit
-Untuk dataset besar (1000+ devices), pastikan memory limit cukup:
+For large datasets (1000+ devices), ensure sufficient memory limit:
 
-Di `php.ini`:
+In `php.ini`:
 ```ini
 memory_limit = 256M
 ```
 
-Atau di script:
+Or in script:
 ```php
 ini_set('memory_limit', '256M');
 ```
@@ -333,7 +333,7 @@ Check:
 - ✅ Parse time < 2 seconds
 
 ### 3. Data Accuracy Test
-Compare data dengan GenieACS UI:
+Compare data with GenieACS UI:
 ```
 http://localhost:7557
 ```
@@ -462,7 +462,7 @@ Implementation is successful when:
 
 ## 📞 Support
 
-Jika ada masalah atau pertanyaan:
+If you have issues or questions:
 1. Check troubleshooting section
 2. Review ANALYSIS_GENIEACS_FAST.md
 3. Test with test_fast_parser.php

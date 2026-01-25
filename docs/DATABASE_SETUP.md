@@ -1,86 +1,86 @@
-# Panduan Instalasi Database MikhMon Agent
+# MikhMon Agent Database Installation Guide
 
-Panduan ini memastikan instalasi baru memiliki seluruh tabel, kolom, dan data awal
-termasuk fitur Digiflazz. Jalankan langkah secara berurutan.
+This guide ensures that a new installation has all tables, columns, and initial data
+including Digiflazz features. Follow the steps in order.
 
-## 1. Persiapan
+## 1. Preparation
 
-1. Buat database MySQL/MariaDB kosong (contoh nama: `mikhmon_agents`).
-2. Perbarui kredensial pada `include/db_config.php` sesuai server baru.
-3. Pastikan akun DB memiliki izin `CREATE`, `ALTER`, dan `INSERT`.
+1. Create an empty MySQL/MariaDB database (example name: `mikhmon_agents`).
+2. Update credentials in `include/db_config.php` according to your new server.
+3. Ensure the DB account has `CREATE`, `ALTER`, and `INSERT` permissions.
 
-## 2. Jalankan Skrip Perbaikan Terpadu (Direkomendasikan)
+## 2. Run the Unified Fix Script (Recommended)
 
-1. Upload `fix_all_modules.php` ke server.
-2. Akses sekali via browser/CLI dengan `?key=fix-all-2024`, misalnya `https://domain/fix_all_modules.php?key=fix-all-2024`.
-3. Pastikan log menampilkan pesan sukses dan ringkasan jumlah baris untuk tabel seperti `agents`, `billing_settings`, `billing_portal_otps`, `payment_methods`, dan `digiflazz_transactions`.
-4. Hapus file tersebut setelah berhasil dijalankan demi keamanan.
+1. Upload `fix_all_modules.php` to the server.
+2. Access once via browser/CLI with `?key=fix-all-2024`, for example `https://domain/fix_all_modules.php?key=fix-all-2024`.
+3. Ensure the log displays success messages and row count summaries for tables like `agents`, `billing_settings`, `billing_portal_otps`, `payment_methods`, and `digiflazz_transactions`.
+4. Delete the file after successful execution for security.
 
-Skrip ini memastikan semua struktur inti tersedia:
+This script ensures all core structures are available:
 
-- Modul Agent & Public Sales (`agents`, `agent_settings`, `agent_prices`, `agent_profile_pricing`, `public_sales`, `payment_methods`, `site_pages`, `voucher_settings`).
-- Modul Billing & OTP portal (`billing_profiles`, `billing_customers`, `billing_invoices`, `billing_payments`, `billing_logs`, `billing_settings`, `billing_portal_otps`, `agent_billing_payments`).
-- Integrasi Digiflazz (`digiflazz_transactions`) dan seed data default (Tripay, paket portal, pengaturan OTP).
+- Agent & Public Sales modules (`agents`, `agent_settings`, `agent_prices`, `agent_profile_pricing`, `public_sales`, `payment_methods`, `site_pages`, `voucher_settings`).
+- Billing & OTP portal modules (`billing_profiles`, `billing_customers`, `billing_invoices`, `billing_payments`, `billing_logs`, `billing_settings`, `billing_portal_otps`, `agent_billing_payments`).
+- Digiflazz integration (`digiflazz_transactions`) and default seed data (Tripay, portal packages, OTP settings).
 
-Referensi URL penting (sesuaikan domain instalasi):
+Important reference URLs (adjust to your installation domain):
 
-- Portal pelanggan (login OTP): `https://domain/public/billing_login.php`
-- Katalog voucher publik: `https://domain/public/index.php?agent=AG001`
-- Panel agent: `https://domain/agent/index.php`
+- Customer portal (OTP login): `https://domain/public/billing_login.php`
+- Public voucher catalog: `https://domain/public/index.php?agent=AG001`
+- Agent panel: `https://domain/agent/index.php`
 
-## 3. Alternatif: Installer PHP
+## 3. Alternative: PHP Installer
 
 - `install_database_ultimate.php`
-  - Cocok untuk instalasi baru dari nol (termasuk seed data penuh dan verifikasi interaktif).
-  - Setelah instalasi, tetap jalankan `fix_all_modules.php` untuk memastikan konfigurasi terbaru.
+  - Suitable for new installations from scratch (includes full seed data and interactive verification).
+  - After installation, still run `fix_all_modules.php` to ensure the latest configuration.
 - `install_database.php`
-  - Versi ringan untuk memastikan tabel agent & payment dasar saja.
+  - Lightweight version to ensure basic agent & payment tables only.
 
-Installer aman dijalankan ulang bila diperlukan, tetapi `fix_all_modules.php` adalah satu-satunya skrip yang perlu dibawa ke deployment baru untuk perbaikan struktur.
+Installers are safe to run repeatedly if needed, but `fix_all_modules.php` is the only script you need to bring to new deployments for structure fixes.
 
-## 4. Cron Otomatisasi Billing (Opsional)
+## 4. Billing Automation Cron (Optional)
 
-Tambahkan cron job bila ingin otomatisasi invoice/reminder:
+Add cron jobs if you want invoice/reminder automation:
 
 ```bash
-# Generate invoice bulanan, reminder WA, isolasi/revert profil MikroTik
+# Generate monthly invoices, WA reminders, MikroTik profile isolation/revert
 * * * * * php /path/to/project/process/billing_cron.php
 ```
 
-Atur frekuensi sesuai kebutuhan (disarankan minimal sekali sehari).
+Set frequency according to your needs (recommended at least once daily).
 
-## 5. Konfigurasi Digiflazz
+## 5. Digiflazz Configuration
 
-Setelah tabel siap, perbarui nilai `agent_settings` berikut:
+After tables are ready, update the following `agent_settings` values:
 
-| Setting key                      | Keterangan                     |
+| Setting key                      | Description                    |
 |----------------------------------|--------------------------------|
-| `digiflazz_enabled`              | Set `1` untuk mengaktifkan      |
-| `digiflazz_username`             | Username Digiflazz              |
-| `digiflazz_api_key`              | API key Digiflazz               |
-| `digiflazz_allow_test`           | `1` bila ingin mode testing     |
-| `digiflazz_default_markup_nominal` | Markup default (rupiah)      |
-| `digiflazz_last_sync`            | Diisi otomatis saat sync harga  |
+| `digiflazz_enabled`              | Set `1` to enable              |
+| `digiflazz_username`             | Digiflazz username             |
+| `digiflazz_api_key`              | Digiflazz API key              |
+| `digiflazz_allow_test`           | `1` if you want testing mode   |
+| `digiflazz_default_markup_nominal` | Default markup (rupiah)      |
+| `digiflazz_last_sync`            | Filled automatically when syncing prices |
 
-> Gunakan SQL `UPDATE agent_settings SET setting_value = '...' WHERE setting_key = '...'`.
+> Use SQL `UPDATE agent_settings SET setting_value = '...' WHERE setting_key = '...'`.
 
-## 6. Konfigurasi Billing Payments Agen
+## 6. Agent Billing Payments Configuration
 
-Agen dapat membayar tagihan pelanggan langsung dari saldo mereka. Setelah tabel siap, perbarui `agent_settings` untuk agen tertentu:
+Agents can pay customer bills directly from their balance. After tables are ready, update `agent_settings` for specific agents:
 
-| Setting key                      | Keterangan                     |
+| Setting key                      | Description                    |
 |----------------------------------|--------------------------------|
-| `billing_payment_fee_enabled`    | Set `1` untuk mengaktifkan fee   |
-| `billing_payment_fee_percent`    | Fee dalam persen (mis. `2.5`)    |
-| `billing_payment_broadcast_template` | Template pesan broadcast ke pelanggan |
+| `billing_payment_fee_enabled`    | Set `1` to enable fees         |
+| `billing_payment_fee_percent`    | Fee in percentage (e.g., `2.5`) |
+| `billing_payment_broadcast_template` | Broadcast message template to customers |
 
-> Agen dapat mengakses fitur ini via `https://domain/agent/billing_payments.php` setelah login.
+> Agents can access this feature via `https://domain/agent/billing_payments.php` after login.
 
-## 7. Verifikasi
+## 7. Verification
 
-Setelah seluruh skrip dijalankan:
+After all scripts are executed:
 
-1. Cek keberadaan tabel penting:
+1. Check for important tables:
    ```sql
    SHOW TABLES LIKE 'billing_portal_otps';
    SHOW TABLES LIKE 'agent_billing_payments';
@@ -88,7 +88,7 @@ Setelah seluruh skrip dijalankan:
    SHOW TABLES LIKE 'payment_methods';
    ```
 
-2. Periksa isi dasar:
+2. Check basic contents:
    ```sql
    SELECT COUNT(*) FROM agents;
    SELECT setting_key, setting_value FROM agent_settings WHERE setting_key LIKE 'digiflazz_%';
@@ -96,19 +96,19 @@ Setelah seluruh skrip dijalankan:
    SELECT setting_key, setting_value FROM billing_settings WHERE setting_key LIKE 'billing_portal_%';
    ```
 
-3. Untuk memastikan tidak ada kolom hilang, jalankan `DESCRIBE <nama_tabel>`.
+3. To ensure no missing columns, run `DESCRIBE <table_name>`.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
-- **Error hak akses**: Pastikan user DB memiliki izin `CREATE/ALTER`.
-- **Kolom hilang setelah restore lama**: Jalankan `fix_all_modules.php` terbaru. Skrip ini idempotent dan aman diulang.
-- **Integrasi Digiflazz tidak aktif**: Pastikan `digiflazz_enabled = 1` dan kredensial benar.
-- **Curl/OpenSSL**: Server harus memiliki ekstensi PHP cURL dan OpenSSL aktif untuk call API Digiflazz.
+- **Access rights error**: Ensure DB user has `CREATE/ALTER` permissions.
+- **Missing columns after old restore**: Run the latest `fix_all_modules.php`. This script is idempotent and safe to repeat.
+- **Digiflazz integration not active**: Ensure `digiflazz_enabled = 1` and credentials are correct.
+- **Curl/OpenSSL**: Server must have PHP cURL and OpenSSL extensions active for Digiflazz API calls.
 
-## 8. Catatan Migrasi
+## 9. Migration Notes
 
-- Bila memulihkan dari backup lama, jalankan skrip di atas setelah restore untuk menambah kolom/tabel baru.
-- Skrip `install_database_ultimate.php` bisa dijalankan kapan saja untuk memastikan struktur tetap up-to-date tanpa menghapus data.
+- If restoring from an old backup, run the scripts above after restore to add new columns/tables.
+- The `install_database_ultimate.php` script can be run anytime to ensure structure is up-to-date without deleting data.
 
 ---
-Dokumen ini berada di `docs/DATABASE_SETUP.md`. Perbarui bila ada perubahan struktur baru.
+This document is located at `docs/DATABASE_SETUP.md`. Update when there are new structure changes.

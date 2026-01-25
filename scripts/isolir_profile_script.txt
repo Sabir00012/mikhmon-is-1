@@ -1,37 +1,37 @@
-# Script untuk Profile ISOLIR
-# Script ini dijalankan saat user login menggunakan profile isolir
-# Fungsi: Menghapus scheduler auto-expiry yang dibuat sebelumnya
+# Script for ISOLIR Profile
+# This script runs when user logs in using isolir profile
+# Function: Delete auto-expiry scheduler that was previously created
 
 :local pengguna $"user"
 :local date [/system clock get date]
 :local time [/system clock get time]
 
-# Log informasi user login dengan profile isolir
-:log warning "User $pengguna login menggunakan profile ISOLIR pada $time tanggal $date"
+# Log information of user login with isolir profile
+:log warning "User $pengguna login using ISOLIR profile at $time date $date"
 
-# Cari dan hapus scheduler dengan nama sama dengan username
+# Find and delete scheduler with the same name as username
 :local schedulerName "$pengguna"
 :local schedulerID [/system scheduler find name=$schedulerName]
 
 :if ($schedulerID != "") do={
-    # Hapus scheduler yang ditemukan
+    # Delete the scheduler that was found
     /system scheduler remove $schedulerID
-    :log info "Scheduler '$schedulerName' berhasil dihapus karena user $pengguna menggunakan profile isolir"
+    :log info "Scheduler '$schedulerName' successfully deleted because user $pengguna is using isolir profile"
     
-    # Update comment user untuk menandai bahwa scheduler sudah dihapus
+    # Update user comment to mark that scheduler has been deleted
     :local userID [/ppp secret find name=$pengguna]
     :if ($userID != "") do={
-        /ppp secret set $userID comment="ISOLIR: Scheduler dihapus pada $date $time"
-        :log info "Comment user $pengguna diupdate: scheduler dihapus"
+        /ppp secret set $userID comment="ISOLIR: Scheduler deleted on $date $time"
+        :log info "Comment user $pengguna updated: scheduler deleted"
     }
 } else={
-    :log info "Tidak ada scheduler '$schedulerName' yang perlu dihapus untuk user $pengguna"
+    :log info "No scheduler '$schedulerName' needs to be deleted for user $pengguna"
     
-    # Update comment user untuk menandai bahwa user login dengan profile isolir
+    # Update user comment to mark that user logged in with isolir profile
     :local userID [/ppp secret find name=$pengguna]
     :if ($userID != "") do={
-        /ppp secret set $userID comment="ISOLIR: Login dengan profile isolir pada $date $time"
-        :log info "Comment user $pengguna diupdate: login isolir tanpa scheduler"
+        /ppp secret set $userID comment="ISOLIR: Login with isolir profile on $date $time"
+        :log info "Comment user $pengguna updated: isolir login without scheduler"
     }
 }
 

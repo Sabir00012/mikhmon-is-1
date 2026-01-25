@@ -338,7 +338,7 @@ $step = $_GET['step'] ?? 'start';
 $skipBackup = isset($_GET['skip_backup']) && $_GET['skip_backup'] == '1';
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

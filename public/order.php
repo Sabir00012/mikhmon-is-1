@@ -64,7 +64,7 @@ $colors = ['bg-blue', 'bg-green', 'bg-red', 'bg-yellow', 'bg-aqua', 'bg-orange']
 $profileee_color = $colors[$profileee['id'] % count($colors)];
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
